@@ -1,0 +1,48 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this repo is
+
+The Media Summit '27 event app (28 Jan 2027, The Hangar, Copenhagen; owner STEP Network). It holds the requirements spec, the design artefacts, and the Flutter attendee app in `app/`. The app's API, database schema (`app.*` in Postgres) and the organiser/sponsor admin screens live in the separate partner-portal repo at `~/Desktop/v0-media-summit` (Next.js, Drizzle, Neon, Vercel), which the user also owns. Do not create a backend here.
+
+Plan of record: `~/.claude/plans/next-step-is-making-validated-crescent.md`.
+
+## Secrets (hard rule)
+
+Credentials live only in `.env.local` (or `app/env/*.local.json`) and are never committed. `.gitignore` must cover `.env*` and the Firebase/signing files before any `git init` or first commit; check with `git status --ignored`. Any hosting or CI project that runs this code (Vercel for the API, a build service for the app) must have the same variables set in its own environment settings; the local file only works on this machine.
+
+## Commands
+
+- App (mock backend): `cd app && flutter run --dart-define-from-file=env/dev.json`
+- App against the portal API: add `--dart-define=BACKEND=http --dart-define=API_BASE_URL=http://localhost:3000/api/v1`
+- App checks: `flutter analyze && dart run custom_lint && flutter test` (goldens run on macOS only)
+- Portal API: `cd ~/Desktop/v0-media-summit && pnpm dev` (API at `/api/v1`), `pnpm typecheck`, `pnpm app:test`
+- Prototype assets/data: `python3 tools/extract_prototype_assets.py` and `node tools/import_prototype_data.mjs` (both read the prototype, never write to it)
+
+## Source-of-truth precedence
+
+Where artefacts disagree: `prototype/ms27-app-prototype.html` (v1.1) wins over `design/ms27-event-app-design-overview.html` (v0.1), which wins over `README.md`. "Design NN" references in the spec point to numbered frames in the design overview (01–13 attendee, A1–A2 admin, S1–S2 sponsor). The design overview is the only source for the admin and sponsor web screens.
+
+The prototype is a frozen reference artefact, not a codebase to evolve. Don't refactor it, add frameworks or build tooling, or run a formatter over either HTML file. Both are hand-compacted single-file vanilla HTML/CSS/JS with no dependencies except Google Fonts; a formatter would produce an unreadable diff.
+
+## Working with the spec
+
+- `KRAVSPEC.md` is the spec (written in English despite the Danish filename). Read sections 11 (build phases, cut order) and 12 (open decisions) before anything else.
+- `KRAVSPEC.pdf` is a generated copy of the Markdown. No regeneration step is recorded, so any edit to the `.md` leaves the PDF stale. Say so explicitly whenever you change the Markdown.
+- Each feature in section 4 has a "Done when:" block. Treat those as the acceptance criteria when assessing or planning work.
+- The tech stack (React Native via Expo, Node/TypeScript, PostgreSQL) is a suggestion flagged "developer's call to confirm" and reopened in section 12. Don't present it as decided.
+- The existing partner portal's stack (`mediasummit.io/partner-portal`) is unknown and is the biggest open question; the admin and sponsor portal are new sections of that portal, not standalone apps.
+
+## Constraints Claude would otherwise miss
+
+- "The app has no hard-coded content." Every content area in spec 5.0 must be editable in the partner-portal admin and reach the app without a store release.
+- EU data residency is required (GDPR). Clients never call ConferenceManager directly; only the backend does.
+- Lead-sharing consent comes from ConferenceManager at ticket purchase, not an in-app toggle.
+- The sponsored-push daily cap is enforced across all sponsors combined, not per sponsor.
+- Offline is mandatory for the QR ticket, My Program, the program, and practical info.
+- UI is English-first with Danish as the required second locale. Danish in the artefacts is placeholder data or the DA share-kit variant, not the default language.
+
+## Design tokens
+
+Font is Raleway (Google Fonts, weights 300–800). Brand colours: Summit Blue `#1E5AC8`, Summit Cyan `#009FE3`, Summit Pink `#F8C9DF`, Award Green `#A7E0D0`, Summit Purple `#A069B4`, Gold `#F2C46B`, Ink `#1A1A2E`. The README's dark background values (`#120F2B`, `#1C1840`) are the superseded v0.1 palette; the prototype uses light by default (`#F2F6FD` / `#FFFFFF`) and dark `#0D1530` / `#16214A`. Both themes must meet WCAG AA contrast.

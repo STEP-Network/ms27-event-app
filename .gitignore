@@ -1,0 +1,53 @@
+# Secrets: never commit credentials (user rule, 2026-10-15)
+.env
+.env.*
+*.env
+!.env.example
+app/env/*.local.json
+**/google-services.json
+**/GoogleService-Info.plist
+**/firebase_options.dart
+*.p8
+*.p12
+*.jks
+*.keystore
+key.properties
+
+# Personal Claude instructions
+CLAUDE.local.md
+
+# macOS
+.DS_Store
+
+# Flutter / Dart
+app/.dart_tool/
+app/.packages
+app/build/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/coverage/
+app/.metadata.bak
+app/ios/Pods/
+app/ios/.symlinks/
+app/ios/Flutter/ephemeral/
+app/ios/Flutter/Generated.xcconfig
+app/ios/Flutter/flutter_export_environment.sh
+app/ios/Runner.xcworkspace/xcuserdata/
+app/android/.gradle/
+app/android/local.properties
+app/android/app/.cxx/
+app/macos/
+app/linux/
+app/windows/
+app/web/
+*.g.dart.bak
+
+# Node (tools)
+node_modules/
+tools/out/
+
+# Editors
+.idea/
+.vscode/*
+!.vscode/launch.json
+*.iml

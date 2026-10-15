@@ -6,6 +6,8 @@ abstract final class EventDate {
   static const year = 2027;
   static const month = 1;
   static const day = 28;
+  /// Copenhagen is a backward link to Europe/Berlin in current tzdata, so the app
+  /// loads the `latest_all` database (the trimmed sets drop the alias).
   static const timezoneName = 'Europe/Copenhagen';
   static const doorsOpen = '08:00';
 

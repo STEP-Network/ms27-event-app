@@ -1,0 +1,117 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../app/l10n/app_localizations.dart';
+import '../../../app/theme/ms_colors.dart';
+import '../../../app/theme/ms_text.dart';
+import '../../../app/theme/theme_mode_provider.dart';
+import '../../../core/models/models.dart';
+import '../../../core/widgets/widgets.dart';
+import '../../content/data/cached_content_repository.dart';
+import '../../profile/data/cached_profile_repository.dart';
+
+/// vSettings: appearance, work type, interests, reminders and visibility.
+/// Language, shared-with, account deletion and version arrive in phase 2.
+class SettingsScreen extends ConsumerWidget {
+  const SettingsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final c = context.ms;
+    final mode = ref.watch(themeModeSettingProvider);
+    final profile = ref.watch(profileProvider).value ?? const Profile();
+    final lists = ref.watch(eventListsProvider).value ?? const EventLists();
+    final repo = ref.read(profileRepositoryProvider);
+    final toast = ref.read(toastControllerProvider.notifier);
+    final bottom = MediaQuery.paddingOf(context).bottom + 40;
+
+    Widget h2(String text) => Padding(
+      padding: const EdgeInsets.fromLTRB(0, 26, 0, 10),
+      child: Text(text, style: MsText.h2.copyWith(color: c.tx)),
+    );
+
+    return Scaffold(
+      body: SafeArea(
+        bottom: false,
+        child: ListView(
+          padding: EdgeInsets.only(bottom: bottom),
+          children: [
+            BackHeader(title: l10n.settingsAndPrivacy),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6, bottom: 10),
+                    child: Text(l10n.appearance, style: MsText.h2.copyWith(color: c.tx)),
+                  ),
+                  MsSegmented(
+                    stretch: true,
+                    segments: [
+                      MsSegment(ThemeMode.light, l10n.themeLight),
+                      MsSegment(ThemeMode.dark, l10n.themeDark),
+                      MsSegment(ThemeMode.system, l10n.themeSystem),
+                    ],
+                    value: mode,
+                    onChanged: (m) => ref.read(themeModeSettingProvider.notifier).set(m),
+                  ),
+                  h2(l10n.setupWorkAt),
+                  MsChipWrap(
+                    children: [
+                      for (final w in lists.workTypes)
+                        MsChip(
+                          label: w.label,
+                          selected: profile.workType == w.id,
+                          onTap: () => repo.update((p) => p.copyWith(workType: p.workType == w.id ? '' : w.id)),
+                        ),
+                    ],
+                  ),
+                  h2(l10n.interests),
+                  MsChipWrap(
+                    children: [
+                      for (final i in lists.interests)
+                        MsChip(
+                          label: i.label,
+                          selected: profile.interests.contains(i.id),
+                          onTap: () => repo.update(
+                            (p) => p.copyWith(
+                              interests: p.interests.contains(i.id) ? [for (final x in p.interests) if (x != i.id) x] : [...p.interests, i.id],
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                  h2(l10n.notifications),
+                  MsCard(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                    child: MsToggleRow(
+                      title: l10n.sessionReminders,
+                      subtitle: l10n.sessionRemindersSub,
+                      value: profile.remindersOn,
+                      onChanged: (v) => repo.update((p) => p.copyWith(remindersOn: v)),
+                    ),
+                  ),
+                  h2(l10n.privacy),
+                  MsCard(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                    child: MsToggleRow(
+                      title: l10n.visibleTitle,
+                      subtitle: l10n.visibleSubtitle,
+                      value: profile.visible,
+                      onChanged: (v) {
+                        repo.update((p) => p.copyWith(visible: v));
+                        toast.show(v ? l10n.toastVisible : l10n.toastHidden);
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

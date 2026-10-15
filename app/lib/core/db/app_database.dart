@@ -1,0 +1,97 @@
+import 'package:drift/drift.dart';
+import 'package:drift_flutter/drift_flutter.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+import 'daos/agenda_dao.dart';
+import 'daos/content_dao.dart';
+import 'daos/inbox_dao.dart';
+import 'daos/outbox_dao.dart';
+import 'daos/sessions_dao.dart';
+import 'tables.dart';
+
+part 'app_database.g.dart';
+
+/// Local cache + personal state. UI reads streams from here; the sync engine and
+/// outbox worker keep it in step with the server.
+@DriftDatabase(
+  tables: [
+    Sessions,
+    Speakers,
+    Tracks,
+    Stages,
+    Rooms,
+    MasterclassAvailabilities,
+    AgendaItems,
+    Attendees,
+    Recommendations,
+    Meetings,
+    MeetingLocations,
+    ChatMessages,
+    InboxItems,
+    Ratings,
+    Contacts,
+    Leads,
+    ContentDocs,
+    Kv,
+    Outbox,
+    SyncState,
+    AnalyticsEvents,
+  ],
+  daos: [SessionsDao, AgendaDao, InboxDao, ContentDao, OutboxDao],
+)
+class AppDatabase extends _$AppDatabase {
+  AppDatabase([QueryExecutor? executor]) : super(executor ?? _open());
+
+  AppDatabase.inMemory() : super(driftDatabase(name: 'ms27_test', native: const DriftNativeOptions()));
+
+  static QueryExecutor _open() => driftDatabase(
+    name: 'ms27',
+    native: const DriftNativeOptions(shareAcrossIsolates: true),
+  );
+
+  @override
+  int get schemaVersion => 1;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    onCreate: (m) => m.createAll(),
+    beforeOpen: (details) async {
+      await customStatement('PRAGMA foreign_keys = ON');
+    },
+  );
+
+  Future<String?> kvGet(String key) async {
+    final row = await (select(kv)..where((t) => t.key.equals(key))).getSingleOrNull();
+    return row?.value;
+  }
+
+  Stream<String?> kvWatch(String key) =>
+      (select(kv)..where((t) => t.key.equals(key))).watchSingleOrNull().map((r) => r?.value);
+
+  Future<void> kvSet(String key, String value) =>
+      into(kv).insertOnConflictUpdate(KvCompanion.insert(key: key, value: value));
+
+  Future<void> kvDelete(String key) => (delete(kv)..where((t) => t.key.equals(key))).go();
+
+  /// Wipes everything personal (sign-out / reset). Content stays so the next launch
+  /// is never blank.
+  Future<void> clearPersonalData() => transaction(() async {
+    await delete(agendaItems).go();
+    await delete(meetings).go();
+    await delete(chatMessages).go();
+    await delete(inboxItems).go();
+    await delete(ratings).go();
+    await delete(contacts).go();
+    await delete(leads).go();
+    await delete(outbox).go();
+    await delete(recommendations).go();
+    await delete(kv).go();
+  });
+}
+
+@Riverpod(keepAlive: true)
+AppDatabase appDatabase(Ref ref) {
+  final db = AppDatabase();
+  ref.onDispose(db.close);
+  return db;
+}

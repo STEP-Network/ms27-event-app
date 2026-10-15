@@ -1,0 +1,815 @@
+{
+  "CLOCKS": [
+    [
+      "09:28",
+      "09:28 morning"
+    ],
+    [
+      "13:50",
+      "13:50 debate"
+    ],
+    [
+      "16:45",
+      "16:45 closing"
+    ],
+    [
+      "24:00",
+      "After the event"
+    ]
+  ],
+  "TRACKS": {
+    "pm": "Performance & Monetization",
+    "dt": "Data, Tech & Measurement",
+    "cb": "Creative, Brand & Effect",
+    "dp": "Distribution, Platforms & Market Dynamics"
+  },
+  "INTERESTS": {
+    "prog": "Programmatic",
+    "retail": "Retail media",
+    "data": "Data & measurement",
+    "ai": "AI",
+    "creative": "Creative & brand",
+    "tv": "TV & streaming",
+    "pub": "Publishing",
+    "eff": "Effectiveness",
+    "audio": "Audio & podcasts",
+    "ooh": "Out of home"
+  },
+  "S": [
+    {
+      "id": "m1",
+      "t": "09:00",
+      "e": "09:20",
+      "k": "main",
+      "title": "Welcome to Media Summit '27",
+      "who": "Hosts and afsendere",
+      "loc": "main",
+      "int": [],
+      "desc": "The day opens on the Main Stage with the four afsendere behind the summit."
+    },
+    {
+      "id": "m2",
+      "t": "09:20",
+      "e": "09:40",
+      "k": "main",
+      "title": "The state of Danish media",
+      "who": "Speaker to be announced",
+      "loc": "main",
+      "int": [
+        "pub",
+        "tv"
+      ],
+      "desc": "Where the Danish market stands going into 2027, in twenty minutes."
+    },
+    {
+      "id": "m3",
+      "t": "09:40",
+      "e": "10:10",
+      "k": "main",
+      "title": "Attention is the new currency",
+      "who": "Karen Nelson-Field, Amplified Intelligence",
+      "loc": "main",
+      "int": [
+        "data",
+        "eff"
+      ],
+      "desc": "What attention data tells us about which ads actually get seen, and what that means for how media is priced.",
+      "poll": {
+        "q": "Do you measure attention today?",
+        "o": [
+          "Yes, in planning",
+          "Testing it",
+          "Not yet"
+        ],
+        "v": [
+          118,
+          164,
+          201
+        ]
+      }
+    },
+    {
+      "id": "mc1",
+      "t": "10:00",
+      "e": "11:00",
+      "k": "mc",
+      "room": "Viper",
+      "cap": 14,
+      "base": 13,
+      "title": "Measuring outcomes, not outputs",
+      "who": "Masterclass host to be announced",
+      "loc": "mc",
+      "int": [
+        "data",
+        "eff"
+      ],
+      "desc": "A small-room session on building measurement plans around business outcomes."
+    },
+    {
+      "id": "m4",
+      "t": "10:10",
+      "e": "10:30",
+      "k": "main",
+      "title": "What agencies will buy in 2027",
+      "who": "WPP Media",
+      "loc": "main",
+      "int": [
+        "prog",
+        "eff"
+      ],
+      "desc": "Agency keynote on budgets, channels and what changes in planning next year."
+    },
+    {
+      "id": "b1",
+      "t": "10:30",
+      "e": "11:00",
+      "k": "br",
+      "tr": "pm",
+      "title": "Main sponsor session",
+      "who": "Speaker to be announced",
+      "loc": "pm",
+      "int": [
+        "prog"
+      ],
+      "desc": "Main sponsor session on the Performance & Monetization stage."
+    },
+    {
+      "id": "b2",
+      "t": "10:30",
+      "e": "11:00",
+      "k": "br",
+      "tr": "dt",
+      "title": "Measurement that survives the cookie",
+      "who": "Speaker to be announced",
+      "loc": "dt",
+      "int": [
+        "data",
+        "prog"
+      ],
+      "desc": "Practical measurement setups for a world with fewer identifiers."
+    },
+    {
+      "id": "b3",
+      "t": "10:30",
+      "e": "11:00",
+      "k": "br",
+      "tr": "cb",
+      "title": "Why ads stopped being fun",
+      "who": "Orlando Wood",
+      "loc": "cb",
+      "int": [
+        "creative",
+        "eff"
+      ],
+      "desc": "On the decline of entertaining advertising and what it costs brands."
+    },
+    {
+      "id": "b4",
+      "t": "10:30",
+      "e": "11:00",
+      "k": "br",
+      "tr": "dp",
+      "title": "Platforms, power and the open web",
+      "who": "Panel",
+      "loc": "dp",
+      "int": [
+        "pub",
+        "prog"
+      ],
+      "desc": "Who controls distribution, and what publishers can do about it."
+    },
+    {
+      "id": "mc2",
+      "t": "11:15",
+      "e": "12:15",
+      "k": "mc",
+      "room": "Charlie",
+      "cap": 49,
+      "base": 37,
+      "title": "Attention metrics in practice",
+      "who": "Karen Nelson-Field, Amplified Intelligence",
+      "loc": "mc",
+      "int": [
+        "data",
+        "eff"
+      ],
+      "desc": "A hands-on hour on measuring attention across formats, and what to change in your next media plan."
+    },
+    {
+      "id": "mc3",
+      "t": "11:15",
+      "e": "12:15",
+      "k": "mc",
+      "room": "Maverick",
+      "cap": 10,
+      "base": 10,
+      "title": "Retail media from scratch",
+      "who": "Masterclass host to be announced",
+      "loc": "mc",
+      "int": [
+        "retail"
+      ],
+      "desc": "Setting up a retail media offer: inventory, data and pricing."
+    },
+    {
+      "id": "mc4",
+      "t": "11:15",
+      "e": "12:15",
+      "k": "mc",
+      "room": "Merlin",
+      "cap": 49,
+      "base": 15,
+      "title": "Creative that earns attention",
+      "who": "Masterclass host to be announced",
+      "loc": "mc",
+      "int": [
+        "creative"
+      ],
+      "desc": "Workshop on creative choices that hold attention."
+    },
+    {
+      "id": "m5",
+      "t": "11:15",
+      "e": "12:00",
+      "k": "main",
+      "title": "The European ad market in 2027",
+      "who": "Daniel Knapp, IAB Europe",
+      "loc": "main",
+      "int": [
+        "pub",
+        "eff"
+      ],
+      "desc": "International keynote with the numbers behind the European ad market."
+    },
+    {
+      "id": "l1",
+      "t": "12:30",
+      "e": "13:30",
+      "k": "info",
+      "title": "Lunch",
+      "who": "Foyer and expo",
+      "loc": "expo",
+      "int": []
+    },
+    {
+      "id": "m6",
+      "t": "13:30",
+      "e": "14:30",
+      "k": "main",
+      "title": "The debate",
+      "who": "Panel",
+      "loc": "main",
+      "int": [
+        "pub",
+        "ai"
+      ],
+      "desc": "The extended debate: the big questions for the industry, argued out on stage.",
+      "poll": {
+        "q": "Will open web programmatic still matter in 2030?",
+        "o": [
+          "Yes, more than today",
+          "It will shrink",
+          "No"
+        ],
+        "v": [
+          96,
+          231,
+          74
+        ]
+      }
+    },
+    {
+      "id": "b5",
+      "t": "13:30",
+      "e": "14:00",
+      "k": "br",
+      "tr": "dt",
+      "title": "Cookieless in 2027",
+      "who": "Panel",
+      "loc": "dt",
+      "int": [
+        "data",
+        "prog"
+      ],
+      "desc": "Where identity and addressability actually stand."
+    },
+    {
+      "id": "b6",
+      "t": "13:30",
+      "e": "14:00",
+      "k": "br",
+      "tr": "pm",
+      "title": "Selling attention, not impressions",
+      "who": "Speaker to be announced",
+      "loc": "pm",
+      "int": [
+        "pub",
+        "prog"
+      ],
+      "desc": "How publishers can package and price attention."
+    },
+    {
+      "id": "mc5",
+      "t": "14:00",
+      "e": "15:00",
+      "k": "mc",
+      "room": "Iceman",
+      "cap": 14,
+      "base": 9,
+      "title": "Programmatic after the cookie",
+      "who": "Masterclass host to be announced",
+      "loc": "mc",
+      "int": [
+        "prog"
+      ],
+      "desc": "Hands-on with deal IDs, curation and first-party segments."
+    },
+    {
+      "id": "b7",
+      "t": "14:45",
+      "e": "15:15",
+      "k": "br",
+      "tr": "cb",
+      "title": "Effectiveness in the age of AI",
+      "who": "Speaker to be announced",
+      "loc": "cb",
+      "int": [
+        "ai",
+        "eff",
+        "creative"
+      ],
+      "desc": "What generative AI changes, and doesn't, about effective advertising."
+    },
+    {
+      "id": "b8",
+      "t": "14:45",
+      "e": "15:15",
+      "k": "br",
+      "tr": "dp",
+      "title": "Retail media's next chapter",
+      "who": "Panel",
+      "loc": "dp",
+      "int": [
+        "retail"
+      ],
+      "desc": "From onsite ads to full-funnel retail media networks."
+    },
+    {
+      "id": "mc6",
+      "t": "15:15",
+      "e": "16:15",
+      "k": "mc",
+      "room": "Charlie",
+      "cap": 49,
+      "base": 22,
+      "title": "Building a first-party data strategy",
+      "who": "Masterclass host to be announced",
+      "loc": "mc",
+      "int": [
+        "data"
+      ],
+      "desc": "From consent to activation: a working first-party data plan."
+    },
+    {
+      "id": "m7",
+      "t": "15:30",
+      "e": "16:15",
+      "k": "main",
+      "title": "Agency keynote",
+      "who": "Omnicom Media",
+      "loc": "main",
+      "int": [
+        "prog"
+      ],
+      "desc": "Agency keynote on the shape of media buying."
+    },
+    {
+      "id": "m8",
+      "t": "16:30",
+      "e": "17:00",
+      "k": "main",
+      "title": "Closing keynote",
+      "who": "Gerd Leonhard",
+      "loc": "main",
+      "int": [
+        "ai"
+      ],
+      "desc": "Futurist Gerd Leonhard closes the day.",
+      "poll": {
+        "q": "Which shift will hit your business hardest by 2030?",
+        "o": [
+          "AI agents",
+          "Platform power",
+          "Regulation"
+        ],
+        "v": [
+          203,
+          118,
+          61
+        ]
+      }
+    },
+    {
+      "id": "l2",
+      "t": "17:00",
+      "e": "18:30",
+      "k": "info",
+      "title": "Drinks and expo",
+      "who": "Foyer",
+      "loc": "expo",
+      "int": []
+    }
+  ],
+  "P": [
+    {
+      "id": "p1",
+      "n": "Mette Holm",
+      "r": "Head of Media, Carat",
+      "g": "agency",
+      "c": "#1E5AC8",
+      "int": [
+        "prog",
+        "data"
+      ],
+      "busy": [
+        "14:00"
+      ]
+    },
+    {
+      "id": "p2",
+      "n": "Jonas Sørensen",
+      "r": "CMO, Nordic Retail Group",
+      "g": "adv",
+      "c": "#A069B4",
+      "int": [
+        "retail",
+        "eff"
+      ],
+      "busy": [
+        "10:45",
+        "15:00"
+      ]
+    },
+    {
+      "id": "p3",
+      "n": "Daniel Knapp",
+      "r": "Chief Economist, IAB Europe",
+      "g": "speaker",
+      "c": "#3E7F72",
+      "int": [
+        "pub"
+      ],
+      "busy": [
+        "11:15"
+      ]
+    },
+    {
+      "id": "p4",
+      "n": "Line Andersen",
+      "r": "Programmatic Lead, Mindshare",
+      "g": "agency",
+      "c": "#6C4796",
+      "int": [
+        "prog",
+        "ai"
+      ],
+      "busy": [
+        "11:15",
+        "16:15"
+      ]
+    },
+    {
+      "id": "p5",
+      "n": "Peter Nygaard",
+      "r": "Sales Director, TV 2",
+      "g": "media",
+      "c": "#1E5AC8",
+      "int": [
+        "tv"
+      ],
+      "busy": [
+        "12:30"
+      ]
+    },
+    {
+      "id": "p6",
+      "n": "Karen Nelson-Field",
+      "r": "Founder, Amplified Intelligence",
+      "g": "speaker",
+      "c": "#A069B4",
+      "int": [
+        "data",
+        "eff"
+      ],
+      "busy": [
+        "11:15",
+        "12:30"
+      ]
+    },
+    {
+      "id": "p7",
+      "n": "Sofie Lund",
+      "r": "Brand Manager, Arla",
+      "g": "adv",
+      "c": "#2D6A8C",
+      "int": [
+        "creative",
+        "eff"
+      ],
+      "busy": [
+        "15:00"
+      ]
+    },
+    {
+      "id": "p8",
+      "n": "Rasmus Bech",
+      "r": "Commercial Director, Bauer Media",
+      "g": "media",
+      "c": "#6C4796",
+      "int": [
+        "audio",
+        "pub"
+      ],
+      "busy": [
+        "10:45"
+      ]
+    },
+    {
+      "id": "p9",
+      "n": "Camilla Friis",
+      "r": "Head of Digital, Matas",
+      "g": "adv",
+      "c": "#3E7F72",
+      "int": [
+        "retail",
+        "data"
+      ],
+      "busy": [
+        "16:15"
+      ]
+    },
+    {
+      "id": "p10",
+      "n": "Anders Kjær",
+      "r": "CEO, Kjær Media Agency",
+      "g": "agency",
+      "c": "#1E5AC8",
+      "int": [
+        "ooh",
+        "creative"
+      ],
+      "busy": [
+        "14:00"
+      ]
+    },
+    {
+      "id": "p11",
+      "n": "Orlando Wood",
+      "r": "Chief Innovation Officer, System1",
+      "g": "speaker",
+      "c": "#A069B4",
+      "int": [
+        "creative",
+        "eff"
+      ],
+      "busy": [
+        "10:45"
+      ]
+    },
+    {
+      "id": "p12",
+      "n": "Nanna Holt",
+      "r": "Head of Sales, JFM",
+      "g": "media",
+      "c": "#2D6A8C",
+      "int": [
+        "pub",
+        "prog"
+      ],
+      "busy": [
+        "12:30"
+      ]
+    }
+  ],
+  "GROUPS": {
+    "all": "Everyone",
+    "adv": "Advertisers",
+    "agency": "Agencies",
+    "media": "Media",
+    "speaker": "Speakers"
+  },
+  "SLOTS": [
+    "10:45",
+    "11:15",
+    "12:30",
+    "14:00",
+    "15:00",
+    "16:15"
+  ],
+  "LOCS": [
+    {
+      "n": "Meeting lounge A, expo floor",
+      "tables": 12
+    },
+    {
+      "n": "Meeting lounge B, expo floor",
+      "tables": 8
+    },
+    {
+      "n": "Coffee bar by the Main Stage",
+      "tables": 6
+    }
+  ],
+  "PROMO": [
+    {
+      "lab": "Presented by",
+      "items": [
+        [
+          "logo",
+          "step",
+          86
+        ],
+        [
+          "logo",
+          "tv2",
+          26
+        ],
+        [
+          "logo",
+          "bauer",
+          44
+        ],
+        [
+          "txt",
+          "CONCEPT X"
+        ]
+      ]
+    },
+    {
+      "lab": "Main sponsor",
+      "items": [
+        [
+          "txt",
+          "ADFORM"
+        ]
+      ]
+    },
+    {
+      "lab": "In collaboration with",
+      "items": [
+        [
+          "logo",
+          "de",
+          58
+        ],
+        [
+          "logo",
+          "daf",
+          150
+        ],
+        [
+          "txt",
+          "KREAKOM"
+        ]
+      ]
+    }
+  ],
+  "WORK": {
+    "adv": "Advertiser",
+    "agency": "Agency",
+    "media": "Media",
+    "tech": "Tech / adtech",
+    "other": "Other"
+  },
+  "RTAGS": [
+    "Inspiring",
+    "Practical",
+    "Well presented",
+    "New insight",
+    "Too long",
+    "Too salesy",
+    "Hard to hear"
+  ],
+  "KIT": {
+    "en": {
+      "date": "28 JANUARY 2027",
+      "venue": "THE HANGAR, COPENHAGEN",
+      "v": [
+        {
+          "k": "MEDIA SUMMIT '27",
+          "h": "I'M ATTENDING",
+          "s": "The Nordic media industry, under one roof.",
+          "label": "Classic"
+        },
+        {
+          "k": "28 JANUARY 2027",
+          "h": "SEE YOU AT THE HANGAR",
+          "s": "A full day of keynotes, debate and masterclasses.",
+          "label": "See you there"
+        },
+        {
+          "k": "MEDIA SUMMIT '27",
+          "h": "LET'S MEET",
+          "s": "Book a meeting with me in the Media Summit app.",
+          "label": "Let's meet"
+        },
+        {
+          "k": "I'M THERE FOR",
+          "h": "{int}",
+          "s": "Media Summit '27, Copenhagen",
+          "label": "My topics"
+        },
+        {
+          "k": "FIND ME AT",
+          "h": "{sess}",
+          "s": "{sessWhere}",
+          "label": "Find me at"
+        }
+      ],
+      "post": [
+        "I'm attending Media Summit '27 on 28 January at The Hangar in Copenhagen. A full day with the whole Nordic media industry under one roof: news, TV, audio, retail media, agencies and advertisers.\n\nWho else is going?\n\n#MediaSummit27",
+        "See you at The Hangar on 28 January! Media Summit '27 brings keynotes, the big debate and hands-on masterclasses to Copenhagen, and I'll be there all day.\n\nEarly bird tickets run until 30 November.\n\n#MediaSummit27",
+        "Let's meet at Media Summit '27. I'm at The Hangar in Copenhagen all day on 28 January. If you're going too, send me a meeting request in the Media Summit app or drop me a message here.\n\n#MediaSummit27",
+        "Going to Media Summit '27 for {intLower}. Looking forward to a day of new insight and good conversations with the Nordic media industry on 28 January in Copenhagen.\n\n#MediaSummit27",
+        "You'll find me at \"{sess}\" at Media Summit '27 on 28 January. Already looking forward to it. Who else is joining?\n\n#MediaSummit27"
+      ]
+    },
+    "da": {
+      "date": "28. JANUAR 2027",
+      "venue": "THE HANGAR, KØBENHAVN",
+      "v": [
+        {
+          "k": "MEDIA SUMMIT '27",
+          "h": "JEG DELTAGER",
+          "s": "Hele den nordiske mediebranche under ét tag.",
+          "label": "Klassisk"
+        },
+        {
+          "k": "28. JANUAR 2027",
+          "h": "VI SES I THE HANGAR",
+          "s": "En hel dag med keynotes, debat og masterclasses.",
+          "label": "Vi ses"
+        },
+        {
+          "k": "MEDIA SUMMIT '27",
+          "h": "LAD OS MØDES",
+          "s": "Book et møde med mig i Media Summit-appen.",
+          "label": "Lad os mødes"
+        },
+        {
+          "k": "JEG ER DER FOR",
+          "h": "{int}",
+          "s": "Media Summit '27, København",
+          "label": "Mine emner"
+        },
+        {
+          "k": "FIND MIG TIL",
+          "h": "{sess}",
+          "s": "{sessWhere}",
+          "label": "Find mig til"
+        }
+      ],
+      "post": [
+        "Jeg deltager i Media Summit '27 den 28. januar i The Hangar i København. En hel dag med hele den nordiske mediebranche samlet: nyhedsmedier, TV, lyd, retail media, bureauer og annoncører.\n\nHvem tager ellers med?\n\n#MediaSummit27",
+        "Vi ses i The Hangar den 28. januar! Media Summit '27 byder på keynotes, den store debat og masterclasses, og jeg er der hele dagen.\n\nEarly bird-billetter kan købes frem til 30. november.\n\n#MediaSummit27",
+        "Lad os mødes til Media Summit '27. Jeg er i The Hangar i København hele dagen den 28. januar. Skal du også med, så send mig en mødeanmodning i Media Summit-appen eller skriv til mig her.\n\n#MediaSummit27",
+        "Jeg tager til Media Summit '27 for {intLower}. Glæder mig til en dag med ny viden og gode samtaler med den nordiske mediebranche den 28. januar i København.\n\n#MediaSummit27",
+        "Du finder mig til \"{sess}\" på Media Summit '27 den 28. januar. Glæder mig allerede. Hvem tager ellers med?\n\n#MediaSummit27"
+      ]
+    }
+  },
+  "GRADS": [
+    [
+      "#1E5AC8",
+      "#5B4DB8",
+      "#A069B4"
+    ],
+    [
+      "#120F2B",
+      "#1E2A7A",
+      "#1E5AC8"
+    ],
+    [
+      "#1E5AC8",
+      "#1879D0",
+      "#009FE3"
+    ],
+    [
+      "#2A1F5C",
+      "#6B4A9E",
+      "#A069B4"
+    ],
+    [
+      "#120F2B",
+      "#2A1F5C",
+      "#5B4DB8"
+    ]
+  ],
+  "ACC": [
+    "#F8C9DF",
+    "#009FE3",
+    "#F8C9DF",
+    "#A7E0D0",
+    "#009FE3"
+  ]
+}

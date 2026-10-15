@@ -1,0 +1,272 @@
+import 'package:drift/drift.dart';
+
+/// Programme sessions (`GET /program`). Times are minutes of the event day.
+@DataClassName('SessionRow')
+class Sessions extends Table {
+  TextColumn get id => text()();
+  TextColumn get kind => text()();
+  TextColumn get title => text()();
+  TextColumn get who => text()();
+  IntColumn get startMin => integer()();
+  IntColumn get endMin => integer()();
+  TextColumn get loc => text()();
+  TextColumn get interestsJson => text().withDefault(const Constant('[]'))();
+  TextColumn get description => text().withDefault(const Constant(''))();
+  TextColumn get track => text().nullable()();
+  TextColumn get room => text().nullable()();
+  IntColumn get capacity => integer().nullable()();
+  IntColumn get baseBooked => integer().nullable()();
+  TextColumn get pollJson => text().nullable()();
+  IntColumn get version => integer().withDefault(const Constant(0))();
+  DateTimeColumn get updatedAt => dateTime().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('SpeakerRow')
+class Speakers extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+  TextColumn get title => text().withDefault(const Constant(''))();
+  TextColumn get company => text().withDefault(const Constant(''))();
+  TextColumn get photoUrl => text().nullable()();
+  TextColumn get bio => text().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('TrackRow')
+class Tracks extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+  IntColumn get sortOrder => integer().withDefault(const Constant(0))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('StageRow')
+class Stages extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+  TextColumn get kind => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('RoomRow')
+class Rooms extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+  IntColumn get capacity => integer()();
+  TextColumn get floor => text().withDefault(const Constant('1st floor'))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('MasterclassAvailabilityRow')
+class MasterclassAvailabilities extends Table {
+  TextColumn get sessionId => text()();
+  IntColumn get capacity => integer()();
+  IntColumn get bookedByOthers => integer()();
+  IntColumn get waitlistCount => integer().withDefault(const Constant(0))();
+  DateTimeColumn get updatedAt => dateTime().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {sessionId};
+}
+
+/// The attendee's agenda; `pending` while the write sits in the outbox.
+@DataClassName('AgendaItemRow')
+class AgendaItems extends Table {
+  TextColumn get sessionId => text()();
+  TextColumn get kind => text()();
+  BoolColumn get pending => boolean().withDefault(const Constant(false))();
+  IntColumn get waitlistPosition => integer().nullable()();
+  DateTimeColumn get createdAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {sessionId};
+}
+
+@DataClassName('AttendeeRow')
+class Attendees extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+  TextColumn get role => text()();
+  TextColumn get groupId => text()();
+  TextColumn get colorHex => text()();
+  TextColumn get interestsJson => text().withDefault(const Constant('[]'))();
+  TextColumn get busyJson => text().withDefault(const Constant('[]'))();
+  TextColumn get photoUrl => text().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('RecommendationRow')
+class Recommendations extends Table {
+  TextColumn get personId => text()();
+  TextColumn get reason => text()();
+  IntColumn get rank => integer()();
+
+  @override
+  Set<Column> get primaryKey => {personId};
+}
+
+@DataClassName('MeetingRow')
+class Meetings extends Table {
+  TextColumn get id => text()();
+  TextColumn get personId => text()();
+  TextColumn get direction => text()();
+  TextColumn get status => text()();
+  IntColumn get startMin => integer()();
+  TextColumn get location => text()();
+  TextColumn get note => text().withDefault(const Constant(''))();
+  IntColumn get tableNo => integer().nullable()();
+  DateTimeColumn get updatedAt => dateTime().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('MeetingLocationRow')
+class MeetingLocations extends Table {
+  TextColumn get name => text()();
+  IntColumn get tables => integer()();
+  IntColumn get sortOrder => integer().withDefault(const Constant(0))();
+
+  @override
+  Set<Column> get primaryKey => {name};
+}
+
+@DataClassName('ChatMessageRow')
+class ChatMessages extends Table {
+  TextColumn get id => text()();
+  TextColumn get personId => text()();
+  BoolColumn get fromMe => boolean()();
+  TextColumn get body => text()();
+  DateTimeColumn get sentAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('InboxItemRow')
+class InboxItems extends Table {
+  TextColumn get id => text()();
+  TextColumn get kind => text()();
+  TextColumn get title => text()();
+  TextColumn get body => text()();
+  TextColumn get atLabel => text()();
+  DateTimeColumn get createdAt => dateTime()();
+  BoolColumn get read => boolean().withDefault(const Constant(false))();
+  TextColumn get sessionId => text().nullable()();
+  TextColumn get personId => text().nullable()();
+  TextColumn get sponsor => text().nullable()();
+  TextColumn get deepLink => text().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('RatingRow')
+class Ratings extends Table {
+  TextColumn get sessionId => text()();
+  IntColumn get stars => integer()();
+  TextColumn get tagsJson => text().withDefault(const Constant('[]'))();
+  TextColumn get feedback => text().withDefault(const Constant(''))();
+  BoolColumn get anonymous => boolean().withDefault(const Constant(true))();
+  BoolColumn get pending => boolean().withDefault(const Constant(false))();
+
+  @override
+  Set<Column> get primaryKey => {sessionId};
+}
+
+@DataClassName('ContactRow')
+class Contacts extends Table {
+  TextColumn get personId => text()();
+  TextColumn get metAtLabel => text()();
+  DateTimeColumn get metAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {personId};
+}
+
+@DataClassName('LeadRow')
+class Leads extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+  TextColumn get stand => text().withDefault(const Constant(''))();
+  DateTimeColumn get scannedAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// Content documents (lists, promo, kit, practical info…) as JSON with ETag + version.
+@DataClassName('ContentDocRow')
+class ContentDocs extends Table {
+  TextColumn get key => text()();
+  TextColumn get json => text()();
+  TextColumn get etag => text().nullable()();
+  IntColumn get version => integer().withDefault(const Constant(0))();
+  DateTimeColumn get updatedAt => dateTime().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {key};
+}
+
+/// Small key/value store for profile, flags and misc state. Never tokens.
+@DataClassName('KvRow')
+class Kv extends Table {
+  TextColumn get key => text()();
+  TextColumn get value => text()();
+
+  @override
+  Set<Column> get primaryKey => {key};
+}
+
+/// Queued writes replayed in order with `Idempotency-Key` = [id].
+@DataClassName('OutboxRow')
+class Outbox extends Table {
+  TextColumn get id => text()();
+  DateTimeColumn get createdAt => dateTime()();
+  TextColumn get method => text()();
+  TextColumn get path => text()();
+  TextColumn get bodyJson => text().nullable()();
+  TextColumn get tag => text().nullable()();
+  IntColumn get priority => integer().withDefault(const Constant(0))();
+  IntColumn get attempts => integer().withDefault(const Constant(0))();
+  DateTimeColumn get nextAttemptAt => dateTime()();
+  TextColumn get status => text().withDefault(const Constant('pending'))();
+  TextColumn get lastError => text().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('SyncStateData')
+class SyncState extends Table {
+  TextColumn get collection => text()();
+  TextColumn get etag => text().nullable()();
+  DateTimeColumn get updatedSince => dateTime().nullable()();
+  DateTimeColumn get lastSyncedAt => dateTime().nullable()();
+  IntColumn get version => integer().withDefault(const Constant(0))();
+
+  @override
+  Set<Column> get primaryKey => {collection};
+}
+
+@DataClassName('AnalyticsEventRow')
+class AnalyticsEvents extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get name => text()();
+  TextColumn get propsJson => text().withDefault(const Constant('{}'))();
+  DateTimeColumn get createdAt => dateTime()();
+  BoolColumn get sent => boolean().withDefault(const Constant(false))();
+}

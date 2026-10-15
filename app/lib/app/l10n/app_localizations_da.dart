@@ -1,0 +1,600 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Danish (`da`).
+class AppLocalizationsDa extends AppLocalizations {
+  AppLocalizationsDa([String locale = 'da']) : super(locale);
+
+  @override
+  String get appTitle => 'Media Summit \'27';
+
+  @override
+  String get tabProgram => 'Program';
+
+  @override
+  String get tabMyDay => 'Min dag';
+
+  @override
+  String get tabTicket => 'Billet';
+
+  @override
+  String get tabMeet => 'Mød';
+
+  @override
+  String get tabMore => 'Mere';
+
+  @override
+  String get back => 'Tilbage';
+
+  @override
+  String get close => 'Luk';
+
+  @override
+  String get undo => 'Fortryd';
+
+  @override
+  String get change => 'Skift';
+
+  @override
+  String get cancel => 'Annullér';
+
+  @override
+  String get remove => 'Fjern';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get partners => 'Partnere';
+
+  @override
+  String get partnersStripLabel => 'Partnere';
+
+  @override
+  String get onboardFindYourTicket => 'Find din billet';
+
+  @override
+  String get onboardEmailLabel => 'E-mail brugt til din billet';
+
+  @override
+  String get onboardEmailPlaceholder => 'navn@firma.dk';
+
+  @override
+  String get onboardTicketNumberLabel => 'Billetnummer';
+
+  @override
+  String get onboardEmailError => 'Indtast den e-mail, du købte billetten med.';
+
+  @override
+  String get onboardFindMyTicket => 'Find min billet';
+
+  @override
+  String get onboardFinding => 'Finder din billet…';
+
+  @override
+  String get onboardScanConfirmation => 'Scan billetbekræftelse';
+
+  @override
+  String get onboardMockNote =>
+      'Udviklingsbuild: alle e-mails virker. I den rigtige app slår vi din billet op i ConferenceManager.';
+
+  @override
+  String get onboardScanSoonTitle => 'Scanning kommer i næste fase';
+
+  @override
+  String get onboardScanSoonBody =>
+      'Brug indtil videre den e-mail, du købte billetten med.';
+
+  @override
+  String ticketFoundWelcome(String firstName) {
+    return 'Billet fundet. Velkommen, $firstName';
+  }
+
+  @override
+  String get setupStep => 'Trin 2 af 2';
+
+  @override
+  String get setupTitle => 'Gør den til din';
+
+  @override
+  String get setupIntro =>
+      'Fortæl lidt om dig selv. Så fremhæver vi sessioner og personer for dig. Kan ændres når som helst under Mere.';
+
+  @override
+  String get setupWorkAt => 'Jeg arbejder hos';
+
+  @override
+  String get setupInterestedIn => 'Jeg interesserer mig for';
+
+  @override
+  String get setupPrivacy => 'Dit privatliv';
+
+  @override
+  String get visibleTitle => 'Vis mig i deltagerlisten';
+
+  @override
+  String get visibleSubtitle => 'Andre kan finde dig og foreslå møder.';
+
+  @override
+  String get setupShowMyProgram => 'Vis mit program';
+
+  @override
+  String get setupSkip => 'Spring over';
+
+  @override
+  String get toastVisible => 'Du er synlig for deltagere';
+
+  @override
+  String get toastHidden => 'Du er skjult i deltagerlisten';
+
+  @override
+  String get programTitle => 'Program';
+
+  @override
+  String get venueMap => 'Kort over stedet';
+
+  @override
+  String get inbox => 'Indbakke';
+
+  @override
+  String get programSearchPlaceholder => 'Søg sessioner, talere, lokaler';
+
+  @override
+  String get programSearchLabel => 'Søg i programmet';
+
+  @override
+  String get clearSearch => 'Ryd søgning';
+
+  @override
+  String get filterAll => 'Alle';
+
+  @override
+  String get filterForYou => 'Til dig';
+
+  @override
+  String get filterMain => 'Main';
+
+  @override
+  String get filterBreakouts => 'Breakouts';
+
+  @override
+  String get filterMasterclass => 'Masterclass';
+
+  @override
+  String get programMasterclassNote =>
+      'På 1. sal med begrænsede pladser. Book for at sikre din plads.';
+
+  @override
+  String programForYouNote(String interests) {
+    return 'Matchet til $interests.';
+  }
+
+  @override
+  String programNoMatch(String query) {
+    return 'Ingen sessioner matcher \"$query\"';
+  }
+
+  @override
+  String get programNoMatchHint =>
+      'Prøv et talernavn, et lokale som Charlie eller en scene.';
+
+  @override
+  String get programEmpty => 'Intet her endnu.';
+
+  @override
+  String nextInYourDay(int minutes) {
+    return 'Næste i din dag, om $minutes min';
+  }
+
+  @override
+  String get live => 'Live';
+
+  @override
+  String liveUntil(String place, String time) {
+    return '$place, indtil $time. Q&A åben';
+  }
+
+  @override
+  String get forYou => 'Til dig';
+
+  @override
+  String get mainStage => 'Main Stage';
+
+  @override
+  String get masterclass => 'Masterclass';
+
+  @override
+  String masterclassRoom(String room) {
+    return 'Masterclass, $room';
+  }
+
+  @override
+  String get breakTag => 'Pause';
+
+  @override
+  String get meetingTag => 'Møde';
+
+  @override
+  String get youreBooked => 'Du er booket';
+
+  @override
+  String get fullWaitlistOpen => 'Fuldt, venteliste åben';
+
+  @override
+  String get fullYoureWaiting => 'Fuldt, du er på ventelisten';
+
+  @override
+  String seatsLeftOf(int left, int capacity) {
+    return '$left af $capacity pladser tilbage';
+  }
+
+  @override
+  String get overlapsYourDay => 'Overlapper din dag';
+
+  @override
+  String get book => 'Book';
+
+  @override
+  String get booked => 'Booket';
+
+  @override
+  String get full => 'Fuldt';
+
+  @override
+  String get waiting => 'Venter';
+
+  @override
+  String get addToMyDay => 'Føj til Min dag';
+
+  @override
+  String get removeFromMyDay => 'Fjern fra Min dag';
+
+  @override
+  String addToMyDayLabel(String title) {
+    return 'Føj til Min dag: $title';
+  }
+
+  @override
+  String removeFromMyDayLabel(String title) {
+    return 'Fjern fra Min dag: $title';
+  }
+
+  @override
+  String get inMyDay => 'I Min dag';
+
+  @override
+  String programDemoNote(String clock) {
+    return 'Eksempelprogram. Eventur: $clock. Skift det under Mere.';
+  }
+
+  @override
+  String get afterTheEvent => 'efter eventet';
+
+  @override
+  String get toastAddedToMyDay => 'Føjet til Min dag';
+
+  @override
+  String toastAddedOverlaps(String title) {
+    return 'Tilføjet. Overlapper $title';
+  }
+
+  @override
+  String get toastRemovedFromMyDay => 'Fjernet fra Min dag';
+
+  @override
+  String get toastSeatBooked => 'Plads booket';
+
+  @override
+  String toastSeatBookedOverlaps(String title) {
+    return 'Plads booket. Overlapper $title';
+  }
+
+  @override
+  String get toastSeatCancelled => 'Plads annulleret';
+
+  @override
+  String get toastOnWaitlist => 'Du er på ventelisten';
+
+  @override
+  String get toastMeetingCancelled => 'Møde aflyst';
+
+  @override
+  String get toastSessionFull => 'Sessionen blev desværre lige fyldt op';
+
+  @override
+  String get sessionOverlaps => 'Overlapper';
+
+  @override
+  String get sessionWouldOverlap => 'Ville overlappe';
+
+  @override
+  String sessionOverlapsDetail(
+    String verb,
+    String title,
+    String from,
+    String to,
+    String more,
+  ) {
+    return '$verb $title ($from–$to)$more i din dag.';
+  }
+
+  @override
+  String andNMore(int count) {
+    return ' og $count mere';
+  }
+
+  @override
+  String get yourSeatIsBooked => 'Din plads er booket';
+
+  @override
+  String seatsLeft(int left) {
+    return '$left pladser tilbage';
+  }
+
+  @override
+  String bookedOfCapacity(int booked, int capacity) {
+    return '$booked af $capacity booket';
+  }
+
+  @override
+  String get cancelMySeat => 'Annullér min plads';
+
+  @override
+  String get cancelFreesSeat => 'Annullering frigiver pladsen til ventelisten.';
+
+  @override
+  String get bookASeat => 'Book en plads';
+
+  @override
+  String get bookingAddsToMyDay => 'Booking føjer den til Min dag.';
+
+  @override
+  String get leaveWaitlist => 'Forlad venteliste';
+
+  @override
+  String get waitlistPushNote =>
+      'Vi sender en push, hvis en plads bliver ledig.';
+
+  @override
+  String get joinWaitlist => 'Skriv mig på ventelisten';
+
+  @override
+  String peopleWaiting(int count) {
+    return '$count personer venter.';
+  }
+
+  @override
+  String get about => 'Om';
+
+  @override
+  String get showOnMap => 'Vis på kort';
+
+  @override
+  String placeMasterclass(String room) {
+    return '$room, 1. sal';
+  }
+
+  @override
+  String get placeMainStage => 'Main Stage, Hal A';
+
+  @override
+  String placeTrackStage(String track) {
+    return '$track-scenen';
+  }
+
+  @override
+  String get myDayTitle => 'Min dag';
+
+  @override
+  String myDayItemsPlanned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count punkter planlagt',
+      one: '1 punkt planlagt',
+      zero: 'Intet planlagt endnu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String myDayNext(String title, String time) {
+    return '. Næste: $title kl. $time';
+  }
+
+  @override
+  String get addToCalendar => 'Føj til kalender';
+
+  @override
+  String get addToCalendarStub =>
+      'I den rigtige app føjer dette din dag til din kalender';
+
+  @override
+  String get myDayEmptyTitle => 'Intet planlagt endnu';
+
+  @override
+  String get myDayEmptyBody =>
+      'Tryk på plus ved en session i programmet for at bygge din dag.';
+
+  @override
+  String get openTheProgram => 'Åbn programmet';
+
+  @override
+  String itemsOverlap(int count) {
+    return '$count punkter overlapper';
+  }
+
+  @override
+  String get itemsOverlapHint =>
+      'Fjern det, du springer over, direkte i listen nedenfor.';
+
+  @override
+  String get remindersOnNote =>
+      'Påmindelser slået til: vi prikker til dig 10 min før hvert punkt.';
+
+  @override
+  String nowLabel(String time) {
+    return 'Nu $time';
+  }
+
+  @override
+  String get overlaps => 'Overlapper';
+
+  @override
+  String meetingWith(String where) {
+    return 'Møde, $where';
+  }
+
+  @override
+  String get ticketSummitPass => 'Summit-pas';
+
+  @override
+  String get ticketWorksOffline => 'Virker offline';
+
+  @override
+  String get ticketDate => 'Dato';
+
+  @override
+  String get ticketDoors => 'Dørene åbner';
+
+  @override
+  String get ticketShowAtEntrance =>
+      'Vis denne ved indgangen. Vi skruer op for lysstyrken.';
+
+  @override
+  String get ticketFindYourWay => 'Find vej: kort over stedet';
+
+  @override
+  String get practicalInfo => 'Praktisk info';
+
+  @override
+  String get appleWallet => 'Apple Wallet';
+
+  @override
+  String get walletStub => 'Wallet-pas kommer med den rigtige app';
+
+  @override
+  String get moreTitle => 'Mere';
+
+  @override
+  String get editProfile => 'Redigér profil';
+
+  @override
+  String get addPhotoToProfile => 'Tilføj et foto til din profil';
+
+  @override
+  String get shareOnLinkedIn => 'Del på LinkedIn';
+
+  @override
+  String get shareOnLinkedInSub => '5 færdige opslag med dit foto';
+
+  @override
+  String unreadCount(int count) {
+    return '$count ulæste';
+  }
+
+  @override
+  String get allCaughtUp => 'Du er ajour';
+
+  @override
+  String get practicalInfoSub => 'Transport, wifi, garderobe';
+
+  @override
+  String get venueMapSub => 'Scener og lokaler';
+
+  @override
+  String get peopleIMet => 'Folk jeg mødte';
+
+  @override
+  String savedCount(int count) {
+    return '$count gemt';
+  }
+
+  @override
+  String get partnersSub => 'Sponsorer og afsendere';
+
+  @override
+  String get rateSummit => 'Bedøm Media Summit \'27';
+
+  @override
+  String get rateSummitSub => 'Tager 20 sekunder';
+
+  @override
+  String get rateSummitStub => 'Bedømmelsen kommer i en senere fase';
+
+  @override
+  String get settingsAndPrivacy => 'Indstillinger og privatliv';
+
+  @override
+  String get settingsSub => 'Udseende, interesser, synlighed, påmindelser';
+
+  @override
+  String get prototypeControls => 'Prototypekontroller';
+
+  @override
+  String get eventClock => 'Eventur';
+
+  @override
+  String get eventClockHint =>
+      'Spring gennem dagen for at se live-rækker, næste punkt og tilstande efter eventet.';
+
+  @override
+  String clockSetTo(String label) {
+    return 'Uret sat til $label';
+  }
+
+  @override
+  String get signOutAndReset => 'Log ud og nulstil';
+
+  @override
+  String get designGallery => 'Designsystem-galleri';
+
+  @override
+  String get appearance => 'Udseende';
+
+  @override
+  String get themeLight => 'Lys';
+
+  @override
+  String get themeDark => 'Mørk';
+
+  @override
+  String get themeSystem => 'Følg telefonen';
+
+  @override
+  String get interests => 'Interesser';
+
+  @override
+  String get notifications => 'Notifikationer';
+
+  @override
+  String get sessionReminders => 'Sessionspåmindelser';
+
+  @override
+  String get sessionRemindersSub => '10 minutter før hvert punkt i Min dag.';
+
+  @override
+  String get privacy => 'Privatliv';
+
+  @override
+  String get comingSoon => 'Kommer i en senere fase';
+
+  @override
+  String get comingSoonBody => 'Denne skærm bygges i en senere fase af appen.';
+
+  @override
+  String get meetTitle => 'Mød';
+
+  @override
+  String get scanAPerson => 'Scan en person';
+
+  @override
+  String get speakerToBeAnnounced => 'Taler annonceres senere';
+
+  @override
+  String get galleryTitle => 'Designgalleri';
+}

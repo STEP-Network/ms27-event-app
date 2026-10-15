@@ -1,0 +1,59 @@
+import 'dart:convert';
+
+import 'package:drift/drift.dart';
+
+import '../app_database.dart';
+import '../tables.dart';
+
+part 'content_dao.g.dart';
+
+/// Keys of the content documents the app caches.
+abstract final class ContentKeys {
+  static const lists = 'lists';
+  static const promo = 'promo';
+  static const kit = 'kit';
+  static const practicalInfo = 'practical_info';
+  static const venueMap = 'venue_map';
+  static const featureFlags = 'feature_flags';
+  static const eventConfig = 'event_config';
+}
+
+@DriftAccessor(tables: [ContentDocs, SyncState])
+class ContentDao extends DatabaseAccessor<AppDatabase> with _$ContentDaoMixin {
+  ContentDao(super.db);
+
+  Stream<Map<String, Object?>?> watchDoc(String key) =>
+      (select(contentDocs)..where((t) => t.key.equals(key))).watchSingleOrNull().map(
+        (r) => r == null ? null : jsonDecode(r.json) as Map<String, Object?>,
+      );
+
+  Future<Map<String, Object?>?> getDoc(String key) async {
+    final r = await (select(contentDocs)..where((t) => t.key.equals(key))).getSingleOrNull();
+    return r == null ? null : jsonDecode(r.json) as Map<String, Object?>;
+  }
+
+  Future<void> putDoc(String key, Map<String, Object?> doc, {String? etag, int version = 0}) =>
+      into(contentDocs).insertOnConflictUpdate(
+        ContentDocsCompanion.insert(
+          key: key,
+          json: jsonEncode(doc),
+          etag: Value(etag),
+          version: Value(version),
+          updatedAt: Value(DateTime.now()),
+        ),
+      );
+
+  Future<SyncStateData?> syncStateFor(String collection) =>
+      (select(syncState)..where((t) => t.collection.equals(collection))).getSingleOrNull();
+
+  Future<void> putSyncState(String collection, {String? etag, int? version, DateTime? updatedSince}) =>
+      into(syncState).insertOnConflictUpdate(
+        SyncStateCompanion.insert(
+          collection: collection,
+          etag: Value(etag),
+          version: Value(version ?? 0),
+          updatedSince: Value(updatedSince),
+          lastSyncedAt: Value(DateTime.now()),
+        ),
+      );
+}

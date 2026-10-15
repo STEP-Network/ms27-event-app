@@ -1,0 +1,54 @@
+[
+  {
+    "lab": "Presented by",
+    "items": [
+      [
+        "logo",
+        "step",
+        86
+      ],
+      [
+        "logo",
+        "tv2",
+        26
+      ],
+      [
+        "logo",
+        "bauer",
+        44
+      ],
+      [
+        "txt",
+        "CONCEPT X"
+      ]
+    ]
+  },
+  {
+    "lab": "Main sponsor",
+    "items": [
+      [
+        "txt",
+        "ADFORM"
+      ]
+    ]
+  },
+  {
+    "lab": "In collaboration with",
+    "items": [
+      [
+        "logo",
+        "de",
+        58
+      ],
+      [
+        "logo",
+        "daf",
+        150
+      ],
+      [
+        "txt",
+        "KREAKOM"
+      ]
+    ]
+  }
+]

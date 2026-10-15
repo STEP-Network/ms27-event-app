@@ -1,0 +1,52 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'profile.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+_Profile _$ProfileFromJson(Map<String, dynamic> json) => _Profile(
+  name: json['name'] as String? ?? '',
+  title: json['title'] as String? ?? '',
+  company: json['company'] as String? ?? '',
+  photoUrl: json['photoUrl'] as String?,
+  workType: json['workType'] as String? ?? '',
+  interests:
+      (json['interests'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const <String>[],
+  visible: json['visible'] as bool? ?? true,
+  remindersOn: json['remindersOn'] as bool? ?? true,
+  leadsAllowed: json['leadsAllowed'] as bool? ?? true,
+  onboarded: json['onboarded'] as bool? ?? false,
+  kitLanguage: json['kitLanguage'] as String? ?? 'en',
+);
+
+Map<String, dynamic> _$ProfileToJson(_Profile instance) => <String, dynamic>{
+  'name': instance.name,
+  'title': instance.title,
+  'company': instance.company,
+  'photoUrl': instance.photoUrl,
+  'workType': instance.workType,
+  'interests': instance.interests,
+  'visible': instance.visible,
+  'remindersOn': instance.remindersOn,
+  'leadsAllowed': instance.leadsAllowed,
+  'onboarded': instance.onboarded,
+  'kitLanguage': instance.kitLanguage,
+};
+
+_AuthSession _$AuthSessionFromJson(Map<String, dynamic> json) => _AuthSession(
+  accountId: json['accountId'] as String,
+  email: json['email'] as String,
+  ticketNumber: json['ticketNumber'] as String,
+  role: json['role'] as String? ?? 'attendee',
+);
+
+Map<String, dynamic> _$AuthSessionToJson(_AuthSession instance) =>
+    <String, dynamic>{
+      'accountId': instance.accountId,
+      'email': instance.email,
+      'ticketNumber': instance.ticketNumber,
+      'role': instance.role,
+    };

@@ -1,0 +1,385 @@
+[
+  {
+    "id": "m1",
+    "t": "09:00",
+    "e": "09:20",
+    "k": "main",
+    "title": "Welcome to Media Summit '27",
+    "who": "Hosts and afsendere",
+    "loc": "main",
+    "int": [],
+    "desc": "The day opens on the Main Stage with the four afsendere behind the summit."
+  },
+  {
+    "id": "m2",
+    "t": "09:20",
+    "e": "09:40",
+    "k": "main",
+    "title": "The state of Danish media",
+    "who": "Speaker to be announced",
+    "loc": "main",
+    "int": [
+      "pub",
+      "tv"
+    ],
+    "desc": "Where the Danish market stands going into 2027, in twenty minutes."
+  },
+  {
+    "id": "m3",
+    "t": "09:40",
+    "e": "10:10",
+    "k": "main",
+    "title": "Attention is the new currency",
+    "who": "Karen Nelson-Field, Amplified Intelligence",
+    "loc": "main",
+    "int": [
+      "data",
+      "eff"
+    ],
+    "desc": "What attention data tells us about which ads actually get seen, and what that means for how media is priced.",
+    "poll": {
+      "q": "Do you measure attention today?",
+      "o": [
+        "Yes, in planning",
+        "Testing it",
+        "Not yet"
+      ],
+      "v": [
+        118,
+        164,
+        201
+      ]
+    }
+  },
+  {
+    "id": "mc1",
+    "t": "10:00",
+    "e": "11:00",
+    "k": "mc",
+    "room": "Viper",
+    "cap": 14,
+    "base": 13,
+    "title": "Measuring outcomes, not outputs",
+    "who": "Masterclass host to be announced",
+    "loc": "mc",
+    "int": [
+      "data",
+      "eff"
+    ],
+    "desc": "A small-room session on building measurement plans around business outcomes."
+  },
+  {
+    "id": "m4",
+    "t": "10:10",
+    "e": "10:30",
+    "k": "main",
+    "title": "What agencies will buy in 2027",
+    "who": "WPP Media",
+    "loc": "main",
+    "int": [
+      "prog",
+      "eff"
+    ],
+    "desc": "Agency keynote on budgets, channels and what changes in planning next year."
+  },
+  {
+    "id": "b1",
+    "t": "10:30",
+    "e": "11:00",
+    "k": "br",
+    "tr": "pm",
+    "title": "Main sponsor session",
+    "who": "Speaker to be announced",
+    "loc": "pm",
+    "int": [
+      "prog"
+    ],
+    "desc": "Main sponsor session on the Performance & Monetization stage."
+  },
+  {
+    "id": "b2",
+    "t": "10:30",
+    "e": "11:00",
+    "k": "br",
+    "tr": "dt",
+    "title": "Measurement that survives the cookie",
+    "who": "Speaker to be announced",
+    "loc": "dt",
+    "int": [
+      "data",
+      "prog"
+    ],
+    "desc": "Practical measurement setups for a world with fewer identifiers."
+  },
+  {
+    "id": "b3",
+    "t": "10:30",
+    "e": "11:00",
+    "k": "br",
+    "tr": "cb",
+    "title": "Why ads stopped being fun",
+    "who": "Orlando Wood",
+    "loc": "cb",
+    "int": [
+      "creative",
+      "eff"
+    ],
+    "desc": "On the decline of entertaining advertising and what it costs brands."
+  },
+  {
+    "id": "b4",
+    "t": "10:30",
+    "e": "11:00",
+    "k": "br",
+    "tr": "dp",
+    "title": "Platforms, power and the open web",
+    "who": "Panel",
+    "loc": "dp",
+    "int": [
+      "pub",
+      "prog"
+    ],
+    "desc": "Who controls distribution, and what publishers can do about it."
+  },
+  {
+    "id": "mc2",
+    "t": "11:15",
+    "e": "12:15",
+    "k": "mc",
+    "room": "Charlie",
+    "cap": 49,
+    "base": 37,
+    "title": "Attention metrics in practice",
+    "who": "Karen Nelson-Field, Amplified Intelligence",
+    "loc": "mc",
+    "int": [
+      "data",
+      "eff"
+    ],
+    "desc": "A hands-on hour on measuring attention across formats, and what to change in your next media plan."
+  },
+  {
+    "id": "mc3",
+    "t": "11:15",
+    "e": "12:15",
+    "k": "mc",
+    "room": "Maverick",
+    "cap": 10,
+    "base": 10,
+    "title": "Retail media from scratch",
+    "who": "Masterclass host to be announced",
+    "loc": "mc",
+    "int": [
+      "retail"
+    ],
+    "desc": "Setting up a retail media offer: inventory, data and pricing."
+  },
+  {
+    "id": "mc4",
+    "t": "11:15",
+    "e": "12:15",
+    "k": "mc",
+    "room": "Merlin",
+    "cap": 49,
+    "base": 15,
+    "title": "Creative that earns attention",
+    "who": "Masterclass host to be announced",
+    "loc": "mc",
+    "int": [
+      "creative"
+    ],
+    "desc": "Workshop on creative choices that hold attention."
+  },
+  {
+    "id": "m5",
+    "t": "11:15",
+    "e": "12:00",
+    "k": "main",
+    "title": "The European ad market in 2027",
+    "who": "Daniel Knapp, IAB Europe",
+    "loc": "main",
+    "int": [
+      "pub",
+      "eff"
+    ],
+    "desc": "International keynote with the numbers behind the European ad market."
+  },
+  {
+    "id": "l1",
+    "t": "12:30",
+    "e": "13:30",
+    "k": "info",
+    "title": "Lunch",
+    "who": "Foyer and expo",
+    "loc": "expo",
+    "int": []
+  },
+  {
+    "id": "m6",
+    "t": "13:30",
+    "e": "14:30",
+    "k": "main",
+    "title": "The debate",
+    "who": "Panel",
+    "loc": "main",
+    "int": [
+      "pub",
+      "ai"
+    ],
+    "desc": "The extended debate: the big questions for the industry, argued out on stage.",
+    "poll": {
+      "q": "Will open web programmatic still matter in 2030?",
+      "o": [
+        "Yes, more than today",
+        "It will shrink",
+        "No"
+      ],
+      "v": [
+        96,
+        231,
+        74
+      ]
+    }
+  },
+  {
+    "id": "b5",
+    "t": "13:30",
+    "e": "14:00",
+    "k": "br",
+    "tr": "dt",
+    "title": "Cookieless in 2027",
+    "who": "Panel",
+    "loc": "dt",
+    "int": [
+      "data",
+      "prog"
+    ],
+    "desc": "Where identity and addressability actually stand."
+  },
+  {
+    "id": "b6",
+    "t": "13:30",
+    "e": "14:00",
+    "k": "br",
+    "tr": "pm",
+    "title": "Selling attention, not impressions",
+    "who": "Speaker to be announced",
+    "loc": "pm",
+    "int": [
+      "pub",
+      "prog"
+    ],
+    "desc": "How publishers can package and price attention."
+  },
+  {
+    "id": "mc5",
+    "t": "14:00",
+    "e": "15:00",
+    "k": "mc",
+    "room": "Iceman",
+    "cap": 14,
+    "base": 9,
+    "title": "Programmatic after the cookie",
+    "who": "Masterclass host to be announced",
+    "loc": "mc",
+    "int": [
+      "prog"
+    ],
+    "desc": "Hands-on with deal IDs, curation and first-party segments."
+  },
+  {
+    "id": "b7",
+    "t": "14:45",
+    "e": "15:15",
+    "k": "br",
+    "tr": "cb",
+    "title": "Effectiveness in the age of AI",
+    "who": "Speaker to be announced",
+    "loc": "cb",
+    "int": [
+      "ai",
+      "eff",
+      "creative"
+    ],
+    "desc": "What generative AI changes, and doesn't, about effective advertising."
+  },
+  {
+    "id": "b8",
+    "t": "14:45",
+    "e": "15:15",
+    "k": "br",
+    "tr": "dp",
+    "title": "Retail media's next chapter",
+    "who": "Panel",
+    "loc": "dp",
+    "int": [
+      "retail"
+    ],
+    "desc": "From onsite ads to full-funnel retail media networks."
+  },
+  {
+    "id": "mc6",
+    "t": "15:15",
+    "e": "16:15",
+    "k": "mc",
+    "room": "Charlie",
+    "cap": 49,
+    "base": 22,
+    "title": "Building a first-party data strategy",
+    "who": "Masterclass host to be announced",
+    "loc": "mc",
+    "int": [
+      "data"
+    ],
+    "desc": "From consent to activation: a working first-party data plan."
+  },
+  {
+    "id": "m7",
+    "t": "15:30",
+    "e": "16:15",
+    "k": "main",
+    "title": "Agency keynote",
+    "who": "Omnicom Media",
+    "loc": "main",
+    "int": [
+      "prog"
+    ],
+    "desc": "Agency keynote on the shape of media buying."
+  },
+  {
+    "id": "m8",
+    "t": "16:30",
+    "e": "17:00",
+    "k": "main",
+    "title": "Closing keynote",
+    "who": "Gerd Leonhard",
+    "loc": "main",
+    "int": [
+      "ai"
+    ],
+    "desc": "Futurist Gerd Leonhard closes the day.",
+    "poll": {
+      "q": "Which shift will hit your business hardest by 2030?",
+      "o": [
+        "AI agents",
+        "Platform power",
+        "Regulation"
+      ],
+      "v": [
+        203,
+        118,
+        61
+      ]
+    }
+  },
+  {
+    "id": "l2",
+    "t": "17:00",
+    "e": "18:30",
+    "k": "info",
+    "title": "Drinks and expo",
+    "who": "Foyer",
+    "loc": "expo",
+    "int": []
+  }
+]

@@ -1,0 +1,68 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'session.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+_Poll _$PollFromJson(Map<String, dynamic> json) => _Poll(
+  question: json['question'] as String,
+  options: (json['options'] as List<dynamic>).map((e) => e as String).toList(),
+  votes: (json['votes'] as List<dynamic>)
+      .map((e) => (e as num).toInt())
+      .toList(),
+);
+
+Map<String, dynamic> _$PollToJson(_Poll instance) => <String, dynamic>{
+  'question': instance.question,
+  'options': instance.options,
+  'votes': instance.votes,
+};
+
+_Session _$SessionFromJson(Map<String, dynamic> json) => _Session(
+  id: json['id'] as String,
+  kind: $enumDecode(_$SessionKindEnumMap, json['kind']),
+  title: json['title'] as String,
+  who: json['who'] as String,
+  startMin: (json['startMin'] as num).toInt(),
+  endMin: (json['endMin'] as num).toInt(),
+  loc: json['loc'] as String,
+  interests:
+      (json['interests'] as List<dynamic>?)?.map((e) => e as String).toList() ??
+      const <String>[],
+  description: json['description'] as String? ?? '',
+  track: json['track'] as String?,
+  room: json['room'] as String?,
+  capacity: (json['capacity'] as num?)?.toInt(),
+  baseBooked: (json['baseBooked'] as num?)?.toInt(),
+  poll: json['poll'] == null
+      ? null
+      : Poll.fromJson(json['poll'] as Map<String, dynamic>),
+  version: (json['version'] as num?)?.toInt() ?? 0,
+);
+
+Map<String, dynamic> _$SessionToJson(_Session instance) => <String, dynamic>{
+  'id': instance.id,
+  'kind': _$SessionKindEnumMap[instance.kind]!,
+  'title': instance.title,
+  'who': instance.who,
+  'startMin': instance.startMin,
+  'endMin': instance.endMin,
+  'loc': instance.loc,
+  'interests': instance.interests,
+  'description': instance.description,
+  'track': instance.track,
+  'room': instance.room,
+  'capacity': instance.capacity,
+  'baseBooked': instance.baseBooked,
+  'poll': instance.poll,
+  'version': instance.version,
+};
+
+const _$SessionKindEnumMap = {
+  SessionKind.main: 'main',
+  SessionKind.breakout: 'breakout',
+  SessionKind.masterclass: 'masterclass',
+  SessionKind.info: 'info',
+};

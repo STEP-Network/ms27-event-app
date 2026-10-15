@@ -1,0 +1,171 @@
+[
+  {
+    "id": "p1",
+    "n": "Mette Holm",
+    "r": "Head of Media, Carat",
+    "g": "agency",
+    "c": "#1E5AC8",
+    "int": [
+      "prog",
+      "data"
+    ],
+    "busy": [
+      "14:00"
+    ]
+  },
+  {
+    "id": "p2",
+    "n": "Jonas Sørensen",
+    "r": "CMO, Nordic Retail Group",
+    "g": "adv",
+    "c": "#A069B4",
+    "int": [
+      "retail",
+      "eff"
+    ],
+    "busy": [
+      "10:45",
+      "15:00"
+    ]
+  },
+  {
+    "id": "p3",
+    "n": "Daniel Knapp",
+    "r": "Chief Economist, IAB Europe",
+    "g": "speaker",
+    "c": "#3E7F72",
+    "int": [
+      "pub"
+    ],
+    "busy": [
+      "11:15"
+    ]
+  },
+  {
+    "id": "p4",
+    "n": "Line Andersen",
+    "r": "Programmatic Lead, Mindshare",
+    "g": "agency",
+    "c": "#6C4796",
+    "int": [
+      "prog",
+      "ai"
+    ],
+    "busy": [
+      "11:15",
+      "16:15"
+    ]
+  },
+  {
+    "id": "p5",
+    "n": "Peter Nygaard",
+    "r": "Sales Director, TV 2",
+    "g": "media",
+    "c": "#1E5AC8",
+    "int": [
+      "tv"
+    ],
+    "busy": [
+      "12:30"
+    ]
+  },
+  {
+    "id": "p6",
+    "n": "Karen Nelson-Field",
+    "r": "Founder, Amplified Intelligence",
+    "g": "speaker",
+    "c": "#A069B4",
+    "int": [
+      "data",
+      "eff"
+    ],
+    "busy": [
+      "11:15",
+      "12:30"
+    ]
+  },
+  {
+    "id": "p7",
+    "n": "Sofie Lund",
+    "r": "Brand Manager, Arla",
+    "g": "adv",
+    "c": "#2D6A8C",
+    "int": [
+      "creative",
+      "eff"
+    ],
+    "busy": [
+      "15:00"
+    ]
+  },
+  {
+    "id": "p8",
+    "n": "Rasmus Bech",
+    "r": "Commercial Director, Bauer Media",
+    "g": "media",
+    "c": "#6C4796",
+    "int": [
+      "audio",
+      "pub"
+    ],
+    "busy": [
+      "10:45"
+    ]
+  },
+  {
+    "id": "p9",
+    "n": "Camilla Friis",
+    "r": "Head of Digital, Matas",
+    "g": "adv",
+    "c": "#3E7F72",
+    "int": [
+      "retail",
+      "data"
+    ],
+    "busy": [
+      "16:15"
+    ]
+  },
+  {
+    "id": "p10",
+    "n": "Anders Kjær",
+    "r": "CEO, Kjær Media Agency",
+    "g": "agency",
+    "c": "#1E5AC8",
+    "int": [
+      "ooh",
+      "creative"
+    ],
+    "busy": [
+      "14:00"
+    ]
+  },
+  {
+    "id": "p11",
+    "n": "Orlando Wood",
+    "r": "Chief Innovation Officer, System1",
+    "g": "speaker",
+    "c": "#A069B4",
+    "int": [
+      "creative",
+      "eff"
+    ],
+    "busy": [
+      "10:45"
+    ]
+  },
+  {
+    "id": "p12",
+    "n": "Nanna Holt",
+    "r": "Head of Sales, JFM",
+    "g": "media",
+    "c": "#2D6A8C",
+    "int": [
+      "pub",
+      "prog"
+    ],
+    "busy": [
+      "12:30"
+    ]
+  }
+]

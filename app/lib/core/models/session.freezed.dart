@@ -1,0 +1,645 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'session.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
+T _$identity<T>(T value) => value;
+
+/// @nodoc
+mixin _$Poll {
+
+ String get question; List<String> get options; List<int> get votes;
+/// Create a copy of Poll
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$PollCopyWith<Poll> get copyWith => _$PollCopyWithImpl<Poll>(this as Poll, _$identity);
+
+  /// Serializes this Poll to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as Poll;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Poll&&(identical(other.question, _this.question) || other.question == _this.question)&&const DeepCollectionEquality().equals(other.options, _this.options)&&const DeepCollectionEquality().equals(other.votes, _this.votes));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as Poll;
+  return Object.hash(runtimeType,_this.question,const DeepCollectionEquality().hash(_this.options),const DeepCollectionEquality().hash(_this.votes));
+}
+
+@override
+String toString() {
+  final _this = this as Poll;
+  return 'Poll(question: ${_this.question}, options: ${_this.options}, votes: ${_this.votes})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $PollCopyWith<$Res>  {
+  factory $PollCopyWith(Poll value, $Res Function(Poll) _then) = _$PollCopyWithImpl;
+@useResult
+$Res call({
+ String question, List<String> options, List<int> votes
+});
+
+
+
+
+}
+/// @nodoc
+class _$PollCopyWithImpl<$Res>
+    implements $PollCopyWith<$Res> {
+  _$PollCopyWithImpl(this._self, this._then);
+
+  final Poll _self;
+  final $Res Function(Poll) _then;
+
+/// Create a copy of Poll
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? question = null,Object? options = null,Object? votes = null,}) {
+  return _then(Poll(
+question: null == question ? _self.question : question // ignore: cast_nullable_to_non_nullable
+as String,options: null == options ? _self.options : options // ignore: cast_nullable_to_non_nullable
+as List<String>,votes: null == votes ? _self.votes : votes // ignore: cast_nullable_to_non_nullable
+as List<int>,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [Poll].
+extension PollPatterns on Poll {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _Poll value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _Poll() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _Poll value)  $default,){
+final _that = this;
+switch (_that) {
+case _Poll():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _Poll value)?  $default,){
+final _that = this;
+switch (_that) {
+case _Poll() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String question,  List<String> options,  List<int> votes)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _Poll() when $default != null:
+return $default(_that.question,_that.options,_that.votes);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String question,  List<String> options,  List<int> votes)  $default,) {final _that = this;
+switch (_that) {
+case _Poll():
+return $default(_that.question,_that.options,_that.votes);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String question,  List<String> options,  List<int> votes)?  $default,) {final _that = this;
+switch (_that) {
+case _Poll() when $default != null:
+return $default(_that.question,_that.options,_that.votes);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _Poll implements Poll {
+  const _Poll({required this.question, required  List<String> options, required  List<int> votes}): _options = options,_votes = votes;
+  factory _Poll.fromJson(Map<String, dynamic> json) => _$PollFromJson(json);
+
+@override final  String question;
+ final  List<String> _options;
+@override List<String> get options {
+  if (_options is EqualUnmodifiableListView) return _options;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_options);
+}
+
+ final  List<int> _votes;
+@override List<int> get votes {
+  if (_votes is EqualUnmodifiableListView) return _votes;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_votes);
+}
+
+
+/// Create a copy of Poll
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$PollCopyWith<_Poll> get copyWith => __$PollCopyWithImpl<_Poll>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$PollToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Poll&&(identical(other.question, question) || other.question == question)&&const DeepCollectionEquality().equals(other.options, _options)&&const DeepCollectionEquality().equals(other.votes, _votes));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,question,const DeepCollectionEquality().hash(_options),const DeepCollectionEquality().hash(_votes));
+}
+
+@override
+String toString() {
+    return 'Poll(question: $question, options: $options, votes: $votes)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$PollCopyWith<$Res> implements $PollCopyWith<$Res> {
+  factory _$PollCopyWith(_Poll value, $Res Function(_Poll) _then) = __$PollCopyWithImpl;
+@override @useResult
+$Res call({
+ String question, List<String> options, List<int> votes
+});
+
+
+
+
+}
+/// @nodoc
+class __$PollCopyWithImpl<$Res>
+    implements _$PollCopyWith<$Res> {
+  __$PollCopyWithImpl(this._self, this._then);
+
+  final _Poll _self;
+  final $Res Function(_Poll) _then;
+
+/// Create a copy of Poll
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? question = null,Object? options = null,Object? votes = null,}) {
+  return _then(_Poll(
+question: null == question ? _self.question : question // ignore: cast_nullable_to_non_nullable
+as String,options: null == options ? _self._options : options // ignore: cast_nullable_to_non_nullable
+as List<String>,votes: null == votes ? _self._votes : votes // ignore: cast_nullable_to_non_nullable
+as List<int>,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$Session {
+
+ String get id; SessionKind get kind; String get title; String get who; int get startMin; int get endMin; String get loc; List<String> get interests; String get description; String? get track; String? get room; int? get capacity; int? get baseBooked; Poll? get poll; int get version;
+/// Create a copy of Session
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$SessionCopyWith<Session> get copyWith => _$SessionCopyWithImpl<Session>(this as Session, _$identity);
+
+  /// Serializes this Session to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as Session;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Session&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.who, _this.who) || other.who == _this.who)&&(identical(other.startMin, _this.startMin) || other.startMin == _this.startMin)&&(identical(other.endMin, _this.endMin) || other.endMin == _this.endMin)&&(identical(other.loc, _this.loc) || other.loc == _this.loc)&&const DeepCollectionEquality().equals(other.interests, _this.interests)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.track, _this.track) || other.track == _this.track)&&(identical(other.room, _this.room) || other.room == _this.room)&&(identical(other.capacity, _this.capacity) || other.capacity == _this.capacity)&&(identical(other.baseBooked, _this.baseBooked) || other.baseBooked == _this.baseBooked)&&(identical(other.poll, _this.poll) || other.poll == _this.poll)&&(identical(other.version, _this.version) || other.version == _this.version));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as Session;
+  return Object.hash(runtimeType,_this.id,_this.kind,_this.title,_this.who,_this.startMin,_this.endMin,_this.loc,const DeepCollectionEquality().hash(_this.interests),_this.description,_this.track,_this.room,_this.capacity,_this.baseBooked,_this.poll,_this.version);
+}
+
+@override
+String toString() {
+  final _this = this as Session;
+  return 'Session(id: ${_this.id}, kind: ${_this.kind}, title: ${_this.title}, who: ${_this.who}, startMin: ${_this.startMin}, endMin: ${_this.endMin}, loc: ${_this.loc}, interests: ${_this.interests}, description: ${_this.description}, track: ${_this.track}, room: ${_this.room}, capacity: ${_this.capacity}, baseBooked: ${_this.baseBooked}, poll: ${_this.poll}, version: ${_this.version})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $SessionCopyWith<$Res>  {
+  factory $SessionCopyWith(Session value, $Res Function(Session) _then) = _$SessionCopyWithImpl;
+@useResult
+$Res call({
+ String id, SessionKind kind, String title, String who, int startMin, int endMin, String loc, List<String> interests, String description, String? track, String? room, int? capacity, int? baseBooked, Poll? poll, int version
+});
+
+
+$PollCopyWith<$Res>? get poll;
+
+}
+/// @nodoc
+class _$SessionCopyWithImpl<$Res>
+    implements $SessionCopyWith<$Res> {
+  _$SessionCopyWithImpl(this._self, this._then);
+
+  final Session _self;
+  final $Res Function(Session) _then;
+
+/// Create a copy of Session
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? kind = null,Object? title = null,Object? who = null,Object? startMin = null,Object? endMin = null,Object? loc = null,Object? interests = null,Object? description = null,Object? track = freezed,Object? room = freezed,Object? capacity = freezed,Object? baseBooked = freezed,Object? poll = freezed,Object? version = null,}) {
+  return _then(Session(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
+as SessionKind,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,who: null == who ? _self.who : who // ignore: cast_nullable_to_non_nullable
+as String,startMin: null == startMin ? _self.startMin : startMin // ignore: cast_nullable_to_non_nullable
+as int,endMin: null == endMin ? _self.endMin : endMin // ignore: cast_nullable_to_non_nullable
+as int,loc: null == loc ? _self.loc : loc // ignore: cast_nullable_to_non_nullable
+as String,interests: null == interests ? _self.interests : interests // ignore: cast_nullable_to_non_nullable
+as List<String>,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String,track: freezed == track ? _self.track : track // ignore: cast_nullable_to_non_nullable
+as String?,room: freezed == room ? _self.room : room // ignore: cast_nullable_to_non_nullable
+as String?,capacity: freezed == capacity ? _self.capacity : capacity // ignore: cast_nullable_to_non_nullable
+as int?,baseBooked: freezed == baseBooked ? _self.baseBooked : baseBooked // ignore: cast_nullable_to_non_nullable
+as int?,poll: freezed == poll ? _self.poll : poll // ignore: cast_nullable_to_non_nullable
+as Poll?,version: null == version ? _self.version : version // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+/// Create a copy of Session
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PollCopyWith<$Res>? get poll {
+    if (_self.poll == null) {
+    return null;
+  }
+
+  return $PollCopyWith<$Res>(_self.poll!, (value) {
+    return _then(_self.copyWith(poll: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [Session].
+extension SessionPatterns on Session {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _Session value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _Session() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _Session value)  $default,){
+final _that = this;
+switch (_that) {
+case _Session():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _Session value)?  $default,){
+final _that = this;
+switch (_that) {
+case _Session() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  SessionKind kind,  String title,  String who,  int startMin,  int endMin,  String loc,  List<String> interests,  String description,  String? track,  String? room,  int? capacity,  int? baseBooked,  Poll? poll,  int version)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _Session() when $default != null:
+return $default(_that.id,_that.kind,_that.title,_that.who,_that.startMin,_that.endMin,_that.loc,_that.interests,_that.description,_that.track,_that.room,_that.capacity,_that.baseBooked,_that.poll,_that.version);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  SessionKind kind,  String title,  String who,  int startMin,  int endMin,  String loc,  List<String> interests,  String description,  String? track,  String? room,  int? capacity,  int? baseBooked,  Poll? poll,  int version)  $default,) {final _that = this;
+switch (_that) {
+case _Session():
+return $default(_that.id,_that.kind,_that.title,_that.who,_that.startMin,_that.endMin,_that.loc,_that.interests,_that.description,_that.track,_that.room,_that.capacity,_that.baseBooked,_that.poll,_that.version);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  SessionKind kind,  String title,  String who,  int startMin,  int endMin,  String loc,  List<String> interests,  String description,  String? track,  String? room,  int? capacity,  int? baseBooked,  Poll? poll,  int version)?  $default,) {final _that = this;
+switch (_that) {
+case _Session() when $default != null:
+return $default(_that.id,_that.kind,_that.title,_that.who,_that.startMin,_that.endMin,_that.loc,_that.interests,_that.description,_that.track,_that.room,_that.capacity,_that.baseBooked,_that.poll,_that.version);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _Session extends Session {
+  const _Session({required this.id, required this.kind, required this.title, required this.who, required this.startMin, required this.endMin, required this.loc,  List<String> interests = const <String>[], this.description = '', this.track, this.room, this.capacity, this.baseBooked, this.poll, this.version = 0}): _interests = interests,super._();
+  factory _Session.fromJson(Map<String, dynamic> json) => _$SessionFromJson(json);
+
+@override final  String id;
+@override final  SessionKind kind;
+@override final  String title;
+@override final  String who;
+@override final  int startMin;
+@override final  int endMin;
+@override final  String loc;
+ final  List<String> _interests;
+@override@JsonKey() List<String> get interests {
+  if (_interests is EqualUnmodifiableListView) return _interests;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_interests);
+}
+
+@override@JsonKey() final  String description;
+@override final  String? track;
+@override final  String? room;
+@override final  int? capacity;
+@override final  int? baseBooked;
+@override final  Poll? poll;
+@override@JsonKey() final  int version;
+
+/// Create a copy of Session
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$SessionCopyWith<_Session> get copyWith => __$SessionCopyWithImpl<_Session>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$SessionToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Session&&(identical(other.id, id) || other.id == id)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.title, title) || other.title == title)&&(identical(other.who, who) || other.who == who)&&(identical(other.startMin, startMin) || other.startMin == startMin)&&(identical(other.endMin, endMin) || other.endMin == endMin)&&(identical(other.loc, loc) || other.loc == loc)&&const DeepCollectionEquality().equals(other.interests, _interests)&&(identical(other.description, description) || other.description == description)&&(identical(other.track, track) || other.track == track)&&(identical(other.room, room) || other.room == room)&&(identical(other.capacity, capacity) || other.capacity == capacity)&&(identical(other.baseBooked, baseBooked) || other.baseBooked == baseBooked)&&(identical(other.poll, poll) || other.poll == poll)&&(identical(other.version, version) || other.version == version));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,kind,title,who,startMin,endMin,loc,const DeepCollectionEquality().hash(_interests),description,track,room,capacity,baseBooked,poll,version);
+}
+
+@override
+String toString() {
+    return 'Session(id: $id, kind: $kind, title: $title, who: $who, startMin: $startMin, endMin: $endMin, loc: $loc, interests: $interests, description: $description, track: $track, room: $room, capacity: $capacity, baseBooked: $baseBooked, poll: $poll, version: $version)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$SessionCopyWith<$Res> implements $SessionCopyWith<$Res> {
+  factory _$SessionCopyWith(_Session value, $Res Function(_Session) _then) = __$SessionCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, SessionKind kind, String title, String who, int startMin, int endMin, String loc, List<String> interests, String description, String? track, String? room, int? capacity, int? baseBooked, Poll? poll, int version
+});
+
+
+@override $PollCopyWith<$Res>? get poll;
+
+}
+/// @nodoc
+class __$SessionCopyWithImpl<$Res>
+    implements _$SessionCopyWith<$Res> {
+  __$SessionCopyWithImpl(this._self, this._then);
+
+  final _Session _self;
+  final $Res Function(_Session) _then;
+
+/// Create a copy of Session
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? kind = null,Object? title = null,Object? who = null,Object? startMin = null,Object? endMin = null,Object? loc = null,Object? interests = null,Object? description = null,Object? track = freezed,Object? room = freezed,Object? capacity = freezed,Object? baseBooked = freezed,Object? poll = freezed,Object? version = null,}) {
+  return _then(_Session(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
+as SessionKind,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,who: null == who ? _self.who : who // ignore: cast_nullable_to_non_nullable
+as String,startMin: null == startMin ? _self.startMin : startMin // ignore: cast_nullable_to_non_nullable
+as int,endMin: null == endMin ? _self.endMin : endMin // ignore: cast_nullable_to_non_nullable
+as int,loc: null == loc ? _self.loc : loc // ignore: cast_nullable_to_non_nullable
+as String,interests: null == interests ? _self._interests : interests // ignore: cast_nullable_to_non_nullable
+as List<String>,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String,track: freezed == track ? _self.track : track // ignore: cast_nullable_to_non_nullable
+as String?,room: freezed == room ? _self.room : room // ignore: cast_nullable_to_non_nullable
+as String?,capacity: freezed == capacity ? _self.capacity : capacity // ignore: cast_nullable_to_non_nullable
+as int?,baseBooked: freezed == baseBooked ? _self.baseBooked : baseBooked // ignore: cast_nullable_to_non_nullable
+as int?,poll: freezed == poll ? _self.poll : poll // ignore: cast_nullable_to_non_nullable
+as Poll?,version: null == version ? _self.version : version // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+/// Create a copy of Session
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PollCopyWith<$Res>? get poll {
+    if (_self.poll == null) {
+    return null;
+  }
+
+  return $PollCopyWith<$Res>(_self.poll!, (value) {
+    return _then(_self.copyWith(poll: value));
+  });
+}
+}
+
+// dart format on

@@ -1,0 +1,601 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTitle => 'Media Summit \'27';
+
+  @override
+  String get tabProgram => 'Program';
+
+  @override
+  String get tabMyDay => 'My day';
+
+  @override
+  String get tabTicket => 'Ticket';
+
+  @override
+  String get tabMeet => 'Meet';
+
+  @override
+  String get tabMore => 'More';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get change => 'Change';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get remove => 'Remove';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get partners => 'Partners';
+
+  @override
+  String get partnersStripLabel => 'Partners';
+
+  @override
+  String get onboardFindYourTicket => 'Find your ticket';
+
+  @override
+  String get onboardEmailLabel => 'Email used for your ticket';
+
+  @override
+  String get onboardEmailPlaceholder => 'name@company.dk';
+
+  @override
+  String get onboardTicketNumberLabel => 'Ticket number';
+
+  @override
+  String get onboardEmailError =>
+      'Enter the email you bought your ticket with.';
+
+  @override
+  String get onboardFindMyTicket => 'Find my ticket';
+
+  @override
+  String get onboardFinding => 'Finding your ticket…';
+
+  @override
+  String get onboardScanConfirmation => 'Scan ticket confirmation';
+
+  @override
+  String get onboardMockNote =>
+      'Development build: any email works. In the real app we look up your ticket in ConferenceManager.';
+
+  @override
+  String get onboardScanSoonTitle => 'Scanning arrives in the next phase';
+
+  @override
+  String get onboardScanSoonBody =>
+      'For now, use the email you bought your ticket with.';
+
+  @override
+  String ticketFoundWelcome(String firstName) {
+    return 'Ticket found. Welcome, $firstName';
+  }
+
+  @override
+  String get setupStep => 'Step 2 of 2';
+
+  @override
+  String get setupTitle => 'Make it yours';
+
+  @override
+  String get setupIntro =>
+      'Tell us a bit about you. We\'ll flag sessions and people for you. Change it any time under More.';
+
+  @override
+  String get setupWorkAt => 'I work at';
+
+  @override
+  String get setupInterestedIn => 'I\'m interested in';
+
+  @override
+  String get setupPrivacy => 'Your privacy';
+
+  @override
+  String get visibleTitle => 'Show me in the attendee list';
+
+  @override
+  String get visibleSubtitle => 'Others can find you and request meetings.';
+
+  @override
+  String get setupShowMyProgram => 'Show my program';
+
+  @override
+  String get setupSkip => 'Skip for now';
+
+  @override
+  String get toastVisible => 'You\'re visible to attendees';
+
+  @override
+  String get toastHidden => 'You\'re hidden from the attendee list';
+
+  @override
+  String get programTitle => 'Program';
+
+  @override
+  String get venueMap => 'Venue map';
+
+  @override
+  String get inbox => 'Inbox';
+
+  @override
+  String get programSearchPlaceholder => 'Search sessions, speakers, rooms';
+
+  @override
+  String get programSearchLabel => 'Search the program';
+
+  @override
+  String get clearSearch => 'Clear search';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get filterForYou => 'For you';
+
+  @override
+  String get filterMain => 'Main';
+
+  @override
+  String get filterBreakouts => 'Breakouts';
+
+  @override
+  String get filterMasterclass => 'Masterclass';
+
+  @override
+  String get programMasterclassNote =>
+      'On the 1st floor, with limited seats. Book to secure your place.';
+
+  @override
+  String programForYouNote(String interests) {
+    return 'Matched to $interests.';
+  }
+
+  @override
+  String programNoMatch(String query) {
+    return 'No sessions match \"$query\"';
+  }
+
+  @override
+  String get programNoMatchHint =>
+      'Try a speaker name, a room like Charlie, or a stage.';
+
+  @override
+  String get programEmpty => 'Nothing here yet.';
+
+  @override
+  String nextInYourDay(int minutes) {
+    return 'Next in your day, in $minutes min';
+  }
+
+  @override
+  String get live => 'Live';
+
+  @override
+  String liveUntil(String place, String time) {
+    return '$place, until $time. Q&A open';
+  }
+
+  @override
+  String get forYou => 'For you';
+
+  @override
+  String get mainStage => 'Main Stage';
+
+  @override
+  String get masterclass => 'Masterclass';
+
+  @override
+  String masterclassRoom(String room) {
+    return 'Masterclass, $room';
+  }
+
+  @override
+  String get breakTag => 'Break';
+
+  @override
+  String get meetingTag => 'Meeting';
+
+  @override
+  String get youreBooked => 'You\'re booked';
+
+  @override
+  String get fullWaitlistOpen => 'Full, waitlist open';
+
+  @override
+  String get fullYoureWaiting => 'Full, you\'re on the waitlist';
+
+  @override
+  String seatsLeftOf(int left, int capacity) {
+    return '$left of $capacity seats left';
+  }
+
+  @override
+  String get overlapsYourDay => 'Overlaps your day';
+
+  @override
+  String get book => 'Book';
+
+  @override
+  String get booked => 'Booked';
+
+  @override
+  String get full => 'Full';
+
+  @override
+  String get waiting => 'Waiting';
+
+  @override
+  String get addToMyDay => 'Add to My day';
+
+  @override
+  String get removeFromMyDay => 'Remove from My day';
+
+  @override
+  String addToMyDayLabel(String title) {
+    return 'Add to My day: $title';
+  }
+
+  @override
+  String removeFromMyDayLabel(String title) {
+    return 'Remove from My day: $title';
+  }
+
+  @override
+  String get inMyDay => 'In My day';
+
+  @override
+  String programDemoNote(String clock) {
+    return 'Sample programme. Event clock: $clock. Change it under More.';
+  }
+
+  @override
+  String get afterTheEvent => 'after the event';
+
+  @override
+  String get toastAddedToMyDay => 'Added to My day';
+
+  @override
+  String toastAddedOverlaps(String title) {
+    return 'Added. Overlaps $title';
+  }
+
+  @override
+  String get toastRemovedFromMyDay => 'Removed from My day';
+
+  @override
+  String get toastSeatBooked => 'Seat booked';
+
+  @override
+  String toastSeatBookedOverlaps(String title) {
+    return 'Seat booked. Overlaps $title';
+  }
+
+  @override
+  String get toastSeatCancelled => 'Seat cancelled';
+
+  @override
+  String get toastOnWaitlist => 'You\'re on the waitlist';
+
+  @override
+  String get toastMeetingCancelled => 'Meeting cancelled';
+
+  @override
+  String get toastSessionFull => 'Sorry, that session just filled up';
+
+  @override
+  String get sessionOverlaps => 'Overlaps';
+
+  @override
+  String get sessionWouldOverlap => 'Would overlap';
+
+  @override
+  String sessionOverlapsDetail(
+    String verb,
+    String title,
+    String from,
+    String to,
+    String more,
+  ) {
+    return '$verb $title ($from–$to)$more in your day.';
+  }
+
+  @override
+  String andNMore(int count) {
+    return ' and $count more';
+  }
+
+  @override
+  String get yourSeatIsBooked => 'Your seat is booked';
+
+  @override
+  String seatsLeft(int left) {
+    return '$left seats left';
+  }
+
+  @override
+  String bookedOfCapacity(int booked, int capacity) {
+    return '$booked of $capacity booked';
+  }
+
+  @override
+  String get cancelMySeat => 'Cancel my seat';
+
+  @override
+  String get cancelFreesSeat => 'Cancelling frees the seat for the waitlist.';
+
+  @override
+  String get bookASeat => 'Book a seat';
+
+  @override
+  String get bookingAddsToMyDay => 'Booking adds it to My day.';
+
+  @override
+  String get leaveWaitlist => 'Leave waitlist';
+
+  @override
+  String get waitlistPushNote => 'We\'ll send a push if a seat opens.';
+
+  @override
+  String get joinWaitlist => 'Join waitlist';
+
+  @override
+  String peopleWaiting(int count) {
+    return '$count people are waiting.';
+  }
+
+  @override
+  String get about => 'About';
+
+  @override
+  String get showOnMap => 'Show on map';
+
+  @override
+  String placeMasterclass(String room) {
+    return '$room, 1st floor';
+  }
+
+  @override
+  String get placeMainStage => 'Main Stage, Hall A';
+
+  @override
+  String placeTrackStage(String track) {
+    return '$track stage';
+  }
+
+  @override
+  String get myDayTitle => 'My day';
+
+  @override
+  String myDayItemsPlanned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items planned',
+      one: '1 item planned',
+      zero: 'Nothing planned yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String myDayNext(String title, String time) {
+    return '. Next: $title at $time';
+  }
+
+  @override
+  String get addToCalendar => 'Add to calendar';
+
+  @override
+  String get addToCalendarStub =>
+      'In the real app this adds your day to your calendar';
+
+  @override
+  String get myDayEmptyTitle => 'Nothing planned yet';
+
+  @override
+  String get myDayEmptyBody =>
+      'Tap the plus on any session in the program to build your day.';
+
+  @override
+  String get openTheProgram => 'Open the program';
+
+  @override
+  String itemsOverlap(int count) {
+    return '$count items overlap';
+  }
+
+  @override
+  String get itemsOverlapHint =>
+      'Remove the one you\'ll skip, right in the list below.';
+
+  @override
+  String get remindersOnNote =>
+      'Reminders on: we nudge you 10 min before each item.';
+
+  @override
+  String nowLabel(String time) {
+    return 'Now $time';
+  }
+
+  @override
+  String get overlaps => 'Overlaps';
+
+  @override
+  String meetingWith(String where) {
+    return 'Meeting, $where';
+  }
+
+  @override
+  String get ticketSummitPass => 'Summit pass';
+
+  @override
+  String get ticketWorksOffline => 'Works offline';
+
+  @override
+  String get ticketDate => 'Date';
+
+  @override
+  String get ticketDoors => 'Doors';
+
+  @override
+  String get ticketShowAtEntrance =>
+      'Show this at the entrance. We turn up your brightness.';
+
+  @override
+  String get ticketFindYourWay => 'Find your way: venue map';
+
+  @override
+  String get practicalInfo => 'Practical info';
+
+  @override
+  String get appleWallet => 'Apple Wallet';
+
+  @override
+  String get walletStub => 'Wallet pass comes with the real app';
+
+  @override
+  String get moreTitle => 'More';
+
+  @override
+  String get editProfile => 'Edit profile';
+
+  @override
+  String get addPhotoToProfile => 'Add a photo to your profile';
+
+  @override
+  String get shareOnLinkedIn => 'Share on LinkedIn';
+
+  @override
+  String get shareOnLinkedInSub => '5 ready-made posts with your photo';
+
+  @override
+  String unreadCount(int count) {
+    return '$count unread';
+  }
+
+  @override
+  String get allCaughtUp => 'All caught up';
+
+  @override
+  String get practicalInfoSub => 'Getting there, wifi, wardrobe';
+
+  @override
+  String get venueMapSub => 'Stages and rooms';
+
+  @override
+  String get peopleIMet => 'People I met';
+
+  @override
+  String savedCount(int count) {
+    return '$count saved';
+  }
+
+  @override
+  String get partnersSub => 'Sponsors and afsendere';
+
+  @override
+  String get rateSummit => 'Rate Media Summit \'27';
+
+  @override
+  String get rateSummitSub => 'Takes 20 seconds';
+
+  @override
+  String get rateSummitStub => 'The rating sheet arrives in a later phase';
+
+  @override
+  String get settingsAndPrivacy => 'Settings and privacy';
+
+  @override
+  String get settingsSub => 'Appearance, interests, visibility, reminders';
+
+  @override
+  String get prototypeControls => 'Prototype controls';
+
+  @override
+  String get eventClock => 'Event clock';
+
+  @override
+  String get eventClockHint =>
+      'Jump through the day to see live rows, next-up and post-event states.';
+
+  @override
+  String clockSetTo(String label) {
+    return 'Clock set to $label';
+  }
+
+  @override
+  String get signOutAndReset => 'Sign out and reset';
+
+  @override
+  String get designGallery => 'Design-system gallery';
+
+  @override
+  String get appearance => 'Appearance';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get themeSystem => 'Match phone';
+
+  @override
+  String get interests => 'Interests';
+
+  @override
+  String get notifications => 'Notifications';
+
+  @override
+  String get sessionReminders => 'Session reminders';
+
+  @override
+  String get sessionRemindersSub => '10 minutes before each item in My day.';
+
+  @override
+  String get privacy => 'Privacy';
+
+  @override
+  String get comingSoon => 'Coming in a later phase';
+
+  @override
+  String get comingSoonBody =>
+      'This screen is built in a later phase of the app.';
+
+  @override
+  String get meetTitle => 'Meet';
+
+  @override
+  String get scanAPerson => 'Scan a person';
+
+  @override
+  String get speakerToBeAnnounced => 'Speaker to be announced';
+
+  @override
+  String get galleryTitle => 'Design gallery';
+}

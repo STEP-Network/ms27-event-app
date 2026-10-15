@@ -51,3 +51,7 @@ tools/out/
 .vscode/*
 !.vscode/launch.json
 *.iml
+
+# Personal ticket samples (contain PII) — never commit
+examples/cm-ticket-*.pdf
+examples/cm-ticket-*.png

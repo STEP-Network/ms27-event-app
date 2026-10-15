@@ -16,7 +16,7 @@ Credentials live only in `.env.local` (or `app/env/*.local.json`) and are never 
 
 - App (mock backend): `cd app && flutter run --dart-define-from-file=env/dev.json`
 - App against the portal API: add `--dart-define=BACKEND=http --dart-define=API_BASE_URL=http://localhost:3000/api/v1`
-- App checks: `flutter analyze && dart run custom_lint && flutter test` (goldens run on macOS only)
+- App checks: `cd app && flutter analyze && flutter test` (riverpod_lint 3 runs inside `flutter analyze` as a native analyzer plugin; no `custom_lint` step). Codegen: `dart run build_runner build`. Integration flow on a simulator: `flutter drive --driver=test_driver/integration_test.dart --target=integration_test/app_flow_test.dart -d <device> --dart-define-from-file=env/dev.json` (goldens run on macOS only)
 - Portal API: `cd ~/Desktop/v0-media-summit && pnpm dev` (API at `/api/v1`), `pnpm typecheck`, `pnpm app:test`
 - Prototype assets/data: `python3 tools/extract_prototype_assets.py` and `node tools/import_prototype_data.mjs` (both read the prototype, never write to it)
 

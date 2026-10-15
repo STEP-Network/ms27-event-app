@@ -176,15 +176,17 @@ class MsBadge extends StatelessWidget {
   final int count;
 
   @override
-  Widget build(BuildContext context) => Container(
-    constraints: const BoxConstraints(minWidth: 16),
-    height: 16,
-    padding: const EdgeInsets.symmetric(horizontal: 4),
-    decoration: BoxDecoration(color: MsBrand.pink, borderRadius: BorderRadius.circular(8)),
-    alignment: Alignment.center,
-    child: Text(
-      '$count',
-      style: MsText.style(size: 10, weight: 800, color: MsBrand.ink, height: 1),
+  Widget build(BuildContext context) => UnconstrainedBox(
+    child: Container(
+      constraints: const BoxConstraints(minWidth: 16),
+      height: 16,
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      decoration: BoxDecoration(color: MsBrand.pink, borderRadius: BorderRadius.circular(8)),
+      alignment: Alignment.center,
+      child: Text(
+        '$count',
+        style: MsText.style(size: 10, weight: 800, color: MsBrand.ink, height: 1),
+      ),
     ),
   );
 }

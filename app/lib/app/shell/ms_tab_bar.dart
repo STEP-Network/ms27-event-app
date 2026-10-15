@@ -36,14 +36,25 @@ class MsTabBar extends StatelessWidget {
       MsTab(icon: 'more', label: l10n.tabMore),
     ];
     final bottom = MediaQuery.paddingOf(context).bottom;
-    return ClipRect(
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
-        child: Container(
-          decoration: BoxDecoration(
-            color: c.tabBg,
-            border: Border(top: BorderSide(color: c.line)),
+    // The blurred surface is clipped to the bar; the buttons sit outside the clip so
+    // the raised Ticket button can poke above it.
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Positioned.fill(
+          child: ClipRect(
+            child: BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: c.tabBg,
+                  border: Border(top: BorderSide(color: c.line)),
+                ),
+              ),
+            ),
           ),
+        ),
+        Padding(
           padding: EdgeInsets.fromLTRB(6, 8, 6, 10 + bottom),
           child: Row(
             children: [
@@ -60,7 +71,7 @@ class MsTabBar extends StatelessWidget {
             ],
           ),
         ),
-      ),
+      ],
     );
   }
 }
@@ -78,22 +89,27 @@ class _TabButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.ms;
     final color = selected ? c.accent : c.dim;
-    final icon = raised
-        ? Transform.translate(
-            offset: const Offset(0, -24),
-            child: Container(
-              width: 56,
-              height: 56,
-              decoration: BoxDecoration(
-                gradient: MsBrand.summitGradient,
-                borderRadius: BorderRadius.circular(18),
-                boxShadow: const [BoxShadow(color: Color(0x731E5AC8), offset: Offset(0, 8), blurRadius: 20)],
-              ),
-              alignment: Alignment.center,
-              child: MsIcon(tab.icon, size: 24, color: Colors.white),
+    final Widget icon = raised
+        ? Container(
+            width: 56,
+            height: 56,
+            decoration: BoxDecoration(
+              gradient: MsBrand.summitGradient,
+              borderRadius: BorderRadius.circular(18),
+              boxShadow: const [BoxShadow(color: Color(0x731E5AC8), offset: Offset(0, 8), blurRadius: 20)],
             ),
+            alignment: Alignment.center,
+            child: MsIcon(tab.icon, size: 24, color: Colors.white),
           )
         : MsIcon(tab.icon, size: 24, color: color);
+    final column = Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        icon,
+        const SizedBox(height: 4),
+        Text(tab.label, style: MsText.tab.copyWith(color: color)),
+      ],
+    );
     return Semantics(
       button: true,
       selected: selected,
@@ -105,18 +121,22 @@ class _TabButton extends StatelessWidget {
           height: 48,
           child: Stack(
             clipBehavior: Clip.none,
-            alignment: Alignment.topCenter,
             children: [
-              Column(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  if (raised) Transform.translate(offset: const Offset(0, 24 - 8), child: icon) else icon,
-                  SizedBox(height: raised ? 0 : 4),
-                  Text(tab.label, style: MsText.tab.copyWith(color: color)),
-                ],
+              // `.tabs .tk{margin-top:-24px}`: the Ticket button pokes above the bar.
+              Positioned.fill(
+                child: OverflowBox(
+                  maxHeight: 96,
+                  alignment: Alignment.bottomCenter,
+                  child: raised ? Transform.translate(offset: const Offset(0, -24), child: column) : column,
+                ),
               ),
               if (badge > 0)
-                Positioned(top: -4, child: Transform.translate(offset: const Offset(14, 0), child: MsBadge(count: badge))),
+                Positioned(
+                  top: -4,
+                  left: 0,
+                  right: 0,
+                  child: Center(child: Transform.translate(offset: const Offset(14, 0), child: MsBadge(count: badge))),
+                ),
             ],
           ),
         ),

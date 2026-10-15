@@ -1,9 +1,13 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart' show ProviderListenable;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 
 import '../core/data/api_providers.dart';
+import '../core/models/models.dart';
 import '../core/outbox/outbox_worker.dart';
 import '../core/storage/prefs.dart';
 import '../core/sync/sync_engine.dart';
@@ -27,10 +31,21 @@ Future<ProviderContainer> bootstrap() async {
   await sync.seedIfNeeded();
 
   // Resolve the gate before the router builds so there is no redirect flash.
-  await container.read(authSessionProvider.future);
-  await container.read(profileProvider.future);
+  // (Not `.future`: for a StreamProvider that is the *last* value, and Drift
+  // streams never complete.)
+  await _firstValue<AuthSession?>(container, authSessionProvider);
+  await _firstValue<Profile>(container, profileProvider);
 
   container.read(outboxWorkerProvider).start();
   sync.start();
   return container;
+}
+
+Future<void> _firstValue<T>(ProviderContainer container, ProviderListenable<AsyncValue<T>> provider) {
+  final done = Completer<void>();
+  late final ProviderSubscription<AsyncValue<T>> sub;
+  sub = container.listen(provider, (_, value) {
+    if (!value.isLoading && !done.isCompleted) done.complete();
+  }, fireImmediately: true);
+  return done.future.whenComplete(sub.close);
 }

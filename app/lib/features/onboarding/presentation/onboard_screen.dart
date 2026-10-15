@@ -45,15 +45,23 @@ class _OnboardScreenState extends ConsumerState<OnboardScreen> {
       _error = false;
       _busy = true;
     });
+    // Resolve everything up front: the router replaces this screen as soon as
+    // the session lands, so `ref` is gone by the time the toast shows.
+    final auth = ref.read(authRepositoryProvider);
+    final sync = ref.read(syncEngineProvider);
+    final profiles = ref.read(profileRepositoryProvider);
+    final toast = ref.read(toastControllerProvider.notifier);
     try {
-      final session = await ref.read(authRepositoryProvider).bindByEmail(email);
-      await ref.read(syncEngineProvider).syncAfterBind();
-      final profile = await ref.read(profileRepositoryProvider).current();
-      if (!mounted) return;
-      ref.read(toastControllerProvider.notifier).show(l10n.ticketFoundWelcome(profile.firstName.isEmpty ? session.email : profile.firstName));
+      final session = await auth.bindByEmail(email);
+      await sync.syncAfterBind();
+      final profile = await profiles.current();
+      toast.show(
+        l10n.ticketFoundWelcome(
+          profile.firstName.isEmpty ? session.email : profile.firstName,
+        ),
+      );
     } on ApiException catch (e) {
-      if (!mounted) return;
-      ref.read(toastControllerProvider.notifier).show(e.message.isEmpty ? e.code : e.message);
+      toast.show(e.message.isEmpty ? e.code : e.message);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -66,9 +74,17 @@ class _OnboardScreenState extends ConsumerState<OnboardScreen> {
       builder: (ctx) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          MsSheetHeader(title: l10n.onboardScanSoonTitle, subtitle: l10n.onboardScanSoonBody, closeLabel: l10n.close),
+          MsSheetHeader(
+            title: l10n.onboardScanSoonTitle,
+            subtitle: l10n.onboardScanSoonBody,
+            closeLabel: l10n.close,
+          ),
           const SizedBox(height: 16),
-          MsButton(label: l10n.ok, variant: MsButtonVariant.blue, onPressed: () => Navigator.of(ctx).pop()),
+          MsButton(
+            label: l10n.ok,
+            variant: MsButtonVariant.blue,
+            onPressed: () => Navigator.of(ctx).pop(),
+          ),
         ],
       ),
     );
@@ -94,34 +110,77 @@ class _OnboardScreenState extends ConsumerState<OnboardScreen> {
             child: LayoutBuilder(
               builder: (context, constraints) => SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(28, 8, 28, 30),
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(minHeight: constraints.maxHeight - 38),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      const Expanded(child: Center(child: MsLogo(width: 250))),
-                      Text(l10n.onboardFindYourTicket, style: MsText.style(size: 20, weight: 700, color: Colors.white)),
-                      const SizedBox(height: 12),
-                      _HeroField(label: l10n.onboardEmailLabel, hint: l10n.onboardEmailPlaceholder, controller: _email, keyboardType: TextInputType.emailAddress, autofill: const [AutofillHints.email]),
-                      const SizedBox(height: 12),
-                      _HeroField(label: l10n.onboardTicketNumberLabel, hint: 'MS27-04817', controller: _ticket),
-                      if (_error)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 12),
-                          child: Text(l10n.onboardEmailError, style: MsText.small.copyWith(color: Colors.white, fontWeight: FontWeight.w700)),
-                        ),
-                      const SizedBox(height: 16),
-                      MsButton(label: _busy ? l10n.onboardFinding : l10n.onboardFindMyTicket, onHero: true, onPressed: _busy ? null : _bind),
-                      const SizedBox(height: 12),
-                      MsButton.ghost(label: l10n.onboardScanConfirmation, icon: const MsIcon('scan'), onHero: true, onPressed: _busy ? null : _scanStub),
-                      const SizedBox(height: 12),
-                      Text(
-                        l10n.onboardMockNote,
-                        textAlign: TextAlign.center,
-                        style: MsText.style(size: 12, weight: 400, height: 1.5, color: const Color(0xCCFFFFFF)),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // `flex:1; min-height:300px` in the prototype: the logo takes
+                    // whatever the form leaves, never less than 300.
+                    SizedBox(
+                      height: (constraints.maxHeight - 430)
+                          .clamp(300, 600)
+                          .toDouble(),
+                      child: const Center(child: MsLogo(width: 250)),
+                    ),
+                    Text(
+                      l10n.onboardFindYourTicket,
+                      style: MsText.style(
+                        size: 20,
+                        weight: 700,
+                        color: Colors.white,
                       ),
-                    ],
-                  ),
+                    ),
+                    const SizedBox(height: 12),
+                    _HeroField(
+                      label: l10n.onboardEmailLabel,
+                      hint: l10n.onboardEmailPlaceholder,
+                      controller: _email,
+                      keyboardType: TextInputType.emailAddress,
+                      autofill: const [AutofillHints.email],
+                    ),
+                    const SizedBox(height: 12),
+                    _HeroField(
+                      label: l10n.onboardTicketNumberLabel,
+                      hint: 'MS27-04817',
+                      controller: _ticket,
+                    ),
+                    if (_error)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 12),
+                        child: Text(
+                          l10n.onboardEmailError,
+                          style: MsText.small.copyWith(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    const SizedBox(height: 16),
+                    MsButton(
+                      label: _busy
+                          ? l10n.onboardFinding
+                          : l10n.onboardFindMyTicket,
+                      onHero: true,
+                      onPressed: _busy ? null : _bind,
+                    ),
+                    const SizedBox(height: 12),
+                    MsButton.ghost(
+                      label: l10n.onboardScanConfirmation,
+                      icon: const MsIcon('scan'),
+                      onHero: true,
+                      onPressed: _busy ? null : _scanStub,
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      l10n.onboardMockNote,
+                      textAlign: TextAlign.center,
+                      style: MsText.style(
+                        size: 12,
+                        weight: 400,
+                        height: 1.5,
+                        color: const Color(0xCCFFFFFF),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -134,7 +193,13 @@ class _OnboardScreenState extends ConsumerState<OnboardScreen> {
 
 /// `.field`: translucent label + input on the gradient.
 class _HeroField extends StatelessWidget {
-  const _HeroField({required this.label, required this.hint, required this.controller, this.keyboardType, this.autofill});
+  const _HeroField({
+    required this.label,
+    required this.hint,
+    required this.controller,
+    this.keyboardType,
+    this.autofill,
+  });
 
   final String label;
   final String hint;
@@ -153,7 +218,14 @@ class _HeroField extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: MsText.style(size: 11.5, weight: 400, color: const Color(0xBFFFFFFF))),
+        Text(
+          label,
+          style: MsText.style(
+            size: 11.5,
+            weight: 400,
+            color: const Color(0xBFFFFFFF),
+          ),
+        ),
         TextField(
           controller: controller,
           keyboardType: keyboardType,
@@ -169,7 +241,11 @@ class _HeroField extends StatelessWidget {
             focusedBorder: InputBorder.none,
             contentPadding: const EdgeInsets.symmetric(vertical: 4),
             hintText: hint,
-            hintStyle: MsText.style(size: 16, weight: 500, color: const Color(0x80FFFFFF)),
+            hintStyle: MsText.style(
+              size: 16,
+              weight: 500,
+              color: const Color(0x80FFFFFF),
+            ),
           ),
         ),
       ],

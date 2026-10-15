@@ -60,18 +60,20 @@ class MsSegmented<T> extends StatelessWidget {
           borderRadius: BorderRadius.circular(10),
           onTap: () => onChanged(s.value),
           child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 11),
-            child: Text(
-              s.label,
-              textAlign: TextAlign.center,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: MsText.style(size: 12.5, weight: 600, color: selected ? onTx : mut),
+            padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 8),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                s.label,
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                style: MsText.style(size: 12.5, weight: 600, color: selected ? onTx : mut),
+              ),
             ),
           ),
         ),
       ),
     );
-    return stretch ? Expanded(child: child) : Flexible(child: child);
+    return Expanded(child: child);
   }
 }

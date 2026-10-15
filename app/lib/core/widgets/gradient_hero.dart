@@ -1,30 +1,89 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 
 import '../../app/theme/ms_colors.dart';
 
-/// `.vec`: the brand blob (`assets/brand/vec.webp`) composited with `mix-blend-mode:
-/// screen`, approximated with [BlendMode.screen] and an opacity.
-class VecBlob extends StatelessWidget {
+/// `.vec`: the brand blob (`assets/brand/vec.webp`, alpha) composited with
+/// `mix-blend-mode: screen` at opacity .55 onto whatever is behind it. Flutter has no
+/// layer-blend widget, so a painter draws the image into a `saveLayer` whose paint
+/// carries [BlendMode.screen].
+class VecBlob extends StatefulWidget {
   const VecBlob({super.key, required this.size, this.opacity = 1});
 
   final double size;
+
+  /// Multiplied with the prototype's base opacity of .55.
   final double opacity;
 
   @override
+  State<VecBlob> createState() => _VecBlobState();
+}
+
+class _VecBlobState extends State<VecBlob> {
+  static const _provider = AssetImage('assets/brand/vec.webp');
+  ImageStream? _stream;
+  ImageStreamListener? _listener;
+  ui.Image? _image;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final stream = _provider.resolve(createLocalImageConfiguration(context));
+    if (stream.key == _stream?.key) return;
+    _detach();
+    _stream = stream;
+    _listener = ImageStreamListener((info, _) {
+      if (mounted) setState(() => _image = info.image);
+    });
+    stream.addListener(_listener!);
+  }
+
+  void _detach() {
+    if (_listener != null) _stream?.removeListener(_listener!);
+  }
+
+  @override
+  void dispose() {
+    _detach();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) => IgnorePointer(
-    child: Opacity(
-      opacity: opacity,
-      child: Image.asset(
-        'assets/brand/vec.webp',
-        width: size,
-        height: size,
-        fit: BoxFit.contain,
-        colorBlendMode: BlendMode.screen,
-        color: const Color(0xFFFFFFFF),
-        excludeFromSemantics: true,
-      ),
+    child: SizedBox(
+      width: widget.size,
+      height: widget.size,
+      child: _image == null
+          ? null
+          : CustomPaint(painter: _ScreenBlendPainter(_image!, (.55 * widget.opacity).clamp(0, 1).toDouble())),
     ),
   );
+}
+
+class _ScreenBlendPainter extends CustomPainter {
+  _ScreenBlendPainter(this.image, this.opacity);
+
+  final ui.Image image;
+  final double opacity;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+    canvas.saveLayer(rect, Paint()..blendMode = BlendMode.screen);
+    paintImage(
+      canvas: canvas,
+      rect: rect,
+      image: image,
+      fit: BoxFit.contain,
+      opacity: opacity,
+
+    );
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_ScreenBlendPainter old) => old.image != image || old.opacity != opacity;
 }
 
 /// Position of a [VecBlob] inside a [GradientHero]. Offsets mirror the prototype's

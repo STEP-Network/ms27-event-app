@@ -34,6 +34,7 @@ app/ios/Flutter/Generated.xcconfig
 app/ios/Flutter/flutter_export_environment.sh
 app/ios/Runner.xcworkspace/xcuserdata/
 app/android/.gradle/
+app/android/.kotlin/
 app/android/local.properties
 app/android/app/.cxx/
 app/macos/

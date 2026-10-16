@@ -5,6 +5,7 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/ms_colors.dart';
 import '../../../app/theme/ms_text.dart';
 import '../../../core/models/models.dart';
+import '../../../core/notifications/reminder_scheduler.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../content/data/cached_content_repository.dart';
 import '../../profile/data/cached_profile_repository.dart';
@@ -95,7 +96,12 @@ class SetupScreen extends ConsumerWidget {
                 MsButton(
                   label: chosen ? l10n.setupShowMyProgram : l10n.setupSkip,
                   onHero: true,
-                  onPressed: () => repo.update((p) => p.copyWith(onboarded: true)),
+                  onPressed: () async {
+                    final reminders = ref.read(reminderSchedulerProvider);
+                    await repo.update((p) => p.copyWith(onboarded: true));
+                    // Plan B2: notification permission after onboarding, not at launch.
+                    await reminders.requestPermission();
+                  },
                 ),
               ],
             ),

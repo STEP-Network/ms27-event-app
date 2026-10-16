@@ -3,9 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../core/deeplinks/payload_router.dart';
 import '../features/agenda/presentation/my_day_screen.dart';
 import '../features/auth/data/auth_repository_impl.dart';
 import '../features/dev/gallery_screen.dart';
+import '../features/inbox/presentation/inbox_screen.dart';
 import '../features/meet/presentation/meet_screen.dart';
 import '../features/more/presentation/more_screen.dart';
 import '../features/more/presentation/placeholder_screen.dart';
@@ -51,6 +53,9 @@ GoRouter router(Ref ref) {
     refreshListenable: refresh,
     debugLogDiagnostics: kDebugMode,
     redirect: (context, state) {
+      // `ms27://…` from the OS (Flutter's built-in deep linking) arrives as the
+      // full URI; translate it to the in-app route first, then gate as usual.
+      if (state.uri.scheme == PayloadRouter.scheme) return PayloadRouter.resolve(state.uri) ?? Routes.program;
       final gate = ref.read(appGateProvider);
       final path = state.uri.path;
       if (gate == null) return null;
@@ -143,6 +148,6 @@ GoRoute _personRoute() =>
 GoRoute _mapRoute() =>
     GoRoute(path: 'map', builder: (_, s) => PlaceholderScreen(kind: PlaceholderKind.map, id: s.uri.queryParameters['loc']));
 
-GoRoute _inboxRoute() => _simple('inbox', PlaceholderKind.inbox);
+GoRoute _inboxRoute() => GoRoute(path: 'inbox', builder: (_, _) => const InboxScreen());
 
 GoRoute _simple(String path, PlaceholderKind kind) => GoRoute(path: path, builder: (_, _) => PlaceholderScreen(kind: kind));

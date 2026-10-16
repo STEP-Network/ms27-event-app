@@ -8,6 +8,7 @@ import 'package:timezone/data/latest_all.dart' as tzdata;
 
 import '../core/data/api_providers.dart';
 import '../core/models/models.dart';
+import '../core/notifications/reminder_scheduler.dart';
 import '../core/outbox/outbox_worker.dart';
 import '../core/storage/prefs.dart';
 import '../core/sync/sync_engine.dart';
@@ -38,6 +39,7 @@ Future<ProviderContainer> bootstrap() async {
 
   container.read(outboxWorkerProvider).start();
   sync.start();
+  unawaited(container.read(reminderSchedulerProvider).init());
   return container;
 }
 

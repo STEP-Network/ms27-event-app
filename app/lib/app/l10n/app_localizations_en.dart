@@ -598,4 +598,248 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get galleryTitle => 'Design gallery';
+
+  @override
+  String get onboardScanPrimary => 'Scan ticket confirmation';
+
+  @override
+  String get onboardScanHint =>
+      'Point the camera at the QR code on your ticket confirmation.';
+
+  @override
+  String get onboardFindByEmail => 'Find my ticket by email';
+
+  @override
+  String get onboardEmailIntro =>
+      'We\'ll send a 6-digit code to the email you bought your ticket with.';
+
+  @override
+  String get onboardSendCode => 'Send code';
+
+  @override
+  String get onboardSending => 'Sending…';
+
+  @override
+  String get onboardCodeTitle => 'Enter your code';
+
+  @override
+  String onboardCodeIntro(String email) {
+    return 'We sent a 6-digit code to $email. It expires in 10 minutes.';
+  }
+
+  @override
+  String get onboardCodeLabel => '6-digit code';
+
+  @override
+  String get onboardVerify => 'Verify';
+
+  @override
+  String get onboardVerifying => 'Checking…';
+
+  @override
+  String get onboardResend => 'Resend code';
+
+  @override
+  String onboardResendIn(int seconds) {
+    return 'Resend code in $seconds s';
+  }
+
+  @override
+  String get onboardCodeResent => 'We sent a new code';
+
+  @override
+  String get onboardUseDifferentEmail => 'Use a different email';
+
+  @override
+  String get onboardErrorInvalidCode =>
+      'That code is not right. Check the email and try again.';
+
+  @override
+  String get onboardErrorRateLimited =>
+      'Too many attempts. Request a new code.';
+
+  @override
+  String get onboardErrorTicketNotFound =>
+      'We couldn\'t find a ticket for that confirmation. Try the email you bought it with.';
+
+  @override
+  String onboardErrorRebind(String email) {
+    return 'This ticket is already in use on another phone. We sent a code to $email. Enter that email to continue.';
+  }
+
+  @override
+  String get onboardErrorNetwork =>
+      'No connection. Check your internet and try again.';
+
+  @override
+  String get onboardErrorGeneric => 'Something went wrong. Please try again.';
+
+  @override
+  String onboardDevNote(String code) {
+    return 'Development build: any email works, the code is $code.';
+  }
+
+  @override
+  String get scanTitle => 'Scan your ticket confirmation';
+
+  @override
+  String get scanHint =>
+      'Hold the QR code from your confirmation email or PDF inside the frame.';
+
+  @override
+  String get scanCameraDeniedTitle => 'Camera access is off';
+
+  @override
+  String get scanCameraDeniedBody =>
+      'Allow the camera in Settings to scan your ticket, or find it by email instead.';
+
+  @override
+  String get scanOpenSettings => 'Open Settings';
+
+  @override
+  String get scanCameraUnavailable =>
+      'No camera available on this device. Find your ticket by email instead.';
+
+  @override
+  String get scanTorch => 'Torch';
+
+  @override
+  String get toastSignedInElsewhere => 'Signed in on another device';
+
+  @override
+  String get toastSessionEnded =>
+      'Your session ended. Find your ticket again to continue.';
+
+  @override
+  String get toastSaveFailed =>
+      'Couldn\'t save your changes. We\'ll keep what\'s on your phone.';
+
+  @override
+  String get toastWaitlistedInstead =>
+      'That seat just went. You\'re on the waitlist.';
+
+  @override
+  String get toastBookingClosed => 'Booking for this session has closed';
+
+  @override
+  String get offlineCachedProgramme => 'Offline, showing cached programme';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get languageSystem => 'System';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageDanish => 'Dansk';
+
+  @override
+  String get sharedWith => 'Shared with';
+
+  @override
+  String get sharedWithEmpty =>
+      'No stands have your details yet. Scans at partner stands appear here.';
+
+  @override
+  String get sharedWithNote =>
+      'Stands get your details only if you agreed to it when you bought your ticket. Exhibitors handle them under their own privacy policy.';
+
+  @override
+  String get account => 'Account';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String get deleteAccount => 'Delete my account';
+
+  @override
+  String get deleteAccountTitle => 'Delete your account?';
+
+  @override
+  String get deleteAccountBody =>
+      'Your profile, agenda, meetings and messages are removed from the app right away and erased within 30 days. Your ticket stays valid.';
+
+  @override
+  String get deleteAccountConfirm => 'Delete account';
+
+  @override
+  String get deleteAccountDone => 'Your account has been deleted';
+
+  @override
+  String get deleteAccountFailed =>
+      'We couldn\'t delete your account. Try again later.';
+
+  @override
+  String versionFooter(String version, String build) {
+    return 'Media Summit \'27 app $version ($build)';
+  }
+
+  @override
+  String get waitlistClosed => 'The waitlist is closed for this session';
+
+  @override
+  String get calendarShared => 'Your day is ready to add to your calendar';
+
+  @override
+  String get calendarEmpty => 'Add something to My day first';
+
+  @override
+  String get icsTitle => 'Media Summit \'27';
+
+  @override
+  String get kitCardTitle => 'Tell your network you\'re going';
+
+  @override
+  String get kitCardSub => '5 LinkedIn posts with your photo, ready to share';
+
+  @override
+  String get dismiss => 'Dismiss';
+
+  @override
+  String rateCardTitle(String title) {
+    return 'How was \"$title\"?';
+  }
+
+  @override
+  String get rateCardSub => 'Rate it and send the speaker feedback';
+
+  @override
+  String rateCardMore(int count) {
+    return '$count sessions to rate. ';
+  }
+
+  @override
+  String get rateStub => 'Ratings open in the next phase';
+
+  @override
+  String get ticketNumberPending => 'Ticket number arrives with your pass';
+
+  @override
+  String reminderTitle(int minutes, String title) {
+    return 'Starting in $minutes min: $title';
+  }
+
+  @override
+  String get reminderChannelName => 'Session reminders';
+
+  @override
+  String get reminderChannelDescription =>
+      '10 minutes before each item in My day';
+
+  @override
+  String get reminderInboxTitle => 'Starting soon';
+
+  @override
+  String get inboxEmpty => 'Nothing here yet';
+
+  @override
+  String get inboxEmptyBody =>
+      'Reminders, seat updates and messages from the organisers land here.';
+
+  @override
+  String get markAllRead => 'Mark all read';
 }

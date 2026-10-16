@@ -16,6 +16,22 @@ abstract class LabelledId with _$LabelledId {
   static List<LabelledId> listFromPrototypeMap(Map<String, Object?> m) => [
     for (final e in m.entries) LabelledId(id: e.key, label: e.value! as String),
   ];
+
+  /// API `ListItem` `{slug, label: {en, da}, sortOrder}` rows, sorted.
+  static List<LabelledId> listFromApi(Object? rows, {String locale = 'en'}) {
+    final items = [for (final r in (rows as List?) ?? const []) r! as Map<String, Object?>]
+      ..sort((a, b) => ((a['sortOrder'] as num?) ?? 0).compareTo((b['sortOrder'] as num?) ?? 0));
+    return [for (final r in items) LabelledId(id: r['slug']! as String, label: localized(r['label'], locale))];
+  }
+}
+
+/// Picks [locale] from an API `{en, da}` object, falling back to `en`, then any value.
+String localized(Object? value, String locale) {
+  if (value is String) return value;
+  if (value is Map) {
+    return (value[locale] as String?) ?? (value['en'] as String?) ?? value.values.whereType<String>().firstOrNull ?? '';
+  }
+  return '';
 }
 
 typedef Track = LabelledId;
@@ -57,12 +73,23 @@ abstract class EventLists with _$EventLists {
     @Default(<LabelledId>[]) List<LabelledId> groups,
     @Default(<LabelledId>[]) List<LabelledId> workTypes,
     @Default(<String>[]) List<String> ratingTags,
+    @Default(<String>[]) List<String> quickReplies,
     @Default(<int>[]) List<int> meetingSlots,
     @Default(<MeetingLocation>[]) List<MeetingLocation> locations,
     @Default(<ClockPreset>[]) List<ClockPreset> clocks,
   }) = _EventLists;
 
   factory EventLists.fromJson(Map<String, Object?> json) => _$EventListsFromJson(json);
+
+  /// `GET /lists` merged over [base] (the API has no groups, slots, locations or
+  /// clocks yet; those stay from the seed).
+  factory EventLists.fromApi(Map<String, Object?> json, {EventLists base = const EventLists(), String locale = 'en'}) =>
+      base.copyWith(
+        interests: LabelledId.listFromApi(json['interests'], locale: locale),
+        workTypes: LabelledId.listFromApi(json['companyTypes'], locale: locale),
+        ratingTags: [for (final t in LabelledId.listFromApi(json['ratingTags'], locale: locale)) t.label],
+        quickReplies: [for (final t in LabelledId.listFromApi(json['quickReplies'], locale: locale)) t.label],
+      );
 
   String trackName(String? id) => tracks.where((t) => t.id == id).map((t) => t.label).firstOrNull ?? '';
   String interestName(String id) => interests.where((t) => t.id == id).map((t) => t.label).firstOrNull ?? id;

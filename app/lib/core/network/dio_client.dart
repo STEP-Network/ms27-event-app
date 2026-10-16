@@ -1,13 +1,16 @@
-import 'dart:ui' show PlatformDispatcher;
+import 'dart:io' show Platform;
 
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../app/env.dart';
 import '../data/api_exception.dart';
+import '../data/apis.dart';
 import '../storage/secure_storage.dart';
 import 'etag_interceptor.dart';
+import 'session_expiry.dart';
 
 part 'dio_client.g.dart';
 
@@ -32,8 +35,13 @@ class AuthInterceptor extends Interceptor {
   }
 }
 
-/// Maps Dio errors to [ApiException] with the API's stable error codes.
+/// Maps Dio errors to [ApiException] with the API's stable error codes and
+/// reports 401s (outside `/auth/*`) so the session can be torn down.
 class ErrorMappingInterceptor extends Interceptor {
+  ErrorMappingInterceptor({this.onUnauthorized});
+
+  final void Function(String code)? onUnauthorized;
+
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) {
     final res = err.response;
@@ -45,23 +53,36 @@ class ErrorMappingInterceptor extends Interceptor {
     final errBody = data is Map ? data['error'] : null;
     final code = errBody is Map ? (errBody['code'] as String?) : null;
     final message = errBody is Map ? (errBody['message'] as String?) : null;
-    handler.reject(
-      err.copyWith(
-        error: ApiException(
-          statusCode: res.statusCode ?? 0,
-          code: code ?? 'http_${res.statusCode}',
-          message: message ?? '',
-          details: errBody is Map ? errBody['details'] : null,
-        ),
-      ),
+    final mapped = ApiException(
+      statusCode: res.statusCode ?? 0,
+      code: code ?? 'http_${res.statusCode}',
+      message: message ?? '',
+      details: errBody is Map ? errBody['details'] : null,
     );
+    if (mapped.isUnauthorized && !err.requestOptions.path.startsWith('/auth/')) {
+      debugPrint('api 401 on ${err.requestOptions.method} ${err.requestOptions.path} (${mapped.code})');
+      onUnauthorized?.call(mapped.code);
+    }
+    handler.reject(err.copyWith(error: mapped));
   }
 }
 
-Future<String> _appVersion() async {
+Future<String> appVersionLabel() async {
   final info = await PackageInfo.fromPlatform();
   return '${info.version}+${info.buildNumber}';
 }
+
+/// The device record for auth calls; the id is the same one sent as `X-Device-Id`.
+Future<DeviceInfo> deviceInfoOf(SecureStore store, {String locale = 'en'}) async => DeviceInfo(
+  id: await store.deviceId(),
+  platform: kIsWeb
+      ? 'web'
+      : Platform.isIOS
+          ? 'ios'
+          : 'android',
+  appVersion: await appVersionLabel(),
+  locale: locale,
+);
 
 @Riverpod(keepAlive: true)
 Dio dio(Ref ref) {
@@ -74,9 +95,9 @@ Dio dio(Ref ref) {
     ),
   );
   dio.interceptors.addAll([
-    AuthInterceptor(ref.watch(secureStoreProvider), _appVersion()),
+    AuthInterceptor(ref.watch(secureStoreProvider), appVersionLabel()),
     EtagInterceptor(),
-    ErrorMappingInterceptor(),
+    ErrorMappingInterceptor(onUnauthorized: (code) => ref.read(sessionExpiryProvider.notifier).expire(code)),
   ]);
   return dio;
 }
@@ -86,4 +107,18 @@ ApiException apiExceptionOf(Object error) {
   if (error is ApiException) return error;
   if (error is DioException && error.error is ApiException) return error.error! as ApiException;
   return ApiException.network(error.toString());
+}
+
+/// Runs [call] and rethrows any failure as a plain [ApiException].
+Future<T> guard<T>(Future<T> Function() call) async {
+  try {
+    return await call();
+  } catch (e) {
+    throw apiExceptionOf(e);
+  }
+}
+
+Map<String, Object?> bodyOf(Response<dynamic> res) {
+  final data = res.data;
+  return data is Map ? data.cast<String, Object?>() : const {};
 }

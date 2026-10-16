@@ -295,7 +295,7 @@ as int?,
 /// @nodoc
 mixin _$MasterclassAvailability {
 
- String get sessionId; int get capacity; int get bookedByOthers; int get waitlistCount;
+ String get sessionId; int get capacity; int get bookedByOthers; int get waitlistCount; bool get waitlistEnabled; String? get myStatus;
 /// Create a copy of MasterclassAvailability
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -309,20 +309,20 @@ $MasterclassAvailabilityCopyWith<MasterclassAvailability> get copyWith => _$Mast
 @override
 bool operator ==(Object other) {
   final _this = this as MasterclassAvailability;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MasterclassAvailability&&(identical(other.sessionId, _this.sessionId) || other.sessionId == _this.sessionId)&&(identical(other.capacity, _this.capacity) || other.capacity == _this.capacity)&&(identical(other.bookedByOthers, _this.bookedByOthers) || other.bookedByOthers == _this.bookedByOthers)&&(identical(other.waitlistCount, _this.waitlistCount) || other.waitlistCount == _this.waitlistCount));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MasterclassAvailability&&(identical(other.sessionId, _this.sessionId) || other.sessionId == _this.sessionId)&&(identical(other.capacity, _this.capacity) || other.capacity == _this.capacity)&&(identical(other.bookedByOthers, _this.bookedByOthers) || other.bookedByOthers == _this.bookedByOthers)&&(identical(other.waitlistCount, _this.waitlistCount) || other.waitlistCount == _this.waitlistCount)&&(identical(other.waitlistEnabled, _this.waitlistEnabled) || other.waitlistEnabled == _this.waitlistEnabled)&&(identical(other.myStatus, _this.myStatus) || other.myStatus == _this.myStatus));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as MasterclassAvailability;
-  return Object.hash(runtimeType,_this.sessionId,_this.capacity,_this.bookedByOthers,_this.waitlistCount);
+  return Object.hash(runtimeType,_this.sessionId,_this.capacity,_this.bookedByOthers,_this.waitlistCount,_this.waitlistEnabled,_this.myStatus);
 }
 
 @override
 String toString() {
   final _this = this as MasterclassAvailability;
-  return 'MasterclassAvailability(sessionId: ${_this.sessionId}, capacity: ${_this.capacity}, bookedByOthers: ${_this.bookedByOthers}, waitlistCount: ${_this.waitlistCount})';
+  return 'MasterclassAvailability(sessionId: ${_this.sessionId}, capacity: ${_this.capacity}, bookedByOthers: ${_this.bookedByOthers}, waitlistCount: ${_this.waitlistCount}, waitlistEnabled: ${_this.waitlistEnabled}, myStatus: ${_this.myStatus})';
 }
 
 
@@ -333,7 +333,7 @@ abstract mixin class $MasterclassAvailabilityCopyWith<$Res>  {
   factory $MasterclassAvailabilityCopyWith(MasterclassAvailability value, $Res Function(MasterclassAvailability) _then) = _$MasterclassAvailabilityCopyWithImpl;
 @useResult
 $Res call({
- String sessionId, int capacity, int bookedByOthers, int waitlistCount
+ String sessionId, int capacity, int bookedByOthers, int waitlistCount, bool waitlistEnabled, String? myStatus
 });
 
 
@@ -350,13 +350,15 @@ class _$MasterclassAvailabilityCopyWithImpl<$Res>
 
 /// Create a copy of MasterclassAvailability
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? sessionId = null,Object? capacity = null,Object? bookedByOthers = null,Object? waitlistCount = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? sessionId = null,Object? capacity = null,Object? bookedByOthers = null,Object? waitlistCount = null,Object? waitlistEnabled = null,Object? myStatus = freezed,}) {
   return _then(MasterclassAvailability(
 sessionId: null == sessionId ? _self.sessionId : sessionId // ignore: cast_nullable_to_non_nullable
 as String,capacity: null == capacity ? _self.capacity : capacity // ignore: cast_nullable_to_non_nullable
 as int,bookedByOthers: null == bookedByOthers ? _self.bookedByOthers : bookedByOthers // ignore: cast_nullable_to_non_nullable
 as int,waitlistCount: null == waitlistCount ? _self.waitlistCount : waitlistCount // ignore: cast_nullable_to_non_nullable
-as int,
+as int,waitlistEnabled: null == waitlistEnabled ? _self.waitlistEnabled : waitlistEnabled // ignore: cast_nullable_to_non_nullable
+as bool,myStatus: freezed == myStatus ? _self.myStatus : myStatus // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -441,10 +443,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String sessionId,  int capacity,  int bookedByOthers,  int waitlistCount)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String sessionId,  int capacity,  int bookedByOthers,  int waitlistCount,  bool waitlistEnabled,  String? myStatus)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _MasterclassAvailability() when $default != null:
-return $default(_that.sessionId,_that.capacity,_that.bookedByOthers,_that.waitlistCount);case _:
+return $default(_that.sessionId,_that.capacity,_that.bookedByOthers,_that.waitlistCount,_that.waitlistEnabled,_that.myStatus);case _:
   return orElse();
 
 }
@@ -462,10 +464,10 @@ return $default(_that.sessionId,_that.capacity,_that.bookedByOthers,_that.waitli
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String sessionId,  int capacity,  int bookedByOthers,  int waitlistCount)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String sessionId,  int capacity,  int bookedByOthers,  int waitlistCount,  bool waitlistEnabled,  String? myStatus)  $default,) {final _that = this;
 switch (_that) {
 case _MasterclassAvailability():
-return $default(_that.sessionId,_that.capacity,_that.bookedByOthers,_that.waitlistCount);case _:
+return $default(_that.sessionId,_that.capacity,_that.bookedByOthers,_that.waitlistCount,_that.waitlistEnabled,_that.myStatus);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -482,10 +484,10 @@ return $default(_that.sessionId,_that.capacity,_that.bookedByOthers,_that.waitli
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String sessionId,  int capacity,  int bookedByOthers,  int waitlistCount)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String sessionId,  int capacity,  int bookedByOthers,  int waitlistCount,  bool waitlistEnabled,  String? myStatus)?  $default,) {final _that = this;
 switch (_that) {
 case _MasterclassAvailability() when $default != null:
-return $default(_that.sessionId,_that.capacity,_that.bookedByOthers,_that.waitlistCount);case _:
+return $default(_that.sessionId,_that.capacity,_that.bookedByOthers,_that.waitlistCount,_that.waitlistEnabled,_that.myStatus);case _:
   return null;
 
 }
@@ -497,13 +499,15 @@ return $default(_that.sessionId,_that.capacity,_that.bookedByOthers,_that.waitli
 @JsonSerializable()
 
 class _MasterclassAvailability implements MasterclassAvailability {
-  const _MasterclassAvailability({required this.sessionId, required this.capacity, required this.bookedByOthers, this.waitlistCount = 0});
+  const _MasterclassAvailability({required this.sessionId, required this.capacity, required this.bookedByOthers, this.waitlistCount = 0, this.waitlistEnabled = true, this.myStatus});
   factory _MasterclassAvailability.fromJson(Map<String, dynamic> json) => _$MasterclassAvailabilityFromJson(json);
 
 @override final  String sessionId;
 @override final  int capacity;
 @override final  int bookedByOthers;
 @override@JsonKey() final  int waitlistCount;
+@override@JsonKey() final  bool waitlistEnabled;
+@override final  String? myStatus;
 
 /// Create a copy of MasterclassAvailability
 /// with the given fields replaced by the non-null parameter values.
@@ -518,18 +522,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MasterclassAvailability&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.capacity, capacity) || other.capacity == capacity)&&(identical(other.bookedByOthers, bookedByOthers) || other.bookedByOthers == bookedByOthers)&&(identical(other.waitlistCount, waitlistCount) || other.waitlistCount == waitlistCount));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MasterclassAvailability&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.capacity, capacity) || other.capacity == capacity)&&(identical(other.bookedByOthers, bookedByOthers) || other.bookedByOthers == bookedByOthers)&&(identical(other.waitlistCount, waitlistCount) || other.waitlistCount == waitlistCount)&&(identical(other.waitlistEnabled, waitlistEnabled) || other.waitlistEnabled == waitlistEnabled)&&(identical(other.myStatus, myStatus) || other.myStatus == myStatus));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,sessionId,capacity,bookedByOthers,waitlistCount);
+    return Object.hash(runtimeType,sessionId,capacity,bookedByOthers,waitlistCount,waitlistEnabled,myStatus);
 }
 
 @override
 String toString() {
-    return 'MasterclassAvailability(sessionId: $sessionId, capacity: $capacity, bookedByOthers: $bookedByOthers, waitlistCount: $waitlistCount)';
+    return 'MasterclassAvailability(sessionId: $sessionId, capacity: $capacity, bookedByOthers: $bookedByOthers, waitlistCount: $waitlistCount, waitlistEnabled: $waitlistEnabled, myStatus: $myStatus)';
 }
 
 
@@ -540,7 +544,7 @@ abstract mixin class _$MasterclassAvailabilityCopyWith<$Res> implements $Masterc
   factory _$MasterclassAvailabilityCopyWith(_MasterclassAvailability value, $Res Function(_MasterclassAvailability) _then) = __$MasterclassAvailabilityCopyWithImpl;
 @override @useResult
 $Res call({
- String sessionId, int capacity, int bookedByOthers, int waitlistCount
+ String sessionId, int capacity, int bookedByOthers, int waitlistCount, bool waitlistEnabled, String? myStatus
 });
 
 
@@ -557,13 +561,15 @@ class __$MasterclassAvailabilityCopyWithImpl<$Res>
 
 /// Create a copy of MasterclassAvailability
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? sessionId = null,Object? capacity = null,Object? bookedByOthers = null,Object? waitlistCount = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? sessionId = null,Object? capacity = null,Object? bookedByOthers = null,Object? waitlistCount = null,Object? waitlistEnabled = null,Object? myStatus = freezed,}) {
   return _then(_MasterclassAvailability(
 sessionId: null == sessionId ? _self.sessionId : sessionId // ignore: cast_nullable_to_non_nullable
 as String,capacity: null == capacity ? _self.capacity : capacity // ignore: cast_nullable_to_non_nullable
 as int,bookedByOthers: null == bookedByOthers ? _self.bookedByOthers : bookedByOthers // ignore: cast_nullable_to_non_nullable
 as int,waitlistCount: null == waitlistCount ? _self.waitlistCount : waitlistCount // ignore: cast_nullable_to_non_nullable
-as int,
+as int,waitlistEnabled: null == waitlistEnabled ? _self.waitlistEnabled : waitlistEnabled // ignore: cast_nullable_to_non_nullable
+as bool,myStatus: freezed == myStatus ? _self.myStatus : myStatus // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

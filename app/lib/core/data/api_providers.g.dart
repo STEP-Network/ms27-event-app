@@ -48,7 +48,48 @@ final class ProgramApiProvider
   }
 }
 
-String _$programApiHash() => r'7cf4245345c2e3e4b9631d1a536ec53ff20d5e5e';
+String _$programApiHash() => r'0edeab721c467094ff6557a37eb3063793a5ac17';
+
+@ProviderFor(masterclassApi)
+final masterclassApiProvider = MasterclassApiProvider._();
+
+final class MasterclassApiProvider
+    extends $FunctionalProvider<MasterclassApi, MasterclassApi, MasterclassApi>
+    with $Provider<MasterclassApi> {
+  MasterclassApiProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'masterclassApiProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$masterclassApiHash();
+
+  @$internal
+  @override
+  $ProviderElement<MasterclassApi> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  MasterclassApi create(Ref ref) {
+    return masterclassApi(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(MasterclassApi value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<MasterclassApi>(value),
+    );
+  }
+}
+
+String _$masterclassApiHash() => r'5c7d2bcf7ea6bd7dc241ef7bfebe7b264a40999f';
 
 @ProviderFor(contentApi)
 final contentApiProvider = ContentApiProvider._();
@@ -89,7 +130,7 @@ final class ContentApiProvider
   }
 }
 
-String _$contentApiHash() => r'14dcb1525d9a4b97491d45eb07f761fdac34b89a';
+String _$contentApiHash() => r'e59e73387baa65832f4096dccff1926596dae71a';
 
 @ProviderFor(agendaApi)
 final agendaApiProvider = AgendaApiProvider._();

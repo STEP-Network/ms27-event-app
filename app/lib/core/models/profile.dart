@@ -25,21 +25,95 @@ abstract class Profile with _$Profile {
 
   factory Profile.fromJson(Map<String, Object?> json) => _$ProfileFromJson(json);
 
+  /// Account fields of `GET /me` / `POST /auth/verify`, keeping local-only
+  /// preferences at their defaults.
+  factory Profile.fromAccount(Map<String, Object?> account, {Map<String, Object?>? prefs, bool onboarded = false}) {
+    final display = (account['displayName'] as String?)?.trim() ?? '';
+    final full = '${account['firstName'] ?? ''} ${account['lastName'] ?? ''}'.trim();
+    return Profile(
+      name: display.isNotEmpty ? display : full,
+      title: (account['title'] as String?) ?? '',
+      company: (account['company'] as String?) ?? '',
+      photoUrl: account['photoUrl'] as String?,
+      workType: (account['workType'] as String?) ?? '',
+      interests: ((account['interests'] as List?) ?? const []).cast<String>(),
+      visible: account['directoryVisible'] == true,
+      remindersOn: prefs == null || prefs['reminders'] != false,
+      onboarded: onboarded,
+      kitLanguage: (account['locale'] as String?) ?? 'en',
+    );
+  }
+
   String get firstName => name.split(' ').first;
 
   String get roleLine => [title, company].where((s) => s.isNotEmpty).join(', ');
+
+  /// `PATCH /me` body (only the fields the API accepts).
+  Map<String, Object?> toPatchBody() => {
+    'displayName': name.isEmpty ? null : name,
+    'title': title.isEmpty ? null : title,
+    'company': company.isEmpty ? null : company,
+    'workType': workType.isEmpty ? null : workType,
+    'interests': interests,
+    'directoryVisible': visible,
+  };
+
+  /// Fields that reach the server through `PATCH /me`; a change in any of them
+  /// enqueues a patch.
+  bool samePatchAs(Profile other) =>
+      name == other.name &&
+      title == other.title &&
+      company == other.company &&
+      workType == other.workType &&
+      visible == other.visible &&
+      interests.join(',') == other.interests.join(',');
 }
 
 /// A bound ticket session. The bearer token itself lives in secure storage, never in
-/// this model or the database.
+/// this model or the database. [qrPayload] is the offline check-in QR
+/// (`MS27|<shortId>|<mac>`) minted by the server and cached for the Ticket tab.
 @freezed
 abstract class AuthSession with _$AuthSession {
+  const AuthSession._();
+
   const factory AuthSession({
     required String accountId,
     required String email,
-    required String ticketNumber,
     @Default('attendee') String role,
+    String? qrPayload,
+    String? ticketType,
+    String? contactCode,
+    String? companyName,
+    String? standNo,
+    @Default(<String, bool>{}) Map<String, bool> features,
   }) = _AuthSession;
 
   factory AuthSession.fromJson(Map<String, Object?> json) => _$AuthSessionFromJson(json);
+
+  /// `POST /auth/verify` account (+ `GET /me`'s ticket, role, company and
+  /// feature flags when [me] is the whole `/me` body).
+  factory AuthSession.fromApi(Map<String, Object?> account, {Map<String, Object?>? ticket, Map<String, Object?>? me}) {
+    final company = me?['company'] as Map?;
+    final features = me?['features'] as Map?;
+    return AuthSession(
+      accountId: account['id']! as String,
+      email: (account['email'] as String?) ?? '',
+      role: (me?['role'] as String?) ?? (account['role'] as String?) ?? 'attendee',
+      qrPayload: ticket?['qrPayload'] as String?,
+      ticketType: ticket?['type'] as String?,
+      contactCode: account['contactCode'] as String?,
+      companyName: company?['name'] as String?,
+      standNo: company?['standNo'] as String?,
+      features: {for (final e in (features ?? const {}).entries) e.key as String: e.value == true},
+    );
+  }
+
+  /// `features.leads` / `features.checkin` from `GET /me` (role-gated screens).
+  bool feature(String key) => features[key] ?? false;
+
+  /// Human-readable ticket number derived from the QR short id (`MS27-6F1A2B3C`).
+  String get ticketNumber {
+    final parts = (qrPayload ?? '').split('|');
+    return parts.length == 3 && parts[0] == 'MS27' ? 'MS27-${parts[1].toUpperCase()}' : '';
+  }
 }

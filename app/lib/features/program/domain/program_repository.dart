@@ -7,5 +7,5 @@ abstract class ProgramRepository {
   Stream<Session?> watchSession(String id);
   Stream<Map<String, MasterclassAvailability>> watchAvailability();
   Stream<List<Person>> watchPeople();
-  Future<void> refresh();
+  Future<void> refresh({bool force = false});
 }

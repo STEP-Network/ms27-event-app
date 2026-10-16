@@ -55,6 +55,11 @@ _EventLists _$EventListsFromJson(Map<String, dynamic> json) => _EventLists(
           ?.map((e) => e as String)
           .toList() ??
       const <String>[],
+  quickReplies:
+      (json['quickReplies'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      const <String>[],
   meetingSlots:
       (json['meetingSlots'] as List<dynamic>?)
           ?.map((e) => (e as num).toInt())
@@ -79,6 +84,7 @@ Map<String, dynamic> _$EventListsToJson(_EventLists instance) =>
       'groups': instance.groups,
       'workTypes': instance.workTypes,
       'ratingTags': instance.ratingTags,
+      'quickReplies': instance.quickReplies,
       'meetingSlots': instance.meetingSlots,
       'locations': instance.locations,
       'clocks': instance.clocks,

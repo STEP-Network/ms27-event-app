@@ -39,14 +39,28 @@ Map<String, dynamic> _$ProfileToJson(_Profile instance) => <String, dynamic>{
 _AuthSession _$AuthSessionFromJson(Map<String, dynamic> json) => _AuthSession(
   accountId: json['accountId'] as String,
   email: json['email'] as String,
-  ticketNumber: json['ticketNumber'] as String,
   role: json['role'] as String? ?? 'attendee',
+  qrPayload: json['qrPayload'] as String?,
+  ticketType: json['ticketType'] as String?,
+  contactCode: json['contactCode'] as String?,
+  companyName: json['companyName'] as String?,
+  standNo: json['standNo'] as String?,
+  features:
+      (json['features'] as Map<String, dynamic>?)?.map(
+        (k, e) => MapEntry(k, e as bool),
+      ) ??
+      const <String, bool>{},
 );
 
 Map<String, dynamic> _$AuthSessionToJson(_AuthSession instance) =>
     <String, dynamic>{
       'accountId': instance.accountId,
       'email': instance.email,
-      'ticketNumber': instance.ticketNumber,
       'role': instance.role,
+      'qrPayload': instance.qrPayload,
+      'ticketType': instance.ticketType,
+      'contactCode': instance.contactCode,
+      'companyName': instance.companyName,
+      'standNo': instance.standNo,
+      'features': instance.features,
     };

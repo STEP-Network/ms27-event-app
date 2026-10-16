@@ -51,6 +51,45 @@ final class OutboxTransportProvider
 
 String _$outboxTransportHash() => r'7614dabc9797bd23a6aa4877da3b14b48cede7a0';
 
+@ProviderFor(outboxFailures)
+final outboxFailuresProvider = OutboxFailuresProvider._();
+
+final class OutboxFailuresProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<OutboxFailure>,
+          OutboxFailure,
+          Stream<OutboxFailure>
+        >
+    with $FutureModifier<OutboxFailure>, $StreamProvider<OutboxFailure> {
+  OutboxFailuresProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'outboxFailuresProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$outboxFailuresHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<OutboxFailure> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<OutboxFailure> create(Ref ref) {
+    return outboxFailures(ref);
+  }
+}
+
+String _$outboxFailuresHash() => r'5a96787d59e39e1e08be1c0e246dfd6fb22aba92';
+
 @ProviderFor(outboxWorker)
 final outboxWorkerProvider = OutboxWorkerProvider._();
 

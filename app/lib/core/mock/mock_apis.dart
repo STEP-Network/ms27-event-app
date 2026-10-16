@@ -1,24 +1,39 @@
-import '../data/api_exception.dart';
 import '../data/apis.dart';
 import '../models/models.dart';
 import 'mock_server.dart';
+
+/// Mock seams over [MockServer]. Reads return the prototype data directly; auth
+/// and personal calls go through `MockServer.handle` so status codes and error
+/// envelopes match the real API.
+Future<Map<String, Object?>> _call(MockServer server, String method, String path, [Map<String, Object?>? body]) async {
+  final res = await server.handle(method, path, body);
+  if (res.isError) throw res.toException();
+  return res.body;
+}
 
 class MockProgramApi implements ProgramApi {
   MockProgramApi(this._server);
   final MockServer _server;
 
   @override
-  Future<List<Session>> fetchSessions() async {
+  Future<ProgramFetch> fetchProgram({
+    String? etag,
+    DateTime? updatedSince,
+    List<StageInfo> stages = const [],
+    List<SpeakerInfo> speakers = const [],
+  }) async {
     await _server.ensureLoaded();
     await _server.latency();
-    return _server.sessions;
-  }
-
-  @override
-  Future<List<MasterclassAvailability>> fetchAvailability() async {
-    await _server.ensureLoaded();
-    await _server.latency();
-    return _server.availability();
+    if (etag == 'mock-program-1') return const ProgramNotModified();
+    return ProgramFull(
+      version: 1,
+      etag: 'mock-program-1',
+      sessions: _server.sessions,
+      stages: [
+        for (final (i, t) in _server.lists.tracks.indexed) StageInfo(id: t.id, slug: t.id, name: t.label, kind: 'breakout', sortOrder: i),
+      ],
+      speakers: const [],
+    );
   }
 
   @override
@@ -29,21 +44,55 @@ class MockProgramApi implements ProgramApi {
   }
 }
 
+class MockMasterclassApi implements MasterclassApi {
+  MockMasterclassApi(this._server);
+  final MockServer _server;
+
+  @override
+  Future<MasterclassAvailability> fetchAvailability(String sessionId) async =>
+      MasterclassAvailability.fromApi(sessionId, await _call(_server, 'GET', '/sessions/$sessionId/availability'));
+
+  @override
+  Future<BookOutcome> book(String sessionId) async => BookOutcome.fromJson(await _call(_server, 'POST', '/sessions/$sessionId/book'));
+
+  @override
+  Future<void> cancel(String sessionId) => _call(_server, 'DELETE', '/sessions/$sessionId/book');
+}
+
 class MockContentApi implements ContentApi {
   MockContentApi(this._server);
   final MockServer _server;
 
   @override
   Future<ContentManifest> fetchManifest() async {
-    await _server.ensureLoaded();
-    return ContentManifest(versions: const {'program': 1, 'lists': 1, 'promo': 1, 'kit': 1}, serverTime: DateTime.now());
+    final body = await _call(_server, 'GET', '/content/manifest');
+    return ContentManifest(
+      versions: (body['versions']! as Map).map((k, v) => MapEntry(k as String, v as int)),
+      serverTime: DateTime.now(),
+    );
   }
 
   @override
-  Future<EventLists> fetchLists() async {
+  Future<DocFetch<EventLists>> fetchLists({String? etag, EventLists base = const EventLists()}) async {
     await _server.ensureLoaded();
     await _server.latency();
-    return _server.lists;
+    if (etag == 'mock-lists-1') return const DocFetch.notModified();
+    return DocFetch.value(_server.lists, etag: 'mock-lists-1', version: 1);
+  }
+
+  @override
+  Future<DocFetch<KitTemplates>> fetchShareTemplates({String? etag, KitTemplates? base}) async {
+    await _server.ensureLoaded();
+    await _server.latency();
+    if (etag == 'mock-kit-1') return const DocFetch.notModified();
+    return DocFetch.value(_server.kit, etag: 'mock-kit-1', version: 1);
+  }
+
+  @override
+  Future<DocFetch<Map<String, Object?>>> fetchDoc(String key, {String? etag}) async {
+    if (etag == 'mock-$key-1') return const DocFetch.notModified();
+    final body = await _call(_server, 'GET', '/content/$key');
+    return DocFetch.value((body['data']! as Map).cast<String, Object?>(), etag: 'mock-$key-1', version: 1);
   }
 
   @override
@@ -52,13 +101,6 @@ class MockContentApi implements ContentApi {
     await _server.latency();
     return _server.promo;
   }
-
-  @override
-  Future<KitTemplates> fetchKit() async {
-    await _server.ensureLoaded();
-    await _server.latency();
-    return _server.kit;
-  }
 }
 
 class MockAgendaApi implements AgendaApi {
@@ -66,11 +108,7 @@ class MockAgendaApi implements AgendaApi {
   final MockServer _server;
 
   @override
-  Future<List<AgendaItem>> fetchAgenda() async {
-    await _server.ensureLoaded();
-    await _server.latency();
-    return [for (final e in _server.agenda.entries) AgendaItem(sessionId: e.key, kind: e.value)];
-  }
+  Future<List<AgendaItem>> fetchAgenda() async => AgendaItem.listFromApi(await _call(_server, 'GET', '/me/agenda'));
 }
 
 class MockInboxApi implements InboxApi {
@@ -102,11 +140,32 @@ class MockProfileApi implements ProfileApi {
   final MockServer _server;
 
   @override
-  Future<Profile> fetchMe() async {
-    await _server.ensureLoaded();
-    await _server.latency();
-    return _server.profile;
+  Future<MeSnapshot> fetchMe() async => MeSnapshot.fromJson(await _call(_server, 'GET', '/me'));
+
+  @override
+  Future<void> patchMe(Map<String, Object?> body) => _call(_server, 'PATCH', '/me', body);
+
+  @override
+  Future<void> completeOnboarding() => _call(_server, 'POST', '/me/onboarding/complete');
+
+  @override
+  Future<Map<String, bool>> fetchPrefs() async {
+    final body = await _call(_server, 'GET', '/me/prefs');
+    return {for (final e in body.entries) e.key: e.value == true};
   }
+
+  @override
+  Future<void> putPrefs(Map<String, bool> prefs) => _call(_server, 'PUT', '/me/prefs', prefs);
+
+  @override
+  Future<void> putDevice({required String fcmToken, required String platform, String locale = 'en', String? appVersion, String reminderMode = 'local'}) =>
+      _call(_server, 'PUT', '/me/devices', {'fcmToken': fcmToken, 'platform': platform, 'locale': locale, 'appVersion': appVersion, 'reminderMode': reminderMode});
+
+  @override
+  Future<void> deleteDevice(String fcmToken) => _call(_server, 'DELETE', '/me/devices/$fcmToken');
+
+  @override
+  Future<void> deleteAccount() => _call(_server, 'DELETE', '/me');
 }
 
 class MockAuthApi implements AuthApi {
@@ -114,20 +173,24 @@ class MockAuthApi implements AuthApi {
   final MockServer _server;
 
   @override
-  Future<BindResult> bindByEmail({required String email, required String deviceId}) async {
-    final res = await _server.handle('POST', '/auth/bind', {'email': email, 'device': deviceId});
-    if (res.status >= 400) {
-      final err = res.body['error'] as Map<String, Object?>? ?? const {};
-      throw ApiException(statusCode: res.status, code: (err['code'] as String?) ?? 'error', message: (err['message'] as String?) ?? '');
-    }
-    return BindResult(
-      token: res.body['token']! as String,
-      session: AuthSession.fromJson(res.body['account']! as Map<String, Object?>),
-      profile: Profile.fromJson(res.body['profile']! as Map<String, Object?>),
-      onboardingRequired: res.body['onboardingRequired'] == true,
-    );
-  }
+  Future<void> start({required String email, required DeviceInfo device}) => _call(_server, 'POST', '/auth/start', {'email': email, 'device': device.toJson()});
 
   @override
-  Future<void> logout() => _server.handle('POST', '/auth/logout', null);
+  Future<BindResult> verify({required String email, required String code, required DeviceInfo device}) async =>
+      BindResult.fromJson(await _call(_server, 'POST', '/auth/verify', {'email': email, 'code': code, 'device': device.toJson()}));
+
+  @override
+  Future<BindResult> bindQr({required String qr, required DeviceInfo device}) async =>
+      BindResult.fromJson(await _call(_server, 'POST', '/auth/bind-qr', {'qr': qr, 'device': device.toJson()}));
+
+  @override
+  Future<void> staffRequestCode({required String email, required DeviceInfo device}) =>
+      _call(_server, 'POST', '/auth/staff/request-code', {'email': email, 'device': device.toJson()});
+
+  @override
+  Future<BindResult> staffVerify({required String email, required String code, required DeviceInfo device}) async =>
+      BindResult.fromJson(await _call(_server, 'POST', '/auth/staff/verify', {'email': email, 'code': code, 'device': device.toJson()}));
+
+  @override
+  Future<void> logout() => _call(_server, 'POST', '/auth/logout');
 }

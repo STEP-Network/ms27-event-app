@@ -40,6 +40,9 @@ _Session _$SessionFromJson(Map<String, dynamic> json) => _Session(
       ? null
       : Poll.fromJson(json['poll'] as Map<String, dynamic>),
   version: (json['version'] as num?)?.toInt() ?? 0,
+  updatedAt: json['updatedAt'] == null
+      ? null
+      : DateTime.parse(json['updatedAt'] as String),
 );
 
 Map<String, dynamic> _$SessionToJson(_Session instance) => <String, dynamic>{
@@ -58,6 +61,7 @@ Map<String, dynamic> _$SessionToJson(_Session instance) => <String, dynamic>{
   'baseBooked': instance.baseBooked,
   'poll': instance.poll,
   'version': instance.version,
+  'updatedAt': instance.updatedAt?.toIso8601String(),
 };
 
 const _$SessionKindEnumMap = {

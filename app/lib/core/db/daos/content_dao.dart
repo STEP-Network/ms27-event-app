@@ -13,9 +13,23 @@ abstract final class ContentKeys {
   static const promo = 'promo';
   static const kit = 'kit';
   static const practicalInfo = 'practical_info';
+  static const appTexts = 'app_texts';
   static const venueMap = 'venue_map';
   static const featureFlags = 'feature_flags';
   static const eventConfig = 'event_config';
+
+  /// Documents served by `GET /content/:key`, stored under the same key.
+  static const serverDocs = [practicalInfo, appTexts, venueMap, featureFlags, eventConfig];
+}
+
+/// Collections tracked in `sync_state`, keyed like the manifest `versions`.
+abstract final class SyncCollections {
+  static const program = 'program';
+  static const lists = 'lists';
+  static const shareTemplates = 'share_templates';
+
+  /// Manifest keys the app pulls, in sync order.
+  static const all = [program, lists, shareTemplates, ...ContentKeys.serverDocs];
 }
 
 @DriftAccessor(tables: [ContentDocs, SyncState])
@@ -45,6 +59,11 @@ class ContentDao extends DatabaseAccessor<AppDatabase> with _$ContentDaoMixin {
 
   Future<SyncStateData?> syncStateFor(String collection) =>
       (select(syncState)..where((t) => t.collection.equals(collection))).getSingleOrNull();
+
+  /// `collection → version` for every tracked collection.
+  Future<Map<String, int>> syncVersions() async => {for (final r in await select(syncState).get()) r.collection: r.version};
+
+  Future<void> clearSyncState() => delete(syncState).go();
 
   Future<void> putSyncState(String collection, {String? etag, int? version, DateTime? updatedSince}) =>
       into(syncState).insertOnConflictUpdate(

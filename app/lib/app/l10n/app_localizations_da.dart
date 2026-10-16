@@ -597,4 +597,247 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get galleryTitle => 'Designgalleri';
+
+  @override
+  String get onboardScanPrimary => 'Scan billetbekræftelse';
+
+  @override
+  String get onboardScanHint =>
+      'Peg kameraet mod QR-koden på din billetbekræftelse.';
+
+  @override
+  String get onboardFindByEmail => 'Find min billet via e-mail';
+
+  @override
+  String get onboardEmailIntro =>
+      'Vi sender en 6-cifret kode til den e-mail, du købte billetten med.';
+
+  @override
+  String get onboardSendCode => 'Send kode';
+
+  @override
+  String get onboardSending => 'Sender…';
+
+  @override
+  String get onboardCodeTitle => 'Indtast din kode';
+
+  @override
+  String onboardCodeIntro(String email) {
+    return 'Vi har sendt en 6-cifret kode til $email. Den udløber om 10 minutter.';
+  }
+
+  @override
+  String get onboardCodeLabel => '6-cifret kode';
+
+  @override
+  String get onboardVerify => 'Bekræft';
+
+  @override
+  String get onboardVerifying => 'Tjekker…';
+
+  @override
+  String get onboardResend => 'Send kode igen';
+
+  @override
+  String onboardResendIn(int seconds) {
+    return 'Send kode igen om $seconds s';
+  }
+
+  @override
+  String get onboardCodeResent => 'Vi har sendt en ny kode';
+
+  @override
+  String get onboardUseDifferentEmail => 'Brug en anden e-mail';
+
+  @override
+  String get onboardErrorInvalidCode =>
+      'Koden er ikke rigtig. Tjek e-mailen og prøv igen.';
+
+  @override
+  String get onboardErrorRateLimited => 'For mange forsøg. Bed om en ny kode.';
+
+  @override
+  String get onboardErrorTicketNotFound =>
+      'Vi kunne ikke finde en billet til den bekræftelse. Prøv den e-mail, du købte den med.';
+
+  @override
+  String onboardErrorRebind(String email) {
+    return 'Billetten er allerede i brug på en anden telefon. Vi har sendt en kode til $email. Indtast den e-mail for at fortsætte.';
+  }
+
+  @override
+  String get onboardErrorNetwork =>
+      'Ingen forbindelse. Tjek dit internet og prøv igen.';
+
+  @override
+  String get onboardErrorGeneric => 'Noget gik galt. Prøv igen.';
+
+  @override
+  String onboardDevNote(String code) {
+    return 'Udviklingsbuild: enhver e-mail virker, koden er $code.';
+  }
+
+  @override
+  String get scanTitle => 'Scan din billetbekræftelse';
+
+  @override
+  String get scanHint =>
+      'Hold QR-koden fra din bekræftelsesmail eller PDF inden for rammen.';
+
+  @override
+  String get scanCameraDeniedTitle => 'Kameraadgang er slået fra';
+
+  @override
+  String get scanCameraDeniedBody =>
+      'Giv adgang til kameraet i Indstillinger for at scanne din billet, eller find den via e-mail.';
+
+  @override
+  String get scanOpenSettings => 'Åbn Indstillinger';
+
+  @override
+  String get scanCameraUnavailable =>
+      'Ingen kamera på denne enhed. Find din billet via e-mail i stedet.';
+
+  @override
+  String get scanTorch => 'Lommelygte';
+
+  @override
+  String get toastSignedInElsewhere => 'Logget ind på en anden enhed';
+
+  @override
+  String get toastSessionEnded =>
+      'Din session udløb. Find din billet igen for at fortsætte.';
+
+  @override
+  String get toastSaveFailed =>
+      'Kunne ikke gemme dine ændringer. Vi beholder det, der er på din telefon.';
+
+  @override
+  String get toastWaitlistedInstead =>
+      'Pladsen blev lige taget. Du er på ventelisten.';
+
+  @override
+  String get toastBookingClosed => 'Booking til denne session er lukket';
+
+  @override
+  String get offlineCachedProgramme => 'Offline, viser gemt program';
+
+  @override
+  String get language => 'Sprog';
+
+  @override
+  String get languageSystem => 'System';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageDanish => 'Dansk';
+
+  @override
+  String get sharedWith => 'Delt med';
+
+  @override
+  String get sharedWithEmpty =>
+      'Ingen stande har dine oplysninger endnu. Scanninger på partnerstande vises her.';
+
+  @override
+  String get sharedWithNote =>
+      'Stande får kun dine oplysninger, hvis du sagde ja til det, da du købte din billet. Udstillere behandler dem efter deres egen privatlivspolitik.';
+
+  @override
+  String get account => 'Konto';
+
+  @override
+  String get signOut => 'Log ud';
+
+  @override
+  String get deleteAccount => 'Slet min konto';
+
+  @override
+  String get deleteAccountTitle => 'Slet din konto?';
+
+  @override
+  String get deleteAccountBody =>
+      'Din profil, dit program, dine møder og beskeder fjernes fra appen med det samme og slettes inden 30 dage. Din billet er stadig gyldig.';
+
+  @override
+  String get deleteAccountConfirm => 'Slet konto';
+
+  @override
+  String get deleteAccountDone => 'Din konto er slettet';
+
+  @override
+  String get deleteAccountFailed =>
+      'Vi kunne ikke slette din konto. Prøv igen senere.';
+
+  @override
+  String versionFooter(String version, String build) {
+    return 'Media Summit \'27-app $version ($build)';
+  }
+
+  @override
+  String get waitlistClosed => 'Ventelisten er lukket for denne session';
+
+  @override
+  String get calendarShared => 'Din dag er klar til din kalender';
+
+  @override
+  String get calendarEmpty => 'Tilføj noget til Min dag først';
+
+  @override
+  String get icsTitle => 'Media Summit \'27';
+
+  @override
+  String get kitCardTitle => 'Fortæl dit netværk, at du kommer';
+
+  @override
+  String get kitCardSub => '5 LinkedIn-opslag med dit foto, klar til at dele';
+
+  @override
+  String get dismiss => 'Luk';
+
+  @override
+  String rateCardTitle(String title) {
+    return 'Hvordan var \"$title\"?';
+  }
+
+  @override
+  String get rateCardSub => 'Bedøm den og send taleren feedback';
+
+  @override
+  String rateCardMore(int count) {
+    return '$count sessioner at bedømme. ';
+  }
+
+  @override
+  String get rateStub => 'Bedømmelser åbner i næste fase';
+
+  @override
+  String get ticketNumberPending => 'Billetnummeret følger med dit pas';
+
+  @override
+  String reminderTitle(int minutes, String title) {
+    return 'Starter om $minutes min: $title';
+  }
+
+  @override
+  String get reminderChannelName => 'Sessionspåmindelser';
+
+  @override
+  String get reminderChannelDescription =>
+      '10 minutter før hvert punkt i Min dag';
+
+  @override
+  String get reminderInboxTitle => 'Starter snart';
+
+  @override
+  String get inboxEmpty => 'Intet her endnu';
+
+  @override
+  String get inboxEmptyBody =>
+      'Påmindelser, pladsopdateringer og beskeder fra arrangørerne lander her.';
+
+  @override
+  String get markAllRead => 'Markér alle som læst';
 }

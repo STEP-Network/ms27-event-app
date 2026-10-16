@@ -2147,6 +2147,21 @@ class $MasterclassAvailabilitiesTable extends MasterclassAvailabilities
     requiredDuringInsert: false,
     defaultValue: const Constant(0),
   );
+  static const VerificationMeta _waitlistEnabledMeta = const VerificationMeta(
+    'waitlistEnabled',
+  );
+  @override
+  late final GeneratedColumn<bool> waitlistEnabled = GeneratedColumn<bool>(
+    'waitlist_enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("waitlist_enabled" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
   static const VerificationMeta _updatedAtMeta = const VerificationMeta(
     'updatedAt',
   );
@@ -2164,6 +2179,7 @@ class $MasterclassAvailabilitiesTable extends MasterclassAvailabilities
     capacity,
     bookedByOthers,
     waitlistCount,
+    waitlistEnabled,
     updatedAt,
   ];
   @override
@@ -2214,6 +2230,15 @@ class $MasterclassAvailabilitiesTable extends MasterclassAvailabilities
         ),
       );
     }
+    if (data.containsKey('waitlist_enabled')) {
+      context.handle(
+        _waitlistEnabledMeta,
+        waitlistEnabled.isAcceptableOrUnknown(
+          data['waitlist_enabled']!,
+          _waitlistEnabledMeta,
+        ),
+      );
+    }
     if (data.containsKey('updated_at')) {
       context.handle(
         _updatedAtMeta,
@@ -2248,6 +2273,10 @@ class $MasterclassAvailabilitiesTable extends MasterclassAvailabilities
         DriftSqlType.int,
         data['${effectivePrefix}waitlist_count'],
       )!,
+      waitlistEnabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}waitlist_enabled'],
+      )!,
       updatedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}updated_at'],
@@ -2267,12 +2296,14 @@ class MasterclassAvailabilityRow extends DataClass
   final int capacity;
   final int bookedByOthers;
   final int waitlistCount;
+  final bool waitlistEnabled;
   final DateTime? updatedAt;
   const MasterclassAvailabilityRow({
     required this.sessionId,
     required this.capacity,
     required this.bookedByOthers,
     required this.waitlistCount,
+    required this.waitlistEnabled,
     this.updatedAt,
   });
   @override
@@ -2282,6 +2313,7 @@ class MasterclassAvailabilityRow extends DataClass
     map['capacity'] = Variable<int>(capacity);
     map['booked_by_others'] = Variable<int>(bookedByOthers);
     map['waitlist_count'] = Variable<int>(waitlistCount);
+    map['waitlist_enabled'] = Variable<bool>(waitlistEnabled);
     if (!nullToAbsent || updatedAt != null) {
       map['updated_at'] = Variable<DateTime>(updatedAt);
     }
@@ -2294,6 +2326,7 @@ class MasterclassAvailabilityRow extends DataClass
       capacity: Value(capacity),
       bookedByOthers: Value(bookedByOthers),
       waitlistCount: Value(waitlistCount),
+      waitlistEnabled: Value(waitlistEnabled),
       updatedAt: updatedAt == null && nullToAbsent
           ? const Value.absent()
           : Value(updatedAt),
@@ -2310,6 +2343,7 @@ class MasterclassAvailabilityRow extends DataClass
       capacity: serializer.fromJson<int>(json['capacity']),
       bookedByOthers: serializer.fromJson<int>(json['bookedByOthers']),
       waitlistCount: serializer.fromJson<int>(json['waitlistCount']),
+      waitlistEnabled: serializer.fromJson<bool>(json['waitlistEnabled']),
       updatedAt: serializer.fromJson<DateTime?>(json['updatedAt']),
     );
   }
@@ -2321,6 +2355,7 @@ class MasterclassAvailabilityRow extends DataClass
       'capacity': serializer.toJson<int>(capacity),
       'bookedByOthers': serializer.toJson<int>(bookedByOthers),
       'waitlistCount': serializer.toJson<int>(waitlistCount),
+      'waitlistEnabled': serializer.toJson<bool>(waitlistEnabled),
       'updatedAt': serializer.toJson<DateTime?>(updatedAt),
     };
   }
@@ -2330,12 +2365,14 @@ class MasterclassAvailabilityRow extends DataClass
     int? capacity,
     int? bookedByOthers,
     int? waitlistCount,
+    bool? waitlistEnabled,
     Value<DateTime?> updatedAt = const Value.absent(),
   }) => MasterclassAvailabilityRow(
     sessionId: sessionId ?? this.sessionId,
     capacity: capacity ?? this.capacity,
     bookedByOthers: bookedByOthers ?? this.bookedByOthers,
     waitlistCount: waitlistCount ?? this.waitlistCount,
+    waitlistEnabled: waitlistEnabled ?? this.waitlistEnabled,
     updatedAt: updatedAt.present ? updatedAt.value : this.updatedAt,
   );
   MasterclassAvailabilityRow copyWithCompanion(
@@ -2350,6 +2387,9 @@ class MasterclassAvailabilityRow extends DataClass
       waitlistCount: data.waitlistCount.present
           ? data.waitlistCount.value
           : this.waitlistCount,
+      waitlistEnabled: data.waitlistEnabled.present
+          ? data.waitlistEnabled.value
+          : this.waitlistEnabled,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
   }
@@ -2361,6 +2401,7 @@ class MasterclassAvailabilityRow extends DataClass
           ..write('capacity: $capacity, ')
           ..write('bookedByOthers: $bookedByOthers, ')
           ..write('waitlistCount: $waitlistCount, ')
+          ..write('waitlistEnabled: $waitlistEnabled, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
         .toString();
@@ -2372,6 +2413,7 @@ class MasterclassAvailabilityRow extends DataClass
     capacity,
     bookedByOthers,
     waitlistCount,
+    waitlistEnabled,
     updatedAt,
   );
   @override
@@ -2382,6 +2424,7 @@ class MasterclassAvailabilityRow extends DataClass
           other.capacity == this.capacity &&
           other.bookedByOthers == this.bookedByOthers &&
           other.waitlistCount == this.waitlistCount &&
+          other.waitlistEnabled == this.waitlistEnabled &&
           other.updatedAt == this.updatedAt);
 }
 
@@ -2391,6 +2434,7 @@ class MasterclassAvailabilitiesCompanion
   final Value<int> capacity;
   final Value<int> bookedByOthers;
   final Value<int> waitlistCount;
+  final Value<bool> waitlistEnabled;
   final Value<DateTime?> updatedAt;
   final Value<int> rowid;
   const MasterclassAvailabilitiesCompanion({
@@ -2398,6 +2442,7 @@ class MasterclassAvailabilitiesCompanion
     this.capacity = const Value.absent(),
     this.bookedByOthers = const Value.absent(),
     this.waitlistCount = const Value.absent(),
+    this.waitlistEnabled = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -2406,6 +2451,7 @@ class MasterclassAvailabilitiesCompanion
     required int capacity,
     required int bookedByOthers,
     this.waitlistCount = const Value.absent(),
+    this.waitlistEnabled = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : sessionId = Value(sessionId),
@@ -2416,6 +2462,7 @@ class MasterclassAvailabilitiesCompanion
     Expression<int>? capacity,
     Expression<int>? bookedByOthers,
     Expression<int>? waitlistCount,
+    Expression<bool>? waitlistEnabled,
     Expression<DateTime>? updatedAt,
     Expression<int>? rowid,
   }) {
@@ -2424,6 +2471,7 @@ class MasterclassAvailabilitiesCompanion
       if (capacity != null) 'capacity': capacity,
       if (bookedByOthers != null) 'booked_by_others': bookedByOthers,
       if (waitlistCount != null) 'waitlist_count': waitlistCount,
+      if (waitlistEnabled != null) 'waitlist_enabled': waitlistEnabled,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (rowid != null) 'rowid': rowid,
     });
@@ -2434,6 +2482,7 @@ class MasterclassAvailabilitiesCompanion
     Value<int>? capacity,
     Value<int>? bookedByOthers,
     Value<int>? waitlistCount,
+    Value<bool>? waitlistEnabled,
     Value<DateTime?>? updatedAt,
     Value<int>? rowid,
   }) {
@@ -2442,6 +2491,7 @@ class MasterclassAvailabilitiesCompanion
       capacity: capacity ?? this.capacity,
       bookedByOthers: bookedByOthers ?? this.bookedByOthers,
       waitlistCount: waitlistCount ?? this.waitlistCount,
+      waitlistEnabled: waitlistEnabled ?? this.waitlistEnabled,
       updatedAt: updatedAt ?? this.updatedAt,
       rowid: rowid ?? this.rowid,
     );
@@ -2462,6 +2512,9 @@ class MasterclassAvailabilitiesCompanion
     if (waitlistCount.present) {
       map['waitlist_count'] = Variable<int>(waitlistCount.value);
     }
+    if (waitlistEnabled.present) {
+      map['waitlist_enabled'] = Variable<bool>(waitlistEnabled.value);
+    }
     if (updatedAt.present) {
       map['updated_at'] = Variable<DateTime>(updatedAt.value);
     }
@@ -2478,6 +2531,7 @@ class MasterclassAvailabilitiesCompanion
           ..write('capacity: $capacity, ')
           ..write('bookedByOthers: $bookedByOthers, ')
           ..write('waitlistCount: $waitlistCount, ')
+          ..write('waitlistEnabled: $waitlistEnabled, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -9580,6 +9634,7 @@ typedef $$MasterclassAvailabilitiesTableCreateCompanionBuilder =
       required int capacity,
       required int bookedByOthers,
       Value<int> waitlistCount,
+      Value<bool> waitlistEnabled,
       Value<DateTime?> updatedAt,
       Value<int> rowid,
     });
@@ -9589,6 +9644,7 @@ typedef $$MasterclassAvailabilitiesTableUpdateCompanionBuilder =
       Value<int> capacity,
       Value<int> bookedByOthers,
       Value<int> waitlistCount,
+      Value<bool> waitlistEnabled,
       Value<DateTime?> updatedAt,
       Value<int> rowid,
     });
@@ -9619,6 +9675,11 @@ class $$MasterclassAvailabilitiesTableFilterComposer
 
   ColumnFilters<int> get waitlistCount => $composableBuilder(
     column: $table.waitlistCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get waitlistEnabled => $composableBuilder(
+    column: $table.waitlistEnabled,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -9657,6 +9718,11 @@ class $$MasterclassAvailabilitiesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<bool> get waitlistEnabled => $composableBuilder(
+    column: $table.waitlistEnabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
     column: $table.updatedAt,
     builder: (column) => ColumnOrderings(column),
@@ -9685,6 +9751,11 @@ class $$MasterclassAvailabilitiesTableAnnotationComposer
 
   GeneratedColumn<int> get waitlistCount => $composableBuilder(
     column: $table.waitlistCount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get waitlistEnabled => $composableBuilder(
+    column: $table.waitlistEnabled,
     builder: (column) => column,
   );
 
@@ -9742,6 +9813,7 @@ class $$MasterclassAvailabilitiesTableTableManager
                 Value<int> capacity = const Value.absent(),
                 Value<int> bookedByOthers = const Value.absent(),
                 Value<int> waitlistCount = const Value.absent(),
+                Value<bool> waitlistEnabled = const Value.absent(),
                 Value<DateTime?> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MasterclassAvailabilitiesCompanion(
@@ -9749,6 +9821,7 @@ class $$MasterclassAvailabilitiesTableTableManager
                 capacity: capacity,
                 bookedByOthers: bookedByOthers,
                 waitlistCount: waitlistCount,
+                waitlistEnabled: waitlistEnabled,
                 updatedAt: updatedAt,
                 rowid: rowid,
               ),
@@ -9758,6 +9831,7 @@ class $$MasterclassAvailabilitiesTableTableManager
                 required int capacity,
                 required int bookedByOthers,
                 Value<int> waitlistCount = const Value.absent(),
+                Value<bool> waitlistEnabled = const Value.absent(),
                 Value<DateTime?> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MasterclassAvailabilitiesCompanion.insert(
@@ -9765,6 +9839,7 @@ class $$MasterclassAvailabilitiesTableTableManager
                 capacity: capacity,
                 bookedByOthers: bookedByOthers,
                 waitlistCount: waitlistCount,
+                waitlistEnabled: waitlistEnabled,
                 updatedAt: updatedAt,
                 rowid: rowid,
               ),

@@ -9,6 +9,54 @@ part of 'cached_profile_repository.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 
+@ProviderFor(cachedProfileRepository)
+final cachedProfileRepositoryProvider = CachedProfileRepositoryProvider._();
+
+final class CachedProfileRepositoryProvider
+    extends
+        $FunctionalProvider<
+          CachedProfileRepository,
+          CachedProfileRepository,
+          CachedProfileRepository
+        >
+    with $Provider<CachedProfileRepository> {
+  CachedProfileRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'cachedProfileRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$cachedProfileRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<CachedProfileRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  CachedProfileRepository create(Ref ref) {
+    return cachedProfileRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(CachedProfileRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<CachedProfileRepository>(value),
+    );
+  }
+}
+
+String _$cachedProfileRepositoryHash() =>
+    r'6b5359d8ef04ad8eafcaa83d39f3bfd4bf755a03';
+
 @ProviderFor(profileRepository)
 final profileRepositoryProvider = ProfileRepositoryProvider._();
 
@@ -54,7 +102,7 @@ final class ProfileRepositoryProvider
   }
 }
 
-String _$profileRepositoryHash() => r'35737f6b9e38740be01381102e54e3c27e3f3132';
+String _$profileRepositoryHash() => r'b5a7527be485c83e0b173b1b9b2eb54af7df9d97';
 
 @ProviderFor(profile)
 final profileProvider = ProfileProvider._();

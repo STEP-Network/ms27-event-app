@@ -9,6 +9,54 @@ part of 'cached_program_repository.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 
+@ProviderFor(cachedProgramRepository)
+final cachedProgramRepositoryProvider = CachedProgramRepositoryProvider._();
+
+final class CachedProgramRepositoryProvider
+    extends
+        $FunctionalProvider<
+          CachedProgramRepository,
+          CachedProgramRepository,
+          CachedProgramRepository
+        >
+    with $Provider<CachedProgramRepository> {
+  CachedProgramRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'cachedProgramRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$cachedProgramRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<CachedProgramRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  CachedProgramRepository create(Ref ref) {
+    return cachedProgramRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(CachedProgramRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<CachedProgramRepository>(value),
+    );
+  }
+}
+
+String _$cachedProgramRepositoryHash() =>
+    r'e8ac69435306d41c46991b5e698a4f897bd34592';
+
 @ProviderFor(programRepository)
 final programRepositoryProvider = ProgramRepositoryProvider._();
 
@@ -54,7 +102,7 @@ final class ProgramRepositoryProvider
   }
 }
 
-String _$programRepositoryHash() => r'2922f1f71c3497adaa8343e7bd65f56946738fc2';
+String _$programRepositoryHash() => r'33249c918c45dbd2eef58483259e5c45e45855b8';
 
 @ProviderFor(sessions)
 final sessionsProvider = SessionsProvider._();
@@ -221,6 +269,85 @@ final class AvailabilityProvider
 }
 
 String _$availabilityHash() => r'47e75a9561f78538ee3e1e11ceb8a0145982c9da';
+
+/// Refreshes one masterclass's seat state when its screen opens.
+
+@ProviderFor(availabilityRefresh)
+final availabilityRefreshProvider = AvailabilityRefreshFamily._();
+
+/// Refreshes one masterclass's seat state when its screen opens.
+
+final class AvailabilityRefreshProvider
+    extends $FunctionalProvider<AsyncValue<void>, void, FutureOr<void>>
+    with $FutureModifier<void>, $FutureProvider<void> {
+  /// Refreshes one masterclass's seat state when its screen opens.
+  AvailabilityRefreshProvider._({
+    required AvailabilityRefreshFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'availabilityRefreshProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$availabilityRefreshHash();
+
+  @override
+  String toString() {
+    return r'availabilityRefreshProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<void> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<void> create(Ref ref) {
+    final argument = this.argument as String;
+    return availabilityRefresh(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is AvailabilityRefreshProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$availabilityRefreshHash() =>
+    r'15913dafe4369c4ca2ea9dcaf3820cd23a7dc403';
+
+/// Refreshes one masterclass's seat state when its screen opens.
+
+final class AvailabilityRefreshFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<void>, String> {
+  AvailabilityRefreshFamily._()
+    : super(
+        retry: null,
+        name: r'availabilityRefreshProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// Refreshes one masterclass's seat state when its screen opens.
+
+  AvailabilityRefreshProvider call(String sessionId) =>
+      AvailabilityRefreshProvider._(argument: sessionId, from: this);
+
+  @override
+  String toString() => r'availabilityRefreshProvider';
+}
 
 @ProviderFor(people)
 final peopleProvider = PeopleProvider._();

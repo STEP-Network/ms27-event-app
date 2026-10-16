@@ -1123,6 +1123,426 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Design gallery'**
   String get galleryTitle;
+
+  /// No description provided for @onboardScanPrimary.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan ticket confirmation'**
+  String get onboardScanPrimary;
+
+  /// No description provided for @onboardScanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Point the camera at the QR code on your ticket confirmation.'**
+  String get onboardScanHint;
+
+  /// No description provided for @onboardFindByEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Find my ticket by email'**
+  String get onboardFindByEmail;
+
+  /// No description provided for @onboardEmailIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll send a 6-digit code to the email you bought your ticket with.'**
+  String get onboardEmailIntro;
+
+  /// No description provided for @onboardSendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get onboardSendCode;
+
+  /// No description provided for @onboardSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending…'**
+  String get onboardSending;
+
+  /// No description provided for @onboardCodeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your code'**
+  String get onboardCodeTitle;
+
+  /// No description provided for @onboardCodeIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a 6-digit code to {email}. It expires in 10 minutes.'**
+  String onboardCodeIntro(String email);
+
+  /// No description provided for @onboardCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'6-digit code'**
+  String get onboardCodeLabel;
+
+  /// No description provided for @onboardVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get onboardVerify;
+
+  /// No description provided for @onboardVerifying.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking…'**
+  String get onboardVerifying;
+
+  /// No description provided for @onboardResend.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code'**
+  String get onboardResend;
+
+  /// No description provided for @onboardResendIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend code in {seconds} s'**
+  String onboardResendIn(int seconds);
+
+  /// No description provided for @onboardCodeResent.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a new code'**
+  String get onboardCodeResent;
+
+  /// No description provided for @onboardUseDifferentEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a different email'**
+  String get onboardUseDifferentEmail;
+
+  /// No description provided for @onboardErrorInvalidCode.
+  ///
+  /// In en, this message translates to:
+  /// **'That code is not right. Check the email and try again.'**
+  String get onboardErrorInvalidCode;
+
+  /// No description provided for @onboardErrorRateLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Request a new code.'**
+  String get onboardErrorRateLimited;
+
+  /// No description provided for @onboardErrorTicketNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find a ticket for that confirmation. Try the email you bought it with.'**
+  String get onboardErrorTicketNotFound;
+
+  /// No description provided for @onboardErrorRebind.
+  ///
+  /// In en, this message translates to:
+  /// **'This ticket is already in use on another phone. We sent a code to {email}. Enter that email to continue.'**
+  String onboardErrorRebind(String email);
+
+  /// No description provided for @onboardErrorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Check your internet and try again.'**
+  String get onboardErrorNetwork;
+
+  /// No description provided for @onboardErrorGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get onboardErrorGeneric;
+
+  /// No description provided for @onboardDevNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Development build: any email works, the code is {code}.'**
+  String onboardDevNote(String code);
+
+  /// No description provided for @scanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan your ticket confirmation'**
+  String get scanTitle;
+
+  /// No description provided for @scanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold the QR code from your confirmation email or PDF inside the frame.'**
+  String get scanHint;
+
+  /// No description provided for @scanCameraDeniedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera access is off'**
+  String get scanCameraDeniedTitle;
+
+  /// No description provided for @scanCameraDeniedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow the camera in Settings to scan your ticket, or find it by email instead.'**
+  String get scanCameraDeniedBody;
+
+  /// No description provided for @scanOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings'**
+  String get scanOpenSettings;
+
+  /// No description provided for @scanCameraUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No camera available on this device. Find your ticket by email instead.'**
+  String get scanCameraUnavailable;
+
+  /// No description provided for @scanTorch.
+  ///
+  /// In en, this message translates to:
+  /// **'Torch'**
+  String get scanTorch;
+
+  /// No description provided for @toastSignedInElsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in on another device'**
+  String get toastSignedInElsewhere;
+
+  /// No description provided for @toastSessionEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session ended. Find your ticket again to continue.'**
+  String get toastSessionEnded;
+
+  /// No description provided for @toastSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save your changes. We\'ll keep what\'s on your phone.'**
+  String get toastSaveFailed;
+
+  /// No description provided for @toastWaitlistedInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'That seat just went. You\'re on the waitlist.'**
+  String get toastWaitlistedInstead;
+
+  /// No description provided for @toastBookingClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking for this session has closed'**
+  String get toastBookingClosed;
+
+  /// No description provided for @offlineCachedProgramme.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline, showing cached programme'**
+  String get offlineCachedProgramme;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @languageSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get languageSystem;
+
+  /// No description provided for @languageEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// No description provided for @languageDanish.
+  ///
+  /// In en, this message translates to:
+  /// **'Dansk'**
+  String get languageDanish;
+
+  /// No description provided for @sharedWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared with'**
+  String get sharedWith;
+
+  /// No description provided for @sharedWithEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No stands have your details yet. Scans at partner stands appear here.'**
+  String get sharedWithEmpty;
+
+  /// No description provided for @sharedWithNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Stands get your details only if you agreed to it when you bought your ticket. Exhibitors handle them under their own privacy policy.'**
+  String get sharedWithNote;
+
+  /// No description provided for @account.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get account;
+
+  /// No description provided for @signOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get signOut;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get deleteAccountTitle;
+
+  /// No description provided for @deleteAccountBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile, agenda, meetings and messages are removed from the app right away and erased within 30 days. Your ticket stays valid.'**
+  String get deleteAccountBody;
+
+  /// No description provided for @deleteAccountConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccountConfirm;
+
+  /// No description provided for @deleteAccountDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has been deleted'**
+  String get deleteAccountDone;
+
+  /// No description provided for @deleteAccountFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t delete your account. Try again later.'**
+  String get deleteAccountFailed;
+
+  /// No description provided for @versionFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Media Summit \'27 app {version} ({build})'**
+  String versionFooter(String version, String build);
+
+  /// No description provided for @waitlistClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'The waitlist is closed for this session'**
+  String get waitlistClosed;
+
+  /// No description provided for @calendarShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Your day is ready to add to your calendar'**
+  String get calendarShared;
+
+  /// No description provided for @calendarEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Add something to My day first'**
+  String get calendarEmpty;
+
+  /// No description provided for @icsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Media Summit \'27'**
+  String get icsTitle;
+
+  /// No description provided for @kitCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell your network you\'re going'**
+  String get kitCardTitle;
+
+  /// No description provided for @kitCardSub.
+  ///
+  /// In en, this message translates to:
+  /// **'5 LinkedIn posts with your photo, ready to share'**
+  String get kitCardSub;
+
+  /// No description provided for @dismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get dismiss;
+
+  /// No description provided for @rateCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How was \"{title}\"?'**
+  String rateCardTitle(String title);
+
+  /// No description provided for @rateCardSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate it and send the speaker feedback'**
+  String get rateCardSub;
+
+  /// No description provided for @rateCardMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} sessions to rate. '**
+  String rateCardMore(int count);
+
+  /// No description provided for @rateStub.
+  ///
+  /// In en, this message translates to:
+  /// **'Ratings open in the next phase'**
+  String get rateStub;
+
+  /// No description provided for @ticketNumberPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket number arrives with your pass'**
+  String get ticketNumberPending;
+
+  /// No description provided for @reminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting in {minutes} min: {title}'**
+  String reminderTitle(int minutes, String title);
+
+  /// No description provided for @reminderChannelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Session reminders'**
+  String get reminderChannelName;
+
+  /// No description provided for @reminderChannelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'10 minutes before each item in My day'**
+  String get reminderChannelDescription;
+
+  /// No description provided for @reminderInboxTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting soon'**
+  String get reminderInboxTitle;
+
+  /// No description provided for @inboxEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet'**
+  String get inboxEmpty;
+
+  /// No description provided for @inboxEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders, seat updates and messages from the organisers land here.'**
+  String get inboxEmptyBody;
+
+  /// No description provided for @markAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all read'**
+  String get markAllRead;
 }
 
 class _AppLocalizationsDelegate

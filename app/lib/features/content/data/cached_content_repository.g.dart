@@ -171,3 +171,174 @@ final class KitTemplatesProvider
 }
 
 String _$kitTemplatesHash() => r'4c9fb2c169be4a6423655e6793aa54e175141410';
+
+/// `content/feature_flags` (plan cut order): missing keys read as off, except
+/// the never-cut core (`strip`) which defaults on.
+
+@ProviderFor(featureFlagsDoc)
+final featureFlagsDocProvider = FeatureFlagsDocProvider._();
+
+/// `content/feature_flags` (plan cut order): missing keys read as off, except
+/// the never-cut core (`strip`) which defaults on.
+
+final class FeatureFlagsDocProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<Map<String, Object?>?>,
+          Map<String, Object?>?,
+          Stream<Map<String, Object?>?>
+        >
+    with
+        $FutureModifier<Map<String, Object?>?>,
+        $StreamProvider<Map<String, Object?>?> {
+  /// `content/feature_flags` (plan cut order): missing keys read as off, except
+  /// the never-cut core (`strip`) which defaults on.
+  FeatureFlagsDocProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'featureFlagsDocProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$featureFlagsDocHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<Map<String, Object?>?> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<Map<String, Object?>?> create(Ref ref) {
+    return featureFlagsDoc(ref);
+  }
+}
+
+String _$featureFlagsDocHash() => r'2e4610b1f56d6c791b3b29d9207ae2e97e85b58e';
+
+@ProviderFor(featureFlag)
+final featureFlagProvider = FeatureFlagFamily._();
+
+final class FeatureFlagProvider extends $FunctionalProvider<bool, bool, bool>
+    with $Provider<bool> {
+  FeatureFlagProvider._({
+    required FeatureFlagFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'featureFlagProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$featureFlagHash();
+
+  @override
+  String toString() {
+    return r'featureFlagProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $ProviderElement<bool> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  bool create(Ref ref) {
+    final argument = this.argument as String;
+    return featureFlag(ref, argument);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(bool value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<bool>(value),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is FeatureFlagProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$featureFlagHash() => r'c899f0e76671f0e6af35ca0c5ebc93b721212d02';
+
+final class FeatureFlagFamily extends $Family
+    with $FunctionalFamilyOverride<bool, String> {
+  FeatureFlagFamily._()
+    : super(
+        retry: null,
+        name: r'featureFlagProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  FeatureFlagProvider call(String key) =>
+      FeatureFlagProvider._(argument: key, from: this);
+
+  @override
+  String toString() => r'featureFlagProvider';
+}
+
+/// `content/event_config` (reminder lead, meeting hours…).
+
+@ProviderFor(eventConfigDoc)
+final eventConfigDocProvider = EventConfigDocProvider._();
+
+/// `content/event_config` (reminder lead, meeting hours…).
+
+final class EventConfigDocProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<Map<String, Object?>?>,
+          Map<String, Object?>?,
+          Stream<Map<String, Object?>?>
+        >
+    with
+        $FutureModifier<Map<String, Object?>?>,
+        $StreamProvider<Map<String, Object?>?> {
+  /// `content/event_config` (reminder lead, meeting hours…).
+  EventConfigDocProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'eventConfigDocProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$eventConfigDocHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<Map<String, Object?>?> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<Map<String, Object?>?> create(Ref ref) {
+    return eventConfigDoc(ref);
+  }
+}
+
+String _$eventConfigDocHash() => r'0b6a6b28c8bed550e35c465edd5d8e17b22e272a';

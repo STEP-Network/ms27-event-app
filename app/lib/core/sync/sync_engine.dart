@@ -9,19 +9,30 @@ import '../../features/auth/data/auth_repository_impl.dart';
 import '../../features/content/data/cached_content_repository.dart';
 import '../../features/inbox/data/cached_inbox_repository.dart';
 import '../../features/meet/data/cached_meeting_repository.dart';
+import '../../features/profile/data/cached_profile_repository.dart';
 import '../../features/program/data/cached_program_repository.dart';
+import '../data/api_exception.dart';
+import '../data/api_providers.dart';
 import '../db/app_database.dart';
+import '../db/daos/content_dao.dart';
+import '../network/dio_client.dart';
 import '../outbox/outbox_worker.dart';
+import 'seed_loader.dart';
+import 'sync_plan.dart';
+import 'sync_status.dart';
 
 part 'sync_engine.g.dart';
 
 const _seedKey = 'seed_version';
-const _seedVersion = '1';
+const _seedVersion = '2';
 
-/// Keeps Drift in step with the backend: seeds on first launch (so the app is never
-/// blank), then ticks on start, resume and every 60 s in the foreground. Against the
-/// mock backend a tick after seeding is a no-op; the real engine will poll
-/// `GET /content/manifest` and fetch changed collections with ETags (plan B2).
+/// Keeps Drift in step with the backend (plan B2): seeds on first launch (from
+/// the API, else the bundled fixtures, so the app is never blank), then ticks on
+/// start, resume and every 60 s in the foreground. Each tick polls
+/// `GET /content/manifest`, compares `versions` with `sync_state` and pulls only
+/// the collections that changed (ETag / `updated_since` underneath); when a
+/// ticket is bound it also refreshes `/me`, `/me/agenda` and the masterclass
+/// availability. Failures mark the app offline instead of crashing.
 class SyncEngine {
   SyncEngine(this._ref, {this.interval = const Duration(seconds: 60)});
 
@@ -32,14 +43,23 @@ class SyncEngine {
   StreamSubscription<void>? _drainSub;
   bool _running = false;
   bool _ticking = false;
+  bool _personalSeeded = false;
+  bool _healthChecked = false;
 
   AppDatabase get _db => _ref.read(appDatabaseProvider);
+  SyncStatus get _status => _ref.read(syncStatusProvider.notifier);
 
   /// Loads content + programme once. Safe to await before the first frame.
   Future<void> seedIfNeeded() async {
     final seeded = await _db.kvGet(_seedKey);
     if (seeded == _seedVersion) return;
-    await _syncShared();
+    try {
+      await _syncShared();
+    } catch (e) {
+      debugPrint('initial sync failed, using bundled fixtures: $e');
+      await SeedLoader(_db).load();
+      _status.failed(e.toString(), network: e is ApiException && e.isRetryable);
+    }
     await _db.kvSet(_seedKey, _seedVersion);
   }
 
@@ -56,38 +76,75 @@ class SyncEngine {
     if (_ticking) return;
     _ticking = true;
     try {
+      if (!_healthChecked && !Env.isMock) await _checkHealth();
       final bound = (await _ref.read(authRepositoryProvider).currentSession()) != null;
-      if (Env.isMock) {
-        // Mock content never changes after the seed; personal state is replayed by
-        // the outbox, so only re-pull it after a drain or when freshly bound.
-        if (bound && (personalOnly || !_personalSeeded)) await _syncPersonal();
-        return;
-      }
       if (!personalOnly) await _syncShared();
-      if (bound) await _syncPersonal();
+      // Mock content never changes after the seed and personal state is replayed
+      // by the outbox, so against the mock only re-pull after a drain or a bind.
+      final personal = bound && (!Env.isMock || personalOnly || !_personalSeeded);
+      if (personal) await _syncPersonal();
+      _status.online();
     } catch (e, st) {
       debugPrint('sync tick failed: $e\n$st');
+      _status.failed(e.toString(), network: e is ApiException && e.isRetryable);
     } finally {
       _ticking = false;
     }
   }
 
-  bool _personalSeeded = false;
+  Future<void> _checkHealth() async {
+    _healthChecked = true;
+    try {
+      final res = await _ref.read(dioProvider).get<Object?>('/health');
+      final ok = bodyOf(res)['ok'] == true;
+      debugPrint('api health ${Env.apiBaseUrl}/health → ${res.statusCode} ok=$ok db=${bodyOf(res)['db']}');
+      _status.health(ok);
+    } catch (e) {
+      debugPrint('api health ${Env.apiBaseUrl}/health failed: $e');
+      _status.health(false);
+    }
+  }
 
   Future<void> _syncShared() async {
-    await _ref.read(contentRepositoryProvider).refresh();
-    await _ref.read(programRepositoryProvider).refresh();
+    final manifest = await _ref.read(contentApiProvider).fetchManifest();
+    final local = await _db.contentDao.syncVersions();
+    final changed = planSync(manifest.versions, local, tracked: SyncCollections.all);
+    if (changed.isEmpty) return;
+    debugPrint('sync: pulling ${changed.join(', ')}');
+    for (final collection in changed) {
+      final version = manifest.versions[collection] ?? 0;
+      if (collection == SyncCollections.program) {
+        await _ref.read(programRepositoryProvider).refresh();
+        await _db.contentDao.putSyncState(
+          collection,
+          etag: (await _db.contentDao.syncStateFor(collection))?.etag,
+          version: version,
+          updatedSince: (await _db.contentDao.syncStateFor(collection))?.updatedSince,
+        );
+      } else {
+        await _ref.read(contentRepositoryProvider).refreshCollection(collection, version: version);
+      }
+    }
   }
 
   Future<void> _syncPersonal() async {
+    await _ref.read(profileRepositoryProvider).refresh();
     await _ref.read(agendaRepositoryProvider).refresh();
+    await _ref.read(cachedProgramRepositoryProvider).refreshAllAvailability();
     await _ref.read(meetingRepositoryProvider).refresh();
     await _ref.read(inboxRepositoryProvider).refresh();
     _personalSeeded = true;
   }
 
-  /// After a bind: pull the account's agenda, meetings and inbox.
+  /// After a bind: pull the account's profile, agenda, meetings and inbox.
   Future<void> syncAfterBind() => tick(personalOnly: true);
+
+  /// Full re-pull of the shared content (e.g. after a language change).
+  Future<void> resyncShared() async {
+    await _db.contentDao.clearSyncState();
+    await _ref.read(programRepositoryProvider).refresh(force: true);
+    await tick();
+  }
 
   void resetPersonal() => _personalSeeded = false;
 

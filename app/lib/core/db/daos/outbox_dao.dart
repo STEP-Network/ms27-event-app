@@ -33,6 +33,15 @@ class OutboxDao extends DatabaseAccessor<AppDatabase> with _$OutboxDaoMixin {
     return q.watchSingle().map((r) => r.read(count) ?? 0);
   }
 
+  /// Pending rows whose tag starts with [tagPrefix] (e.g. `profile`).
+  Future<int> pendingCountFor(String tagPrefix) async {
+    final count = countAll();
+    final q = selectOnly(outbox)
+      ..addColumns([count])
+      ..where(outbox.status.equals(OutboxStatus.pending) & outbox.tag.like('$tagPrefix%'));
+    return (await q.getSingle()).read(count) ?? 0;
+  }
+
   Future<void> markDone(String id) => (delete(outbox)..where((t) => t.id.equals(id))).go();
 
   Future<void> markFailed(String id, String error) => (update(outbox)..where((t) => t.id.equals(id))).write(

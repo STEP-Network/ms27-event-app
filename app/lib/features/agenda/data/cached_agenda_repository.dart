@@ -11,8 +11,11 @@ import '../domain/agenda_repository.dart';
 
 part 'cached_agenda_repository.g.dart';
 
-/// Drift-backed agenda + masterclass writes replayed through the outbox. Outbox rows
-/// are tagged `agenda:<action>:<sessionId>` so completions can confirm or revert.
+/// Drift-backed agenda + masterclass writes replayed through the outbox. Outbox
+/// rows are tagged `agenda:<action>:<sessionId>` so completions can confirm or
+/// revert. Booking follows the API's state machine: `POST /sessions/:id/book`
+/// answers 201 booked or 202 waitlisted (the waitlist has no endpoint of its
+/// own), `DELETE` frees the seat or leaves the waitlist.
 class CachedAgendaRepository implements AgendaRepository, MasterclassRepository {
   CachedAgendaRepository(this._db, this._api, this._outbox) {
     _outbox.onComplete(_tagPrefix, _onComplete);
@@ -42,8 +45,7 @@ class CachedAgendaRepository implements AgendaRepository, MasterclassRepository 
     final existing = await _db.agendaDao.get(sessionId);
     await _db.agendaDao.remove(sessionId);
     final path = switch (existing?.kind) {
-      AgendaKind.booked => '/sessions/$sessionId/book',
-      AgendaKind.waitlisted => '/sessions/$sessionId/waitlist',
+      AgendaKind.booked || AgendaKind.waitlisted => '/sessions/$sessionId/book',
       _ => '/me/agenda/$sessionId',
     };
     await _outbox.enqueue(method: 'DELETE', path: path, tag: _tag('remove', sessionId));
@@ -61,7 +63,7 @@ class CachedAgendaRepository implements AgendaRepository, MasterclassRepository 
   @override
   Future<void> joinWaitlist(String sessionId) async {
     await _db.agendaDao.upsert(AgendaItem(sessionId: sessionId, kind: AgendaKind.waitlisted, pending: true));
-    await _outbox.enqueue(method: 'POST', path: '/sessions/$sessionId/waitlist', tag: _tag('waitlist', sessionId));
+    await _outbox.enqueue(method: 'POST', path: '/sessions/$sessionId/book', tag: _tag('waitlist', sessionId));
   }
 
   @override
@@ -86,12 +88,22 @@ class CachedAgendaRepository implements AgendaRepository, MasterclassRepository 
     final action = parts[1];
     final sessionId = parts[2];
     if (result.isOk) {
-      if (action == 'waitlist' && result.body?['position'] is int) {
-        final item = await _db.agendaDao.get(sessionId);
-        if (item != null) {
-          await _db.agendaDao.upsert(item.copyWith(pending: false, waitlistPosition: result.body!['position']! as int));
-          return;
+      final item = await _db.agendaDao.get(sessionId);
+      if (item == null) return;
+      if ((action == 'book' || action == 'waitlist') && result.body != null) {
+        final outcome = BookOutcome.fromJson(result.body!);
+        await _db.agendaDao.upsert(
+          item.copyWith(
+            pending: false,
+            kind: outcome.waitlisted ? AgendaKind.waitlisted : AgendaKind.booked,
+            waitlistPosition: outcome.position,
+          ),
+        );
+        // Asked for a seat, got the waitlist: the UI reports it like a rejection.
+        if (action == 'book' && outcome.waitlisted) {
+          _failures.add(AgendaFailure(sessionId: sessionId, action: action, error: const ApiExceptionWaitlisted()));
         }
+        return;
       }
       await _db.agendaDao.setPending(sessionId, pending: false);
       return;

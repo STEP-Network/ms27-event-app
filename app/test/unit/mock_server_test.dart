@@ -7,7 +7,7 @@ import 'package:ms27_app/core/mock/mock_server.dart';
 import 'package:ms27_app/core/models/models.dart';
 
 /// Reads `assets/mock/*.json` straight from disk.
-class _DiskBundle extends CachingAssetBundle {
+class DiskBundle extends CachingAssetBundle {
   @override
   Future<ByteData> load(String key) async {
     final bytes = await File(key).readAsBytes();
@@ -15,12 +15,12 @@ class _DiskBundle extends CachingAssetBundle {
   }
 }
 
+MockServer testServer() => MockServer(bundle: DiskBundle(), random: Random(1), minLatency: Duration.zero, maxLatency: const Duration(milliseconds: 1));
+
 void main() {
   late MockServer server;
 
-  setUp(() {
-    server = MockServer(bundle: _DiskBundle(), random: Random(1), minLatency: Duration.zero, maxLatency: const Duration(milliseconds: 1));
-  });
+  setUp(() => server = testServer());
 
   test('loads the prototype fixtures', () async {
     await server.ensureLoaded();
@@ -31,30 +31,97 @@ void main() {
     expect(server.promo.first.label, 'Presented by');
     expect(server.kit.en.variants.length, 5);
     expect(server.agenda['mc6'], AgendaKind.booked);
+    expect(server.docs['feature_flags']!['kit'], isTrue);
   });
 
-  test('booking a full masterclass returns 409 session_full', () async {
-    final res = await server.handle('POST', '/sessions/mc3/book', null);
-    expect(res.status, 409);
-    expect((res.body['error']! as Map)['code'], 'session_full');
+  group('auth', () {
+    test('start always 202, verify needs 123456, five wrong codes lock', () async {
+      expect((await server.handle('POST', '/auth/start', {'email': 'maria@stepnetwork.dk'})).status, 202);
+      expect((await server.handle('POST', '/auth/start', {'email': 'nope'})).status, 400);
+      for (var i = 0; i < 5; i++) {
+        final bad = await server.handle('POST', '/auth/verify', {'email': 'maria@stepnetwork.dk', 'code': '000000'});
+        expect(bad.status, 400);
+        expect((bad.body['error']! as Map)['code'], 'invalid_code');
+      }
+      final locked = await server.handle('POST', '/auth/verify', {'email': 'maria@stepnetwork.dk', 'code': '123456'});
+      expect(locked.status, 429);
+      expect((locked.body['error']! as Map)['code'], 'rate_limited');
+
+      await server.handle('POST', '/auth/start', {'email': 'ok@stepnetwork.dk'});
+      final ok = await server.handle('POST', '/auth/verify', {'email': 'ok@stepnetwork.dk', 'code': MockServer.validCode});
+      expect(ok.status, 201);
+      expect(ok.body['token'], startsWith('ms27_mock_'));
+      expect((ok.body['account']! as Map)['displayName'], 'Ulrik Kristensen');
+      expect(ok.body['onboardingRequired'], isTrue);
+    });
+
+    test('bind-qr: digits bind, bound ticket → 409 with masked hint, garbage → 404', () async {
+      final ok = await server.handle('POST', '/auth/bind-qr', {'qr': '12345678'});
+      expect(ok.status, 201);
+      final bound = await server.handle('POST', '/auth/bind-qr', {'qr': server.alreadyBoundQr});
+      expect(bound.status, 409);
+      final err = bound.body['error']! as Map;
+      expect(err['code'], 'rebind_verification_required');
+      expect((err['details']! as Map)['emailHint'], 'b***@example.com');
+      final bad = await server.handle('POST', '/auth/bind-qr', {'qr': 'https://example.com/x'});
+      expect(bad.status, 404);
+      expect((bad.body['error']! as Map)['code'], 'ticket_not_found');
+    });
+
+    test('GET /me carries ticket, role, features and onboarding state', () async {
+      await server.handle('POST', '/auth/bind-qr', {'qr': '12345678'});
+      final me = (await server.handle('GET', '/me', null)).body;
+      expect((me['ticket']! as Map)['qrPayload'], MockServer.mockQrPayload);
+      expect(me['role'], 'attendee');
+      expect((me['features']! as Map)['leads'], isFalse);
+      expect(me['onboardingCompleted'], isFalse);
+      await server.handle('POST', '/me/onboarding/complete', null);
+      expect((await server.handle('GET', '/me', null)).body['onboardingCompleted'], isTrue);
+    });
   });
 
-  test('booking with seats left returns 201 and updates the agenda', () async {
-    final res = await server.handle('POST', '/sessions/mc2/book', null);
-    expect(res.status, 201);
-    expect(server.agenda['mc2'], AgendaKind.booked);
-    final cancel = await server.handle('DELETE', '/sessions/mc2/book', null);
-    expect(cancel.status, 200);
-    expect(server.agenda.containsKey('mc2'), isFalse);
+  group('booking', () {
+    test('full masterclass with waitlist → 202 waitlisted', () async {
+      final res = await server.handle('POST', '/sessions/mc3/book', null);
+      expect(res.status, 202);
+      expect(res.body['kind'], 'waitlisted');
+      expect(server.agenda['mc3'], AgendaKind.waitlisted);
+      expect((await server.handle('DELETE', '/sessions/mc3/book', null)).status, 204);
+    });
+
+    test('full masterclass without waitlist → 409 session_full', () async {
+      await server.ensureLoaded();
+      server.docs['event_config']!['waitlistEnabled'] = false;
+      final res = await server.handle('POST', '/sessions/mc3/book', null);
+      expect(res.status, 409);
+      expect((res.body['error']! as Map)['code'], 'session_full');
+      expect(server.agenda.containsKey('mc3'), isFalse);
+    });
+
+    test('seats left → 201 booked; availability and agenda reflect it; cancel → 200', () async {
+      final res = await server.handle('POST', '/sessions/mc2/book', null);
+      expect(res.status, 201);
+      expect(res.body['kind'], 'booked');
+      final a = (await server.handle('GET', '/sessions/mc2/availability', null)).body;
+      expect(a['myStatus'], 'booked');
+      expect(a['booked'], 38);
+      final agenda = (await server.handle('GET', '/me/agenda', null)).body;
+      expect((agenda['bookings']! as List).map((b) => (b! as Map)['sessionId']), contains('mc2'));
+      expect((await server.handle('DELETE', '/sessions/mc2/book', null)).status, 200);
+      expect(server.agenda.containsKey('mc2'), isFalse);
+    });
+
+    test('main stage sessions are not bookable (422)', () async {
+      expect((await server.handle('POST', '/sessions/m1/book', null)).status, 422);
+    });
   });
 
-  test('bind accepts any valid email and rejects garbage', () async {
-    final ok = await server.handle('POST', '/auth/bind', {'email': 'maria@stepnetwork.dk'});
-    expect(ok.status, 201);
-    expect(ok.body['token'], startsWith('ms27_mock_'));
-    expect((ok.body['profile']! as Map)['name'], 'Ulrik Kristensen');
-    final bad = await server.handle('POST', '/auth/bind', {'email': 'nope'});
-    expect(bad.status, 422);
+  test('content manifest and docs', () async {
+    final m = (await server.handle('GET', '/content/manifest', null)).body;
+    expect((m['versions']! as Map)['program'], 1);
+    final flags = (await server.handle('GET', '/content/feature_flags', null)).body;
+    expect((flags['data']! as Map)['ratings'], isTrue);
+    expect((await server.handle('GET', '/content/nope', null)).status, 404);
   });
 
   test('unknown routes are 404', () async {

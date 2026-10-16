@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../core/data/api_providers.dart';
+import '../../../core/data/apis.dart';
 import '../../../core/db/app_database.dart';
 import '../../../core/models/models.dart';
 import '../../../core/outbox/outbox_worker.dart';
@@ -10,12 +12,17 @@ import '../domain/profile_repository.dart';
 part 'cached_profile_repository.g.dart';
 
 const _kvKey = 'profile';
+const sessionKvKey = 'auth_session';
 
-/// Profile and preferences in the `kv` table, synced to `PATCH /me` via the outbox.
+/// Profile and preferences in the `kv` table, synced through the outbox: profile
+/// fields → `PATCH /me` (tag `profile:save`), reminders → `PUT /me/prefs`
+/// (`prefs:save`), finishing setup → `POST /me/onboarding/complete`
+/// (`profile:onboarding`).
 class CachedProfileRepository implements ProfileRepository {
-  CachedProfileRepository(this._db, this._outbox);
+  CachedProfileRepository(this._db, this._api, this._outbox);
 
   final AppDatabase _db;
+  final ProfileApi _api;
   final OutboxWorker _outbox;
 
   static Profile _decode(String? raw) =>
@@ -29,17 +36,47 @@ class CachedProfileRepository implements ProfileRepository {
 
   @override
   Future<void> save(Profile profile) async {
+    final before = await current();
     await _db.kvSet(_kvKey, jsonEncode(profile.toJson()));
-    await _outbox.enqueue(method: 'PATCH', path: '/me', body: profile.toJson(), tag: 'profile:save');
+    if (!profile.samePatchAs(before)) {
+      await _outbox.enqueue(method: 'PATCH', path: '/me', body: profile.toPatchBody(), tag: 'profile:save');
+    }
+    if (profile.remindersOn != before.remindersOn) {
+      await _outbox.enqueue(method: 'PUT', path: '/me/prefs', body: {'reminders': profile.remindersOn}, tag: 'prefs:save');
+    }
+    if (profile.onboarded && !before.onboarded) {
+      await _outbox.enqueue(method: 'POST', path: '/me/onboarding/complete', tag: 'profile:onboarding');
+    }
   }
 
   @override
   Future<void> update(Profile Function(Profile) change) async => save(change(await current()));
+
+  @override
+  Future<void> refresh() async {
+    final me = await _api.fetchMe();
+    await applyServer(me);
+  }
+
+  /// Merges a `GET /me` snapshot: the ticket and session always update; profile
+  /// fields only when nothing local is still waiting in the outbox.
+  Future<void> applyServer(MeSnapshot me) async {
+    final local = await current();
+    final pending = await _db.outboxDao.pendingCountFor('profile') + await _db.outboxDao.pendingCountFor('prefs');
+    final merged = pending > 0
+        ? local.copyWith(onboarded: local.onboarded || me.profile.onboarded)
+        : me.profile.copyWith(kitLanguage: local.kitLanguage, leadsAllowed: local.leadsAllowed, onboarded: local.onboarded || me.profile.onboarded);
+    await _db.kvSet(_kvKey, jsonEncode(merged.toJson()));
+    await _db.kvSet(sessionKvKey, jsonEncode(me.session.toJson()));
+  }
 }
 
 @Riverpod(keepAlive: true)
-ProfileRepository profileRepository(Ref ref) =>
-    CachedProfileRepository(ref.watch(appDatabaseProvider), ref.watch(outboxWorkerProvider));
+CachedProfileRepository cachedProfileRepository(Ref ref) =>
+    CachedProfileRepository(ref.watch(appDatabaseProvider), ref.watch(profileApiProvider), ref.watch(outboxWorkerProvider));
+
+@Riverpod(keepAlive: true)
+ProfileRepository profileRepository(Ref ref) => ref.watch(cachedProfileRepositoryProvider);
 
 @Riverpod(keepAlive: true)
 Stream<Profile> profile(Ref ref) => ref.watch(profileRepositoryProvider).watch();

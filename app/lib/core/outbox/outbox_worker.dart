@@ -45,7 +45,7 @@ class HttpOutboxTransport implements OutboxTransport {
         options: Options(method: row.method, headers: {'Idempotency-Key': row.id}),
       );
       final data = res.data;
-      return OutboxResult.ok(res.statusCode ?? 200, data is Map<String, Object?> ? data : null);
+      return OutboxResult.ok(res.statusCode ?? 200, data is Map ? data.cast<String, Object?>() : null);
     } catch (e) {
       return OutboxResult.failed(apiExceptionOf(e));
     }
@@ -63,14 +63,16 @@ class MockOutboxTransport implements OutboxTransport {
       row.path,
       row.bodyJson == null ? null : jsonDecode(row.bodyJson!) as Map<String, Object?>,
     );
-    if (res.status >= 400) {
-      final err = res.body['error'] as Map<String, Object?>? ?? const {};
-      return OutboxResult.failed(
-        ApiException(statusCode: res.status, code: (err['code'] as String?) ?? 'error', message: (err['message'] as String?) ?? ''),
-      );
-    }
+    if (res.isError) return OutboxResult.failed(res.toException());
     return OutboxResult.ok(res.status, res.body);
   }
+}
+
+/// A queued write the server rejected for good (terminal 4xx or retries exhausted).
+class OutboxFailure {
+  const OutboxFailure(this.row, this.error);
+  final OutboxRow row;
+  final ApiException error;
 }
 
 /// Called when a queued write finishes: `result.isOk` → confirm the optimistic
@@ -88,12 +90,16 @@ class OutboxWorker {
   final Duration baseDelay;
   final Map<String, OutboxCompletion> _completions = {};
   final _drained = StreamController<void>.broadcast();
+  final _failures = StreamController<OutboxFailure>.broadcast();
   Timer? _retryTimer;
   bool _draining = false;
   bool _again = false;
 
   /// Fires after each drain pass that processed at least one row.
   Stream<void> get drained => _drained.stream;
+
+  /// Terminal failures, after the tag-specific completion ran.
+  Stream<OutboxFailure> get failures => _failures.stream;
 
   /// Registers the completion handler for rows whose [OutboxRow.tag] starts with
   /// [tagPrefix] (e.g. `agenda`).
@@ -149,6 +155,7 @@ class OutboxWorker {
           } else {
             await _db.outboxDao.markFailed(row.id, result.error.toString());
             await _complete(row, result);
+            _failures.add(OutboxFailure(row, result.error!));
           }
         }
       } while (_again);
@@ -182,11 +189,15 @@ class OutboxWorker {
   void dispose() {
     _retryTimer?.cancel();
     _drained.close();
+    _failures.close();
   }
 }
 
 @Riverpod(keepAlive: true)
 OutboxTransport outboxTransport(Ref ref) => HttpOutboxTransport(ref.watch(dioProvider));
+
+@Riverpod(keepAlive: true)
+Stream<OutboxFailure> outboxFailures(Ref ref) => ref.watch(outboxWorkerProvider).failures;
 
 @Riverpod(keepAlive: true)
 OutboxWorker outboxWorker(Ref ref) {

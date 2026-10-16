@@ -3,6 +3,8 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import '../clock/event_date.dart';
 import '../logic/clash.dart';
 import '../logic/time.dart';
+import 'event_lists.dart';
+import 'program_meta.dart';
 
 part 'session.freezed.dart';
 part 'session.g.dart';
@@ -64,6 +66,7 @@ abstract class Session with _$Session implements Timed {
     int? baseBooked,
     Poll? poll,
     @Default(0) int version,
+    DateTime? updatedAt,
   }) = _Session;
 
   factory Session.fromJson(Map<String, Object?> json) => _$SessionFromJson(json);
@@ -85,6 +88,54 @@ abstract class Session with _$Session implements Timed {
     baseBooked: j['base'] as int?,
     poll: j['poll'] == null ? null : Poll.fromPrototypeJson(j['poll']! as Map<String, Object?>),
   );
+
+  /// API `ProgramSession`: `{id, kind, stageId, roomId, title{en,da}, description,
+  /// who, startsAt, endsAt, speakerIds, interests, capacity, bookedCount,
+  /// waitlistEnabled, bookingClosesAt, qaEnabled, mapLocation, updatedAt}`.
+  /// Breakout stages carry the track slug; masterclass rooms come from
+  /// `mapLocation` until `/rooms` exists.
+  factory Session.fromApiJson(
+    Map<String, Object?> j, {
+    required Map<String, StageInfo> stages,
+    required Map<String, SpeakerInfo> speakers,
+    String locale = 'en',
+    int version = 0,
+  }) {
+    final kind = switch (j['kind']) {
+      'main' => SessionKind.main,
+      'breakout' => SessionKind.breakout,
+      'masterclass' => SessionKind.masterclass,
+      _ => SessionKind.info,
+    };
+    final stage = stages[j['stageId'] as String?];
+    final ids = ((j['speakerIds'] as List?) ?? const []).cast<String>();
+    final names = [for (final id in ids) if (speakers[id] != null) speakers[id]!];
+    final who = (j['who'] as String?)?.trim();
+    final mapLocation = (j['mapLocation'] as String?)?.trim();
+    return Session(
+      id: j['id']! as String,
+      kind: kind,
+      title: localized(j['title'], locale),
+      who: who != null && who.isNotEmpty
+          ? who
+          : names.isEmpty
+              ? ''
+              : names.length == 1
+                  ? [names.first.name, names.first.company].where((s) => s.isNotEmpty).join(', ')
+                  : names.map((n) => n.name).join(', '),
+      startMin: EventDate.minutesOfDay(DateTime.parse(j['startsAt']! as String)),
+      endMin: EventDate.minutesOfDay(DateTime.parse(j['endsAt']! as String)),
+      loc: mapLocation?.isNotEmpty == true ? mapLocation! : (stage?.slug ?? ''),
+      interests: ((j['interests'] as List?) ?? const []).cast<String>(),
+      description: localized(j['description'], locale),
+      track: kind == SessionKind.breakout ? stage?.slug : null,
+      room: kind == SessionKind.masterclass ? (mapLocation?.isNotEmpty == true ? mapLocation : stage?.name) : null,
+      capacity: (j['capacity'] as num?)?.toInt(),
+      baseBooked: (j['bookedCount'] as num?)?.toInt(),
+      version: version,
+      updatedAt: DateTime.tryParse((j['updatedAt'] as String?) ?? ''),
+    );
+  }
 
   DateTime get startsAt => EventDate.at(startMin);
   DateTime get endsAt => EventDate.at(endMin);

@@ -8,7 +8,7 @@ import '../tables.dart';
 
 part 'sessions_dao.g.dart';
 
-@DriftAccessor(tables: [Sessions, MasterclassAvailabilities, Attendees, Meetings])
+@DriftAccessor(tables: [Sessions, MasterclassAvailabilities, Attendees, Meetings, Stages, Speakers])
 class SessionsDao extends DatabaseAccessor<AppDatabase> with _$SessionsDaoMixin {
   SessionsDao(super.db);
 
@@ -34,6 +34,36 @@ class SessionsDao extends DatabaseAccessor<AppDatabase> with _$SessionsDaoMixin 
     await upsertAll(items);
   });
 
+  Future<void> deleteByIds(List<String> ids) => (delete(sessions)..where((t) => t.id.isIn(ids))).go();
+
+  Future<void> replaceStages(List<StageInfo> items) => transaction(() async {
+    await delete(stages).go();
+    await batch((b) {
+      b.insertAll(stages, [for (final s in items) StagesCompanion.insert(id: s.id, name: s.name, kind: s.kind)]);
+    });
+    await db.kvSet('stage_meta', jsonEncode([for (final s in items) s.toJson()]));
+  });
+
+  Future<List<StageInfo>> getStages() async {
+    final raw = await db.kvGet('stage_meta');
+    if (raw == null) return const [];
+    return [for (final j in jsonDecode(raw) as List) StageInfo.fromJson(j as Map<String, Object?>)];
+  }
+
+  Future<void> replaceSpeakers(List<SpeakerInfo> items) => transaction(() async {
+    await delete(speakers).go();
+    await batch((b) {
+      b.insertAll(speakers, [
+        for (final s in items)
+          SpeakersCompanion.insert(id: s.id, name: s.name, title: Value(s.title), company: Value(s.company), photoUrl: Value(s.photoUrl), bio: Value(s.bio)),
+      ]);
+    });
+  });
+
+  Future<List<SpeakerInfo>> getSpeakers() async => [
+    for (final r in await select(speakers).get()) SpeakerInfo(id: r.id, name: r.name, title: r.title, company: r.company, photoUrl: r.photoUrl, bio: r.bio),
+  ];
+
   Stream<Map<String, MasterclassAvailability>> watchAvailability() =>
       select(masterclassAvailabilities).watch().map(
         (rows) => {
@@ -43,6 +73,7 @@ class SessionsDao extends DatabaseAccessor<AppDatabase> with _$SessionsDaoMixin 
               capacity: r.capacity,
               bookedByOthers: r.bookedByOthers,
               waitlistCount: r.waitlistCount,
+              waitlistEnabled: r.waitlistEnabled,
             ),
         },
       );
@@ -55,6 +86,7 @@ class SessionsDao extends DatabaseAccessor<AppDatabase> with _$SessionsDaoMixin 
           capacity: a.capacity,
           bookedByOthers: a.bookedByOthers,
           waitlistCount: Value(a.waitlistCount),
+          waitlistEnabled: Value(a.waitlistEnabled),
           updatedAt: Value(DateTime.now()),
         ),
     ]);
@@ -140,6 +172,7 @@ class SessionsDao extends DatabaseAccessor<AppDatabase> with _$SessionsDaoMixin 
     baseBooked: r.baseBooked,
     poll: r.pollJson == null ? null : Poll.fromJson(jsonDecode(r.pollJson!) as Map<String, Object?>),
     version: r.version,
+    updatedAt: r.updatedAt,
   );
 
   static SessionsCompanion _toCompanion(Session s) => SessionsCompanion.insert(
@@ -158,6 +191,6 @@ class SessionsDao extends DatabaseAccessor<AppDatabase> with _$SessionsDaoMixin 
     baseBooked: Value(s.baseBooked),
     pollJson: Value(s.poll == null ? null : jsonEncode(s.poll!.toJson())),
     version: Value(s.version),
-    updatedAt: Value(DateTime.now()),
+    updatedAt: Value(s.updatedAt ?? DateTime.now()),
   );
 }

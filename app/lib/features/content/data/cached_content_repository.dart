@@ -30,18 +30,46 @@ class CachedContentRepository implements ContentRepository {
       _db.contentDao.watchDoc(ContentKeys.kit).map((d) => d == null ? null : KitTemplates.fromJson(d));
 
   @override
+  Stream<Map<String, Object?>?> watchDoc(String key) => _db.contentDao.watchDoc(key);
+
+  @override
+  Future<void> refreshCollection(String collection, {int version = 0}) async {
+    final state = await _db.contentDao.syncStateFor(collection);
+    switch (collection) {
+      case SyncCollections.lists:
+        final current = await _db.contentDao.getDoc(ContentKeys.lists);
+        final doc = await _api.fetchLists(etag: state?.etag, base: current == null ? const EventLists() : EventLists.fromJson(current));
+        if (!doc.modified) break;
+        await _db.contentDao.putDoc(ContentKeys.lists, doc.value!.toJson(), etag: doc.etag, version: doc.version);
+        await _db.contentDao.putSyncState(collection, etag: doc.etag, version: version);
+      case SyncCollections.shareTemplates:
+        final current = await _db.contentDao.getDoc(ContentKeys.kit);
+        final doc = await _api.fetchShareTemplates(etag: state?.etag, base: current == null ? null : KitTemplates.fromJson(current));
+        if (!doc.modified) break;
+        await _db.contentDao.putDoc(ContentKeys.kit, doc.value!.toJson(), etag: doc.etag, version: doc.version);
+        await _db.contentDao.putSyncState(collection, etag: doc.etag, version: version);
+      default:
+        if (!ContentKeys.serverDocs.contains(collection)) return;
+        final doc = await _api.fetchDoc(collection, etag: state?.etag);
+        if (!doc.modified) break;
+        await _db.contentDao.putDoc(collection, doc.value!, etag: doc.etag, version: doc.version);
+        await _db.contentDao.putSyncState(collection, etag: doc.etag, version: version);
+    }
+    if (state == null || state.version != version) {
+      await _db.contentDao.putSyncState(collection, etag: state?.etag, version: version);
+    }
+  }
+
+  @override
   Future<void> refresh() async {
     final manifest = await _api.fetchManifest();
-    final lists = await _api.fetchLists();
-    await _db.contentDao.putDoc(ContentKeys.lists, lists.toJson(), version: manifest.versions['lists'] ?? 0);
+    for (final c in SyncCollections.all.where((c) => c != SyncCollections.program)) {
+      await refreshCollection(c, version: manifest.versions[c] ?? 0);
+    }
     final promo = await _api.fetchPromo();
-    await _db.contentDao.putDoc(
-      ContentKeys.promo,
-      {'groups': [for (final g in promo) g.toJson()]},
-      version: manifest.versions['promo'] ?? 0,
-    );
-    final kit = await _api.fetchKit();
-    await _db.contentDao.putDoc(ContentKeys.kit, kit.toJson(), version: manifest.versions['kit'] ?? 0);
+    if (promo.isNotEmpty) {
+      await _db.contentDao.putDoc(ContentKeys.promo, {'groups': [for (final g in promo) g.toJson()]});
+    }
   }
 }
 
@@ -57,3 +85,19 @@ Stream<List<PromoGroup>> promoGroups(Ref ref) => ref.watch(contentRepositoryProv
 
 @Riverpod(keepAlive: true)
 Stream<KitTemplates?> kitTemplates(Ref ref) => ref.watch(contentRepositoryProvider).watchKit();
+
+/// `content/feature_flags` (plan cut order): missing keys read as off, except
+/// the never-cut core (`strip`) which defaults on.
+@Riverpod(keepAlive: true)
+Stream<Map<String, Object?>?> featureFlagsDoc(Ref ref) => ref.watch(contentRepositoryProvider).watchDoc(ContentKeys.featureFlags);
+
+@riverpod
+bool featureFlag(Ref ref, String key) {
+  final doc = ref.watch(featureFlagsDocProvider).value;
+  final v = doc?[key];
+  return v is bool ? v : key == 'strip';
+}
+
+/// `content/event_config` (reminder lead, meeting hours…).
+@Riverpod(keepAlive: true)
+Stream<Map<String, Object?>?> eventConfigDoc(Ref ref) => ref.watch(contentRepositoryProvider).watchDoc(ContentKeys.eventConfig);

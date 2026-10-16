@@ -34,6 +34,8 @@ _MasterclassAvailability _$MasterclassAvailabilityFromJson(
   capacity: (json['capacity'] as num).toInt(),
   bookedByOthers: (json['bookedByOthers'] as num).toInt(),
   waitlistCount: (json['waitlistCount'] as num?)?.toInt() ?? 0,
+  waitlistEnabled: json['waitlistEnabled'] as bool? ?? true,
+  myStatus: json['myStatus'] as String?,
 );
 
 Map<String, dynamic> _$MasterclassAvailabilityToJson(
@@ -43,6 +45,8 @@ Map<String, dynamic> _$MasterclassAvailabilityToJson(
   'capacity': instance.capacity,
   'bookedByOthers': instance.bookedByOthers,
   'waitlistCount': instance.waitlistCount,
+  'waitlistEnabled': instance.waitlistEnabled,
+  'myStatus': instance.myStatus,
 };
 
 _Rating _$RatingFromJson(Map<String, dynamic> json) => _Rating(

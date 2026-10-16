@@ -14,6 +14,15 @@ class ApiException implements Exception {
 
   bool get isConflict => statusCode == 409;
 
+  bool get isUnauthorized => statusCode == 401;
+
+  /// `details.emailHint` on a 409 `rebind_verification_required`: the masked
+  /// ticket email the server already sent a code to (`m***@stepnetwork.dk`).
+  String? get emailHint {
+    final d = details;
+    return d is Map ? (d['emailHint'] ?? d['email']) as String? : null;
+  }
+
   @override
   String toString() => 'ApiException($statusCode $code${message.isEmpty ? '' : ': $message'})';
 }
@@ -29,4 +38,12 @@ abstract final class ApiErrorCodes {
   static const validationFailed = 'validation_failed';
   static const forbidden = 'forbidden';
   static const unauthorized = 'unauthorized';
+  static const notBookable = 'not_bookable';
+  static const conflict = 'conflict';
+
+  /// Scan path: the ticket is bound to another active device.
+  static const rebindVerificationRequired = 'rebind_verification_required';
+
+  /// 401 from a revoked session (re-bound on another device).
+  static const invalidSession = 'invalid_session';
 }

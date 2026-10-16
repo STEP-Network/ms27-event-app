@@ -9,6 +9,8 @@ mixin _$SessionsDaoMixin on DatabaseAccessor<AppDatabase> {
       attachedDatabase.masterclassAvailabilities;
   $AttendeesTable get attendees => attachedDatabase.attendees;
   $MeetingsTable get meetings => attachedDatabase.meetings;
+  $StagesTable get stages => attachedDatabase.stages;
+  $SpeakersTable get speakers => attachedDatabase.speakers;
   SessionsDaoManager get managers => SessionsDaoManager(this);
 }
 
@@ -26,4 +28,8 @@ class SessionsDaoManager {
       $$AttendeesTableTableManager(_db.attachedDatabase, _db.attendees);
   $$MeetingsTableTableManager get meetings =>
       $$MeetingsTableTableManager(_db.attachedDatabase, _db.meetings);
+  $$StagesTableTableManager get stages =>
+      $$StagesTableTableManager(_db.attachedDatabase, _db.stages);
+  $$SpeakersTableTableManager get speakers =>
+      $$SpeakersTableTableManager(_db.attachedDatabase, _db.speakers);
 }

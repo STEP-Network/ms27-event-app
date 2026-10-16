@@ -1,5 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../app/l10n/locale_setting.dart';
 import '../mock/mock_apis.dart';
 import '../mock/mock_server.dart';
 import '../network/dio_client.dart';
@@ -10,10 +11,13 @@ import 'apis.dart';
 part 'api_providers.g.dart';
 
 @Riverpod(keepAlive: true)
-ProgramApi programApi(Ref ref) => HttpProgramApi(ref.watch(dioProvider));
+ProgramApi programApi(Ref ref) => HttpProgramApi(ref.watch(dioProvider), locale: ProviderLocale(ref));
 
 @Riverpod(keepAlive: true)
-ContentApi contentApi(Ref ref) => HttpContentApi(ref.watch(dioProvider));
+MasterclassApi masterclassApi(Ref ref) => HttpMasterclassApi(ref.watch(dioProvider));
+
+@Riverpod(keepAlive: true)
+ContentApi contentApi(Ref ref) => HttpContentApi(ref.watch(dioProvider), locale: ProviderLocale(ref));
 
 @Riverpod(keepAlive: true)
 AgendaApi agendaApi(Ref ref) => HttpAgendaApi(ref.watch(dioProvider));
@@ -36,6 +40,7 @@ List<Override> backendOverrides(String backend) {
   if (backend != 'mock') return const [];
   return [
     programApiProvider.overrideWith((ref) => MockProgramApi(ref.watch(mockServerProvider))),
+    masterclassApiProvider.overrideWith((ref) => MockMasterclassApi(ref.watch(mockServerProvider))),
     contentApiProvider.overrideWith((ref) => MockContentApi(ref.watch(mockServerProvider))),
     agendaApiProvider.overrideWith((ref) => MockAgendaApi(ref.watch(mockServerProvider))),
     inboxApiProvider.overrideWith((ref) => MockInboxApi(ref.watch(mockServerProvider))),

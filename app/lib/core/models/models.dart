@@ -5,5 +5,6 @@ export 'kit.dart';
 export 'meeting.dart';
 export 'person.dart';
 export 'profile.dart';
+export 'program_meta.dart';
 export 'promo.dart';
 export 'session.dart';

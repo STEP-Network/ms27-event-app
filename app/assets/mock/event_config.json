@@ -1,0 +1,11 @@
+{
+  "eventDate": "2027-01-28",
+  "timezone": "Europe/Copenhagen",
+  "doorsOpenAt": "08:00",
+  "meetingHours": {"from": "08:00", "to": "18:30", "stepMin": 5},
+  "suggestedSlots": [],
+  "ratingWindowClosesAt": "2027-02-04T23:59:00+01:00",
+  "reminderLeadMin": 10,
+  "pollIntervalSec": {"sync": 60, "qa": 5},
+  "waitlistEnabled": true
+}

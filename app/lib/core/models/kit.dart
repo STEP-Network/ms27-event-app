@@ -54,6 +54,38 @@ abstract class KitTemplates with _$KitTemplates {
 
   factory KitTemplates.fromJson(Map<String, Object?> json) => _$KitTemplatesFromJson(json);
 
+  /// `GET /share-templates` rows `{variant, lang, label, kicker, headline,
+  /// subtitle, postText, sortOrder}` over [base] (date, venue, gradients and
+  /// accents stay from the seed until the API carries them).
+  factory KitTemplates.fromShareTemplates(List<Object?> rows, {KitTemplates? base}) {
+    KitLanguage lang(String code, KitLanguage? fallback) {
+      final mine = [for (final r in rows) if ((r! as Map)['lang'] == code) r as Map<String, Object?>]
+        ..sort((a, b) => ((a['sortOrder'] as num?) ?? 0).compareTo((b['sortOrder'] as num?) ?? 0));
+      if (mine.isEmpty && fallback != null) return fallback;
+      return KitLanguage(
+        date: fallback?.date ?? '',
+        venue: fallback?.venue ?? '',
+        variants: [
+          for (final r in mine)
+            KitVariant(
+              kicker: (r['kicker'] as String?) ?? '',
+              headline: (r['headline'] as String?) ?? '',
+              subtitle: (r['subtitle'] as String?) ?? '',
+              label: (r['label'] as String?) ?? '',
+            ),
+        ],
+        posts: [for (final r in mine) (r['postText'] as String?) ?? ''],
+      );
+    }
+
+    return KitTemplates(
+      en: lang('en', base?.en),
+      da: lang('da', base?.da),
+      gradients: base?.gradients ?? const [],
+      accents: base?.accents ?? const [],
+    );
+  }
+
   factory KitTemplates.fromPrototypeJson(
     Map<String, Object?> kit, {
     List<Object?> grads = const [],

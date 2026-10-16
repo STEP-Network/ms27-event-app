@@ -74,6 +74,7 @@ class MasterclassAvailabilities extends Table {
   IntColumn get capacity => integer()();
   IntColumn get bookedByOthers => integer()();
   IntColumn get waitlistCount => integer().withDefault(const Constant(0))();
+  BoolColumn get waitlistEnabled => boolean().withDefault(const Constant(true))();
   DateTimeColumn get updatedAt => dateTime().nullable()();
 
   @override

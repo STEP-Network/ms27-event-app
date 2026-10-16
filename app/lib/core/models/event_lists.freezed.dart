@@ -835,7 +835,7 @@ as String,
 /// @nodoc
 mixin _$EventLists {
 
- List<LabelledId> get tracks; List<LabelledId> get interests; List<LabelledId> get groups; List<LabelledId> get workTypes; List<String> get ratingTags; List<int> get meetingSlots; List<MeetingLocation> get locations; List<ClockPreset> get clocks;
+ List<LabelledId> get tracks; List<LabelledId> get interests; List<LabelledId> get groups; List<LabelledId> get workTypes; List<String> get ratingTags; List<String> get quickReplies; List<int> get meetingSlots; List<MeetingLocation> get locations; List<ClockPreset> get clocks;
 /// Create a copy of EventLists
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -849,20 +849,20 @@ $EventListsCopyWith<EventLists> get copyWith => _$EventListsCopyWithImpl<EventLi
 @override
 bool operator ==(Object other) {
   final _this = this as EventLists;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventLists&&const DeepCollectionEquality().equals(other.tracks, _this.tracks)&&const DeepCollectionEquality().equals(other.interests, _this.interests)&&const DeepCollectionEquality().equals(other.groups, _this.groups)&&const DeepCollectionEquality().equals(other.workTypes, _this.workTypes)&&const DeepCollectionEquality().equals(other.ratingTags, _this.ratingTags)&&const DeepCollectionEquality().equals(other.meetingSlots, _this.meetingSlots)&&const DeepCollectionEquality().equals(other.locations, _this.locations)&&const DeepCollectionEquality().equals(other.clocks, _this.clocks));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventLists&&const DeepCollectionEquality().equals(other.tracks, _this.tracks)&&const DeepCollectionEquality().equals(other.interests, _this.interests)&&const DeepCollectionEquality().equals(other.groups, _this.groups)&&const DeepCollectionEquality().equals(other.workTypes, _this.workTypes)&&const DeepCollectionEquality().equals(other.ratingTags, _this.ratingTags)&&const DeepCollectionEquality().equals(other.quickReplies, _this.quickReplies)&&const DeepCollectionEquality().equals(other.meetingSlots, _this.meetingSlots)&&const DeepCollectionEquality().equals(other.locations, _this.locations)&&const DeepCollectionEquality().equals(other.clocks, _this.clocks));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as EventLists;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.tracks),const DeepCollectionEquality().hash(_this.interests),const DeepCollectionEquality().hash(_this.groups),const DeepCollectionEquality().hash(_this.workTypes),const DeepCollectionEquality().hash(_this.ratingTags),const DeepCollectionEquality().hash(_this.meetingSlots),const DeepCollectionEquality().hash(_this.locations),const DeepCollectionEquality().hash(_this.clocks));
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.tracks),const DeepCollectionEquality().hash(_this.interests),const DeepCollectionEquality().hash(_this.groups),const DeepCollectionEquality().hash(_this.workTypes),const DeepCollectionEquality().hash(_this.ratingTags),const DeepCollectionEquality().hash(_this.quickReplies),const DeepCollectionEquality().hash(_this.meetingSlots),const DeepCollectionEquality().hash(_this.locations),const DeepCollectionEquality().hash(_this.clocks));
 }
 
 @override
 String toString() {
   final _this = this as EventLists;
-  return 'EventLists(tracks: ${_this.tracks}, interests: ${_this.interests}, groups: ${_this.groups}, workTypes: ${_this.workTypes}, ratingTags: ${_this.ratingTags}, meetingSlots: ${_this.meetingSlots}, locations: ${_this.locations}, clocks: ${_this.clocks})';
+  return 'EventLists(tracks: ${_this.tracks}, interests: ${_this.interests}, groups: ${_this.groups}, workTypes: ${_this.workTypes}, ratingTags: ${_this.ratingTags}, quickReplies: ${_this.quickReplies}, meetingSlots: ${_this.meetingSlots}, locations: ${_this.locations}, clocks: ${_this.clocks})';
 }
 
 
@@ -873,7 +873,7 @@ abstract mixin class $EventListsCopyWith<$Res>  {
   factory $EventListsCopyWith(EventLists value, $Res Function(EventLists) _then) = _$EventListsCopyWithImpl;
 @useResult
 $Res call({
- List<LabelledId> tracks, List<LabelledId> interests, List<LabelledId> groups, List<LabelledId> workTypes, List<String> ratingTags, List<int> meetingSlots, List<MeetingLocation> locations, List<ClockPreset> clocks
+ List<LabelledId> tracks, List<LabelledId> interests, List<LabelledId> groups, List<LabelledId> workTypes, List<String> ratingTags, List<String> quickReplies, List<int> meetingSlots, List<MeetingLocation> locations, List<ClockPreset> clocks
 });
 
 
@@ -890,13 +890,14 @@ class _$EventListsCopyWithImpl<$Res>
 
 /// Create a copy of EventLists
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? tracks = null,Object? interests = null,Object? groups = null,Object? workTypes = null,Object? ratingTags = null,Object? meetingSlots = null,Object? locations = null,Object? clocks = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? tracks = null,Object? interests = null,Object? groups = null,Object? workTypes = null,Object? ratingTags = null,Object? quickReplies = null,Object? meetingSlots = null,Object? locations = null,Object? clocks = null,}) {
   return _then(EventLists(
 tracks: null == tracks ? _self.tracks : tracks // ignore: cast_nullable_to_non_nullable
 as List<LabelledId>,interests: null == interests ? _self.interests : interests // ignore: cast_nullable_to_non_nullable
 as List<LabelledId>,groups: null == groups ? _self.groups : groups // ignore: cast_nullable_to_non_nullable
 as List<LabelledId>,workTypes: null == workTypes ? _self.workTypes : workTypes // ignore: cast_nullable_to_non_nullable
 as List<LabelledId>,ratingTags: null == ratingTags ? _self.ratingTags : ratingTags // ignore: cast_nullable_to_non_nullable
+as List<String>,quickReplies: null == quickReplies ? _self.quickReplies : quickReplies // ignore: cast_nullable_to_non_nullable
 as List<String>,meetingSlots: null == meetingSlots ? _self.meetingSlots : meetingSlots // ignore: cast_nullable_to_non_nullable
 as List<int>,locations: null == locations ? _self.locations : locations // ignore: cast_nullable_to_non_nullable
 as List<MeetingLocation>,clocks: null == clocks ? _self.clocks : clocks // ignore: cast_nullable_to_non_nullable
@@ -985,10 +986,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<LabelledId> tracks,  List<LabelledId> interests,  List<LabelledId> groups,  List<LabelledId> workTypes,  List<String> ratingTags,  List<int> meetingSlots,  List<MeetingLocation> locations,  List<ClockPreset> clocks)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<LabelledId> tracks,  List<LabelledId> interests,  List<LabelledId> groups,  List<LabelledId> workTypes,  List<String> ratingTags,  List<String> quickReplies,  List<int> meetingSlots,  List<MeetingLocation> locations,  List<ClockPreset> clocks)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _EventLists() when $default != null:
-return $default(_that.tracks,_that.interests,_that.groups,_that.workTypes,_that.ratingTags,_that.meetingSlots,_that.locations,_that.clocks);case _:
+return $default(_that.tracks,_that.interests,_that.groups,_that.workTypes,_that.ratingTags,_that.quickReplies,_that.meetingSlots,_that.locations,_that.clocks);case _:
   return orElse();
 
 }
@@ -1006,10 +1007,10 @@ return $default(_that.tracks,_that.interests,_that.groups,_that.workTypes,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<LabelledId> tracks,  List<LabelledId> interests,  List<LabelledId> groups,  List<LabelledId> workTypes,  List<String> ratingTags,  List<int> meetingSlots,  List<MeetingLocation> locations,  List<ClockPreset> clocks)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<LabelledId> tracks,  List<LabelledId> interests,  List<LabelledId> groups,  List<LabelledId> workTypes,  List<String> ratingTags,  List<String> quickReplies,  List<int> meetingSlots,  List<MeetingLocation> locations,  List<ClockPreset> clocks)  $default,) {final _that = this;
 switch (_that) {
 case _EventLists():
-return $default(_that.tracks,_that.interests,_that.groups,_that.workTypes,_that.ratingTags,_that.meetingSlots,_that.locations,_that.clocks);case _:
+return $default(_that.tracks,_that.interests,_that.groups,_that.workTypes,_that.ratingTags,_that.quickReplies,_that.meetingSlots,_that.locations,_that.clocks);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1026,10 +1027,10 @@ return $default(_that.tracks,_that.interests,_that.groups,_that.workTypes,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<LabelledId> tracks,  List<LabelledId> interests,  List<LabelledId> groups,  List<LabelledId> workTypes,  List<String> ratingTags,  List<int> meetingSlots,  List<MeetingLocation> locations,  List<ClockPreset> clocks)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<LabelledId> tracks,  List<LabelledId> interests,  List<LabelledId> groups,  List<LabelledId> workTypes,  List<String> ratingTags,  List<String> quickReplies,  List<int> meetingSlots,  List<MeetingLocation> locations,  List<ClockPreset> clocks)?  $default,) {final _that = this;
 switch (_that) {
 case _EventLists() when $default != null:
-return $default(_that.tracks,_that.interests,_that.groups,_that.workTypes,_that.ratingTags,_that.meetingSlots,_that.locations,_that.clocks);case _:
+return $default(_that.tracks,_that.interests,_that.groups,_that.workTypes,_that.ratingTags,_that.quickReplies,_that.meetingSlots,_that.locations,_that.clocks);case _:
   return null;
 
 }
@@ -1041,7 +1042,7 @@ return $default(_that.tracks,_that.interests,_that.groups,_that.workTypes,_that.
 @JsonSerializable()
 
 class _EventLists extends EventLists {
-  const _EventLists({ List<LabelledId> tracks = const <LabelledId>[],  List<LabelledId> interests = const <LabelledId>[],  List<LabelledId> groups = const <LabelledId>[],  List<LabelledId> workTypes = const <LabelledId>[],  List<String> ratingTags = const <String>[],  List<int> meetingSlots = const <int>[],  List<MeetingLocation> locations = const <MeetingLocation>[],  List<ClockPreset> clocks = const <ClockPreset>[]}): _tracks = tracks,_interests = interests,_groups = groups,_workTypes = workTypes,_ratingTags = ratingTags,_meetingSlots = meetingSlots,_locations = locations,_clocks = clocks,super._();
+  const _EventLists({ List<LabelledId> tracks = const <LabelledId>[],  List<LabelledId> interests = const <LabelledId>[],  List<LabelledId> groups = const <LabelledId>[],  List<LabelledId> workTypes = const <LabelledId>[],  List<String> ratingTags = const <String>[],  List<String> quickReplies = const <String>[],  List<int> meetingSlots = const <int>[],  List<MeetingLocation> locations = const <MeetingLocation>[],  List<ClockPreset> clocks = const <ClockPreset>[]}): _tracks = tracks,_interests = interests,_groups = groups,_workTypes = workTypes,_ratingTags = ratingTags,_quickReplies = quickReplies,_meetingSlots = meetingSlots,_locations = locations,_clocks = clocks,super._();
   factory _EventLists.fromJson(Map<String, dynamic> json) => _$EventListsFromJson(json);
 
  final  List<LabelledId> _tracks;
@@ -1079,6 +1080,13 @@ class _EventLists extends EventLists {
   return EqualUnmodifiableListView(_ratingTags);
 }
 
+ final  List<String> _quickReplies;
+@override@JsonKey() List<String> get quickReplies {
+  if (_quickReplies is EqualUnmodifiableListView) return _quickReplies;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_quickReplies);
+}
+
  final  List<int> _meetingSlots;
 @override@JsonKey() List<int> get meetingSlots {
   if (_meetingSlots is EqualUnmodifiableListView) return _meetingSlots;
@@ -1114,18 +1122,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventLists&&const DeepCollectionEquality().equals(other.tracks, _tracks)&&const DeepCollectionEquality().equals(other.interests, _interests)&&const DeepCollectionEquality().equals(other.groups, _groups)&&const DeepCollectionEquality().equals(other.workTypes, _workTypes)&&const DeepCollectionEquality().equals(other.ratingTags, _ratingTags)&&const DeepCollectionEquality().equals(other.meetingSlots, _meetingSlots)&&const DeepCollectionEquality().equals(other.locations, _locations)&&const DeepCollectionEquality().equals(other.clocks, _clocks));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventLists&&const DeepCollectionEquality().equals(other.tracks, _tracks)&&const DeepCollectionEquality().equals(other.interests, _interests)&&const DeepCollectionEquality().equals(other.groups, _groups)&&const DeepCollectionEquality().equals(other.workTypes, _workTypes)&&const DeepCollectionEquality().equals(other.ratingTags, _ratingTags)&&const DeepCollectionEquality().equals(other.quickReplies, _quickReplies)&&const DeepCollectionEquality().equals(other.meetingSlots, _meetingSlots)&&const DeepCollectionEquality().equals(other.locations, _locations)&&const DeepCollectionEquality().equals(other.clocks, _clocks));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_tracks),const DeepCollectionEquality().hash(_interests),const DeepCollectionEquality().hash(_groups),const DeepCollectionEquality().hash(_workTypes),const DeepCollectionEquality().hash(_ratingTags),const DeepCollectionEquality().hash(_meetingSlots),const DeepCollectionEquality().hash(_locations),const DeepCollectionEquality().hash(_clocks));
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_tracks),const DeepCollectionEquality().hash(_interests),const DeepCollectionEquality().hash(_groups),const DeepCollectionEquality().hash(_workTypes),const DeepCollectionEquality().hash(_ratingTags),const DeepCollectionEquality().hash(_quickReplies),const DeepCollectionEquality().hash(_meetingSlots),const DeepCollectionEquality().hash(_locations),const DeepCollectionEquality().hash(_clocks));
 }
 
 @override
 String toString() {
-    return 'EventLists(tracks: $tracks, interests: $interests, groups: $groups, workTypes: $workTypes, ratingTags: $ratingTags, meetingSlots: $meetingSlots, locations: $locations, clocks: $clocks)';
+    return 'EventLists(tracks: $tracks, interests: $interests, groups: $groups, workTypes: $workTypes, ratingTags: $ratingTags, quickReplies: $quickReplies, meetingSlots: $meetingSlots, locations: $locations, clocks: $clocks)';
 }
 
 
@@ -1136,7 +1144,7 @@ abstract mixin class _$EventListsCopyWith<$Res> implements $EventListsCopyWith<$
   factory _$EventListsCopyWith(_EventLists value, $Res Function(_EventLists) _then) = __$EventListsCopyWithImpl;
 @override @useResult
 $Res call({
- List<LabelledId> tracks, List<LabelledId> interests, List<LabelledId> groups, List<LabelledId> workTypes, List<String> ratingTags, List<int> meetingSlots, List<MeetingLocation> locations, List<ClockPreset> clocks
+ List<LabelledId> tracks, List<LabelledId> interests, List<LabelledId> groups, List<LabelledId> workTypes, List<String> ratingTags, List<String> quickReplies, List<int> meetingSlots, List<MeetingLocation> locations, List<ClockPreset> clocks
 });
 
 
@@ -1153,13 +1161,14 @@ class __$EventListsCopyWithImpl<$Res>
 
 /// Create a copy of EventLists
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? tracks = null,Object? interests = null,Object? groups = null,Object? workTypes = null,Object? ratingTags = null,Object? meetingSlots = null,Object? locations = null,Object? clocks = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? tracks = null,Object? interests = null,Object? groups = null,Object? workTypes = null,Object? ratingTags = null,Object? quickReplies = null,Object? meetingSlots = null,Object? locations = null,Object? clocks = null,}) {
   return _then(_EventLists(
 tracks: null == tracks ? _self._tracks : tracks // ignore: cast_nullable_to_non_nullable
 as List<LabelledId>,interests: null == interests ? _self._interests : interests // ignore: cast_nullable_to_non_nullable
 as List<LabelledId>,groups: null == groups ? _self._groups : groups // ignore: cast_nullable_to_non_nullable
 as List<LabelledId>,workTypes: null == workTypes ? _self._workTypes : workTypes // ignore: cast_nullable_to_non_nullable
 as List<LabelledId>,ratingTags: null == ratingTags ? _self._ratingTags : ratingTags // ignore: cast_nullable_to_non_nullable
+as List<String>,quickReplies: null == quickReplies ? _self._quickReplies : quickReplies // ignore: cast_nullable_to_non_nullable
 as List<String>,meetingSlots: null == meetingSlots ? _self._meetingSlots : meetingSlots // ignore: cast_nullable_to_non_nullable
 as List<int>,locations: null == locations ? _self._locations : locations // ignore: cast_nullable_to_non_nullable
 as List<MeetingLocation>,clocks: null == clocks ? _self._clocks : clocks // ignore: cast_nullable_to_non_nullable

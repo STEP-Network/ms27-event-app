@@ -1,0 +1,221 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ms27_app/core/data/apis.dart';
+import 'package:ms27_app/core/models/models.dart';
+
+import '../support/pump_app.dart';
+
+void main() {
+  setUpAll(ensureTimeZones);
+
+  const stage = StageInfo(id: 'st-dt', slug: 'dt', name: 'Data, Tech & Measurement', kind: 'breakout');
+  const mcStage = StageInfo(id: 'st-mc', slug: 'masterclass', name: 'Masterclass', kind: 'masterclass');
+  const speaker = SpeakerInfo(id: 'sp-1', name: 'Karen Nelson-Field', company: 'Amplified Intelligence');
+
+  Map<String, Object?> apiSession({String kind = 'breakout', String stageId = 'st-dt', String? who, String? mapLocation, int? capacity}) => {
+    'id': 'uuid-1',
+    'kind': kind,
+    'stageId': stageId,
+    'roomId': null,
+    'title': {'en': 'Measurement that survives the cookie', 'da': 'Måling der overlever cookien'},
+    'description': {'en': 'About measurement', 'da': null},
+    'who': who,
+    'startsAt': '2027-01-28T09:30:00.000Z',
+    'endsAt': '2027-01-28T10:00:00.000Z',
+    'speakerIds': ['sp-1'],
+    'interests': ['data'],
+    'capacity': capacity,
+    'bookedCount': 37,
+    'waitlistEnabled': true,
+    'bookingClosesAt': null,
+    'qaEnabled': true,
+    'mapLocation': mapLocation,
+    'updatedAt': '2026-10-15T12:00:00.000Z',
+  };
+
+  group('Session.fromApiJson', () {
+    test('maps a breakout: Copenhagen minutes, track from the stage slug, speaker line', () {
+      final s = Session.fromApiJson(apiSession(), stages: {'st-dt': stage}, speakers: {'sp-1': speaker}, version: 3);
+      expect(s.kind, SessionKind.breakout);
+      expect(s.startMin, 10 * 60 + 30); // 09:30Z = 10:30 CET
+      expect(s.endMin, 11 * 60);
+      expect(s.track, 'dt');
+      expect(s.title, 'Measurement that survives the cookie');
+      expect(s.who, 'Karen Nelson-Field, Amplified Intelligence');
+      expect(s.description, 'About measurement');
+      expect(s.loc, 'dt');
+      expect(s.version, 3);
+      expect(s.updatedAt, DateTime.utc(2026, 10, 15, 12));
+    });
+
+    test('Danish locale picks da and falls back to en for null descriptions', () {
+      final s = Session.fromApiJson(apiSession(), stages: {'st-dt': stage}, speakers: const {}, locale: 'da');
+      expect(s.title, 'Måling der overlever cookien');
+      expect(s.description, 'About measurement');
+      expect(s.who, '');
+    });
+
+    test('masterclass takes the room from mapLocation; break → info; explicit who wins', () {
+      final mc = Session.fromApiJson(
+        apiSession(kind: 'masterclass', stageId: 'st-mc', mapLocation: 'Charlie', capacity: 49, who: 'Panel'),
+        stages: {'st-mc': mcStage},
+        speakers: {'sp-1': speaker},
+      );
+      expect(mc.isMasterclass, isTrue);
+      expect(mc.room, 'Charlie');
+      expect(mc.capacity, 49);
+      expect(mc.baseBooked, 37);
+      expect(mc.who, 'Panel');
+      final br = Session.fromApiJson(apiSession(kind: 'break'), stages: const {}, speakers: const {});
+      expect(br.isBreak, isTrue);
+    });
+  });
+
+  test('AgendaItem.listFromApi merges items and bookings (bookings win)', () {
+    final items = AgendaItem.listFromApi({
+      'items': [
+        {'sessionId': 'a', 'kind': 'added', 'waitlistPosition': null, 'createdAt': 'x'},
+        {'sessionId': 'b', 'kind': 'added', 'waitlistPosition': null, 'createdAt': 'x'},
+      ],
+      'bookings': [
+        {'sessionId': 'b', 'status': 'waitlisted', 'position': 3, 'createdAt': 'x', 'promotedAt': null},
+        {'sessionId': 'c', 'status': 'booked', 'createdAt': 'x', 'promotedAt': null},
+      ],
+    });
+    final byId = {for (final i in items) i.sessionId: i};
+    expect(byId['a']!.kind, AgendaKind.added);
+    expect(byId['b']!.kind, AgendaKind.waitlisted);
+    expect(byId['b']!.waitlistPosition, 3);
+    expect(byId['c']!.kind, AgendaKind.booked);
+    expect(byId['b']!.isMine, isFalse);
+  });
+
+  test('MasterclassAvailability.fromApi removes my own seat from bookedByOthers', () {
+    final a = MasterclassAvailability.fromApi('mc2', {'capacity': 49, 'booked': 38, 'seatsLeft': 11, 'waitlistEnabled': false, 'waitlistLength': 2, 'myStatus': 'booked'});
+    expect(a.bookedByOthers, 37);
+    expect(a.waitlistEnabled, isFalse);
+    expect(a.waitlistCount, 2);
+    final b = MasterclassAvailability.fromApi('mc2', {'capacity': 49, 'booked': 38, 'seatsLeft': 11, 'waitlistEnabled': true, 'waitlistLength': 0, 'myStatus': null});
+    expect(b.bookedByOthers, 38);
+  });
+
+  group('Profile / AuthSession', () {
+    final account = {
+      'id': 'acc-1',
+      'role': 'attendee',
+      'email': 'maria@stepnetwork.dk',
+      'firstName': 'Maria',
+      'lastName': 'Andersen',
+      'displayName': null,
+      'title': 'Head of Product',
+      'company': 'STEP Network',
+      'photoUrl': null,
+      'workType': 'pub',
+      'interests': ['data'],
+      'directoryVisible': false,
+      'fieldVisibility': {'title': true, 'company': true, 'photo': true},
+      'locale': 'da',
+      'contactCode': 'c-1',
+      'onboardedAt': null,
+      'createdAt': '2026-10-15T00:00:00Z',
+    };
+
+    test('fromAccount builds the name, prefs drive reminders, patch body only carries API fields', () {
+      final p = Profile.fromAccount(account, prefs: {'reminders': false});
+      expect(p.name, 'Maria Andersen');
+      expect(p.firstName, 'Maria');
+      expect(p.visible, isFalse);
+      expect(p.remindersOn, isFalse);
+      expect(p.kitLanguage, 'da');
+      expect(p.toPatchBody(), {
+        'displayName': 'Maria Andersen',
+        'title': 'Head of Product',
+        'company': 'STEP Network',
+        'workType': 'pub',
+        'interests': ['data'],
+        'directoryVisible': false,
+      });
+      expect(p.samePatchAs(p.copyWith(remindersOn: true)), isTrue);
+      expect(p.samePatchAs(p.copyWith(interests: ['prog'])), isFalse);
+    });
+
+    test('AuthSession.fromApi reads ticket, role, company and features from /me; ticket number from the QR', () {
+      final s = AuthSession.fromApi(
+        account,
+        ticket: {'type': 'Partner', 'qrPayload': 'MS27|6f1a2b3c|MZXW6YTBOI2DKNRW', 'checkedInAt': null, 'shareConsent': true},
+        me: {
+          'role': 'exhibitor_staff',
+          'company': {'id': 'co', 'name': 'Adnami', 'standNo': 'B12'},
+          'features': {'leads': true, 'checkin': false},
+        },
+      );
+      expect(s.ticketNumber, 'MS27-6F1A2B3C');
+      expect(s.role, 'exhibitor_staff');
+      expect(s.companyName, 'Adnami');
+      expect(s.standNo, 'B12');
+      expect(s.feature('leads'), isTrue);
+      expect(s.feature('checkin'), isFalse);
+      expect(const AuthSession(accountId: 'x', email: 'e').ticketNumber, '');
+    });
+
+    test('BindResult / MeSnapshot parse the 201 and /me bodies', () {
+      final bind = BindResult.fromJson({'token': 'ms27_abc', 'account': account, 'onboardingRequired': true});
+      expect(bind.token, 'ms27_abc');
+      expect(bind.profile.onboarded, isFalse);
+      expect(bind.session.accountId, 'acc-1');
+      final me = MeSnapshot.fromJson({
+        'account': account,
+        'role': 'attendee',
+        'company': null,
+        'features': {'leads': false, 'checkin': false},
+        'ticket': null,
+        'prefs': {'reminders': true, 'meetings': true, 'chat': false, 'broadcasts': true, 'sponsored': true, 'ratingPrompts': true},
+        'onboardingCompleted': true,
+      });
+      expect(me.profile.onboarded, isTrue);
+      expect(me.prefs['chat'], isFalse);
+      expect(me.session.qrPayload, isNull);
+    });
+  });
+
+  test('EventLists.fromApi maps companyTypes to work types, sorted, keeping seed-only lists', () {
+    final lists = EventLists.fromApi(
+      {
+        'version': 2,
+        'interests': [
+          {'slug': 'prog', 'label': {'en': 'Programmatic', 'da': 'Programmatisk'}, 'sortOrder': 2},
+          {'slug': 'data', 'label': {'en': 'Data', 'da': 'Data'}, 'sortOrder': 1},
+        ],
+        'companyTypes': [
+          {'slug': 'adv', 'label': {'en': 'Advertiser', 'da': 'Annoncør'}, 'sortOrder': 1},
+        ],
+        'ratingTags': [
+          {'slug': 'insp', 'label': {'en': 'Inspiring', 'da': 'Inspirerende'}, 'sortOrder': 1},
+        ],
+        'quickReplies': [],
+      },
+      base: testLists,
+      locale: 'da',
+    );
+    expect(lists.interests.map((i) => i.id), ['data', 'prog']);
+    expect(lists.workTypes.single.label, 'Annoncør');
+    expect(lists.ratingTags, ['Inspirerende']);
+    expect(lists.tracks, testLists.tracks);
+  });
+
+  test('KitTemplates.fromShareTemplates groups by language and keeps the seed date/venue', () {
+    const base = KitTemplates(
+      en: KitLanguage(date: '28 Jan 2027', venue: 'The Hangar', variants: [], posts: []),
+      da: KitLanguage(date: '28. jan 2027', venue: 'The Hangar', variants: [], posts: []),
+      accents: ['#F2C46B'],
+    );
+    final kit = KitTemplates.fromShareTemplates([
+      {'variant': 'see_you', 'lang': 'en', 'label': 'See you', 'kicker': 'K', 'headline': 'H', 'subtitle': 'S', 'postText': 'P2', 'sortOrder': 2},
+      {'variant': 'classic', 'lang': 'en', 'label': 'Classic', 'kicker': 'K', 'headline': 'H', 'subtitle': 'S', 'postText': 'P1', 'sortOrder': 1},
+    ], base: base);
+    expect(kit.en.variants.map((v) => v.label), ['Classic', 'See you']);
+    expect(kit.en.posts, ['P1', 'P2']);
+    expect(kit.en.date, '28 Jan 2027');
+    expect(kit.da.variants, isEmpty);
+    expect(kit.accents, ['#F2C46B']);
+  });
+}

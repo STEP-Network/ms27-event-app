@@ -322,7 +322,7 @@ as String,
 /// @nodoc
 mixin _$AuthSession {
 
- String get accountId; String get email; String get ticketNumber; String get role;
+ String get accountId; String get email; String get role; String? get qrPayload; String? get ticketType; String? get contactCode; String? get companyName; String? get standNo; Map<String, bool> get features;
 /// Create a copy of AuthSession
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -336,20 +336,20 @@ $AuthSessionCopyWith<AuthSession> get copyWith => _$AuthSessionCopyWithImpl<Auth
 @override
 bool operator ==(Object other) {
   final _this = this as AuthSession;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthSession&&(identical(other.accountId, _this.accountId) || other.accountId == _this.accountId)&&(identical(other.email, _this.email) || other.email == _this.email)&&(identical(other.ticketNumber, _this.ticketNumber) || other.ticketNumber == _this.ticketNumber)&&(identical(other.role, _this.role) || other.role == _this.role));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthSession&&(identical(other.accountId, _this.accountId) || other.accountId == _this.accountId)&&(identical(other.email, _this.email) || other.email == _this.email)&&(identical(other.role, _this.role) || other.role == _this.role)&&(identical(other.qrPayload, _this.qrPayload) || other.qrPayload == _this.qrPayload)&&(identical(other.ticketType, _this.ticketType) || other.ticketType == _this.ticketType)&&(identical(other.contactCode, _this.contactCode) || other.contactCode == _this.contactCode)&&(identical(other.companyName, _this.companyName) || other.companyName == _this.companyName)&&(identical(other.standNo, _this.standNo) || other.standNo == _this.standNo)&&const DeepCollectionEquality().equals(other.features, _this.features));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as AuthSession;
-  return Object.hash(runtimeType,_this.accountId,_this.email,_this.ticketNumber,_this.role);
+  return Object.hash(runtimeType,_this.accountId,_this.email,_this.role,_this.qrPayload,_this.ticketType,_this.contactCode,_this.companyName,_this.standNo,const DeepCollectionEquality().hash(_this.features));
 }
 
 @override
 String toString() {
   final _this = this as AuthSession;
-  return 'AuthSession(accountId: ${_this.accountId}, email: ${_this.email}, ticketNumber: ${_this.ticketNumber}, role: ${_this.role})';
+  return 'AuthSession(accountId: ${_this.accountId}, email: ${_this.email}, role: ${_this.role}, qrPayload: ${_this.qrPayload}, ticketType: ${_this.ticketType}, contactCode: ${_this.contactCode}, companyName: ${_this.companyName}, standNo: ${_this.standNo}, features: ${_this.features})';
 }
 
 
@@ -360,7 +360,7 @@ abstract mixin class $AuthSessionCopyWith<$Res>  {
   factory $AuthSessionCopyWith(AuthSession value, $Res Function(AuthSession) _then) = _$AuthSessionCopyWithImpl;
 @useResult
 $Res call({
- String accountId, String email, String ticketNumber, String role
+ String accountId, String email, String role, String? qrPayload, String? ticketType, String? contactCode, String? companyName, String? standNo, Map<String, bool> features
 });
 
 
@@ -377,13 +377,18 @@ class _$AuthSessionCopyWithImpl<$Res>
 
 /// Create a copy of AuthSession
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? accountId = null,Object? email = null,Object? ticketNumber = null,Object? role = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? accountId = null,Object? email = null,Object? role = null,Object? qrPayload = freezed,Object? ticketType = freezed,Object? contactCode = freezed,Object? companyName = freezed,Object? standNo = freezed,Object? features = null,}) {
   return _then(AuthSession(
 accountId: null == accountId ? _self.accountId : accountId // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
-as String,ticketNumber: null == ticketNumber ? _self.ticketNumber : ticketNumber // ignore: cast_nullable_to_non_nullable
 as String,role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
-as String,
+as String,qrPayload: freezed == qrPayload ? _self.qrPayload : qrPayload // ignore: cast_nullable_to_non_nullable
+as String?,ticketType: freezed == ticketType ? _self.ticketType : ticketType // ignore: cast_nullable_to_non_nullable
+as String?,contactCode: freezed == contactCode ? _self.contactCode : contactCode // ignore: cast_nullable_to_non_nullable
+as String?,companyName: freezed == companyName ? _self.companyName : companyName // ignore: cast_nullable_to_non_nullable
+as String?,standNo: freezed == standNo ? _self.standNo : standNo // ignore: cast_nullable_to_non_nullable
+as String?,features: null == features ? _self.features : features // ignore: cast_nullable_to_non_nullable
+as Map<String, bool>,
   ));
 }
 
@@ -468,10 +473,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String accountId,  String email,  String ticketNumber,  String role)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String accountId,  String email,  String role,  String? qrPayload,  String? ticketType,  String? contactCode,  String? companyName,  String? standNo,  Map<String, bool> features)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AuthSession() when $default != null:
-return $default(_that.accountId,_that.email,_that.ticketNumber,_that.role);case _:
+return $default(_that.accountId,_that.email,_that.role,_that.qrPayload,_that.ticketType,_that.contactCode,_that.companyName,_that.standNo,_that.features);case _:
   return orElse();
 
 }
@@ -489,10 +494,10 @@ return $default(_that.accountId,_that.email,_that.ticketNumber,_that.role);case 
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String accountId,  String email,  String ticketNumber,  String role)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String accountId,  String email,  String role,  String? qrPayload,  String? ticketType,  String? contactCode,  String? companyName,  String? standNo,  Map<String, bool> features)  $default,) {final _that = this;
 switch (_that) {
 case _AuthSession():
-return $default(_that.accountId,_that.email,_that.ticketNumber,_that.role);case _:
+return $default(_that.accountId,_that.email,_that.role,_that.qrPayload,_that.ticketType,_that.contactCode,_that.companyName,_that.standNo,_that.features);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -509,10 +514,10 @@ return $default(_that.accountId,_that.email,_that.ticketNumber,_that.role);case 
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String accountId,  String email,  String ticketNumber,  String role)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String accountId,  String email,  String role,  String? qrPayload,  String? ticketType,  String? contactCode,  String? companyName,  String? standNo,  Map<String, bool> features)?  $default,) {final _that = this;
 switch (_that) {
 case _AuthSession() when $default != null:
-return $default(_that.accountId,_that.email,_that.ticketNumber,_that.role);case _:
+return $default(_that.accountId,_that.email,_that.role,_that.qrPayload,_that.ticketType,_that.contactCode,_that.companyName,_that.standNo,_that.features);case _:
   return null;
 
 }
@@ -523,14 +528,25 @@ return $default(_that.accountId,_that.email,_that.ticketNumber,_that.role);case 
 /// @nodoc
 @JsonSerializable()
 
-class _AuthSession implements AuthSession {
-  const _AuthSession({required this.accountId, required this.email, required this.ticketNumber, this.role = 'attendee'});
+class _AuthSession extends AuthSession {
+  const _AuthSession({required this.accountId, required this.email, this.role = 'attendee', this.qrPayload, this.ticketType, this.contactCode, this.companyName, this.standNo,  Map<String, bool> features = const <String, bool>{}}): _features = features,super._();
   factory _AuthSession.fromJson(Map<String, dynamic> json) => _$AuthSessionFromJson(json);
 
 @override final  String accountId;
 @override final  String email;
-@override final  String ticketNumber;
 @override@JsonKey() final  String role;
+@override final  String? qrPayload;
+@override final  String? ticketType;
+@override final  String? contactCode;
+@override final  String? companyName;
+@override final  String? standNo;
+ final  Map<String, bool> _features;
+@override@JsonKey() Map<String, bool> get features {
+  if (_features is EqualUnmodifiableMapView) return _features;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_features);
+}
+
 
 /// Create a copy of AuthSession
 /// with the given fields replaced by the non-null parameter values.
@@ -545,18 +561,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthSession&&(identical(other.accountId, accountId) || other.accountId == accountId)&&(identical(other.email, email) || other.email == email)&&(identical(other.ticketNumber, ticketNumber) || other.ticketNumber == ticketNumber)&&(identical(other.role, role) || other.role == role));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthSession&&(identical(other.accountId, accountId) || other.accountId == accountId)&&(identical(other.email, email) || other.email == email)&&(identical(other.role, role) || other.role == role)&&(identical(other.qrPayload, qrPayload) || other.qrPayload == qrPayload)&&(identical(other.ticketType, ticketType) || other.ticketType == ticketType)&&(identical(other.contactCode, contactCode) || other.contactCode == contactCode)&&(identical(other.companyName, companyName) || other.companyName == companyName)&&(identical(other.standNo, standNo) || other.standNo == standNo)&&const DeepCollectionEquality().equals(other.features, _features));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,accountId,email,ticketNumber,role);
+    return Object.hash(runtimeType,accountId,email,role,qrPayload,ticketType,contactCode,companyName,standNo,const DeepCollectionEquality().hash(_features));
 }
 
 @override
 String toString() {
-    return 'AuthSession(accountId: $accountId, email: $email, ticketNumber: $ticketNumber, role: $role)';
+    return 'AuthSession(accountId: $accountId, email: $email, role: $role, qrPayload: $qrPayload, ticketType: $ticketType, contactCode: $contactCode, companyName: $companyName, standNo: $standNo, features: $features)';
 }
 
 
@@ -567,7 +583,7 @@ abstract mixin class _$AuthSessionCopyWith<$Res> implements $AuthSessionCopyWith
   factory _$AuthSessionCopyWith(_AuthSession value, $Res Function(_AuthSession) _then) = __$AuthSessionCopyWithImpl;
 @override @useResult
 $Res call({
- String accountId, String email, String ticketNumber, String role
+ String accountId, String email, String role, String? qrPayload, String? ticketType, String? contactCode, String? companyName, String? standNo, Map<String, bool> features
 });
 
 
@@ -584,13 +600,18 @@ class __$AuthSessionCopyWithImpl<$Res>
 
 /// Create a copy of AuthSession
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? accountId = null,Object? email = null,Object? ticketNumber = null,Object? role = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? accountId = null,Object? email = null,Object? role = null,Object? qrPayload = freezed,Object? ticketType = freezed,Object? contactCode = freezed,Object? companyName = freezed,Object? standNo = freezed,Object? features = null,}) {
   return _then(_AuthSession(
 accountId: null == accountId ? _self.accountId : accountId // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
-as String,ticketNumber: null == ticketNumber ? _self.ticketNumber : ticketNumber // ignore: cast_nullable_to_non_nullable
 as String,role: null == role ? _self.role : role // ignore: cast_nullable_to_non_nullable
-as String,
+as String,qrPayload: freezed == qrPayload ? _self.qrPayload : qrPayload // ignore: cast_nullable_to_non_nullable
+as String?,ticketType: freezed == ticketType ? _self.ticketType : ticketType // ignore: cast_nullable_to_non_nullable
+as String?,contactCode: freezed == contactCode ? _self.contactCode : contactCode // ignore: cast_nullable_to_non_nullable
+as String?,companyName: freezed == companyName ? _self.companyName : companyName // ignore: cast_nullable_to_non_nullable
+as String?,standNo: freezed == standNo ? _self.standNo : standNo // ignore: cast_nullable_to_non_nullable
+as String?,features: null == features ? _self._features : features // ignore: cast_nullable_to_non_nullable
+as Map<String, bool>,
   ));
 }
 

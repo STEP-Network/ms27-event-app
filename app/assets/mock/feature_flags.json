@@ -1,0 +1,15 @@
+{
+  "chat": false,
+  "qa": false,
+  "polls": false,
+  "ratings": true,
+  "nps": true,
+  "leads": true,
+  "kit": true,
+  "kitAi": false,
+  "slides": false,
+  "recordings": false,
+  "wallet": false,
+  "strip": true,
+  "minAppVersion": {"ios": "0.1.0", "android": "0.1.0"}
+}

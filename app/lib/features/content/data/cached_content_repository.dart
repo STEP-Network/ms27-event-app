@@ -1,5 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../core/data/api_exception.dart';
 import '../../../core/data/api_providers.dart';
 import '../../../core/data/apis.dart';
 import '../../../core/db/app_database.dart';
@@ -50,7 +51,16 @@ class CachedContentRepository implements ContentRepository {
         await _db.contentDao.putSyncState(collection, etag: doc.etag, version: version);
       default:
         if (!ContentKeys.serverDocs.contains(collection)) return;
-        final doc = await _api.fetchDoc(collection, etag: state?.etag);
+        final DocFetch<Map<String, Object?>> doc;
+        try {
+          doc = await _api.fetchDoc(collection, etag: state?.etag);
+        } on ApiException catch (e) {
+          // No published version yet: keep whatever is cached (or the seed) and
+          // remember the manifest version so the tick does not retry forever.
+          if (e.statusCode != 404) rethrow;
+          await _db.contentDao.putSyncState(collection, etag: state?.etag, version: version);
+          return;
+        }
         if (!doc.modified) break;
         await _db.contentDao.putDoc(collection, doc.value!, etag: doc.etag, version: doc.version);
         await _db.contentDao.putSyncState(collection, etag: doc.etag, version: version);

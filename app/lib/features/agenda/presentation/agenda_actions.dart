@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../core/data/api_exception.dart';
 import '../../../core/logic/day_items.dart';
 import '../../../core/logic/seats.dart';
 import '../../../core/models/models.dart';
@@ -86,8 +87,19 @@ class AgendaActions {
     );
   }
 
-  /// Toast for a server rejection after the optimistic revert.
+  /// Toast for a server rejection after the optimistic revert (plan: 409 →
+  /// revert + toast), or for a seat that became a waitlist place.
   void showFailure(AgendaFailure f) {
-    _toast.show(f.error.isConflict ? _l10n.toastSessionFull : f.error.message.isEmpty ? f.error.code : f.error.message);
+    final text = switch (f.error.code) {
+      'waitlisted' => _l10n.toastWaitlistedInstead,
+      ApiErrorCodes.sessionFull => _l10n.toastSessionFull,
+      ApiErrorCodes.bookingClosed => _l10n.toastBookingClosed,
+      _ => f.error.isConflict
+          ? _l10n.toastSessionFull
+          : f.error.message.isEmpty
+              ? f.error.code
+              : f.error.message,
+    };
+    _toast.show(text);
   }
 }

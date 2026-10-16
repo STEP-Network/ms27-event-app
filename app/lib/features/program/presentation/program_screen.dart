@@ -16,6 +16,7 @@ import '../../agenda/presentation/day_providers.dart';
 import '../../content/data/cached_content_repository.dart';
 import '../../inbox/data/cached_inbox_repository.dart';
 import '../../profile/data/cached_profile_repository.dart';
+import 'program_cards.dart';
 import 'program_providers.dart';
 import 'session_labels.dart';
 import 'session_row.dart';
@@ -88,6 +89,9 @@ class _ProgramScreenState extends ConsumerState<ProgramScreen> {
                     onChanged: ctl.setQuery,
                   ),
                 ),
+                const OfflineChip(),
+                if (filter.isDefault) const RateCard(),
+                if (filter.isDefault) const KitCard(),
                 if (filter.isDefault) const _NextUpHero(),
                 if (filter.isDefault) const _LiveRows(),
                 Padding(

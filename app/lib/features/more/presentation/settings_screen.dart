@@ -2,16 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/l10n/locale_setting.dart';
 import '../../../app/theme/ms_colors.dart';
 import '../../../app/theme/ms_text.dart';
 import '../../../app/theme/theme_mode_provider.dart';
 import '../../../core/models/models.dart';
+import '../../../core/sync/sync_engine.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../content/data/cached_content_repository.dart';
 import '../../profile/data/cached_profile_repository.dart';
+import 'settings_account.dart';
 
-/// vSettings: appearance, work type, interests, reminders and visibility.
-/// Language, shared-with, account deletion and version arrive in phase 2.
+/// vSettings: appearance, language, work type, interests, reminders, visibility,
+/// "Shared with", account (sign out / delete) and the version footer.
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
@@ -20,6 +23,7 @@ class SettingsScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final c = context.ms;
     final mode = ref.watch(themeModeSettingProvider);
+    final locale = ref.watch(localeSettingProvider);
     final profile = ref.watch(profileProvider).value ?? const Profile();
     final lists = ref.watch(eventListsProvider).value ?? const EventLists();
     final repo = ref.read(profileRepositoryProvider);
@@ -30,6 +34,12 @@ class SettingsScreen extends ConsumerWidget {
       padding: const EdgeInsets.fromLTRB(0, 26, 0, 10),
       child: Text(text, style: MsText.h2.copyWith(color: c.tx)),
     );
+
+    Future<void> setLanguage(String? code) async {
+      await ref.read(localeSettingProvider.notifier).set(code == null ? null : Locale(code));
+      // Programme titles are cached in one language: pull them again.
+      await ref.read(syncEngineProvider).resyncShared();
+    }
 
     return Scaffold(
       body: SafeArea(
@@ -56,6 +66,17 @@ class SettingsScreen extends ConsumerWidget {
                     ],
                     value: mode,
                     onChanged: (m) => ref.read(themeModeSettingProvider.notifier).set(m),
+                  ),
+                  h2(l10n.language),
+                  MsSegmented<String?>(
+                    stretch: true,
+                    segments: [
+                      MsSegment(null, l10n.languageSystem),
+                      MsSegment('en', l10n.languageEnglish),
+                      MsSegment('da', l10n.languageDanish),
+                    ],
+                    value: locale?.languageCode,
+                    onChanged: setLanguage,
                   ),
                   h2(l10n.setupWorkAt),
                   MsChipWrap(
@@ -106,6 +127,18 @@ class SettingsScreen extends ConsumerWidget {
                       },
                     ),
                   ),
+                  h2(l10n.sharedWith),
+                  // Lead scans arrive with the exhibitor feature (phase 4); until then
+                  // the list is empty and says so.
+                  MsCard(
+                    child: Text(l10n.sharedWithEmpty, style: MsText.body.copyWith(color: c.mut)),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(l10n.sharedWithNote, style: MsText.small.copyWith(color: c.dim)),
+                  h2(l10n.account),
+                  const AccountSection(),
+                  const SizedBox(height: 26),
+                  const VersionFooter(),
                 ],
               ),
             ),

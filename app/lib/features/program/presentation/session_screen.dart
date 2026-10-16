@@ -206,14 +206,18 @@ class _CapacityCard extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final c = context.ms;
     final s = session;
+    // Seat counts come from `GET /sessions/:id/availability`, refreshed when the
+    // screen opens; the programme's bookedCount is the fallback.
+    ref.watch(availabilityRefreshProvider(s.id));
     final a = ref.watch(availabilityProvider).value?[s.id];
     final capacity = a?.capacity ?? s.capacity ?? 0;
     final others = a?.bookedByOthers ?? s.baseBooked ?? 0;
     final left = seatsLeft(capacity: capacity, bookedByOthers: others, mine: mine);
     final booked = seatsBooked(capacity: capacity, bookedByOthers: others, mine: mine);
-    final waitingCount = a?.waitlistCount ?? 4;
+    final waitingCount = a?.waitlistCount ?? 0;
+    final waitlistOpen = a?.waitlistEnabled ?? true;
 
-    final Widget cta;
+    final Widget? cta;
     final String note;
     if (mine) {
       cta = MsButton.ghost(label: l10n.cancelMySeat, onPressed: () => actions.cancelBooking(s));
@@ -224,9 +228,12 @@ class _CapacityCard extends ConsumerWidget {
     } else if (waiting) {
       cta = MsButton.ghost(label: l10n.leaveWaitlist, onPressed: () => actions.leaveWaitlist(s));
       note = l10n.waitlistPushNote;
-    } else {
+    } else if (waitlistOpen) {
       cta = MsButton(label: l10n.joinWaitlist, onPressed: () => actions.joinWaitlist(s));
       note = l10n.peopleWaiting(waitingCount);
+    } else {
+      cta = null;
+      note = l10n.waitlistClosed;
     }
 
     return MsCard(
@@ -263,7 +270,7 @@ class _CapacityCard extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 16),
-          cta,
+          ?cta,
           const SizedBox(height: 10),
           Text(note, textAlign: TextAlign.center, style: MsText.small.copyWith(color: c.dim)),
         ],

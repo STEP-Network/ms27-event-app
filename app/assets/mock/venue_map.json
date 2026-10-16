@@ -1,0 +1,28 @@
+{
+  "floors": [
+    {
+      "id": "ground", "name": {"en": "The Hangar", "da": "The Hangar"}, "width": 350, "height": 440,
+      "locations": [
+        {"id": "main", "name": {"en": "Main Stage", "da": "Main Stage"}, "sub": {"en": "Hall A, LED wall", "da": "Hal A, LED-væg"}, "kind": "stage", "x": 0.0514, "y": 0.0409, "w": 0.8971, "h": 0.3409},
+        {"id": "pm", "name": {"en": "Performance & Monetization", "da": "Performance & Monetization"}, "kind": "track", "x": 0.0514, "y": 0.4136, "w": 0.4286, "h": 0.15},
+        {"id": "dt", "name": {"en": "Data, Tech & Measurement", "da": "Data, Tech & Measurement"}, "kind": "track", "x": 0.52, "y": 0.4136, "w": 0.4286, "h": 0.15},
+        {"id": "cb", "name": {"en": "Creative, Brand & Effect", "da": "Creative, Brand & Effect"}, "kind": "track", "x": 0.0514, "y": 0.5955, "w": 0.4286, "h": 0.15},
+        {"id": "dp", "name": {"en": "Distribution & Platforms", "da": "Distribution & Platforms"}, "kind": "track", "x": 0.52, "y": 0.5955, "w": 0.4286, "h": 0.15},
+        {"id": "expo", "name": {"en": "Expo, foyer and lounges", "da": "Expo, foyer og lounger"}, "sub": {"en": "Stands, meeting lounges A and B", "da": "Stande, mødelounge A og B"}, "kind": "lounge", "x": 0.0514, "y": 0.7773, "w": 0.6571, "h": 0.1818},
+        {"id": "entry", "name": {"en": "Entry", "da": "Indgang"}, "kind": "entry", "x": 0.7486, "y": 0.7773, "w": 0.2, "h": 0.1818}
+      ]
+    },
+    {
+      "id": "mc", "name": {"en": "1st floor", "da": "1. sal"}, "width": 350, "height": 330,
+      "locations": [
+        {"id": "charlie", "name": {"en": "Charlie"}, "sub": {"en": "up to 49", "da": "op til 49"}, "kind": "room", "x": 0.0514, "y": 0.0545, "w": 0.4571, "h": 0.3636},
+        {"id": "merlin", "name": {"en": "Merlin"}, "sub": {"en": "up to 49", "da": "op til 49"}, "kind": "room", "x": 0.5486, "y": 0.0545, "w": 0.4, "h": 0.3636},
+        {"id": "viper", "name": {"en": "Viper"}, "kind": "room", "x": 0.0514, "y": 0.4606, "w": 0.2857, "h": 0.2727},
+        {"id": "iceman", "name": {"en": "Iceman"}, "kind": "room", "x": 0.3571, "y": 0.4606, "w": 0.2857, "h": 0.2727},
+        {"id": "maverick", "name": {"en": "Maverick"}, "kind": "room", "x": 0.6629, "y": 0.4606, "w": 0.2857, "h": 0.2727},
+        {"id": "stairs", "name": {"en": "Stairs and lifts from the foyer", "da": "Trapper og elevatorer fra foyeren"}, "kind": "service", "x": 0.0514, "y": 0.7758, "w": 0.8971, "h": 0.1697}
+      ]
+    }
+  ],
+  "note": {"en": "Placeholder layout. Replaced with the final floor plan from the venue.", "da": "Midlertidig plan. Erstattes af den endelige plantegning fra stedet."}
+}

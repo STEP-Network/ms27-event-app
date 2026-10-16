@@ -8097,53 +8097,75 @@ class $AnalyticsEventsTable extends AnalyticsEvents
       'PRIMARY KEY AUTOINCREMENT',
     ),
   );
-  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
   @override
-  late final GeneratedColumn<String> name = GeneratedColumn<String>(
-    'name',
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
     aliasedName,
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _propsJsonMeta = const VerificationMeta(
-    'propsJson',
-  );
+  static const VerificationMeta _refIdMeta = const VerificationMeta('refId');
   @override
-  late final GeneratedColumn<String> propsJson = GeneratedColumn<String>(
-    'props_json',
+  late final GeneratedColumn<String> refId = GeneratedColumn<String>(
+    'ref_id',
     aliasedName,
-    false,
+    true,
     type: DriftSqlType.string,
     requiredDuringInsert: false,
-    defaultValue: const Constant('{}'),
   );
-  static const VerificationMeta _createdAtMeta = const VerificationMeta(
-    'createdAt',
+  static const VerificationMeta _nMeta = const VerificationMeta('n');
+  @override
+  late final GeneratedColumn<int> n = GeneratedColumn<int>(
+    'n',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _minuteMeta = const VerificationMeta('minute');
+  @override
+  late final GeneratedColumn<DateTime> minute = GeneratedColumn<DateTime>(
+    'minute',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _metaJsonMeta = const VerificationMeta(
+    'metaJson',
   );
   @override
-  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
-    'created_at',
+  late final GeneratedColumn<String> metaJson = GeneratedColumn<String>(
+    'meta_json',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _occurredAtMeta = const VerificationMeta(
+    'occurredAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> occurredAt = GeneratedColumn<DateTime>(
+    'occurred_at',
     aliasedName,
     false,
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _sentMeta = const VerificationMeta('sent');
   @override
-  late final GeneratedColumn<bool> sent = GeneratedColumn<bool>(
-    'sent',
-    aliasedName,
-    false,
-    type: DriftSqlType.bool,
-    requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("sent" IN (0, 1))',
-    ),
-    defaultValue: const Constant(false),
-  );
-  @override
-  List<GeneratedColumn> get $columns => [id, name, propsJson, createdAt, sent];
+  List<GeneratedColumn> get $columns => [
+    id,
+    kind,
+    refId,
+    n,
+    minute,
+    metaJson,
+    occurredAt,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -8159,33 +8181,42 @@ class $AnalyticsEventsTable extends AnalyticsEvents
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
-    if (data.containsKey('name')) {
+    if (data.containsKey('kind')) {
       context.handle(
-        _nameMeta,
-        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
       );
     } else if (isInserting) {
-      context.missing(_nameMeta);
+      context.missing(_kindMeta);
     }
-    if (data.containsKey('props_json')) {
+    if (data.containsKey('ref_id')) {
       context.handle(
-        _propsJsonMeta,
-        propsJson.isAcceptableOrUnknown(data['props_json']!, _propsJsonMeta),
+        _refIdMeta,
+        refId.isAcceptableOrUnknown(data['ref_id']!, _refIdMeta),
       );
     }
-    if (data.containsKey('created_at')) {
+    if (data.containsKey('n')) {
+      context.handle(_nMeta, n.isAcceptableOrUnknown(data['n']!, _nMeta));
+    }
+    if (data.containsKey('minute')) {
       context.handle(
-        _createdAtMeta,
-        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+        _minuteMeta,
+        minute.isAcceptableOrUnknown(data['minute']!, _minuteMeta),
+      );
+    }
+    if (data.containsKey('meta_json')) {
+      context.handle(
+        _metaJsonMeta,
+        metaJson.isAcceptableOrUnknown(data['meta_json']!, _metaJsonMeta),
+      );
+    }
+    if (data.containsKey('occurred_at')) {
+      context.handle(
+        _occurredAtMeta,
+        occurredAt.isAcceptableOrUnknown(data['occurred_at']!, _occurredAtMeta),
       );
     } else if (isInserting) {
-      context.missing(_createdAtMeta);
-    }
-    if (data.containsKey('sent')) {
-      context.handle(
-        _sentMeta,
-        sent.isAcceptableOrUnknown(data['sent']!, _sentMeta),
-      );
+      context.missing(_occurredAtMeta);
     }
     return context;
   }
@@ -8200,21 +8231,29 @@ class $AnalyticsEventsTable extends AnalyticsEvents
         DriftSqlType.int,
         data['${effectivePrefix}id'],
       )!,
-      name: attachedDatabase.typeMapping.read(
+      kind: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
-        data['${effectivePrefix}name'],
+        data['${effectivePrefix}kind'],
       )!,
-      propsJson: attachedDatabase.typeMapping.read(
+      refId: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
-        data['${effectivePrefix}props_json'],
+        data['${effectivePrefix}ref_id'],
+      ),
+      n: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}n'],
       )!,
-      createdAt: attachedDatabase.typeMapping.read(
+      minute: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
-        data['${effectivePrefix}created_at'],
-      )!,
-      sent: attachedDatabase.typeMapping.read(
-        DriftSqlType.bool,
-        data['${effectivePrefix}sent'],
+        data['${effectivePrefix}minute'],
+      ),
+      metaJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}meta_json'],
+      ),
+      occurredAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}occurred_at'],
       )!,
     );
   }
@@ -8228,35 +8267,55 @@ class $AnalyticsEventsTable extends AnalyticsEvents
 class AnalyticsEventRow extends DataClass
     implements Insertable<AnalyticsEventRow> {
   final int id;
-  final String name;
-  final String propsJson;
-  final DateTime createdAt;
-  final bool sent;
+  final String kind;
+  final String? refId;
+  final int n;
+  final DateTime? minute;
+  final String? metaJson;
+  final DateTime occurredAt;
   const AnalyticsEventRow({
     required this.id,
-    required this.name,
-    required this.propsJson,
-    required this.createdAt,
-    required this.sent,
+    required this.kind,
+    this.refId,
+    required this.n,
+    this.minute,
+    this.metaJson,
+    required this.occurredAt,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     map['id'] = Variable<int>(id);
-    map['name'] = Variable<String>(name);
-    map['props_json'] = Variable<String>(propsJson);
-    map['created_at'] = Variable<DateTime>(createdAt);
-    map['sent'] = Variable<bool>(sent);
+    map['kind'] = Variable<String>(kind);
+    if (!nullToAbsent || refId != null) {
+      map['ref_id'] = Variable<String>(refId);
+    }
+    map['n'] = Variable<int>(n);
+    if (!nullToAbsent || minute != null) {
+      map['minute'] = Variable<DateTime>(minute);
+    }
+    if (!nullToAbsent || metaJson != null) {
+      map['meta_json'] = Variable<String>(metaJson);
+    }
+    map['occurred_at'] = Variable<DateTime>(occurredAt);
     return map;
   }
 
   AnalyticsEventsCompanion toCompanion(bool nullToAbsent) {
     return AnalyticsEventsCompanion(
       id: Value(id),
-      name: Value(name),
-      propsJson: Value(propsJson),
-      createdAt: Value(createdAt),
-      sent: Value(sent),
+      kind: Value(kind),
+      refId: refId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(refId),
+      n: Value(n),
+      minute: minute == null && nullToAbsent
+          ? const Value.absent()
+          : Value(minute),
+      metaJson: metaJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(metaJson),
+      occurredAt: Value(occurredAt),
     );
   }
 
@@ -8267,10 +8326,12 @@ class AnalyticsEventRow extends DataClass
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return AnalyticsEventRow(
       id: serializer.fromJson<int>(json['id']),
-      name: serializer.fromJson<String>(json['name']),
-      propsJson: serializer.fromJson<String>(json['propsJson']),
-      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
-      sent: serializer.fromJson<bool>(json['sent']),
+      kind: serializer.fromJson<String>(json['kind']),
+      refId: serializer.fromJson<String?>(json['refId']),
+      n: serializer.fromJson<int>(json['n']),
+      minute: serializer.fromJson<DateTime?>(json['minute']),
+      metaJson: serializer.fromJson<String?>(json['metaJson']),
+      occurredAt: serializer.fromJson<DateTime>(json['occurredAt']),
     );
   }
   @override
@@ -8278,33 +8339,43 @@ class AnalyticsEventRow extends DataClass
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
       'id': serializer.toJson<int>(id),
-      'name': serializer.toJson<String>(name),
-      'propsJson': serializer.toJson<String>(propsJson),
-      'createdAt': serializer.toJson<DateTime>(createdAt),
-      'sent': serializer.toJson<bool>(sent),
+      'kind': serializer.toJson<String>(kind),
+      'refId': serializer.toJson<String?>(refId),
+      'n': serializer.toJson<int>(n),
+      'minute': serializer.toJson<DateTime?>(minute),
+      'metaJson': serializer.toJson<String?>(metaJson),
+      'occurredAt': serializer.toJson<DateTime>(occurredAt),
     };
   }
 
   AnalyticsEventRow copyWith({
     int? id,
-    String? name,
-    String? propsJson,
-    DateTime? createdAt,
-    bool? sent,
+    String? kind,
+    Value<String?> refId = const Value.absent(),
+    int? n,
+    Value<DateTime?> minute = const Value.absent(),
+    Value<String?> metaJson = const Value.absent(),
+    DateTime? occurredAt,
   }) => AnalyticsEventRow(
     id: id ?? this.id,
-    name: name ?? this.name,
-    propsJson: propsJson ?? this.propsJson,
-    createdAt: createdAt ?? this.createdAt,
-    sent: sent ?? this.sent,
+    kind: kind ?? this.kind,
+    refId: refId.present ? refId.value : this.refId,
+    n: n ?? this.n,
+    minute: minute.present ? minute.value : this.minute,
+    metaJson: metaJson.present ? metaJson.value : this.metaJson,
+    occurredAt: occurredAt ?? this.occurredAt,
   );
   AnalyticsEventRow copyWithCompanion(AnalyticsEventsCompanion data) {
     return AnalyticsEventRow(
       id: data.id.present ? data.id.value : this.id,
-      name: data.name.present ? data.name.value : this.name,
-      propsJson: data.propsJson.present ? data.propsJson.value : this.propsJson,
-      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
-      sent: data.sent.present ? data.sent.value : this.sent,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      refId: data.refId.present ? data.refId.value : this.refId,
+      n: data.n.present ? data.n.value : this.n,
+      minute: data.minute.present ? data.minute.value : this.minute,
+      metaJson: data.metaJson.present ? data.metaJson.value : this.metaJson,
+      occurredAt: data.occurredAt.present
+          ? data.occurredAt.value
+          : this.occurredAt,
     );
   }
 
@@ -8312,77 +8383,96 @@ class AnalyticsEventRow extends DataClass
   String toString() {
     return (StringBuffer('AnalyticsEventRow(')
           ..write('id: $id, ')
-          ..write('name: $name, ')
-          ..write('propsJson: $propsJson, ')
-          ..write('createdAt: $createdAt, ')
-          ..write('sent: $sent')
+          ..write('kind: $kind, ')
+          ..write('refId: $refId, ')
+          ..write('n: $n, ')
+          ..write('minute: $minute, ')
+          ..write('metaJson: $metaJson, ')
+          ..write('occurredAt: $occurredAt')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, name, propsJson, createdAt, sent);
+  int get hashCode =>
+      Object.hash(id, kind, refId, n, minute, metaJson, occurredAt);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is AnalyticsEventRow &&
           other.id == this.id &&
-          other.name == this.name &&
-          other.propsJson == this.propsJson &&
-          other.createdAt == this.createdAt &&
-          other.sent == this.sent);
+          other.kind == this.kind &&
+          other.refId == this.refId &&
+          other.n == this.n &&
+          other.minute == this.minute &&
+          other.metaJson == this.metaJson &&
+          other.occurredAt == this.occurredAt);
 }
 
 class AnalyticsEventsCompanion extends UpdateCompanion<AnalyticsEventRow> {
   final Value<int> id;
-  final Value<String> name;
-  final Value<String> propsJson;
-  final Value<DateTime> createdAt;
-  final Value<bool> sent;
+  final Value<String> kind;
+  final Value<String?> refId;
+  final Value<int> n;
+  final Value<DateTime?> minute;
+  final Value<String?> metaJson;
+  final Value<DateTime> occurredAt;
   const AnalyticsEventsCompanion({
     this.id = const Value.absent(),
-    this.name = const Value.absent(),
-    this.propsJson = const Value.absent(),
-    this.createdAt = const Value.absent(),
-    this.sent = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.refId = const Value.absent(),
+    this.n = const Value.absent(),
+    this.minute = const Value.absent(),
+    this.metaJson = const Value.absent(),
+    this.occurredAt = const Value.absent(),
   });
   AnalyticsEventsCompanion.insert({
     this.id = const Value.absent(),
-    required String name,
-    this.propsJson = const Value.absent(),
-    required DateTime createdAt,
-    this.sent = const Value.absent(),
-  }) : name = Value(name),
-       createdAt = Value(createdAt);
+    required String kind,
+    this.refId = const Value.absent(),
+    this.n = const Value.absent(),
+    this.minute = const Value.absent(),
+    this.metaJson = const Value.absent(),
+    required DateTime occurredAt,
+  }) : kind = Value(kind),
+       occurredAt = Value(occurredAt);
   static Insertable<AnalyticsEventRow> custom({
     Expression<int>? id,
-    Expression<String>? name,
-    Expression<String>? propsJson,
-    Expression<DateTime>? createdAt,
-    Expression<bool>? sent,
+    Expression<String>? kind,
+    Expression<String>? refId,
+    Expression<int>? n,
+    Expression<DateTime>? minute,
+    Expression<String>? metaJson,
+    Expression<DateTime>? occurredAt,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
-      if (name != null) 'name': name,
-      if (propsJson != null) 'props_json': propsJson,
-      if (createdAt != null) 'created_at': createdAt,
-      if (sent != null) 'sent': sent,
+      if (kind != null) 'kind': kind,
+      if (refId != null) 'ref_id': refId,
+      if (n != null) 'n': n,
+      if (minute != null) 'minute': minute,
+      if (metaJson != null) 'meta_json': metaJson,
+      if (occurredAt != null) 'occurred_at': occurredAt,
     });
   }
 
   AnalyticsEventsCompanion copyWith({
     Value<int>? id,
-    Value<String>? name,
-    Value<String>? propsJson,
-    Value<DateTime>? createdAt,
-    Value<bool>? sent,
+    Value<String>? kind,
+    Value<String?>? refId,
+    Value<int>? n,
+    Value<DateTime?>? minute,
+    Value<String?>? metaJson,
+    Value<DateTime>? occurredAt,
   }) {
     return AnalyticsEventsCompanion(
       id: id ?? this.id,
-      name: name ?? this.name,
-      propsJson: propsJson ?? this.propsJson,
-      createdAt: createdAt ?? this.createdAt,
-      sent: sent ?? this.sent,
+      kind: kind ?? this.kind,
+      refId: refId ?? this.refId,
+      n: n ?? this.n,
+      minute: minute ?? this.minute,
+      metaJson: metaJson ?? this.metaJson,
+      occurredAt: occurredAt ?? this.occurredAt,
     );
   }
 
@@ -8392,17 +8482,23 @@ class AnalyticsEventsCompanion extends UpdateCompanion<AnalyticsEventRow> {
     if (id.present) {
       map['id'] = Variable<int>(id.value);
     }
-    if (name.present) {
-      map['name'] = Variable<String>(name.value);
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
     }
-    if (propsJson.present) {
-      map['props_json'] = Variable<String>(propsJson.value);
+    if (refId.present) {
+      map['ref_id'] = Variable<String>(refId.value);
     }
-    if (createdAt.present) {
-      map['created_at'] = Variable<DateTime>(createdAt.value);
+    if (n.present) {
+      map['n'] = Variable<int>(n.value);
     }
-    if (sent.present) {
-      map['sent'] = Variable<bool>(sent.value);
+    if (minute.present) {
+      map['minute'] = Variable<DateTime>(minute.value);
+    }
+    if (metaJson.present) {
+      map['meta_json'] = Variable<String>(metaJson.value);
+    }
+    if (occurredAt.present) {
+      map['occurred_at'] = Variable<DateTime>(occurredAt.value);
     }
     return map;
   }
@@ -8411,10 +8507,12 @@ class AnalyticsEventsCompanion extends UpdateCompanion<AnalyticsEventRow> {
   String toString() {
     return (StringBuffer('AnalyticsEventsCompanion(')
           ..write('id: $id, ')
-          ..write('name: $name, ')
-          ..write('propsJson: $propsJson, ')
-          ..write('createdAt: $createdAt, ')
-          ..write('sent: $sent')
+          ..write('kind: $kind, ')
+          ..write('refId: $refId, ')
+          ..write('n: $n, ')
+          ..write('minute: $minute, ')
+          ..write('metaJson: $metaJson, ')
+          ..write('occurredAt: $occurredAt')
           ..write(')'))
         .toString();
   }
@@ -8456,6 +8554,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final InboxDao inboxDao = InboxDao(this as AppDatabase);
   late final ContentDao contentDao = ContentDao(this as AppDatabase);
   late final OutboxDao outboxDao = OutboxDao(this as AppDatabase);
+  late final AnalyticsDao analyticsDao = AnalyticsDao(this as AppDatabase);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -12969,18 +13068,22 @@ typedef $$SyncStateTableProcessedTableManager =
 typedef $$AnalyticsEventsTableCreateCompanionBuilder =
     AnalyticsEventsCompanion Function({
       Value<int> id,
-      required String name,
-      Value<String> propsJson,
-      required DateTime createdAt,
-      Value<bool> sent,
+      required String kind,
+      Value<String?> refId,
+      Value<int> n,
+      Value<DateTime?> minute,
+      Value<String?> metaJson,
+      required DateTime occurredAt,
     });
 typedef $$AnalyticsEventsTableUpdateCompanionBuilder =
     AnalyticsEventsCompanion Function({
       Value<int> id,
-      Value<String> name,
-      Value<String> propsJson,
-      Value<DateTime> createdAt,
-      Value<bool> sent,
+      Value<String> kind,
+      Value<String?> refId,
+      Value<int> n,
+      Value<DateTime?> minute,
+      Value<String?> metaJson,
+      Value<DateTime> occurredAt,
     });
 
 class $$AnalyticsEventsTableFilterComposer
@@ -12997,23 +13100,33 @@ class $$AnalyticsEventsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<String> get name => $composableBuilder(
-    column: $table.name,
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<String> get propsJson => $composableBuilder(
-    column: $table.propsJson,
+  ColumnFilters<String> get refId => $composableBuilder(
+    column: $table.refId,
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<DateTime> get createdAt => $composableBuilder(
-    column: $table.createdAt,
+  ColumnFilters<int> get n => $composableBuilder(
+    column: $table.n,
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<bool> get sent => $composableBuilder(
-    column: $table.sent,
+  ColumnFilters<DateTime> get minute => $composableBuilder(
+    column: $table.minute,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get metaJson => $composableBuilder(
+    column: $table.metaJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get occurredAt => $composableBuilder(
+    column: $table.occurredAt,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -13032,23 +13145,33 @@ class $$AnalyticsEventsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<String> get name => $composableBuilder(
-    column: $table.name,
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<String> get propsJson => $composableBuilder(
-    column: $table.propsJson,
+  ColumnOrderings<String> get refId => $composableBuilder(
+    column: $table.refId,
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
-    column: $table.createdAt,
+  ColumnOrderings<int> get n => $composableBuilder(
+    column: $table.n,
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<bool> get sent => $composableBuilder(
-    column: $table.sent,
+  ColumnOrderings<DateTime> get minute => $composableBuilder(
+    column: $table.minute,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get metaJson => $composableBuilder(
+    column: $table.metaJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get occurredAt => $composableBuilder(
+    column: $table.occurredAt,
     builder: (column) => ColumnOrderings(column),
   );
 }
@@ -13065,17 +13188,25 @@ class $$AnalyticsEventsTableAnnotationComposer
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<String> get name =>
-      $composableBuilder(column: $table.name, builder: (column) => column);
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
 
-  GeneratedColumn<String> get propsJson =>
-      $composableBuilder(column: $table.propsJson, builder: (column) => column);
+  GeneratedColumn<String> get refId =>
+      $composableBuilder(column: $table.refId, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get createdAt =>
-      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+  GeneratedColumn<int> get n =>
+      $composableBuilder(column: $table.n, builder: (column) => column);
 
-  GeneratedColumn<bool> get sent =>
-      $composableBuilder(column: $table.sent, builder: (column) => column);
+  GeneratedColumn<DateTime> get minute =>
+      $composableBuilder(column: $table.minute, builder: (column) => column);
+
+  GeneratedColumn<String> get metaJson =>
+      $composableBuilder(column: $table.metaJson, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get occurredAt => $composableBuilder(
+    column: $table.occurredAt,
+    builder: (column) => column,
+  );
 }
 
 class $$AnalyticsEventsTableTableManager
@@ -13116,30 +13247,38 @@ class $$AnalyticsEventsTableTableManager
           updateCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
-                Value<String> name = const Value.absent(),
-                Value<String> propsJson = const Value.absent(),
-                Value<DateTime> createdAt = const Value.absent(),
-                Value<bool> sent = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String?> refId = const Value.absent(),
+                Value<int> n = const Value.absent(),
+                Value<DateTime?> minute = const Value.absent(),
+                Value<String?> metaJson = const Value.absent(),
+                Value<DateTime> occurredAt = const Value.absent(),
               }) => AnalyticsEventsCompanion(
                 id: id,
-                name: name,
-                propsJson: propsJson,
-                createdAt: createdAt,
-                sent: sent,
+                kind: kind,
+                refId: refId,
+                n: n,
+                minute: minute,
+                metaJson: metaJson,
+                occurredAt: occurredAt,
               ),
           createCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
-                required String name,
-                Value<String> propsJson = const Value.absent(),
-                required DateTime createdAt,
-                Value<bool> sent = const Value.absent(),
+                required String kind,
+                Value<String?> refId = const Value.absent(),
+                Value<int> n = const Value.absent(),
+                Value<DateTime?> minute = const Value.absent(),
+                Value<String?> metaJson = const Value.absent(),
+                required DateTime occurredAt,
               }) => AnalyticsEventsCompanion.insert(
                 id: id,
-                name: name,
-                propsJson: propsJson,
-                createdAt: createdAt,
-                sent: sent,
+                kind: kind,
+                refId: refId,
+                n: n,
+                minute: minute,
+                metaJson: metaJson,
+                occurredAt: occurredAt,
               ),
           withReferenceMapper: (p0) => p0
               .map(

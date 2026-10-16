@@ -42,7 +42,7 @@ class HttpContentApi implements ContentApi {
     final doc = await _get('/share-templates', etag: etag);
     if (!doc.modified) return const DocFetch.notModified();
     final rows = (doc.value!['templates'] as List?) ?? const [];
-    return DocFetch.value(KitTemplates.fromShareTemplates(rows, base: base), etag: doc.etag, version: doc.version);
+    return DocFetch.value(KitTemplates.fromShareTemplates(rows, base: base, version: doc.version), etag: doc.etag, version: doc.version);
   });
 
   @override
@@ -54,5 +54,19 @@ class HttpContentApi implements ContentApi {
   });
 
   @override
-  Future<List<PromoGroup>> fetchPromo() async => const [];
+  Future<Map<String, Object?>?> fetchPartnersDoc() => _optional('/partners');
+
+  @override
+  Future<Map<String, Object?>?> fetchPartnerSlotsDoc() => _optional('/partner-slots');
+
+  /// Public reads that may not exist on an older API yet: 404 → null.
+  Future<Map<String, Object?>?> _optional(String path) => guard(() async {
+    try {
+      return bodyOf(await dio.get<Object?>(path));
+    } on Object catch (e) {
+      final api = apiExceptionOf(e);
+      if (api.statusCode == 404) return null;
+      rethrow;
+    }
+  });
 }

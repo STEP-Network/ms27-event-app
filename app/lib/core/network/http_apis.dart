@@ -4,6 +4,7 @@ import '../data/apis.dart';
 import '../models/models.dart';
 import 'dio_client.dart';
 
+export 'http_analytics_api.dart';
 export 'http_auth_api.dart';
 export 'http_content_api.dart';
 export 'http_profile_api.dart';

@@ -35,6 +35,10 @@ abstract final class Routes {
   static const meet = '/meet';
   static const more = '/more';
   static const gallery = '/dev/gallery';
+  static const profile = '$more/profile';
+  static const kit = '$more/kit';
+  static const partners = '$more/partners';
+  static const info = '$more/info';
 
   static String session(String id, {String branch = program}) => '$branch/session/$id';
   static String person(String id, {String branch = meet}) => '$branch/person/$id';

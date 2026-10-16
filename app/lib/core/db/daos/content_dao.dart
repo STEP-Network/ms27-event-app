@@ -10,7 +10,8 @@ part 'content_dao.g.dart';
 /// Keys of the content documents the app caches.
 abstract final class ContentKeys {
   static const lists = 'lists';
-  static const promo = 'promo';
+  static const partnerSlots = 'partner_slots';
+  static const partners = 'partners';
   static const kit = 'kit';
   static const practicalInfo = 'practical_info';
   static const appTexts = 'app_texts';

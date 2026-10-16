@@ -336,3 +336,44 @@ final class AuthApiProvider
 }
 
 String _$authApiHash() => r'b1f0b17f1b96df74da6365ff54c1ff7963bd9a19';
+
+@ProviderFor(analyticsApi)
+final analyticsApiProvider = AnalyticsApiProvider._();
+
+final class AnalyticsApiProvider
+    extends $FunctionalProvider<AnalyticsApi, AnalyticsApi, AnalyticsApi>
+    with $Provider<AnalyticsApi> {
+  AnalyticsApiProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'analyticsApiProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$analyticsApiHash();
+
+  @$internal
+  @override
+  $ProviderElement<AnalyticsApi> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  AnalyticsApi create(Ref ref) {
+    return analyticsApi(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AnalyticsApi value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AnalyticsApi>(value),
+    );
+  }
+}
+
+String _$analyticsApiHash() => r'3516cd996265695ea3dd9fccb05d79a5a9bc3781';

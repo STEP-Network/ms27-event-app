@@ -71,6 +71,14 @@ extension _MockRoutes on MockServer {
       case 'DELETE me':
         _resetPersonal();
         return const MockResponse(200, {'ok': true});
+      case 'POST me/photo':
+        final url = body['photoUrl'] as String?;
+        if (url == null || url.isEmpty) return MockServer._error(400, ApiErrorCodes.validationFailed, 'Missing file');
+        profile = profile.copyWith(photoUrl: url);
+        return MockResponse(200, {'photoUrl': url});
+      case 'DELETE me/photo':
+        profile = profile.copyWith(photoUrl: null);
+        return const MockResponse(200, {'ok': true});
 
       // ---- agenda + booking (plan C4 state machine) ----
       case 'GET me/agenda':
@@ -108,6 +116,22 @@ extension _MockRoutes on MockServer {
         if (doc == null) return MockServer._error(404, 'not_found');
         return MockResponse(200, {'key': seg[1], 'version': 1, 'publishedAt': null, 'data': doc});
 
+      // ---- partners + analytics ----
+      case 'GET partners':
+        return MockResponse(200, partners);
+      case 'GET partner-slots':
+        return MockResponse(200, {'serverTime': DateTime.now().toUtc().toIso8601String(), ...partnerSlots});
+      case 'POST analytics/batch':
+        final counters = (body['counters'] as List?) ?? const [];
+        final events = (body['events'] as List?) ?? const [];
+        if (counters.length > 200 || events.length > 100) return MockServer._error(400, ApiErrorCodes.validationFailed, 'Batch too large');
+        final key = body['idempotencyKey'] as String?;
+        if (key == null || analyticsKeys.add(key)) {
+          analyticsCounters += counters.length;
+          analyticsEvents += events.length;
+        }
+        return MockResponse(202, {'accepted': true, 'counters': counters.length, 'events': events.length});
+
       // ---- phase-3 stubs kept for the outbox ----
       case 'POST inbox/read':
         final ids = ((body['ids'] as List?) ?? const []).cast<String>();
@@ -127,8 +151,6 @@ extension _MockRoutes on MockServer {
         };
         meetings[i] = meetings[i].copyWith(status: status);
         return const MockResponse(200, {'ok': true});
-      case 'POST analytics/batch':
-        return const MockResponse(202);
     }
     return MockServer._error(404, 'not_found', 'No mock route for $key');
   }

@@ -3,6 +3,7 @@ import 'package:drift_flutter/drift_flutter.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import 'daos/agenda_dao.dart';
+import 'daos/analytics_dao.dart';
 import 'daos/content_dao.dart';
 import 'daos/inbox_dao.dart';
 import 'daos/outbox_dao.dart';
@@ -37,7 +38,7 @@ part 'app_database.g.dart';
     SyncState,
     AnalyticsEvents,
   ],
-  daos: [SessionsDao, AgendaDao, InboxDao, ContentDao, OutboxDao],
+  daos: [SessionsDao, AgendaDao, InboxDao, ContentDao, OutboxDao, AnalyticsDao],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _open());
@@ -50,13 +51,18 @@ class AppDatabase extends _$AppDatabase {
   );
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
     onUpgrade: (m, from, to) async {
       if (from < 2) await m.addColumn(masterclassAvailabilities, masterclassAvailabilities.waitlistEnabled);
+      if (from < 3) {
+        // Analytics rows are disposable: rebuild the table with the batch columns.
+        await m.deleteTable('analytics_events');
+        await m.createTable(analyticsEvents);
+      }
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
@@ -88,6 +94,7 @@ class AppDatabase extends _$AppDatabase {
     await delete(leads).go();
     await delete(outbox).go();
     await delete(recommendations).go();
+    await delete(analyticsEvents).go();
     await delete(kv).go();
   });
 }

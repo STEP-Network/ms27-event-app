@@ -4,30 +4,35 @@
     "venue": "THE HANGAR, COPENHAGEN",
     "v": [
       {
+        "id": "classic",
         "k": "MEDIA SUMMIT '27",
         "h": "I'M ATTENDING",
         "s": "The Nordic media industry, under one roof.",
         "label": "Classic"
       },
       {
+        "id": "see_you",
         "k": "28 JANUARY 2027",
         "h": "SEE YOU AT THE HANGAR",
         "s": "A full day of keynotes, debate and masterclasses.",
         "label": "See you there"
       },
       {
+        "id": "lets_meet",
         "k": "MEDIA SUMMIT '27",
         "h": "LET'S MEET",
         "s": "Book a meeting with me in the Media Summit app.",
         "label": "Let's meet"
       },
       {
+        "id": "topics",
         "k": "I'M THERE FOR",
         "h": "{int}",
         "s": "Media Summit '27, Copenhagen",
         "label": "My topics"
       },
       {
+        "id": "find_me",
         "k": "FIND ME AT",
         "h": "{sess}",
         "s": "{sessWhere}",
@@ -40,37 +45,50 @@
       "Let's meet at Media Summit '27. I'm at The Hangar in Copenhagen all day on 28 January. If you're going too, send me a meeting request in the Media Summit app or drop me a message here.\n\n#MediaSummit27",
       "Going to Media Summit '27 for {intLower}. Looking forward to a day of new insight and good conversations with the Nordic media industry on 28 January in Copenhagen.\n\n#MediaSummit27",
       "You'll find me at \"{sess}\" at Media Summit '27 on 28 January. Already looking forward to it. Who else is joining?\n\n#MediaSummit27"
-    ]
+    ],
+    "defaults": {
+      "int": "THE BIG DEBATE",
+      "intLower": "the big debate",
+      "and": " and ",
+      "mainStage": "Main Stage, Hall A",
+      "trackStage": "{track} stage",
+      "masterclass": "Masterclass, {room}"
+    }
   },
   "da": {
     "date": "28. JANUAR 2027",
     "venue": "THE HANGAR, KØBENHAVN",
     "v": [
       {
+        "id": "classic",
         "k": "MEDIA SUMMIT '27",
         "h": "JEG DELTAGER",
         "s": "Hele den nordiske mediebranche under ét tag.",
         "label": "Klassisk"
       },
       {
+        "id": "see_you",
         "k": "28. JANUAR 2027",
         "h": "VI SES I THE HANGAR",
         "s": "En hel dag med keynotes, debat og masterclasses.",
         "label": "Vi ses"
       },
       {
+        "id": "lets_meet",
         "k": "MEDIA SUMMIT '27",
         "h": "LAD OS MØDES",
         "s": "Book et møde med mig i Media Summit-appen.",
         "label": "Lad os mødes"
       },
       {
+        "id": "topics",
         "k": "JEG ER DER FOR",
         "h": "{int}",
         "s": "Media Summit '27, København",
         "label": "Mine emner"
       },
       {
+        "id": "find_me",
         "k": "FIND MIG TIL",
         "h": "{sess}",
         "s": "{sessWhere}",
@@ -83,6 +101,15 @@
       "Lad os mødes til Media Summit '27. Jeg er i The Hangar i København hele dagen den 28. januar. Skal du også med, så send mig en mødeanmodning i Media Summit-appen eller skriv til mig her.\n\n#MediaSummit27",
       "Jeg tager til Media Summit '27 for {intLower}. Glæder mig til en dag med ny viden og gode samtaler med den nordiske mediebranche den 28. januar i København.\n\n#MediaSummit27",
       "Du finder mig til \"{sess}\" på Media Summit '27 den 28. januar. Glæder mig allerede. Hvem tager ellers med?\n\n#MediaSummit27"
-    ]
-  }
+    ],
+    "defaults": {
+      "int": "DEBATTEN",
+      "intLower": "den store debat",
+      "and": " og ",
+      "mainStage": "Main Stage, Hal A",
+      "trackStage": "{track}-scenen",
+      "masterclass": "Masterclass, {room}"
+    }
+  },
+  "defaultSession": "m3"
 }

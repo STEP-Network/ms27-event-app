@@ -1,5 +1,8 @@
 import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
 
+import 'package:path_provider/path_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/data/api_providers.dart';
@@ -56,6 +59,32 @@ class CachedProfileRepository implements ProfileRepository {
   Future<void> refresh() async {
     final me = await _api.fetchMe();
     await applyServer(me);
+  }
+
+  @override
+  Future<void> uploadPhoto(Uint8List jpegBytes) async {
+    final before = await current();
+    final dir = await getApplicationSupportDirectory();
+    final local = File('${dir.path}/profile_photo_${DateTime.now().millisecondsSinceEpoch}.jpg');
+    await local.writeAsBytes(jpegBytes, flush: true);
+    await _db.kvSet(_kvKey, jsonEncode(before.copyWith(photoUrl: local.uri.toString()).toJson()));
+    try {
+      final url = await _api.uploadPhoto(jpegBytes);
+      final now = await current();
+      await _db.kvSet(_kvKey, jsonEncode(now.copyWith(photoUrl: url).toJson()));
+    } catch (_) {
+      final now = await current();
+      await _db.kvSet(_kvKey, jsonEncode(now.copyWith(photoUrl: before.photoUrl).toJson()));
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> removePhoto() async {
+    final now = await current();
+    if (now.photoUrl == null) return;
+    await _db.kvSet(_kvKey, jsonEncode(now.copyWith(photoUrl: null).toJson()));
+    await _outbox.enqueue(method: 'DELETE', path: '/me/photo', tag: 'profile:photo');
   }
 
   /// Merges a `GET /me` snapshot: the ticket and session always update; profile

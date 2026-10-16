@@ -8,21 +8,24 @@ part of 'partner_strip.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Which partner group the strip shows. Kept alive so the position survives
-/// navigation; rotation pauses while the app is in the background and is off
-/// entirely when the platform asks for reduced motion.
+/// Position in the weighted rotation of partner slides. Kept alive so it
+/// survives navigation; rotation pauses while the app is in the background and
+/// is off entirely when the platform asks for reduced motion. An impression is
+/// counted once a slide has been on screen for a second.
 
 @ProviderFor(PartnerStripController)
 final partnerStripControllerProvider = PartnerStripControllerProvider._();
 
-/// Which partner group the strip shows. Kept alive so the position survives
-/// navigation; rotation pauses while the app is in the background and is off
-/// entirely when the platform asks for reduced motion.
+/// Position in the weighted rotation of partner slides. Kept alive so it
+/// survives navigation; rotation pauses while the app is in the background and
+/// is off entirely when the platform asks for reduced motion. An impression is
+/// counted once a slide has been on screen for a second.
 final class PartnerStripControllerProvider
     extends $NotifierProvider<PartnerStripController, int> {
-  /// Which partner group the strip shows. Kept alive so the position survives
-  /// navigation; rotation pauses while the app is in the background and is off
-  /// entirely when the platform asks for reduced motion.
+  /// Position in the weighted rotation of partner slides. Kept alive so it
+  /// survives navigation; rotation pauses while the app is in the background and
+  /// is off entirely when the platform asks for reduced motion. An impression is
+  /// counted once a slide has been on screen for a second.
   PartnerStripControllerProvider._()
     : super(
         from: null,
@@ -51,11 +54,12 @@ final class PartnerStripControllerProvider
 }
 
 String _$partnerStripControllerHash() =>
-    r'a38ef3b98f279bb7ed6162878d15500102b7663d';
+    r'424b08292729f70689d188aa309b15168c426477';
 
-/// Which partner group the strip shows. Kept alive so the position survives
-/// navigation; rotation pauses while the app is in the background and is off
-/// entirely when the platform asks for reduced motion.
+/// Position in the weighted rotation of partner slides. Kept alive so it
+/// survives navigation; rotation pauses while the app is in the background and
+/// is off entirely when the platform asks for reduced motion. An impression is
+/// counted once a slide has been on screen for a second.
 
 abstract class _$PartnerStripController extends $Notifier<int> {
   int build();

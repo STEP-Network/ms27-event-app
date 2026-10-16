@@ -1,0 +1,38 @@
+{
+  "tiers": [
+    {
+      "id": "presenting",
+      "label": {"en": "Presented by", "da": "Præsenteret af"},
+      "layout": "grid",
+      "partners": [
+        {"id": "step", "name": "STEP Network", "logoDarkUrl": "assets/partners/step-dark.png", "logoLightUrl": "assets/partners/step-white.png", "logoWidth": 118, "logoHeight": 58,
+         "blurb": {"en": "Denmark's largest publisher network and the host of Media Summit '27.", "da": "Danmarks største publisher-netværk og vært for Media Summit '27."},
+         "url": "https://stepnetwork.dk", "standNumber": "A1", "mapLocationId": "expo"},
+        {"id": "tv2", "name": "TV 2", "logoDarkUrl": "assets/partners/tv2-dark.png", "logoLightUrl": "assets/partners/tv2-white.png", "logoWidth": 46, "logoHeight": 46,
+         "blurb": {"en": "Denmark's biggest commercial broadcaster.", "da": "Danmarks største kommercielle tv-station."}, "url": "https://tv2.dk"},
+        {"id": "bauer", "name": "Bauer Media", "logoDarkUrl": "assets/partners/bauer-dark.png", "logoLightUrl": "assets/partners/bauer-white.png", "logoWidth": 90, "logoHeight": 52,
+         "blurb": {"en": "Radio and audio across the Nordics.", "da": "Radio og lyd i hele Norden."}, "url": "https://bauermedia.dk"},
+        {"id": "conceptx", "name": "CONCEPT X", "blurb": {"en": "Creative production partner.", "da": "Kreativ produktionspartner."}}
+      ]
+    },
+    {
+      "id": "main",
+      "label": {"en": "Main sponsors", "da": "Hovedsponsorer"},
+      "layout": "list",
+      "partners": [
+        {"id": "adform", "name": "Adform", "blurb": {"en": "Main sponsor", "da": "Hovedsponsor"}, "url": "https://site.adform.com", "standNumber": "B4", "mapLocationId": "expo"}
+      ],
+      "placeholder": {"title": {"en": "More main sponsors", "da": "Flere hovedsponsorer"}, "sub": {"en": "Added as contracts sign", "da": "Tilføjes efterhånden som aftalerne lander"}}
+    },
+    {
+      "id": "collab",
+      "label": {"en": "In collaboration with", "da": "I samarbejde med"},
+      "layout": "grid",
+      "partners": [
+        {"id": "de", "name": "Danske Medier", "logoDarkUrl": "assets/partners/de-dark.png", "logoLightUrl": "assets/partners/de-white.png", "logoWidth": 120, "logoHeight": 40, "url": "https://danskemedier.dk"},
+        {"id": "daf", "name": "Dansk Annoncørforening", "logoDarkUrl": "assets/partners/daf-dark.png", "logoLightUrl": "assets/partners/daf-white.png", "logoWidth": 140, "logoHeight": 17, "url": "https://annoncoerforeningen.dk"},
+        {"id": "kreakom", "name": "KREAKOM"}
+      ]
+    }
+  ]
+}

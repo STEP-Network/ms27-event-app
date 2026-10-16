@@ -63,9 +63,17 @@ class MockServer {
   late List<Session> sessions;
   late List<Person> people;
   late EventLists lists;
-  late List<PromoGroup> promo;
   late KitTemplates kit;
   final Map<String, Map<String, Object?>> docs = {};
+
+  /// Raw `GET /partners` / `GET /partner-slots` bodies (plan shape).
+  late Map<String, Object?> partners;
+  late Map<String, Object?> partnerSlots;
+
+  /// Idempotency keys already accepted by `POST /analytics/batch`.
+  final Set<String> analyticsKeys = {};
+  int analyticsCounters = 0;
+  int analyticsEvents = 0;
 
   /// Server-side seat counts excluding the mock attendee.
   final Map<String, int> bookedByOthers = {};
@@ -104,13 +112,14 @@ class MockServer {
       locations: [for (final j in await read<List<Object?>>('locs')) MeetingLocation.fromPrototypeJson(j! as Map<String, Object?>)],
       clocks: [for (final j in await read<List<Object?>>('clocks')) ClockPreset.fromPrototypeJson(j! as List<Object?>)],
     );
-    promo = [for (final j in await read<List<Object?>>('promo')) PromoGroup.fromPrototypeJson(j! as Map<String, Object?>)];
+    partners = await read<Map<String, Object?>>('partners');
+    partnerSlots = await read<Map<String, Object?>>('partner_slots');
     kit = KitTemplates.fromPrototypeJson(
       await read('kit'),
       grads: await read<List<Object?>>('grads'),
       acc: await read<List<Object?>>('acc'),
     );
-    for (final key in const ['feature_flags', 'event_config']) {
+    for (final key in const ['feature_flags', 'event_config', 'venue_map', 'practical_info']) {
       docs[key] = await read<Map<String, Object?>>(key);
     }
     for (final s in sessions) {

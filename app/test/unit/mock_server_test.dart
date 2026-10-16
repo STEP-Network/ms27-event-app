@@ -28,7 +28,9 @@ void main() {
     expect(server.people.length, 12);
     expect(server.lists.tracks.map((t) => t.id), ['pm', 'dt', 'cb', 'dp']);
     expect(server.lists.clocks.last.minutes, 1440);
-    expect(server.promo.first.label, 'Presented by');
+    expect(PartnerSlide.listFromApi(server.partnerSlots).first.label['en'], 'Presented by');
+    expect(PartnerCatalog.fromApi(server.partners).tiers.length, 3);
+    expect(server.docs['venue_map']!['floors'], hasLength(2));
     expect(server.kit.en.variants.length, 5);
     expect(server.agenda['mc6'], AgendaKind.booked);
     expect(server.docs['feature_flags']!['kit'], isTrue);

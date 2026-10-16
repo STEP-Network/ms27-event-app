@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:dio/dio.dart';
 
 import '../data/apis.dart';
@@ -60,5 +62,19 @@ class HttpProfileApi implements ProfileApi {
   @override
   Future<void> deleteAccount() => guard(() async {
     await dio.delete<Object?>('/me');
+  });
+
+  @override
+  Future<String> uploadPhoto(Uint8List jpegBytes) => guard(() async {
+    final form = FormData.fromMap({
+      'file': MultipartFile.fromBytes(jpegBytes, filename: 'photo.jpg', contentType: DioMediaType('image', 'jpeg')),
+    });
+    final res = await dio.post<Object?>('/me/photo', data: form);
+    return bodyOf(res)['photoUrl']! as String;
+  });
+
+  @override
+  Future<void> deletePhoto() => guard(() async {
+    await dio.delete<Object?>('/me/photo');
   });
 }

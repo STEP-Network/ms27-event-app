@@ -24,7 +24,8 @@ class SeedLoader {
     await _db.sessionsDao.upsertPeople(seed.people);
     await _db.contentDao.putDoc(ContentKeys.lists, seed.lists.toJson());
     await _db.contentDao.putDoc(ContentKeys.kit, seed.kit.toJson());
-    await _db.contentDao.putDoc(ContentKeys.promo, {'groups': [for (final g in seed.promo) g.toJson()]});
+    await _db.contentDao.putDoc(ContentKeys.partnerSlots, seed.partnerSlots);
+    await _db.contentDao.putDoc(ContentKeys.partners, seed.partners);
     for (final e in seed.docs.entries) {
       if (await _db.contentDao.getDoc(e.key) == null) await _db.contentDao.putDoc(e.key, e.value);
     }

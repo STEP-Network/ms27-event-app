@@ -1,8 +1,8 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 import '../../app/theme/ms_colors.dart';
 import '../../app/theme/ms_text.dart';
+import 'ms_image.dart';
 
 /// Initials from a display name ("Mette Holm" → "MH").
 String initialsOf(String name) {
@@ -41,15 +41,23 @@ class MsAvatar extends StatelessWidget {
     final r = radius ?? size * 14 / 44;
     final fg = foreground ?? Colors.white;
     Widget content;
+    final initials = Text(
+      initialsOf(name ?? ''),
+      style: MsText.style(size: fontSize ?? size * 15 / 44, weight: 700, color: fg, height: 1),
+    );
     if (imageUrl != null) {
-      content = CachedNetworkImage(imageUrl: imageUrl!, fit: BoxFit.cover, width: size, height: size);
+      content = Image(
+        image: msImageProvider(imageUrl!),
+        fit: BoxFit.cover,
+        width: size,
+        height: size,
+        gaplessPlayback: true,
+        errorBuilder: (_, _, _) => initials,
+      );
     } else if (child != null) {
       content = IconTheme(data: IconThemeData(color: fg, size: size * 20 / 44), child: child!);
     } else {
-      content = Text(
-        initialsOf(name ?? ''),
-        style: MsText.style(size: fontSize ?? size * 15 / 44, weight: 700, color: fg, height: 1),
-      );
+      content = initials;
     }
     return Semantics(
       label: name,

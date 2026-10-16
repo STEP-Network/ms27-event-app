@@ -6,6 +6,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart' show ProviderListe
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 
+import '../core/analytics/analytics_sink.dart';
 import '../core/data/api_providers.dart';
 import '../core/models/models.dart';
 import '../core/notifications/reminder_scheduler.dart';
@@ -38,6 +39,7 @@ Future<ProviderContainer> bootstrap() async {
   await _firstValue<Profile>(container, profileProvider);
 
   container.read(outboxWorkerProvider).start();
+  container.read(analyticsSinkProvider);
   sync.start();
   unawaited(container.read(reminderSchedulerProvider).init());
   return container;

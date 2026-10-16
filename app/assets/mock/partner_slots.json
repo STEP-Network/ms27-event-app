@@ -1,0 +1,42 @@
+{
+  "slides": [
+    {
+      "id": "slot-presented",
+      "label": {"en": "Presented by", "da": "Præsenteret af"},
+      "weight": 2,
+      "items": [
+        {"partnerId": "step", "logoDarkUrl": "assets/partners/step-dark.png", "logoWhiteUrl": "assets/partners/step-white.png", "width": 86},
+        {"partnerId": "tv2", "logoDarkUrl": "assets/partners/tv2-dark.png", "logoWhiteUrl": "assets/partners/tv2-white.png", "width": 26},
+        {"partnerId": "bauer", "logoDarkUrl": "assets/partners/bauer-dark.png", "logoWhiteUrl": "assets/partners/bauer-white.png", "width": 44},
+        {"partnerId": "conceptx", "text": "CONCEPT X"}
+      ],
+      "target": {"type": "partners"}
+    },
+    {
+      "id": "slot-main",
+      "label": {"en": "Main sponsor", "da": "Hovedsponsor"},
+      "weight": 1,
+      "items": [{"partnerId": "adform", "text": "ADFORM"}],
+      "target": {"type": "partner", "value": "adform"}
+    },
+    {
+      "id": "slot-collab",
+      "label": {"en": "In collaboration with", "da": "I samarbejde med"},
+      "weight": 1,
+      "items": [
+        {"partnerId": "de", "logoDarkUrl": "assets/partners/de-dark.png", "logoWhiteUrl": "assets/partners/de-white.png", "width": 58},
+        {"partnerId": "daf", "logoDarkUrl": "assets/partners/daf-dark.png", "logoWhiteUrl": "assets/partners/daf-white.png", "width": 150},
+        {"partnerId": "kreakom", "text": "KREAKOM"}
+      ],
+      "target": {"type": "partners"}
+    },
+    {
+      "id": "slot-expired",
+      "label": {"en": "Early bird", "da": "Early bird"},
+      "weight": 1,
+      "activeTo": "2026-01-01T00:00:00Z",
+      "items": [{"text": "EARLY BIRD UNTIL 30 NOV"}],
+      "target": {"type": "url", "value": "https://mediasummit.io"}
+    }
+  ]
+}

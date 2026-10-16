@@ -1,3 +1,9 @@
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:path_provider/path_provider.dart';
+
+import '../data/api_exception.dart';
 import '../data/apis.dart';
 import '../models/models.dart';
 import 'mock_server.dart';
@@ -96,11 +102,18 @@ class MockContentApi implements ContentApi {
   }
 
   @override
-  Future<List<PromoGroup>> fetchPromo() async {
-    await _server.ensureLoaded();
-    await _server.latency();
-    return _server.promo;
-  }
+  Future<Map<String, Object?>?> fetchPartnersDoc() => _call(_server, 'GET', '/partners');
+
+  @override
+  Future<Map<String, Object?>?> fetchPartnerSlotsDoc() => _call(_server, 'GET', '/partner-slots');
+}
+
+class MockAnalyticsApi implements AnalyticsApi {
+  MockAnalyticsApi(this._server);
+  final MockServer _server;
+
+  @override
+  Future<void> postBatch(Map<String, Object?> body, {required String idempotencyKey}) => _call(_server, 'POST', '/analytics/batch', body);
 }
 
 class MockAgendaApi implements AgendaApi {
@@ -166,6 +179,22 @@ class MockProfileApi implements ProfileApi {
 
   @override
   Future<void> deleteAccount() => _call(_server, 'DELETE', '/me');
+
+  /// "Stores" the photo in the app's support directory and hands the server a
+  /// `file://` URL, so the preview, the kit and the mock account all agree.
+  @override
+  Future<String> uploadPhoto(Uint8List jpegBytes) async {
+    if (jpegBytes.length > 1024 * 1024) throw const ApiException(statusCode: 400, code: ApiErrorCodes.validationFailed, message: 'Photo is larger than 1 MB');
+    final dir = await getApplicationSupportDirectory();
+    final file = File('${dir.path}/mock_photo_${DateTime.now().millisecondsSinceEpoch}.jpg');
+    await file.writeAsBytes(jpegBytes, flush: true);
+    final url = file.uri.toString();
+    final body = await _call(_server, 'POST', '/me/photo', {'photoUrl': url});
+    return body['photoUrl']! as String;
+  }
+
+  @override
+  Future<void> deletePhoto() => _call(_server, 'DELETE', '/me/photo');
 }
 
 class MockAuthApi implements AuthApi {

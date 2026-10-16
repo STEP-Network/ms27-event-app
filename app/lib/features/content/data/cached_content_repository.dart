@@ -22,9 +22,10 @@ class CachedContentRepository implements ContentRepository {
       .map((d) => d == null ? const EventLists() : EventLists.fromJson(d));
 
   @override
-  Stream<List<PromoGroup>> watchPromo() => _db.contentDao.watchDoc(ContentKeys.promo).map(
-    (d) => d == null ? const [] : [for (final g in d['groups']! as List) PromoGroup.fromJson(g as Map<String, Object?>)],
-  );
+  Stream<List<PartnerSlide>> watchPartnerSlides() => _db.contentDao.watchDoc(ContentKeys.partnerSlots).map(PartnerSlide.listFromApi);
+
+  @override
+  Stream<PartnerCatalog> watchPartners() => _db.contentDao.watchDoc(ContentKeys.partners).map(PartnerCatalog.fromApi);
 
   @override
   Stream<KitTemplates?> watchKit() =>
@@ -76,10 +77,15 @@ class CachedContentRepository implements ContentRepository {
     for (final c in SyncCollections.all.where((c) => c != SyncCollections.program)) {
       await refreshCollection(c, version: manifest.versions[c] ?? 0);
     }
-    final promo = await _api.fetchPromo();
-    if (promo.isNotEmpty) {
-      await _db.contentDao.putDoc(ContentKeys.promo, {'groups': [for (final g in promo) g.toJson()]});
-    }
+    await refreshPartners();
+  }
+
+  @override
+  Future<void> refreshPartners() async {
+    final partners = await _api.fetchPartnersDoc();
+    if (partners != null) await _db.contentDao.putDoc(ContentKeys.partners, partners);
+    final slots = await _api.fetchPartnerSlotsDoc();
+    if (slots != null) await _db.contentDao.putDoc(ContentKeys.partnerSlots, slots);
   }
 }
 
@@ -91,7 +97,18 @@ ContentRepository contentRepository(Ref ref) =>
 Stream<EventLists> eventLists(Ref ref) => ref.watch(contentRepositoryProvider).watchLists();
 
 @Riverpod(keepAlive: true)
-Stream<List<PromoGroup>> promoGroups(Ref ref) => ref.watch(contentRepositoryProvider).watchPromo();
+Stream<List<PartnerSlide>> partnerSlides(Ref ref) => ref.watch(contentRepositoryProvider).watchPartnerSlides();
+
+@Riverpod(keepAlive: true)
+Stream<PartnerCatalog> partnerCatalog(Ref ref) => ref.watch(contentRepositoryProvider).watchPartners();
+
+/// `content/venue_map` parsed; empty until synced or seeded.
+@Riverpod(keepAlive: true)
+Stream<VenueMap> venueMap(Ref ref) => ref.watch(contentRepositoryProvider).watchDoc(ContentKeys.venueMap).map(VenueMap.fromJson);
+
+/// `content/practical_info` parsed; empty until synced or seeded.
+@Riverpod(keepAlive: true)
+Stream<PracticalInfo> practicalInfo(Ref ref) => ref.watch(contentRepositoryProvider).watchDoc(ContentKeys.practicalInfo).map(PracticalInfo.fromJson);
 
 @Riverpod(keepAlive: true)
 Stream<KitTemplates?> kitTemplates(Ref ref) => ref.watch(contentRepositoryProvider).watchKit();

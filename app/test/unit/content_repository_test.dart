@@ -25,7 +25,10 @@ void main() {
     expect((await db.contentDao.getDoc(ContentKeys.lists))?['interests'], isNotEmpty);
     expect((await db.contentDao.getDoc(ContentKeys.kit))?['en'], isNotNull);
     expect((await db.contentDao.getDoc(ContentKeys.featureFlags))?['kit'], isTrue);
-    expect(await db.contentDao.getDoc(ContentKeys.practicalInfo), isNull);
+    expect((await db.contentDao.getDoc(ContentKeys.practicalInfo))?['sections'], hasLength(2));
+    expect(await db.contentDao.getDoc(ContentKeys.appTexts), isNull);
+    expect((await repo.watchPartners().first).tiers.map((t) => t.id), ['presenting', 'main', 'collab']);
+    expect((await repo.watchPartnerSlides().first).length, 4);
 
     final manifest = await api.fetchManifest();
     final local = await db.contentDao.syncVersions();

@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import '../models/models.dart';
 
 /// Read/write seams over the portal API (plan C4). `Http*Api` talks to `/api/v1`
@@ -94,6 +96,12 @@ abstract class ProfileApi {
 
   /// `DELETE /me` — account deletion (immediate scrub, 30-day anonymise).
   Future<void> deleteAccount();
+
+  /// `POST /me/photo` (multipart `file`, JPEG ≤ 1 MB) → the stored photo URL.
+  Future<String> uploadPhoto(Uint8List jpegBytes);
+
+  /// `DELETE /me/photo`.
+  Future<void> deletePhoto();
 }
 
 /// Result of `GET /program`: nothing new, the whole programme, or a delta.
@@ -183,8 +191,17 @@ abstract class ContentApi {
   /// event_config) → the document's `data`.
   Future<DocFetch<Map<String, Object?>>> fetchDoc(String key, {String? etag});
 
-  /// `GET /partner-slots` arrives in phase 3; HTTP returns an empty list until then.
-  Future<List<PromoGroup>> fetchPromo();
+  /// `GET /partners` raw body (parsed once by [PartnerCatalog.fromApi]); null
+  /// when the server has nothing published.
+  Future<Map<String, Object?>?> fetchPartnersDoc();
+
+  /// `GET /partner-slots` raw body (parsed once by [PartnerSlide.listFromApi]).
+  Future<Map<String, Object?>?> fetchPartnerSlotsDoc();
+}
+
+abstract class AnalyticsApi {
+  /// `POST /analytics/batch` (202). [idempotencyKey] makes a retried batch count once.
+  Future<void> postBatch(Map<String, Object?> body, {required String idempotencyKey});
 }
 
 abstract class AgendaApi {

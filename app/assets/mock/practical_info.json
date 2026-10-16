@@ -1,0 +1,27 @@
+{
+  "hero": {
+    "date": {"en": "Thursday 28 January 2027", "da": "Torsdag den 28. januar 2027"},
+    "venue": {"en": "The Hangar, Comfort Hotel Copenhagen Airport", "da": "The Hangar, Comfort Hotel Copenhagen Airport"},
+    "doors": {"en": "Doors open 08:00. Programme starts 09:00.", "da": "Dørene åbner 08:00. Programmet starter 09:00."}
+  },
+  "sections": [
+    {
+      "title": {"en": "Getting there", "da": "Sådan kommer du frem"},
+      "rows": [
+        {"icon": "map", "title": {"en": "Metro and train", "da": "Metro og tog"}, "body": {"en": "Take the M2 metro or the train to Copenhagen Airport, Terminal 3. The venue is about 5 minutes away on foot.", "da": "Tag metroens M2 eller toget til Københavns Lufthavn, Terminal 3. Stedet ligger cirka 5 minutters gang derfra."}, "action": {"type": "url", "value": "https://maps.apple.com/?q=Comfort+Hotel+Copenhagen+Airport"}},
+        {"icon": "day", "title": {"en": "By car", "da": "I bil"}, "body": {"en": "Parking details to be confirmed.", "da": "Parkering: detaljer følger."}},
+        {"icon": "ticket", "title": {"en": "Staying over", "da": "Overnatning"}, "body": {"en": "The Comfort Hotel has rooms on site.", "da": "Comfort Hotel har værelser på stedet."}}
+      ]
+    },
+    {
+      "title": {"en": "On the day", "da": "På dagen"},
+      "rows": [
+        {"icon": "check", "title": {"en": "Wardrobe", "da": "Garderobe"}, "body": {"en": "In the foyer by the entrance. Location to be confirmed.", "da": "I foyeren ved indgangen. Placering følger."}, "action": {"type": "map", "value": "entry"}},
+        {"icon": "info", "title": {"en": "Wifi", "da": "Wifi"}, "body": {"en": "Network name and password to be confirmed.", "da": "Netværksnavn og adgangskode følger."}},
+        {"icon": "heart", "title": {"en": "Food and allergies", "da": "Mad og allergier"}, "body": {"en": "Lunch and two coffee breaks are included. Tell the organisers about allergies before the event.", "da": "Frokost og to kaffepauser er inkluderet. Giv arrangørerne besked om allergier inden eventet."}, "action": {"type": "mail", "value": "info@mediasummit.io"}},
+        {"icon": "chat", "title": {"en": "Need help?", "da": "Brug for hjælp?"}, "body": {"en": "Find the event team at the info desk by the entrance. Phone number to be confirmed.", "da": "Find eventteamet ved infoskranken ved indgangen. Telefonnummer følger."}}
+      ]
+    }
+  ],
+  "note": {"en": "Items marked \"to be confirmed\" are filled in by the organisers from the admin panel.", "da": "Punkter markeret \"følger\" udfyldes af arrangørerne fra adminpanelet."}
+}

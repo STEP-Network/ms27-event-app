@@ -263,11 +263,16 @@ class SyncState extends Table {
   Set<Column> get primaryKey => {collection};
 }
 
+/// Analytics waiting for `POST /analytics/batch`. Counters (`minute` set) are
+/// bumped in place per kind/refId/minute; events (`minute` null) are appended.
+/// Rows are deleted once a batch is accepted, so nothing here is ever PII.
 @DataClassName('AnalyticsEventRow')
 class AnalyticsEvents extends Table {
   IntColumn get id => integer().autoIncrement()();
-  TextColumn get name => text()();
-  TextColumn get propsJson => text().withDefault(const Constant('{}'))();
-  DateTimeColumn get createdAt => dateTime()();
-  BoolColumn get sent => boolean().withDefault(const Constant(false))();
+  TextColumn get kind => text()();
+  TextColumn get refId => text().nullable()();
+  IntColumn get n => integer().withDefault(const Constant(1))();
+  DateTimeColumn get minute => dateTime().nullable()();
+  TextColumn get metaJson => text().nullable()();
+  DateTimeColumn get occurredAt => dateTime()();
 }

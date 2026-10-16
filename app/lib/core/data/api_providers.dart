@@ -34,6 +34,9 @@ ProfileApi profileApi(Ref ref) => HttpProfileApi(ref.watch(dioProvider));
 @Riverpod(keepAlive: true)
 AuthApi authApi(Ref ref) => HttpAuthApi(ref.watch(dioProvider));
 
+@Riverpod(keepAlive: true)
+AnalyticsApi analyticsApi(Ref ref) => HttpAnalyticsApi(ref.watch(dioProvider));
+
 /// Provider overrides that swap the HTTP seam for the in-memory mock server.
 /// `BACKEND=http` returns an empty list, so the defaults above apply.
 List<Override> backendOverrides(String backend) {
@@ -47,6 +50,7 @@ List<Override> backendOverrides(String backend) {
     meetingApiProvider.overrideWith((ref) => MockMeetingApi(ref.watch(mockServerProvider))),
     profileApiProvider.overrideWith((ref) => MockProfileApi(ref.watch(mockServerProvider))),
     authApiProvider.overrideWith((ref) => MockAuthApi(ref.watch(mockServerProvider))),
+    analyticsApiProvider.overrideWith((ref) => MockAnalyticsApi(ref.watch(mockServerProvider))),
     outboxTransportProvider.overrideWith((ref) => MockOutboxTransport(ref.watch(mockServerProvider))),
   ];
 }

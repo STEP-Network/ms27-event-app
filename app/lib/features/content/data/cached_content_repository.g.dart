@@ -94,44 +94,168 @@ final class EventListsProvider
 
 String _$eventListsHash() => r'7436ca73dd67bb7a6e8d2025d79f4842a61ba02f';
 
-@ProviderFor(promoGroups)
-final promoGroupsProvider = PromoGroupsProvider._();
+@ProviderFor(partnerSlides)
+final partnerSlidesProvider = PartnerSlidesProvider._();
 
-final class PromoGroupsProvider
+final class PartnerSlidesProvider
     extends
         $FunctionalProvider<
-          AsyncValue<List<PromoGroup>>,
-          List<PromoGroup>,
-          Stream<List<PromoGroup>>
+          AsyncValue<List<PartnerSlide>>,
+          List<PartnerSlide>,
+          Stream<List<PartnerSlide>>
         >
-    with $FutureModifier<List<PromoGroup>>, $StreamProvider<List<PromoGroup>> {
-  PromoGroupsProvider._()
+    with
+        $FutureModifier<List<PartnerSlide>>,
+        $StreamProvider<List<PartnerSlide>> {
+  PartnerSlidesProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'promoGroupsProvider',
+        name: r'partnerSlidesProvider',
         isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$promoGroupsHash();
+  String debugGetCreateSourceHash() => _$partnerSlidesHash();
 
   @$internal
   @override
-  $StreamProviderElement<List<PromoGroup>> $createElement(
+  $StreamProviderElement<List<PartnerSlide>> $createElement(
     $ProviderPointer pointer,
   ) => $StreamProviderElement(pointer);
 
   @override
-  Stream<List<PromoGroup>> create(Ref ref) {
-    return promoGroups(ref);
+  Stream<List<PartnerSlide>> create(Ref ref) {
+    return partnerSlides(ref);
   }
 }
 
-String _$promoGroupsHash() => r'634fd78a76f775da1d0d828d80abc14b2ef9e0d4';
+String _$partnerSlidesHash() => r'8c48d86aa41acae2d90615902464f521c200b7dd';
+
+@ProviderFor(partnerCatalog)
+final partnerCatalogProvider = PartnerCatalogProvider._();
+
+final class PartnerCatalogProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<PartnerCatalog>,
+          PartnerCatalog,
+          Stream<PartnerCatalog>
+        >
+    with $FutureModifier<PartnerCatalog>, $StreamProvider<PartnerCatalog> {
+  PartnerCatalogProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'partnerCatalogProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$partnerCatalogHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<PartnerCatalog> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<PartnerCatalog> create(Ref ref) {
+    return partnerCatalog(ref);
+  }
+}
+
+String _$partnerCatalogHash() => r'0d130bef248bb1114fb95d3a61882c6c712105cf';
+
+/// `content/venue_map` parsed; empty until synced or seeded.
+
+@ProviderFor(venueMap)
+final venueMapProvider = VenueMapProvider._();
+
+/// `content/venue_map` parsed; empty until synced or seeded.
+
+final class VenueMapProvider
+    extends
+        $FunctionalProvider<AsyncValue<VenueMap>, VenueMap, Stream<VenueMap>>
+    with $FutureModifier<VenueMap>, $StreamProvider<VenueMap> {
+  /// `content/venue_map` parsed; empty until synced or seeded.
+  VenueMapProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'venueMapProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$venueMapHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<VenueMap> $createElement($ProviderPointer pointer) =>
+      $StreamProviderElement(pointer);
+
+  @override
+  Stream<VenueMap> create(Ref ref) {
+    return venueMap(ref);
+  }
+}
+
+String _$venueMapHash() => r'324a5c10a8f61d4a7cd620596c8ff85f5081fc59';
+
+/// `content/practical_info` parsed; empty until synced or seeded.
+
+@ProviderFor(practicalInfo)
+final practicalInfoProvider = PracticalInfoProvider._();
+
+/// `content/practical_info` parsed; empty until synced or seeded.
+
+final class PracticalInfoProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<PracticalInfo>,
+          PracticalInfo,
+          Stream<PracticalInfo>
+        >
+    with $FutureModifier<PracticalInfo>, $StreamProvider<PracticalInfo> {
+  /// `content/practical_info` parsed; empty until synced or seeded.
+  PracticalInfoProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'practicalInfoProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$practicalInfoHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<PracticalInfo> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<PracticalInfo> create(Ref ref) {
+    return practicalInfo(ref);
+  }
+}
+
+String _$practicalInfoHash() => r'9f1037a8ef40d0a0ad97f67f5ae77e2713beaa33';
 
 @ProviderFor(kitTemplates)
 final kitTemplatesProvider = KitTemplatesProvider._();

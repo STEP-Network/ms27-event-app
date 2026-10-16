@@ -24,7 +24,7 @@ import 'sync_status.dart';
 part 'sync_engine.g.dart';
 
 const _seedKey = 'seed_version';
-const _seedVersion = '2';
+const _seedVersion = '3';
 
 /// Keeps Drift in step with the backend (plan B2): seeds on first launch (from
 /// the API, else the bundled fixtures, so the app is never blank), then ticks on
@@ -109,6 +109,9 @@ class SyncEngine {
     final manifest = await _ref.read(contentApiProvider).fetchManifest();
     final local = await _db.contentDao.syncVersions();
     final changed = planSync(manifest.versions, local, tracked: SyncCollections.all);
+    // Partners and strip slots are not in the manifest (active windows change
+    // without a publish), so they ride along with every tick.
+    await _ref.read(contentRepositoryProvider).refreshPartners();
     if (changed.isEmpty) return;
     debugPrint('sync: pulling ${changed.join(', ')}');
     for (final collection in changed) {

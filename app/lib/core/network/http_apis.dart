@@ -9,6 +9,7 @@ export 'http_auth_api.dart';
 export 'http_content_api.dart';
 export 'http_profile_api.dart';
 export 'http_program_api.dart';
+export 'http_social_apis.dart';
 
 /// `GET /me/agenda` → `{items, bookings}` merged into agenda items.
 class HttpAgendaApi implements AgendaApi {
@@ -17,23 +18,4 @@ class HttpAgendaApi implements AgendaApi {
 
   @override
   Future<List<AgendaItem>> fetchAgenda() => guard(() async => AgendaItem.listFromApi(bodyOf(await dio.get<Object?>('/me/agenda'))));
-}
-
-/// `GET /inbox` arrives in phase 3 (push + inbox). Empty until then so the sync
-/// never fails on it.
-class HttpInboxApi implements InboxApi {
-  HttpInboxApi(this.dio);
-  final Dio dio;
-
-  @override
-  Future<List<InboxItem>> fetchInbox() async => const [];
-}
-
-/// `GET /meetings` arrives in phase 3.
-class HttpMeetingApi implements MeetingApi {
-  HttpMeetingApi(this.dio);
-  final Dio dio;
-
-  @override
-  Future<List<Meeting>> fetchMeetings() async => const [];
 }

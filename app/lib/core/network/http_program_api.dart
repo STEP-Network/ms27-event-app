@@ -5,8 +5,7 @@ import '../models/models.dart';
 import 'dio_client.dart';
 import 'etag_interceptor.dart';
 
-/// `GET /program` with `If-None-Match` and `?updated_since`, plus the directory
-/// placeholder. [locale] picks the language of the localized fields.
+/// `GET /program` with `If-None-Match` and `?updated_since`. [locale] picks the language of the localized fields.
 class HttpProgramApi implements ProgramApi {
   HttpProgramApi(this.dio, {this.locale = const _SystemLocale()});
 
@@ -61,9 +60,6 @@ class HttpProgramApi implements ProgramApi {
       ],
     );
   });
-
-  @override
-  Future<List<Person>> fetchDirectory() async => const [];
 }
 
 /// `/sessions/:id/{book,availability}`. Booking writes normally travel through the

@@ -8,7 +8,7 @@ import '../tables.dart';
 
 part 'sessions_dao.g.dart';
 
-@DriftAccessor(tables: [Sessions, MasterclassAvailabilities, Attendees, Meetings, Stages, Speakers])
+@DriftAccessor(tables: [Sessions, MasterclassAvailabilities, Stages, Speakers])
 class SessionsDao extends DatabaseAccessor<AppDatabase> with _$SessionsDaoMixin {
   SessionsDao(super.db);
 
@@ -91,70 +91,6 @@ class SessionsDao extends DatabaseAccessor<AppDatabase> with _$SessionsDaoMixin 
         ),
     ]);
   });
-
-  Stream<List<Person>> watchPeople() => select(attendees).watch().map(
-    (rows) => [
-      for (final r in rows)
-        Person(
-          id: r.id,
-          name: r.name,
-          role: r.role,
-          group: r.groupId,
-          colorHex: r.colorHex,
-          interests: (jsonDecode(r.interestsJson) as List).cast<String>(),
-          busyMinutes: (jsonDecode(r.busyJson) as List).cast<int>(),
-          photoUrl: r.photoUrl,
-        ),
-    ],
-  );
-
-  Future<void> upsertPeople(List<Person> people) => batch((b) {
-    b.insertAllOnConflictUpdate(attendees, [
-      for (final p in people)
-        AttendeesCompanion.insert(
-          id: p.id,
-          name: p.name,
-          role: p.role,
-          groupId: p.group,
-          colorHex: p.colorHex,
-          interestsJson: Value(jsonEncode(p.interests)),
-          busyJson: Value(jsonEncode(p.busyMinutes)),
-          photoUrl: Value(p.photoUrl),
-        ),
-    ]);
-  });
-
-  Stream<List<Meeting>> watchMeetings() => select(meetings).watch().map(
-    (rows) => [
-      for (final r in rows)
-        Meeting(
-          id: r.id,
-          personId: r.personId,
-          direction: r.direction == 'in' ? MeetingDirection.incoming : MeetingDirection.outgoing,
-          status: MeetingStatus.values.firstWhere((s) => s.name == r.status, orElse: () => MeetingStatus.pending),
-          startMin: r.startMin,
-          location: r.location,
-          note: r.note,
-          tableNo: r.tableNo,
-        ),
-    ],
-  );
-
-  Future<void> upsertMeeting(Meeting m) => into(meetings).insertOnConflictUpdate(
-    MeetingsCompanion.insert(
-      id: m.id,
-      personId: m.personId,
-      direction: m.direction == MeetingDirection.incoming ? 'in' : 'out',
-      status: m.status.name,
-      startMin: m.startMin,
-      location: m.location,
-      note: Value(m.note),
-      tableNo: Value(m.tableNo),
-      updatedAt: Value(DateTime.now()),
-    ),
-  );
-
-  Future<void> deleteMeeting(String id) => (delete(meetings)..where((t) => t.id.equals(id))).go();
 
   static Session _toModel(SessionRow r) => Session(
     id: r.id,

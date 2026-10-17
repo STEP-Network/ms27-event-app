@@ -1,8 +1,10 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:path_provider/path_provider.dart';
 
+import '../clock/event_date.dart';
 import '../data/api_exception.dart';
 import '../data/apis.dart';
 import '../models/models.dart';
@@ -40,13 +42,6 @@ class MockProgramApi implements ProgramApi {
       ],
       speakers: const [],
     );
-  }
-
-  @override
-  Future<List<Person>> fetchDirectory() async {
-    await _server.ensureLoaded();
-    await _server.latency();
-    return _server.people;
   }
 }
 
@@ -129,10 +124,24 @@ class MockInboxApi implements InboxApi {
   final MockServer _server;
 
   @override
-  Future<List<InboxItem>> fetchInbox() async {
-    await _server.ensureLoaded();
-    await _server.latency();
-    return List.of(_server.inbox);
+  Future<InboxPage> fetchInbox({String? cursor}) async => InboxPage.fromJson(await _call(_server, 'GET', '/inbox'));
+}
+
+class MockDirectoryApi implements DirectoryApi {
+  MockDirectoryApi(this._server);
+  final MockServer _server;
+
+  @override
+  Future<DirectoryPage> fetchDirectory({String? q, String? group, String? cursor}) async =>
+      DirectoryPage.fromJson(await _call(_server, 'GET', Uri(path: '/directory', queryParameters: {'q': ?q, 'group': ?group}).toString()));
+
+  @override
+  Future<PersonDetail> fetchPerson(String id) async => PersonDetail.fromJson(await _call(_server, 'GET', '/directory/$id'));
+
+  @override
+  Future<List<Recommendation>> fetchRecommendations() async {
+    final body = await _call(_server, 'GET', '/recommendations/people');
+    return [for (final j in (body['people'] as List?) ?? const []) Recommendation.fromApiJson((j! as Map).cast<String, Object?>())];
   }
 }
 
@@ -142,10 +151,49 @@ class MockMeetingApi implements MeetingApi {
 
   @override
   Future<List<Meeting>> fetchMeetings() async {
-    await _server.ensureLoaded();
-    await _server.latency();
-    return List.of(_server.meetings);
+    final body = await _call(_server, 'GET', '/meetings');
+    return [for (final j in (body['meetings'] as List?) ?? const []) Meeting.fromApiJson((j! as Map).cast<String, Object?>())];
   }
+
+  @override
+  Future<MeetingAvailability> fetchAvailability({required String withId}) async =>
+      MeetingAvailability.fromJson(await _call(_server, 'GET', '/meetings/availability?with=$withId'), minutesOf: (iso) => EventDate.minutesOfDay(DateTime.parse(iso)));
+
+  @override
+  Future<List<MeetingLocation>> fetchLocations() async {
+    final body = await _call(_server, 'GET', '/meeting-locations');
+    return [for (final j in (body['locations'] as List?) ?? const []) MeetingLocation.fromApiJson((j! as Map).cast<String, Object?>())];
+  }
+
+  @override
+  Future<LocationAvailability> fetchLocationAvailability({required int startMin, int durationMin = meetingDurationMinutes}) async {
+    final iso = Uri.encodeQueryComponent(Meeting.startsAtIsoFor(startMin));
+    return LocationAvailability.fromJson(await _call(_server, 'GET', '/meeting-locations/availability?startsAt=$iso&durationMin=$durationMin'), startMin: startMin);
+  }
+
+  @override
+  Future<List<ChatMessage>> fetchMessages(String meetingId, {DateTime? after}) async {
+    final q = after == null ? '' : '?after=${Uri.encodeQueryComponent(after.toUtc().toIso8601String())}';
+    final body = await _call(_server, 'GET', '/meetings/$meetingId/messages$q');
+    return [for (final j in (body['messages'] as List?) ?? const []) ChatMessage.fromApiJson((j! as Map).cast<String, Object?>(), myAccountId: MockServer.mockAccountId)];
+  }
+}
+
+class MockContactApi implements ContactApi {
+  MockContactApi(this._server);
+  final MockServer _server;
+
+  @override
+  Future<List<Contact>> fetchContacts() async {
+    final body = await _call(_server, 'GET', '/contacts');
+    return [for (final j in (body['contacts'] as List?) ?? const []) Contact.fromApiJson((j! as Map).cast<String, Object?>())];
+  }
+
+  @override
+  Future<Contact> scan(String contactCode) async => Contact.fromApiJson(await _call(_server, 'POST', '/contacts/scan', {'contactCode': contactCode}));
+
+  @override
+  Future<Uint8List> fetchVcf() async => Uint8List.fromList(utf8.encode((await _call(_server, 'GET', '/contacts.vcf'))['vcf']! as String));
 }
 
 class MockProfileApi implements ProfileApi {

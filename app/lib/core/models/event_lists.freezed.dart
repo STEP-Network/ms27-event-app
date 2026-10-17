@@ -289,7 +289,7 @@ as String,
 /// @nodoc
 mixin _$MeetingLocation {
 
- String get name; int get tables;
+ String get name; int get tables; String get id; String? get shortName;
 /// Create a copy of MeetingLocation
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -303,20 +303,20 @@ $MeetingLocationCopyWith<MeetingLocation> get copyWith => _$MeetingLocationCopyW
 @override
 bool operator ==(Object other) {
   final _this = this as MeetingLocation;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MeetingLocation&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.tables, _this.tables) || other.tables == _this.tables));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MeetingLocation&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.tables, _this.tables) || other.tables == _this.tables)&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.shortName, _this.shortName) || other.shortName == _this.shortName));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as MeetingLocation;
-  return Object.hash(runtimeType,_this.name,_this.tables);
+  return Object.hash(runtimeType,_this.name,_this.tables,_this.id,_this.shortName);
 }
 
 @override
 String toString() {
   final _this = this as MeetingLocation;
-  return 'MeetingLocation(name: ${_this.name}, tables: ${_this.tables})';
+  return 'MeetingLocation(name: ${_this.name}, tables: ${_this.tables}, id: ${_this.id}, shortName: ${_this.shortName})';
 }
 
 
@@ -327,7 +327,7 @@ abstract mixin class $MeetingLocationCopyWith<$Res>  {
   factory $MeetingLocationCopyWith(MeetingLocation value, $Res Function(MeetingLocation) _then) = _$MeetingLocationCopyWithImpl;
 @useResult
 $Res call({
- String name, int tables
+ String name, int tables, String id, String? shortName
 });
 
 
@@ -344,11 +344,13 @@ class _$MeetingLocationCopyWithImpl<$Res>
 
 /// Create a copy of MeetingLocation
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? tables = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? tables = null,Object? id = null,Object? shortName = freezed,}) {
   return _then(MeetingLocation(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,tables: null == tables ? _self.tables : tables // ignore: cast_nullable_to_non_nullable
-as int,
+as int,id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,shortName: freezed == shortName ? _self.shortName : shortName // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -433,10 +435,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  int tables)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  int tables,  String id,  String? shortName)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _MeetingLocation() when $default != null:
-return $default(_that.name,_that.tables);case _:
+return $default(_that.name,_that.tables,_that.id,_that.shortName);case _:
   return orElse();
 
 }
@@ -454,10 +456,10 @@ return $default(_that.name,_that.tables);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  int tables)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  int tables,  String id,  String? shortName)  $default,) {final _that = this;
 switch (_that) {
 case _MeetingLocation():
-return $default(_that.name,_that.tables);case _:
+return $default(_that.name,_that.tables,_that.id,_that.shortName);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -474,10 +476,10 @@ return $default(_that.name,_that.tables);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  int tables)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  int tables,  String id,  String? shortName)?  $default,) {final _that = this;
 switch (_that) {
 case _MeetingLocation() when $default != null:
-return $default(_that.name,_that.tables);case _:
+return $default(_that.name,_that.tables,_that.id,_that.shortName);case _:
   return null;
 
 }
@@ -488,12 +490,14 @@ return $default(_that.name,_that.tables);case _:
 /// @nodoc
 @JsonSerializable()
 
-class _MeetingLocation implements MeetingLocation {
-  const _MeetingLocation({required this.name, required this.tables});
+class _MeetingLocation extends MeetingLocation {
+  const _MeetingLocation({required this.name, required this.tables, this.id = '', this.shortName}): super._();
   factory _MeetingLocation.fromJson(Map<String, dynamic> json) => _$MeetingLocationFromJson(json);
 
 @override final  String name;
 @override final  int tables;
+@override@JsonKey() final  String id;
+@override final  String? shortName;
 
 /// Create a copy of MeetingLocation
 /// with the given fields replaced by the non-null parameter values.
@@ -508,18 +512,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MeetingLocation&&(identical(other.name, name) || other.name == name)&&(identical(other.tables, tables) || other.tables == tables));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MeetingLocation&&(identical(other.name, name) || other.name == name)&&(identical(other.tables, tables) || other.tables == tables)&&(identical(other.id, id) || other.id == id)&&(identical(other.shortName, shortName) || other.shortName == shortName));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,name,tables);
+    return Object.hash(runtimeType,name,tables,id,shortName);
 }
 
 @override
 String toString() {
-    return 'MeetingLocation(name: $name, tables: $tables)';
+    return 'MeetingLocation(name: $name, tables: $tables, id: $id, shortName: $shortName)';
 }
 
 
@@ -530,7 +534,7 @@ abstract mixin class _$MeetingLocationCopyWith<$Res> implements $MeetingLocation
   factory _$MeetingLocationCopyWith(_MeetingLocation value, $Res Function(_MeetingLocation) _then) = __$MeetingLocationCopyWithImpl;
 @override @useResult
 $Res call({
- String name, int tables
+ String name, int tables, String id, String? shortName
 });
 
 
@@ -547,11 +551,13 @@ class __$MeetingLocationCopyWithImpl<$Res>
 
 /// Create a copy of MeetingLocation
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? tables = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? tables = null,Object? id = null,Object? shortName = freezed,}) {
   return _then(_MeetingLocation(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,tables: null == tables ? _self.tables : tables // ignore: cast_nullable_to_non_nullable
-as int,
+as int,id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,shortName: freezed == shortName ? _self.shortName : shortName // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

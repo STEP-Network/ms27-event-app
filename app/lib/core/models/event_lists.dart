@@ -41,13 +41,41 @@ typedef WorkType = LabelledId;
 
 @freezed
 abstract class MeetingLocation with _$MeetingLocation {
-  const factory MeetingLocation({required String name, required int tables}) = _MeetingLocation;
+  const MeetingLocation._();
+
+  const factory MeetingLocation({
+    required String name,
+    required int tables,
+    @Default('') String id,
+    String? shortName,
+  }) = _MeetingLocation;
 
   factory MeetingLocation.fromJson(Map<String, Object?> json) => _$MeetingLocationFromJson(json);
 
-  /// `{n, tables}`.
-  factory MeetingLocation.fromPrototypeJson(Map<String, Object?> j) =>
-      MeetingLocation(name: j['n']! as String, tables: j['tables']! as int);
+  /// `{n, tables}`; the mock assigns [id] from the list position.
+  factory MeetingLocation.fromPrototypeJson(Map<String, Object?> j, {String id = ''}) =>
+      MeetingLocation(name: j['n']! as String, tables: j['tables']! as int, id: id);
+
+  /// API `MeetingLocation` `{id, name: {en, da}, shortName, tableCount, floorId, x, y}`.
+  factory MeetingLocation.fromApiJson(Map<String, Object?> j, {String locale = 'en'}) => MeetingLocation(
+    id: j['id']! as String,
+    name: localized(j['name'], locale),
+    shortName: j['shortName'] as String?,
+    tables: (j['tableCount'] as num?)?.toInt() ?? 0,
+  );
+
+  Map<String, Object?> toApiJson() => {
+    'id': id,
+    'name': {'en': name, 'da': name},
+    'shortName': shortName,
+    'tableCount': tables,
+    'floorId': null,
+    'x': null,
+    'y': null,
+  };
+
+  /// "Meeting lounge A, expo floor" → "Meeting lounge A".
+  String get shortLabel => shortName ?? name.split(',').first;
 }
 
 /// Dev clock preset (prototype `CLOCKS`): minutes of day + label.
@@ -90,6 +118,10 @@ abstract class EventLists with _$EventLists {
         ratingTags: [for (final t in LabelledId.listFromApi(json['ratingTags'], locale: locale)) t.label],
         quickReplies: [for (final t in LabelledId.listFromApi(json['quickReplies'], locale: locale)) t.label],
       );
+
+  /// Groups for the Meet tab: the content list `directoryGroups` when published,
+  /// else [groups] from the seed.
+  List<LabelledId> get directoryGroups => groups;
 
   String trackName(String? id) => tracks.where((t) => t.id == id).map((t) => t.label).firstOrNull ?? '';
   String interestName(String id) => interests.where((t) => t.id == id).map((t) => t.label).firstOrNull ?? id;

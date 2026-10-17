@@ -7,11 +7,7 @@ part 'more_providers.g.dart';
 
 /// Saved contacts ("People I met" tile count).
 @Riverpod(keepAlive: true)
-Stream<int> peopleMetCount(Ref ref) {
-  final db = ref.watch(appDatabaseProvider);
-  final count = countAll();
-  return (db.selectOnly(db.contacts)..addColumns([count])).watchSingle().map((r) => r.read(count) ?? 0);
-}
+Stream<int> peopleMetCount(Ref ref) => ref.watch(appDatabaseProvider).socialDao.watchContactCount();
 
 /// Sessions the attendee has rated (drives the "Rate Media Summit" copy).
 @Riverpod(keepAlive: true)

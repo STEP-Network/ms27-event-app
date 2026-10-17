@@ -1,6 +1,10 @@
+import 'dart:convert';
+
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../app/l10n/locale_setting.dart';
+import '../../features/profile/data/cached_profile_repository.dart';
+import '../db/app_database.dart';
 import '../mock/mock_apis.dart';
 import '../mock/mock_server.dart';
 import '../network/dio_client.dart';
@@ -26,7 +30,24 @@ AgendaApi agendaApi(Ref ref) => HttpAgendaApi(ref.watch(dioProvider));
 InboxApi inboxApi(Ref ref) => HttpInboxApi(ref.watch(dioProvider));
 
 @Riverpod(keepAlive: true)
-MeetingApi meetingApi(Ref ref) => HttpMeetingApi(ref.watch(dioProvider));
+MeetingApi meetingApi(Ref ref) => HttpMeetingApi(
+  ref.watch(dioProvider),
+  locale: ProviderLocale(ref),
+  accountId: () => _accountId(ref),
+);
+
+/// The bound account id from the cached session (chat needs it to tell my
+/// messages from theirs).
+Future<String?> _accountId(Ref ref) async {
+  final raw = await ref.read(appDatabaseProvider).kvGet(sessionKvKey);
+  return raw == null ? null : (jsonDecode(raw) as Map)['accountId'] as String?;
+}
+
+@Riverpod(keepAlive: true)
+DirectoryApi directoryApi(Ref ref) => HttpDirectoryApi(ref.watch(dioProvider));
+
+@Riverpod(keepAlive: true)
+ContactApi contactApi(Ref ref) => HttpContactApi(ref.watch(dioProvider));
 
 @Riverpod(keepAlive: true)
 ProfileApi profileApi(Ref ref) => HttpProfileApi(ref.watch(dioProvider));
@@ -48,6 +69,8 @@ List<Override> backendOverrides(String backend) {
     agendaApiProvider.overrideWith((ref) => MockAgendaApi(ref.watch(mockServerProvider))),
     inboxApiProvider.overrideWith((ref) => MockInboxApi(ref.watch(mockServerProvider))),
     meetingApiProvider.overrideWith((ref) => MockMeetingApi(ref.watch(mockServerProvider))),
+    directoryApiProvider.overrideWith((ref) => MockDirectoryApi(ref.watch(mockServerProvider))),
+    contactApiProvider.overrideWith((ref) => MockContactApi(ref.watch(mockServerProvider))),
     profileApiProvider.overrideWith((ref) => MockProfileApi(ref.watch(mockServerProvider))),
     authApiProvider.overrideWith((ref) => MockAuthApi(ref.watch(mockServerProvider))),
     analyticsApiProvider.overrideWith((ref) => MockAnalyticsApi(ref.watch(mockServerProvider))),

@@ -21,7 +21,7 @@ class SeedLoader {
       for (final (i, t) in seed.lists.tracks.indexed) StageInfo(id: t.id, slug: t.id, name: t.label, kind: 'breakout', sortOrder: i),
     ]);
     await _db.sessionsDao.upsertAvailability(seed.availability());
-    await _db.sessionsDao.upsertPeople(seed.people);
+    await _db.socialDao.upsertPeople(seed.people);
     await _db.contentDao.putDoc(ContentKeys.lists, seed.lists.toJson());
     await _db.contentDao.putDoc(ContentKeys.kit, seed.kit.toJson());
     await _db.contentDao.putDoc(ContentKeys.partnerSlots, seed.partnerSlots);

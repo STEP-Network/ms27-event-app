@@ -8,6 +8,7 @@ import 'daos/content_dao.dart';
 import 'daos/inbox_dao.dart';
 import 'daos/outbox_dao.dart';
 import 'daos/sessions_dao.dart';
+import 'daos/social_dao.dart';
 import 'tables.dart';
 
 part 'app_database.g.dart';
@@ -26,7 +27,6 @@ part 'app_database.g.dart';
     Attendees,
     Recommendations,
     Meetings,
-    MeetingLocations,
     ChatMessages,
     InboxItems,
     Ratings,
@@ -38,7 +38,7 @@ part 'app_database.g.dart';
     SyncState,
     AnalyticsEvents,
   ],
-  daos: [SessionsDao, AgendaDao, InboxDao, ContentDao, OutboxDao, AnalyticsDao],
+  daos: [SessionsDao, SocialDao, AgendaDao, InboxDao, ContentDao, OutboxDao, AnalyticsDao],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _open());
@@ -51,7 +51,7 @@ class AppDatabase extends _$AppDatabase {
   );
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -62,6 +62,16 @@ class AppDatabase extends _$AppDatabase {
         // Analytics rows are disposable: rebuild the table with the batch columns.
         await m.deleteTable('analytics_events');
         await m.createTable(analyticsEvents);
+      }
+      if (from < 4) {
+        // Phase 3b aligns the social tables to the API contract. They are all
+        // caches of server state, so rebuilding them is cheaper than migrating.
+        for (final name in const ['attendees', 'recommendations', 'meetings', 'chat_messages', 'inbox_items', 'contacts', 'meeting_locations']) {
+          await m.deleteTable(name);
+        }
+        for (final table in <TableInfo<Table, Object?>>[attendees, recommendations, meetings, chatMessages, inboxItems, contacts]) {
+          await m.createTable(table);
+        }
       }
     },
     beforeOpen: (details) async {

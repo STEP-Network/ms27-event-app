@@ -16,10 +16,17 @@ _MeetingLocation _$MeetingLocationFromJson(Map<String, dynamic> json) =>
     _MeetingLocation(
       name: json['name'] as String,
       tables: (json['tables'] as num).toInt(),
+      id: json['id'] as String? ?? '',
+      shortName: json['shortName'] as String?,
     );
 
 Map<String, dynamic> _$MeetingLocationToJson(_MeetingLocation instance) =>
-    <String, dynamic>{'name': instance.name, 'tables': instance.tables};
+    <String, dynamic>{
+      'name': instance.name,
+      'tables': instance.tables,
+      'id': instance.id,
+      'shortName': instance.shortName,
+    };
 
 _ClockPreset _$ClockPresetFromJson(Map<String, dynamic> json) => _ClockPreset(
   minutes: (json['minutes'] as num).toInt(),

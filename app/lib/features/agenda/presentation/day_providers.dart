@@ -4,6 +4,7 @@ import '../../../core/clock/clock_providers.dart';
 import '../../../core/logic/day_items.dart';
 import '../../../core/logic/next_up.dart';
 import '../../../core/models/models.dart';
+import '../../meet/data/cached_directory_repository.dart';
 import '../../meet/data/cached_meeting_repository.dart';
 import '../../program/data/cached_program_repository.dart';
 import '../data/cached_agenda_repository.dart';

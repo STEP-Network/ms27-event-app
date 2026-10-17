@@ -34,6 +34,11 @@ class InboxDao extends DatabaseAccessor<AppDatabase> with _$InboxDaoMixin {
 
   Future<void> markAllRead() => update(inboxItems).write(const InboxItemsCompanion(read: Value(true)));
 
+  Future<InboxItem?> get(String id) async {
+    final r = await (select(inboxItems)..where((t) => t.id.equals(id))).getSingleOrNull();
+    return r == null ? null : _toModel(r);
+  }
+
   static InboxItem _toModel(InboxItemRow r) => InboxItem(
     id: r.id,
     kind: InboxKind.values.firstWhere((k) => k.name == r.kind, orElse: () => InboxKind.organiser),
@@ -46,6 +51,7 @@ class InboxDao extends DatabaseAccessor<AppDatabase> with _$InboxDaoMixin {
     personId: r.personId,
     sponsor: r.sponsor,
     deepLink: r.deepLink,
+    pushId: r.pushId,
   );
 
   static InboxItemsCompanion _toCompanion(InboxItem i) => InboxItemsCompanion.insert(
@@ -60,5 +66,6 @@ class InboxDao extends DatabaseAccessor<AppDatabase> with _$InboxDaoMixin {
     personId: Value(i.personId),
     sponsor: Value(i.sponsor),
     deepLink: Value(i.deepLink),
+    pushId: Value(i.pushId),
   );
 }

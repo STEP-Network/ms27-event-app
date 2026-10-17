@@ -132,25 +132,6 @@ extension _MockRoutes on MockServer {
         }
         return MockResponse(202, {'accepted': true, 'counters': counters.length, 'events': events.length});
 
-      // ---- phase-3 stubs kept for the outbox ----
-      case 'POST inbox/read':
-        final ids = ((body['ids'] as List?) ?? const []).cast<String>();
-        for (var i = 0; i < inbox.length; i++) {
-          if (ids.isEmpty || ids.contains(inbox[i].id)) inbox[i] = inbox[i].copyWith(read: true);
-        }
-        return const MockResponse(200, {'ok': true});
-      case 'POST meetings/:id/accept':
-      case 'POST meetings/:id/decline':
-      case 'POST meetings/:id/cancel':
-        final i = meetings.indexWhere((m) => m.id == seg[1]);
-        if (i < 0) return MockServer._error(404, 'not_found');
-        final status = switch (seg[2]) {
-          'accept' => MeetingStatus.accepted,
-          'decline' => MeetingStatus.declined,
-          _ => MeetingStatus.cancelled,
-        };
-        meetings[i] = meetings[i].copyWith(status: status);
-        return const MockResponse(200, {'ok': true});
     }
     return MockServer._error(404, 'not_found', 'No mock route for $key');
   }
@@ -173,7 +154,7 @@ extension _MockRoutes on MockServer {
   }
 
   MockResponse _bind(String email) {
-    session = AuthSession(accountId: MockServer.mockAccountId, email: email, qrPayload: MockServer.mockQrPayload, ticketType: 'Attendee', contactCode: 'c-ulrik');
+    session = AuthSession(accountId: MockServer.mockAccountId, email: email, qrPayload: MockServer.mockQrPayload, ticketType: 'Attendee', contactCode: MockServer.mockContactCode);
     return MockResponse(201, {
       'token': 'ms27_mock_${_random.nextInt(1 << 30)}',
       'account': _account(),
@@ -198,7 +179,7 @@ extension _MockRoutes on MockServer {
       'directoryVisible': profile.visible,
       'fieldVisibility': {'title': true, 'company': true, 'photo': true},
       'locale': 'en',
-      'contactCode': 'c-ulrik',
+      'contactCode': MockServer.mockContactCode,
       'onboardedAt': onboardingCompleted ? DateTime.now().toUtc().toIso8601String() : null,
       'createdAt': '2026-10-15T08:00:00.000Z',
     };

@@ -31,15 +31,24 @@ class CachedInboxRepository implements InboxRepository {
   @override
   Future<void> markAllRead() async {
     await _db.inboxDao.markAllRead();
-    await _outbox.enqueue(method: 'POST', path: '/inbox/read', body: const {'ids': <String>[]}, tag: 'inbox:read');
+    await _outbox.enqueue(method: 'POST', path: '/inbox/read', body: const {'all': true}, tag: 'inbox:read');
   }
 
   @override
+  Future<void> addLocal(InboxItem item) => _db.inboxDao.insert(item);
+
+  @override
+  Future<void> pushOpened(String pushId) => _outbox.enqueue(method: 'POST', path: '/pushes/$pushId/opened', tag: 'inbox:opened');
+
+  @override
   Future<void> refresh() async {
-    final items = await _api.fetchInbox();
+    final page = await _api.fetchInbox();
     final local = {for (final i in await _db.inboxDao.watchAll().first) i.id: i};
-    // Local read flags win until the server has caught up.
-    await _db.inboxDao.upsertAll([for (final i in items) i.copyWith(read: i.read || (local[i.id]?.read ?? false))]);
+    // Local read flags win until the server has caught up; local `atLabel`
+    // (prototype fixtures) survives the API's empty one.
+    await _db.inboxDao.upsertAll([
+      for (final i in page.items) i.copyWith(read: i.read || (local[i.id]?.read ?? false), atLabel: i.atLabel.isEmpty ? (local[i.id]?.atLabel ?? '') : i.atLabel),
+    ]);
   }
 }
 

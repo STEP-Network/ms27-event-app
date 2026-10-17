@@ -44,9 +44,13 @@ abstract final class Routes {
   static const kit = '$more/kit';
   static const partners = '$more/partners';
   static const info = '$more/info';
+  static const inbox = '$more/inbox';
+  static const settings = '$more/settings';
+  static const met = '$meet/met';
 
   static String session(String id, {String branch = program}) => '$branch/session/$id';
   static String person(String id, {String branch = meet}) => '$branch/person/$id';
+  static String chat(String personId, {String branch = meet}) => '$branch/chat/$personId';
   static String map({String branch = program, String? loc}) => '$branch/map${loc == null ? '' : '?loc=$loc'}';
 }
 

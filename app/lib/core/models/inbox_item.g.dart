@@ -11,13 +11,14 @@ _InboxItem _$InboxItemFromJson(Map<String, dynamic> json) => _InboxItem(
   kind: $enumDecode(_$InboxKindEnumMap, json['kind']),
   title: json['title'] as String,
   body: json['body'] as String,
-  atLabel: json['atLabel'] as String,
   createdAt: DateTime.parse(json['createdAt'] as String),
+  atLabel: json['atLabel'] as String? ?? '',
   read: json['read'] as bool? ?? false,
   sessionId: json['sessionId'] as String?,
   personId: json['personId'] as String?,
   sponsor: json['sponsor'] as String?,
   deepLink: json['deepLink'] as String?,
+  pushId: json['pushId'] as String?,
 );
 
 Map<String, dynamic> _$InboxItemToJson(_InboxItem instance) =>
@@ -26,13 +27,14 @@ Map<String, dynamic> _$InboxItemToJson(_InboxItem instance) =>
       'kind': _$InboxKindEnumMap[instance.kind]!,
       'title': instance.title,
       'body': instance.body,
-      'atLabel': instance.atLabel,
       'createdAt': instance.createdAt.toIso8601String(),
+      'atLabel': instance.atLabel,
       'read': instance.read,
       'sessionId': instance.sessionId,
       'personId': instance.personId,
       'sponsor': instance.sponsor,
       'deepLink': instance.deepLink,
+      'pushId': instance.pushId,
     };
 
 const _$InboxKindEnumMap = {
@@ -48,4 +50,6 @@ const _$InboxKindEnumMap = {
   InboxKind.sponsored: 'spon',
   InboxKind.stamp: 'stamp',
   InboxKind.award: 'dma',
+  InboxKind.meeting: 'meeting',
+  InboxKind.system: 'system',
 };

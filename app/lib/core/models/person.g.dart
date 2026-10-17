@@ -21,6 +21,9 @@ _Person _$PersonFromJson(Map<String, dynamic> json) => _Person(
           .toList() ??
       const <int>[],
   photoUrl: json['photoUrl'] as String?,
+  title: json['title'] as String?,
+  company: json['company'] as String?,
+  email: json['email'] as String?,
 );
 
 Map<String, dynamic> _$PersonToJson(_Person instance) => <String, dynamic>{
@@ -32,4 +35,7 @@ Map<String, dynamic> _$PersonToJson(_Person instance) => <String, dynamic>{
   'interests': instance.interests,
   'busyMinutes': instance.busyMinutes,
   'photoUrl': instance.photoUrl,
+  'title': instance.title,
+  'company': instance.company,
+  'email': instance.email,
 };

@@ -6,8 +6,10 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../app/env.dart';
 import '../../features/agenda/data/cached_agenda_repository.dart';
 import '../../features/auth/data/auth_repository_impl.dart';
+import '../../features/contacts/data/cached_contact_repository.dart';
 import '../../features/content/data/cached_content_repository.dart';
 import '../../features/inbox/data/cached_inbox_repository.dart';
+import '../../features/meet/data/cached_directory_repository.dart';
 import '../../features/meet/data/cached_meeting_repository.dart';
 import '../../features/profile/data/cached_profile_repository.dart';
 import '../../features/program/data/cached_program_repository.dart';
@@ -136,7 +138,26 @@ class SyncEngine {
     await _ref.read(cachedProgramRepositoryProvider).refreshAllAvailability();
     await _ref.read(meetingRepositoryProvider).refresh();
     await _ref.read(inboxRepositoryProvider).refresh();
+    await _refreshSocial();
     _personalSeeded = true;
+  }
+
+  /// Directory, contacts, suggestions and meeting locations: each on its own so
+  /// one unpublished endpoint never blocks the rest.
+  Future<void> _refreshSocial() async {
+    for (final step in [
+      _ref.read(directoryRepositoryProvider).refresh,
+      _ref.read(contactRepositoryProvider).refresh,
+      _ref.read(directoryRepositoryProvider).refreshRecommendations,
+      _ref.read(meetingRepositoryProvider).refreshLocations,
+    ]) {
+      try {
+        await step();
+      } on ApiException catch (e) {
+        if (e.isRetryable) rethrow;
+        debugPrint('social refresh skipped: $e');
+      }
+    }
   }
 
   /// After a bind: pull the account's profile, agenda, meetings and inbox.

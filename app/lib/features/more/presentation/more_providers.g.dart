@@ -44,7 +44,7 @@ final class PeopleMetCountProvider
   }
 }
 
-String _$peopleMetCountHash() => r'ab093c93c66f3e08784f046896673b74c91ea952';
+String _$peopleMetCountHash() => r'141201c41797ee3ee5ea4fecb8b6f43f249917fd';
 
 /// Sessions the attendee has rated (drives the "Rate Media Summit" copy).
 

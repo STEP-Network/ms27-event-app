@@ -29,9 +29,6 @@ class CachedProgramRepository implements ProgramRepository {
   @override
   Stream<Map<String, MasterclassAvailability>> watchAvailability() => _db.sessionsDao.watchAvailability();
 
-  @override
-  Stream<List<Person>> watchPeople() => _db.sessionsDao.watchPeople();
-
   /// Pulls the programme; [force] ignores the stored ETag / cursor (used after a
   /// language change, since titles are stored in one language).
   @override
@@ -60,7 +57,6 @@ class CachedProgramRepository implements ProgramRepository {
         await _db.contentDao.putSyncState(SyncCollections.program, etag: etag, version: version, updatedSince: cursor);
         await _seedAvailability(changed);
     }
-    await _db.sessionsDao.upsertPeople(await _api.fetchDirectory());
   }
 
   /// Breakout stages are the programme's tracks; keep the lists document in step.
@@ -134,11 +130,3 @@ Stream<Map<String, MasterclassAvailability>> availability(Ref ref) =>
 @riverpod
 Future<void> availabilityRefresh(Ref ref, String sessionId) =>
     ref.watch(cachedProgramRepositoryProvider).refreshAvailability(sessionId);
-
-@Riverpod(keepAlive: true)
-Stream<List<Person>> people(Ref ref) => ref.watch(programRepositoryProvider).watchPeople();
-
-@riverpod
-Map<String, Person> peopleById(Ref ref) => {
-  for (final p in ref.watch(peopleProvider).value ?? const <Person>[]) p.id: p,
-};

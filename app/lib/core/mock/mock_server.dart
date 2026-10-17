@@ -1,15 +1,23 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../clock/event_date.dart';
 import '../data/api_exception.dart';
+import '../logic/clash.dart';
+import '../logic/recommendations.dart';
 import '../logic/seats.dart';
+import '../logic/time.dart';
+import '../logic/vcard.dart';
 import '../models/models.dart';
 
 part 'mock_server.g.dart';
 part 'mock_server_routes.dart';
+part 'mock_social_routes.dart';
+part 'mock_scripted.dart';
 
 /// Response of a simulated request.
 class MockResponse {
@@ -30,11 +38,23 @@ class MockResponse {
   }
 }
 
+/// What a push would carry: the mock server emits one for every scripted event
+/// (meeting accepted, chat reply, sponsored, critical…). [banner] false = inbox
+/// row only (the prototype's lead note).
+class MockPush {
+  const MockPush({required this.item, this.banner = true, this.source = 'MS27', this.title, this.body});
+  final InboxItem item;
+  final bool banner;
+  final String source;
+  final String? title;
+  final String? body;
+}
+
 /// In-memory stand-in for the portal API, seeded from `assets/mock/*.json` (the
 /// prototype's constants). Routes and payloads mirror `docs/attendee-api.openapi.json`
-/// so the HTTP and mock seams are interchangeable. Simulates latency; the
-/// prototype's scripted events (accept after 5 s, sponsored push, …) arrive in a
-/// later phase.
+/// so the HTTP and mock seams are interchangeable. Simulates latency and the
+/// prototype's scripted events (accept after 5 s, chat reply after 2.2 s,
+/// sponsored push 22 s, lead note 40 s, critical 60 s), surfaced on [pushes].
 class MockServer {
   MockServer({
     AssetBundle? bundle,
@@ -81,8 +101,20 @@ class MockServer {
 
   /// Personal state of the one mock account.
   final Map<String, AgendaKind> agenda = {};
-  final List<Meeting> meetings = [];
+  final List<MockMeeting> meetings = [];
+  final List<Map<String, Object?>> messages = [];
+  final Map<String, Contact> contacts = {};
   final List<InboxItem> inbox = [];
+  late List<MeetingLocation> locations;
+
+  /// Scripted-event bookkeeping (prototype `sponsorSent`, `cr1`, timers).
+  final Set<String> scriptedSent = {};
+  final List<Timer> _timers = [];
+  bool _scriptedStarted = false;
+  final _pushes = StreamController<MockPush>.broadcast();
+
+  /// Simulated pushes; the app shows a banner and refreshes from them.
+  Stream<MockPush> get pushes => _pushes.stream;
   Profile profile = const Profile();
   AuthSession? session;
   bool onboardingCompleted = false;
@@ -94,6 +126,7 @@ class MockServer {
 
   static const mockAccountId = 'acc-ulrik';
   static const mockQrPayload = 'MS27|04817|MOCKMOCKMOCKMOCK';
+  static const mockContactCode = 'MSULRIK';
   static const mockProfile = Profile(name: 'Ulrik Kristensen', company: 'STEP Network');
 
   Future<void> ensureLoaded() async {
@@ -109,7 +142,7 @@ class MockServer {
       workTypes: LabelledId.listFromPrototypeMap(await read('work')),
       ratingTags: (await read<List<Object?>>('rtags')).cast<String>(),
       meetingSlots: [for (final s in await read<List<Object?>>('slots')) _mins(s! as String)],
-      locations: [for (final j in await read<List<Object?>>('locs')) MeetingLocation.fromPrototypeJson(j! as Map<String, Object?>)],
+      locations: [for (final (i, j) in (await read<List<Object?>>('locs')).indexed) MeetingLocation.fromPrototypeJson(j! as Map<String, Object?>, id: 'loc-${i + 1}')],
       clocks: [for (final j in await read<List<Object?>>('clocks')) ClockPreset.fromPrototypeJson(j! as List<Object?>)],
     );
     partners = await read<Map<String, Object?>>('partners');
@@ -128,6 +161,7 @@ class MockServer {
         waitlistCounts[s.id] = 4;
       }
     }
+    locations = lists.locations;
     _resetPersonal();
     _loaded = true;
   }
@@ -137,16 +171,28 @@ class MockServer {
     agenda
       ..clear()
       ..addAll({'m1': AgendaKind.added, 'm3': AgendaKind.added, 'm6': AgendaKind.added, 'b5': AgendaKind.added, 'mc6': AgendaKind.booked});
+    for (final t in _timers) {
+      t.cancel();
+    }
+    _timers.clear();
+    _scriptedStarted = false;
+    scriptedSent.clear();
+    messages.clear();
+    contacts.clear();
     meetings
       ..clear()
       ..add(
-        Meeting.fromPrototypeJson('p2', {
-          'dir': 'in',
-          'status': 'pending',
-          'time': '12:30',
-          'loc': lists.locations[2].name,
-          'note': 'Would be great to catch up over lunch.',
-        }),
+        MockMeeting(
+          id: 'mt-p2',
+          requesterId: 'p2',
+          recipientId: MockServer.mockAccountId,
+          status: MeetingStatus.pending,
+          startMin: _mins('12:30'),
+          locationId: locations[2].id,
+          tableNo: 1,
+          note: 'Would be great to catch up over lunch.',
+          createdAt: DateTime.now().subtract(const Duration(days: 1, minutes: 5)),
+        ),
       );
     final now = DateTime.now();
     inbox
@@ -161,17 +207,24 @@ class MockServer {
           {'id': 'n2', 'kind': 'seat', 'title': 'Seat booked', 'body': 'Building a first-party data strategy. Charlie at 15:15.', 'at': 'Yesterday', 'link': 'mc6'},
           createdAt: now.subtract(const Duration(days: 1)),
           read: true,
-        ),
+        ).copyWith(deepLink: 'ms27://program/session/mc6'),
         InboxItem.fromPrototypeJson(
           {'id': 'n3', 'kind': 'req', 'title': 'Jonas Sørensen wants to meet', 'body': 'Proposed 12:30 at the coffee bar.', 'at': 'Yesterday', 'pid': 'p2'},
           createdAt: now.subtract(const Duration(days: 1, minutes: 5)),
-        ),
+        ).copyWith(deepLink: 'ms27://meet/person/p2'),
       ]);
     profile = mockProfile;
     session = null;
     onboardingCompleted = false;
     codeAttempts.clear();
     codesIssued.clear();
+  }
+
+  /// Base-32-style contact code per seeded person (`CODEAA`, `CODEAB`, …); the
+  /// dev scan sheet's "tap to simulate" list sends these.
+  String contactCodeOf(Person p) {
+    final i = people.indexOf(p);
+    return 'CODE${String.fromCharCode(65 + i ~/ 26)}${String.fromCharCode(65 + i % 26)}';
   }
 
   Future<void> latency() => Future<void>.delayed(
@@ -202,7 +255,18 @@ class MockServer {
     final uri = Uri.parse(path);
     final seg = uri.path.split('/').where((s) => s.isNotEmpty).toList();
     final key = '$method ${_pattern(seg)}';
-    return _route(key, seg, body ?? const {});
+    final res = await _route(key, seg, body ?? const {});
+    if (res.status == 404 && (res.body['error'] as Map?)?['message'] == 'No mock route for $key') {
+      return _socialRoute(key, seg, body ?? const {}, uri.queryParameters);
+    }
+    return res;
+  }
+
+  void dispose() {
+    for (final t in _timers) {
+      t.cancel();
+    }
+    _pushes.close();
   }
 
   static String _pattern(List<String> seg) {
@@ -210,7 +274,9 @@ class MockServer {
     final out = <String>[seg[0]];
     for (var i = 1; i < seg.length; i++) {
       final isId =
-          (seg[0] == 'sessions' || seg[0] == 'meetings') && i == 1 ||
+          (seg[0] == 'sessions' || seg[0] == 'directory' || seg[0] == 'pushes') && i == 1 ||
+          seg[0] == 'meetings' && i == 1 && seg[1] != 'availability' ||
+          seg[0] == 'contacts' && i == 1 && seg[1] != 'scan' ||
           seg[0] == 'me' && seg.length > 2 && i == 2 && (seg[1] == 'agenda' || seg[1] == 'devices') ||
           seg[0] == 'content' && i == 1 && seg[1] != 'manifest';
       out.add(isId ? ':id' : seg[i]);
@@ -228,5 +294,39 @@ class MockServer {
   }
 }
 
+/// Server-side meeting record; [toJson] renders the API `Meeting` for me.
+class MockMeeting {
+  MockMeeting({
+    required this.id,
+    required this.requesterId,
+    required this.recipientId,
+    required this.status,
+    required this.startMin,
+    required this.locationId,
+    required this.tableNo,
+    this.note = '',
+    DateTime? createdAt,
+  }) : createdAt = createdAt ?? DateTime.now();
+
+  final String id;
+  String requesterId;
+  String recipientId;
+  MeetingStatus status;
+  int startMin;
+  String locationId;
+  int tableNo;
+  String note;
+  final DateTime createdAt;
+  final List<Map<String, Object?>> history = [];
+
+  bool get isOpen => status.isOpen;
+  bool involves(String accountId) => requesterId == accountId || recipientId == accountId;
+  String otherOf(String accountId) => requesterId == accountId ? recipientId : requesterId;
+}
+
 @Riverpod(keepAlive: true)
-MockServer mockServer(Ref ref) => MockServer();
+MockServer mockServer(Ref ref) {
+  final server = MockServer();
+  ref.onDispose(server.dispose);
+  return server;
+}

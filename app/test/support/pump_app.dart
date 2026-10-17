@@ -14,8 +14,10 @@ import 'package:ms27_app/core/models/models.dart';
 import 'package:ms27_app/core/widgets/ms_overlays.dart';
 import 'package:ms27_app/features/agenda/data/cached_agenda_repository.dart';
 import 'package:ms27_app/features/agenda/domain/agenda_repository.dart';
+import 'package:ms27_app/features/contacts/data/cached_contact_repository.dart';
 import 'package:ms27_app/features/content/data/cached_content_repository.dart';
 import 'package:ms27_app/features/inbox/data/cached_inbox_repository.dart';
+import 'package:ms27_app/features/meet/data/cached_directory_repository.dart';
 import 'package:ms27_app/features/meet/data/cached_meeting_repository.dart';
 import 'package:ms27_app/features/profile/data/cached_profile_repository.dart';
 import 'package:ms27_app/features/program/data/cached_program_repository.dart';
@@ -82,6 +84,7 @@ List<Override> screenOverrides({
     availabilityProvider.overrideWith((_) => Stream.value(availability)),
     peopleProvider.overrideWith((_) => Stream.value(const <Person>[])),
     meetingsProvider.overrideWith((_) => Stream.value(const <Meeting>[])),
+    contactsProvider.overrideWith((_) => Stream.value(const <Contact>[])),
     inboxUnreadProvider.overrideWith((_) => Stream.value(0)),
     profileProvider.overrideWith((_) => Stream.value(profile)),
     uiLanguageCodeProvider.overrideWithValue('en'),

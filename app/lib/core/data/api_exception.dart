@@ -40,6 +40,11 @@ abstract final class ApiErrorCodes {
   static const unauthorized = 'unauthorized';
   static const notBookable = 'not_bookable';
   static const conflict = 'conflict';
+  static const pairHasOpenMeeting = 'pair_has_open_meeting';
+  static const tableUnavailable = 'table_unavailable';
+  static const slotUnavailable = 'slot_unavailable';
+  static const chatNotAllowed = 'chat_not_allowed';
+  static const notFound = 'not_found';
 
   /// Scan path: the ticket is bound to another active device.
   static const rebindVerificationRequired = 'rebind_verification_required';

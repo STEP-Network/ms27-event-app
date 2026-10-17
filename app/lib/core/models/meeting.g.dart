@@ -15,6 +15,13 @@ _Meeting _$MeetingFromJson(Map<String, dynamic> json) => _Meeting(
   location: json['location'] as String,
   note: json['note'] as String? ?? '',
   tableNo: (json['tableNo'] as num?)?.toInt(),
+  locationId: json['locationId'] as String?,
+  durationMin: (json['durationMin'] as num?)?.toInt() ?? meetingDurationMinutes,
+  unreadCount: (json['unreadCount'] as num?)?.toInt() ?? 0,
+  pending: json['pending'] as bool? ?? false,
+  otherParty: json['otherParty'] == null
+      ? null
+      : Person.fromJson(json['otherParty'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$MeetingToJson(_Meeting instance) => <String, dynamic>{
@@ -26,6 +33,11 @@ Map<String, dynamic> _$MeetingToJson(_Meeting instance) => <String, dynamic>{
   'location': instance.location,
   'note': instance.note,
   'tableNo': instance.tableNo,
+  'locationId': instance.locationId,
+  'durationMin': instance.durationMin,
+  'unreadCount': instance.unreadCount,
+  'pending': instance.pending,
+  'otherParty': instance.otherParty,
 };
 
 const _$MeetingDirectionEnumMap = {
@@ -38,4 +50,5 @@ const _$MeetingStatusEnumMap = {
   MeetingStatus.accepted: 'accepted',
   MeetingStatus.declined: 'declined',
   MeetingStatus.cancelled: 'cancelled',
+  MeetingStatus.expired: 'expired',
 };

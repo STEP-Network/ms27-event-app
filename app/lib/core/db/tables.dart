@@ -94,6 +94,8 @@ class AgendaItems extends Table {
   Set<Column> get primaryKey => {sessionId};
 }
 
+/// Directory people (`GET /directory`), plus contacts' cards and meeting
+/// counterparts so a hidden profile still renders where it is referenced.
 @DataClassName('AttendeeRow')
 class Attendees extends Table {
   TextColumn get id => text()();
@@ -104,21 +106,27 @@ class Attendees extends Table {
   TextColumn get interestsJson => text().withDefault(const Constant('[]'))();
   TextColumn get busyJson => text().withDefault(const Constant('[]'))();
   TextColumn get photoUrl => text().nullable()();
+  TextColumn get title => text().nullable()();
+  TextColumn get company => text().nullable()();
+  TextColumn get email => text().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};
 }
 
+/// `GET /recommendations/people`, ranked; `reasonJson` = shared interest slugs.
 @DataClassName('RecommendationRow')
 class Recommendations extends Table {
   TextColumn get personId => text()();
-  TextColumn get reason => text()();
+  TextColumn get reasonJson => text().withDefault(const Constant('[]'))();
+  IntColumn get score => integer().withDefault(const Constant(0))();
   IntColumn get rank => integer()();
 
   @override
   Set<Column> get primaryKey => {personId};
 }
 
+/// Meetings in both directions; `pending` while a write sits in the outbox.
 @DataClassName('MeetingRow')
 class Meetings extends Table {
   TextColumn get id => text()();
@@ -127,31 +135,29 @@ class Meetings extends Table {
   TextColumn get status => text()();
   IntColumn get startMin => integer()();
   TextColumn get location => text()();
+  TextColumn get locationId => text().nullable()();
   TextColumn get note => text().withDefault(const Constant(''))();
   IntColumn get tableNo => integer().nullable()();
+  IntColumn get durationMin => integer().withDefault(const Constant(30))();
+  IntColumn get unreadCount => integer().withDefault(const Constant(0))();
+  BoolColumn get pending => boolean().withDefault(const Constant(false))();
   DateTimeColumn get updatedAt => dateTime().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};
 }
 
-@DataClassName('MeetingLocationRow')
-class MeetingLocations extends Table {
-  TextColumn get name => text()();
-  IntColumn get tables => integer()();
-  IntColumn get sortOrder => integer().withDefault(const Constant(0))();
-
-  @override
-  Set<Column> get primaryKey => {name};
-}
-
+/// `GET /meetings/:id/messages`; `pending` until the send is confirmed.
 @DataClassName('ChatMessageRow')
 class ChatMessages extends Table {
   TextColumn get id => text()();
-  TextColumn get personId => text()();
+  TextColumn get meetingId => text()();
   BoolColumn get fromMe => boolean()();
+  TextColumn get kind => text().withDefault(const Constant('text'))();
   TextColumn get body => text()();
   DateTimeColumn get sentAt => dateTime()();
+  DateTimeColumn get readAt => dateTime().nullable()();
+  BoolColumn get pending => boolean().withDefault(const Constant(false))();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -170,6 +176,7 @@ class InboxItems extends Table {
   TextColumn get personId => text().nullable()();
   TextColumn get sponsor => text().nullable()();
   TextColumn get deepLink => text().nullable()();
+  TextColumn get pushId => text().nullable()();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -188,11 +195,14 @@ class Ratings extends Table {
   Set<Column> get primaryKey => {sessionId};
 }
 
+/// "People I met": the card lives in [Attendees]; this is when/how it was saved.
 @DataClassName('ContactRow')
 class Contacts extends Table {
   TextColumn get personId => text()();
-  TextColumn get metAtLabel => text()();
   DateTimeColumn get metAt => dateTime()();
+  TextColumn get source => text().withDefault(const Constant('scan'))();
+  TextColumn get note => text().nullable()();
+  BoolColumn get pending => boolean().withDefault(const Constant(false))();
 
   @override
   Set<Column> get primaryKey => {personId};

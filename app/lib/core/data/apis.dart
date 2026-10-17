@@ -2,6 +2,8 @@ import 'dart:typed_data';
 
 import '../models/models.dart';
 
+export 'social_apis.dart';
+
 /// Read/write seams over the portal API (plan C4). `Http*Api` talks to `/api/v1`
 /// with Dio; `Mock*Api` serves the prototype data from the in-memory server with
 /// the same shapes, so repositories never know which one they got.
@@ -140,9 +142,6 @@ abstract class ProgramApi {
     List<StageInfo> stages = const [],
     List<SpeakerInfo> speakers = const [],
   });
-
-  /// `GET /directory` arrives in phase 3; HTTP returns an empty list until then.
-  Future<List<Person>> fetchDirectory();
 }
 
 /// `201 {kind: booked, seatsLeft}` or `202 {kind: waitlisted, position}`.
@@ -206,12 +205,4 @@ abstract class AnalyticsApi {
 
 abstract class AgendaApi {
   Future<List<AgendaItem>> fetchAgenda();
-}
-
-abstract class InboxApi {
-  Future<List<InboxItem>> fetchInbox();
-}
-
-abstract class MeetingApi {
-  Future<List<Meeting>> fetchMeetings();
 }

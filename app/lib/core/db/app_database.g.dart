@@ -3004,6 +3004,35 @@ class $AttendeesTable extends Attendees
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _companyMeta = const VerificationMeta(
+    'company',
+  );
+  @override
+  late final GeneratedColumn<String> company = GeneratedColumn<String>(
+    'company',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _emailMeta = const VerificationMeta('email');
+  @override
+  late final GeneratedColumn<String> email = GeneratedColumn<String>(
+    'email',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -3014,6 +3043,9 @@ class $AttendeesTable extends Attendees
     interestsJson,
     busyJson,
     photoUrl,
+    title,
+    company,
+    email,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -3085,6 +3117,24 @@ class $AttendeesTable extends Attendees
         photoUrl.isAcceptableOrUnknown(data['photo_url']!, _photoUrlMeta),
       );
     }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    }
+    if (data.containsKey('company')) {
+      context.handle(
+        _companyMeta,
+        company.isAcceptableOrUnknown(data['company']!, _companyMeta),
+      );
+    }
+    if (data.containsKey('email')) {
+      context.handle(
+        _emailMeta,
+        email.isAcceptableOrUnknown(data['email']!, _emailMeta),
+      );
+    }
     return context;
   }
 
@@ -3126,6 +3176,18 @@ class $AttendeesTable extends Attendees
         DriftSqlType.string,
         data['${effectivePrefix}photo_url'],
       ),
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      ),
+      company: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}company'],
+      ),
+      email: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}email'],
+      ),
     );
   }
 
@@ -3144,6 +3206,9 @@ class AttendeeRow extends DataClass implements Insertable<AttendeeRow> {
   final String interestsJson;
   final String busyJson;
   final String? photoUrl;
+  final String? title;
+  final String? company;
+  final String? email;
   const AttendeeRow({
     required this.id,
     required this.name,
@@ -3153,6 +3218,9 @@ class AttendeeRow extends DataClass implements Insertable<AttendeeRow> {
     required this.interestsJson,
     required this.busyJson,
     this.photoUrl,
+    this.title,
+    this.company,
+    this.email,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -3166,6 +3234,15 @@ class AttendeeRow extends DataClass implements Insertable<AttendeeRow> {
     map['busy_json'] = Variable<String>(busyJson);
     if (!nullToAbsent || photoUrl != null) {
       map['photo_url'] = Variable<String>(photoUrl);
+    }
+    if (!nullToAbsent || title != null) {
+      map['title'] = Variable<String>(title);
+    }
+    if (!nullToAbsent || company != null) {
+      map['company'] = Variable<String>(company);
+    }
+    if (!nullToAbsent || email != null) {
+      map['email'] = Variable<String>(email);
     }
     return map;
   }
@@ -3182,6 +3259,15 @@ class AttendeeRow extends DataClass implements Insertable<AttendeeRow> {
       photoUrl: photoUrl == null && nullToAbsent
           ? const Value.absent()
           : Value(photoUrl),
+      title: title == null && nullToAbsent
+          ? const Value.absent()
+          : Value(title),
+      company: company == null && nullToAbsent
+          ? const Value.absent()
+          : Value(company),
+      email: email == null && nullToAbsent
+          ? const Value.absent()
+          : Value(email),
     );
   }
 
@@ -3199,6 +3285,9 @@ class AttendeeRow extends DataClass implements Insertable<AttendeeRow> {
       interestsJson: serializer.fromJson<String>(json['interestsJson']),
       busyJson: serializer.fromJson<String>(json['busyJson']),
       photoUrl: serializer.fromJson<String?>(json['photoUrl']),
+      title: serializer.fromJson<String?>(json['title']),
+      company: serializer.fromJson<String?>(json['company']),
+      email: serializer.fromJson<String?>(json['email']),
     );
   }
   @override
@@ -3213,6 +3302,9 @@ class AttendeeRow extends DataClass implements Insertable<AttendeeRow> {
       'interestsJson': serializer.toJson<String>(interestsJson),
       'busyJson': serializer.toJson<String>(busyJson),
       'photoUrl': serializer.toJson<String?>(photoUrl),
+      'title': serializer.toJson<String?>(title),
+      'company': serializer.toJson<String?>(company),
+      'email': serializer.toJson<String?>(email),
     };
   }
 
@@ -3225,6 +3317,9 @@ class AttendeeRow extends DataClass implements Insertable<AttendeeRow> {
     String? interestsJson,
     String? busyJson,
     Value<String?> photoUrl = const Value.absent(),
+    Value<String?> title = const Value.absent(),
+    Value<String?> company = const Value.absent(),
+    Value<String?> email = const Value.absent(),
   }) => AttendeeRow(
     id: id ?? this.id,
     name: name ?? this.name,
@@ -3234,6 +3329,9 @@ class AttendeeRow extends DataClass implements Insertable<AttendeeRow> {
     interestsJson: interestsJson ?? this.interestsJson,
     busyJson: busyJson ?? this.busyJson,
     photoUrl: photoUrl.present ? photoUrl.value : this.photoUrl,
+    title: title.present ? title.value : this.title,
+    company: company.present ? company.value : this.company,
+    email: email.present ? email.value : this.email,
   );
   AttendeeRow copyWithCompanion(AttendeesCompanion data) {
     return AttendeeRow(
@@ -3247,6 +3345,9 @@ class AttendeeRow extends DataClass implements Insertable<AttendeeRow> {
           : this.interestsJson,
       busyJson: data.busyJson.present ? data.busyJson.value : this.busyJson,
       photoUrl: data.photoUrl.present ? data.photoUrl.value : this.photoUrl,
+      title: data.title.present ? data.title.value : this.title,
+      company: data.company.present ? data.company.value : this.company,
+      email: data.email.present ? data.email.value : this.email,
     );
   }
 
@@ -3260,7 +3361,10 @@ class AttendeeRow extends DataClass implements Insertable<AttendeeRow> {
           ..write('colorHex: $colorHex, ')
           ..write('interestsJson: $interestsJson, ')
           ..write('busyJson: $busyJson, ')
-          ..write('photoUrl: $photoUrl')
+          ..write('photoUrl: $photoUrl, ')
+          ..write('title: $title, ')
+          ..write('company: $company, ')
+          ..write('email: $email')
           ..write(')'))
         .toString();
   }
@@ -3275,6 +3379,9 @@ class AttendeeRow extends DataClass implements Insertable<AttendeeRow> {
     interestsJson,
     busyJson,
     photoUrl,
+    title,
+    company,
+    email,
   );
   @override
   bool operator ==(Object other) =>
@@ -3287,7 +3394,10 @@ class AttendeeRow extends DataClass implements Insertable<AttendeeRow> {
           other.colorHex == this.colorHex &&
           other.interestsJson == this.interestsJson &&
           other.busyJson == this.busyJson &&
-          other.photoUrl == this.photoUrl);
+          other.photoUrl == this.photoUrl &&
+          other.title == this.title &&
+          other.company == this.company &&
+          other.email == this.email);
 }
 
 class AttendeesCompanion extends UpdateCompanion<AttendeeRow> {
@@ -3299,6 +3409,9 @@ class AttendeesCompanion extends UpdateCompanion<AttendeeRow> {
   final Value<String> interestsJson;
   final Value<String> busyJson;
   final Value<String?> photoUrl;
+  final Value<String?> title;
+  final Value<String?> company;
+  final Value<String?> email;
   final Value<int> rowid;
   const AttendeesCompanion({
     this.id = const Value.absent(),
@@ -3309,6 +3422,9 @@ class AttendeesCompanion extends UpdateCompanion<AttendeeRow> {
     this.interestsJson = const Value.absent(),
     this.busyJson = const Value.absent(),
     this.photoUrl = const Value.absent(),
+    this.title = const Value.absent(),
+    this.company = const Value.absent(),
+    this.email = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   AttendeesCompanion.insert({
@@ -3320,6 +3436,9 @@ class AttendeesCompanion extends UpdateCompanion<AttendeeRow> {
     this.interestsJson = const Value.absent(),
     this.busyJson = const Value.absent(),
     this.photoUrl = const Value.absent(),
+    this.title = const Value.absent(),
+    this.company = const Value.absent(),
+    this.email = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        name = Value(name),
@@ -3335,6 +3454,9 @@ class AttendeesCompanion extends UpdateCompanion<AttendeeRow> {
     Expression<String>? interestsJson,
     Expression<String>? busyJson,
     Expression<String>? photoUrl,
+    Expression<String>? title,
+    Expression<String>? company,
+    Expression<String>? email,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -3346,6 +3468,9 @@ class AttendeesCompanion extends UpdateCompanion<AttendeeRow> {
       if (interestsJson != null) 'interests_json': interestsJson,
       if (busyJson != null) 'busy_json': busyJson,
       if (photoUrl != null) 'photo_url': photoUrl,
+      if (title != null) 'title': title,
+      if (company != null) 'company': company,
+      if (email != null) 'email': email,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -3359,6 +3484,9 @@ class AttendeesCompanion extends UpdateCompanion<AttendeeRow> {
     Value<String>? interestsJson,
     Value<String>? busyJson,
     Value<String?>? photoUrl,
+    Value<String?>? title,
+    Value<String?>? company,
+    Value<String?>? email,
     Value<int>? rowid,
   }) {
     return AttendeesCompanion(
@@ -3370,6 +3498,9 @@ class AttendeesCompanion extends UpdateCompanion<AttendeeRow> {
       interestsJson: interestsJson ?? this.interestsJson,
       busyJson: busyJson ?? this.busyJson,
       photoUrl: photoUrl ?? this.photoUrl,
+      title: title ?? this.title,
+      company: company ?? this.company,
+      email: email ?? this.email,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -3401,6 +3532,15 @@ class AttendeesCompanion extends UpdateCompanion<AttendeeRow> {
     if (photoUrl.present) {
       map['photo_url'] = Variable<String>(photoUrl.value);
     }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (company.present) {
+      map['company'] = Variable<String>(company.value);
+    }
+    if (email.present) {
+      map['email'] = Variable<String>(email.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -3418,6 +3558,9 @@ class AttendeesCompanion extends UpdateCompanion<AttendeeRow> {
           ..write('interestsJson: $interestsJson, ')
           ..write('busyJson: $busyJson, ')
           ..write('photoUrl: $photoUrl, ')
+          ..write('title: $title, ')
+          ..write('company: $company, ')
+          ..write('email: $email, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -3441,14 +3584,27 @@ class $RecommendationsTable extends Recommendations
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _reasonMeta = const VerificationMeta('reason');
+  static const VerificationMeta _reasonJsonMeta = const VerificationMeta(
+    'reasonJson',
+  );
   @override
-  late final GeneratedColumn<String> reason = GeneratedColumn<String>(
-    'reason',
+  late final GeneratedColumn<String> reasonJson = GeneratedColumn<String>(
+    'reason_json',
     aliasedName,
     false,
     type: DriftSqlType.string,
-    requiredDuringInsert: true,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('[]'),
+  );
+  static const VerificationMeta _scoreMeta = const VerificationMeta('score');
+  @override
+  late final GeneratedColumn<int> score = GeneratedColumn<int>(
+    'score',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
   );
   static const VerificationMeta _rankMeta = const VerificationMeta('rank');
   @override
@@ -3460,7 +3616,7 @@ class $RecommendationsTable extends Recommendations
     requiredDuringInsert: true,
   );
   @override
-  List<GeneratedColumn> get $columns => [personId, reason, rank];
+  List<GeneratedColumn> get $columns => [personId, reasonJson, score, rank];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -3481,13 +3637,17 @@ class $RecommendationsTable extends Recommendations
     } else if (isInserting) {
       context.missing(_personIdMeta);
     }
-    if (data.containsKey('reason')) {
+    if (data.containsKey('reason_json')) {
       context.handle(
-        _reasonMeta,
-        reason.isAcceptableOrUnknown(data['reason']!, _reasonMeta),
+        _reasonJsonMeta,
+        reasonJson.isAcceptableOrUnknown(data['reason_json']!, _reasonJsonMeta),
       );
-    } else if (isInserting) {
-      context.missing(_reasonMeta);
+    }
+    if (data.containsKey('score')) {
+      context.handle(
+        _scoreMeta,
+        score.isAcceptableOrUnknown(data['score']!, _scoreMeta),
+      );
     }
     if (data.containsKey('rank')) {
       context.handle(
@@ -3510,9 +3670,13 @@ class $RecommendationsTable extends Recommendations
         DriftSqlType.string,
         data['${effectivePrefix}person_id'],
       )!,
-      reason: attachedDatabase.typeMapping.read(
+      reasonJson: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
-        data['${effectivePrefix}reason'],
+        data['${effectivePrefix}reason_json'],
+      )!,
+      score: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}score'],
       )!,
       rank: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
@@ -3530,18 +3694,21 @@ class $RecommendationsTable extends Recommendations
 class RecommendationRow extends DataClass
     implements Insertable<RecommendationRow> {
   final String personId;
-  final String reason;
+  final String reasonJson;
+  final int score;
   final int rank;
   const RecommendationRow({
     required this.personId,
-    required this.reason,
+    required this.reasonJson,
+    required this.score,
     required this.rank,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     map['person_id'] = Variable<String>(personId);
-    map['reason'] = Variable<String>(reason);
+    map['reason_json'] = Variable<String>(reasonJson);
+    map['score'] = Variable<int>(score);
     map['rank'] = Variable<int>(rank);
     return map;
   }
@@ -3549,7 +3716,8 @@ class RecommendationRow extends DataClass
   RecommendationsCompanion toCompanion(bool nullToAbsent) {
     return RecommendationsCompanion(
       personId: Value(personId),
-      reason: Value(reason),
+      reasonJson: Value(reasonJson),
+      score: Value(score),
       rank: Value(rank),
     );
   }
@@ -3561,7 +3729,8 @@ class RecommendationRow extends DataClass
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return RecommendationRow(
       personId: serializer.fromJson<String>(json['personId']),
-      reason: serializer.fromJson<String>(json['reason']),
+      reasonJson: serializer.fromJson<String>(json['reasonJson']),
+      score: serializer.fromJson<int>(json['score']),
       rank: serializer.fromJson<int>(json['rank']),
     );
   }
@@ -3570,21 +3739,30 @@ class RecommendationRow extends DataClass
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
       'personId': serializer.toJson<String>(personId),
-      'reason': serializer.toJson<String>(reason),
+      'reasonJson': serializer.toJson<String>(reasonJson),
+      'score': serializer.toJson<int>(score),
       'rank': serializer.toJson<int>(rank),
     };
   }
 
-  RecommendationRow copyWith({String? personId, String? reason, int? rank}) =>
-      RecommendationRow(
-        personId: personId ?? this.personId,
-        reason: reason ?? this.reason,
-        rank: rank ?? this.rank,
-      );
+  RecommendationRow copyWith({
+    String? personId,
+    String? reasonJson,
+    int? score,
+    int? rank,
+  }) => RecommendationRow(
+    personId: personId ?? this.personId,
+    reasonJson: reasonJson ?? this.reasonJson,
+    score: score ?? this.score,
+    rank: rank ?? this.rank,
+  );
   RecommendationRow copyWithCompanion(RecommendationsCompanion data) {
     return RecommendationRow(
       personId: data.personId.present ? data.personId.value : this.personId,
-      reason: data.reason.present ? data.reason.value : this.reason,
+      reasonJson: data.reasonJson.present
+          ? data.reasonJson.value
+          : this.reasonJson,
+      score: data.score.present ? data.score.value : this.score,
       rank: data.rank.present ? data.rank.value : this.rank,
     );
   }
@@ -3593,51 +3771,57 @@ class RecommendationRow extends DataClass
   String toString() {
     return (StringBuffer('RecommendationRow(')
           ..write('personId: $personId, ')
-          ..write('reason: $reason, ')
+          ..write('reasonJson: $reasonJson, ')
+          ..write('score: $score, ')
           ..write('rank: $rank')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(personId, reason, rank);
+  int get hashCode => Object.hash(personId, reasonJson, score, rank);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is RecommendationRow &&
           other.personId == this.personId &&
-          other.reason == this.reason &&
+          other.reasonJson == this.reasonJson &&
+          other.score == this.score &&
           other.rank == this.rank);
 }
 
 class RecommendationsCompanion extends UpdateCompanion<RecommendationRow> {
   final Value<String> personId;
-  final Value<String> reason;
+  final Value<String> reasonJson;
+  final Value<int> score;
   final Value<int> rank;
   final Value<int> rowid;
   const RecommendationsCompanion({
     this.personId = const Value.absent(),
-    this.reason = const Value.absent(),
+    this.reasonJson = const Value.absent(),
+    this.score = const Value.absent(),
     this.rank = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   RecommendationsCompanion.insert({
     required String personId,
-    required String reason,
+    this.reasonJson = const Value.absent(),
+    this.score = const Value.absent(),
     required int rank,
     this.rowid = const Value.absent(),
   }) : personId = Value(personId),
-       reason = Value(reason),
        rank = Value(rank);
   static Insertable<RecommendationRow> custom({
     Expression<String>? personId,
-    Expression<String>? reason,
+    Expression<String>? reasonJson,
+    Expression<int>? score,
     Expression<int>? rank,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (personId != null) 'person_id': personId,
-      if (reason != null) 'reason': reason,
+      if (reasonJson != null) 'reason_json': reasonJson,
+      if (score != null) 'score': score,
       if (rank != null) 'rank': rank,
       if (rowid != null) 'rowid': rowid,
     });
@@ -3645,13 +3829,15 @@ class RecommendationsCompanion extends UpdateCompanion<RecommendationRow> {
 
   RecommendationsCompanion copyWith({
     Value<String>? personId,
-    Value<String>? reason,
+    Value<String>? reasonJson,
+    Value<int>? score,
     Value<int>? rank,
     Value<int>? rowid,
   }) {
     return RecommendationsCompanion(
       personId: personId ?? this.personId,
-      reason: reason ?? this.reason,
+      reasonJson: reasonJson ?? this.reasonJson,
+      score: score ?? this.score,
       rank: rank ?? this.rank,
       rowid: rowid ?? this.rowid,
     );
@@ -3663,8 +3849,11 @@ class RecommendationsCompanion extends UpdateCompanion<RecommendationRow> {
     if (personId.present) {
       map['person_id'] = Variable<String>(personId.value);
     }
-    if (reason.present) {
-      map['reason'] = Variable<String>(reason.value);
+    if (reasonJson.present) {
+      map['reason_json'] = Variable<String>(reasonJson.value);
+    }
+    if (score.present) {
+      map['score'] = Variable<int>(score.value);
     }
     if (rank.present) {
       map['rank'] = Variable<int>(rank.value);
@@ -3679,7 +3868,8 @@ class RecommendationsCompanion extends UpdateCompanion<RecommendationRow> {
   String toString() {
     return (StringBuffer('RecommendationsCompanion(')
           ..write('personId: $personId, ')
-          ..write('reason: $reason, ')
+          ..write('reasonJson: $reasonJson, ')
+          ..write('score: $score, ')
           ..write('rank: $rank, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -3755,6 +3945,17 @@ class $MeetingsTable extends Meetings
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _locationIdMeta = const VerificationMeta(
+    'locationId',
+  );
+  @override
+  late final GeneratedColumn<String> locationId = GeneratedColumn<String>(
+    'location_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _noteMeta = const VerificationMeta('note');
   @override
   late final GeneratedColumn<String> note = GeneratedColumn<String>(
@@ -3776,6 +3977,45 @@ class $MeetingsTable extends Meetings
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _durationMinMeta = const VerificationMeta(
+    'durationMin',
+  );
+  @override
+  late final GeneratedColumn<int> durationMin = GeneratedColumn<int>(
+    'duration_min',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(30),
+  );
+  static const VerificationMeta _unreadCountMeta = const VerificationMeta(
+    'unreadCount',
+  );
+  @override
+  late final GeneratedColumn<int> unreadCount = GeneratedColumn<int>(
+    'unread_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _pendingMeta = const VerificationMeta(
+    'pending',
+  );
+  @override
+  late final GeneratedColumn<bool> pending = GeneratedColumn<bool>(
+    'pending',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("pending" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   static const VerificationMeta _updatedAtMeta = const VerificationMeta(
     'updatedAt',
   );
@@ -3795,8 +4035,12 @@ class $MeetingsTable extends Meetings
     status,
     startMin,
     location,
+    locationId,
     note,
     tableNo,
+    durationMin,
+    unreadCount,
+    pending,
     updatedAt,
   ];
   @override
@@ -3856,6 +4100,12 @@ class $MeetingsTable extends Meetings
     } else if (isInserting) {
       context.missing(_locationMeta);
     }
+    if (data.containsKey('location_id')) {
+      context.handle(
+        _locationIdMeta,
+        locationId.isAcceptableOrUnknown(data['location_id']!, _locationIdMeta),
+      );
+    }
     if (data.containsKey('note')) {
       context.handle(
         _noteMeta,
@@ -3866,6 +4116,30 @@ class $MeetingsTable extends Meetings
       context.handle(
         _tableNoMeta,
         tableNo.isAcceptableOrUnknown(data['table_no']!, _tableNoMeta),
+      );
+    }
+    if (data.containsKey('duration_min')) {
+      context.handle(
+        _durationMinMeta,
+        durationMin.isAcceptableOrUnknown(
+          data['duration_min']!,
+          _durationMinMeta,
+        ),
+      );
+    }
+    if (data.containsKey('unread_count')) {
+      context.handle(
+        _unreadCountMeta,
+        unreadCount.isAcceptableOrUnknown(
+          data['unread_count']!,
+          _unreadCountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('pending')) {
+      context.handle(
+        _pendingMeta,
+        pending.isAcceptableOrUnknown(data['pending']!, _pendingMeta),
       );
     }
     if (data.containsKey('updated_at')) {
@@ -3907,6 +4181,10 @@ class $MeetingsTable extends Meetings
         DriftSqlType.string,
         data['${effectivePrefix}location'],
       )!,
+      locationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}location_id'],
+      ),
       note: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}note'],
@@ -3915,6 +4193,18 @@ class $MeetingsTable extends Meetings
         DriftSqlType.int,
         data['${effectivePrefix}table_no'],
       ),
+      durationMin: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}duration_min'],
+      )!,
+      unreadCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}unread_count'],
+      )!,
+      pending: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}pending'],
+      )!,
       updatedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}updated_at'],
@@ -3935,8 +4225,12 @@ class MeetingRow extends DataClass implements Insertable<MeetingRow> {
   final String status;
   final int startMin;
   final String location;
+  final String? locationId;
   final String note;
   final int? tableNo;
+  final int durationMin;
+  final int unreadCount;
+  final bool pending;
   final DateTime? updatedAt;
   const MeetingRow({
     required this.id,
@@ -3945,8 +4239,12 @@ class MeetingRow extends DataClass implements Insertable<MeetingRow> {
     required this.status,
     required this.startMin,
     required this.location,
+    this.locationId,
     required this.note,
     this.tableNo,
+    required this.durationMin,
+    required this.unreadCount,
+    required this.pending,
     this.updatedAt,
   });
   @override
@@ -3958,10 +4256,16 @@ class MeetingRow extends DataClass implements Insertable<MeetingRow> {
     map['status'] = Variable<String>(status);
     map['start_min'] = Variable<int>(startMin);
     map['location'] = Variable<String>(location);
+    if (!nullToAbsent || locationId != null) {
+      map['location_id'] = Variable<String>(locationId);
+    }
     map['note'] = Variable<String>(note);
     if (!nullToAbsent || tableNo != null) {
       map['table_no'] = Variable<int>(tableNo);
     }
+    map['duration_min'] = Variable<int>(durationMin);
+    map['unread_count'] = Variable<int>(unreadCount);
+    map['pending'] = Variable<bool>(pending);
     if (!nullToAbsent || updatedAt != null) {
       map['updated_at'] = Variable<DateTime>(updatedAt);
     }
@@ -3976,10 +4280,16 @@ class MeetingRow extends DataClass implements Insertable<MeetingRow> {
       status: Value(status),
       startMin: Value(startMin),
       location: Value(location),
+      locationId: locationId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(locationId),
       note: Value(note),
       tableNo: tableNo == null && nullToAbsent
           ? const Value.absent()
           : Value(tableNo),
+      durationMin: Value(durationMin),
+      unreadCount: Value(unreadCount),
+      pending: Value(pending),
       updatedAt: updatedAt == null && nullToAbsent
           ? const Value.absent()
           : Value(updatedAt),
@@ -3998,8 +4308,12 @@ class MeetingRow extends DataClass implements Insertable<MeetingRow> {
       status: serializer.fromJson<String>(json['status']),
       startMin: serializer.fromJson<int>(json['startMin']),
       location: serializer.fromJson<String>(json['location']),
+      locationId: serializer.fromJson<String?>(json['locationId']),
       note: serializer.fromJson<String>(json['note']),
       tableNo: serializer.fromJson<int?>(json['tableNo']),
+      durationMin: serializer.fromJson<int>(json['durationMin']),
+      unreadCount: serializer.fromJson<int>(json['unreadCount']),
+      pending: serializer.fromJson<bool>(json['pending']),
       updatedAt: serializer.fromJson<DateTime?>(json['updatedAt']),
     );
   }
@@ -4013,8 +4327,12 @@ class MeetingRow extends DataClass implements Insertable<MeetingRow> {
       'status': serializer.toJson<String>(status),
       'startMin': serializer.toJson<int>(startMin),
       'location': serializer.toJson<String>(location),
+      'locationId': serializer.toJson<String?>(locationId),
       'note': serializer.toJson<String>(note),
       'tableNo': serializer.toJson<int?>(tableNo),
+      'durationMin': serializer.toJson<int>(durationMin),
+      'unreadCount': serializer.toJson<int>(unreadCount),
+      'pending': serializer.toJson<bool>(pending),
       'updatedAt': serializer.toJson<DateTime?>(updatedAt),
     };
   }
@@ -4026,8 +4344,12 @@ class MeetingRow extends DataClass implements Insertable<MeetingRow> {
     String? status,
     int? startMin,
     String? location,
+    Value<String?> locationId = const Value.absent(),
     String? note,
     Value<int?> tableNo = const Value.absent(),
+    int? durationMin,
+    int? unreadCount,
+    bool? pending,
     Value<DateTime?> updatedAt = const Value.absent(),
   }) => MeetingRow(
     id: id ?? this.id,
@@ -4036,8 +4358,12 @@ class MeetingRow extends DataClass implements Insertable<MeetingRow> {
     status: status ?? this.status,
     startMin: startMin ?? this.startMin,
     location: location ?? this.location,
+    locationId: locationId.present ? locationId.value : this.locationId,
     note: note ?? this.note,
     tableNo: tableNo.present ? tableNo.value : this.tableNo,
+    durationMin: durationMin ?? this.durationMin,
+    unreadCount: unreadCount ?? this.unreadCount,
+    pending: pending ?? this.pending,
     updatedAt: updatedAt.present ? updatedAt.value : this.updatedAt,
   );
   MeetingRow copyWithCompanion(MeetingsCompanion data) {
@@ -4048,8 +4374,18 @@ class MeetingRow extends DataClass implements Insertable<MeetingRow> {
       status: data.status.present ? data.status.value : this.status,
       startMin: data.startMin.present ? data.startMin.value : this.startMin,
       location: data.location.present ? data.location.value : this.location,
+      locationId: data.locationId.present
+          ? data.locationId.value
+          : this.locationId,
       note: data.note.present ? data.note.value : this.note,
       tableNo: data.tableNo.present ? data.tableNo.value : this.tableNo,
+      durationMin: data.durationMin.present
+          ? data.durationMin.value
+          : this.durationMin,
+      unreadCount: data.unreadCount.present
+          ? data.unreadCount.value
+          : this.unreadCount,
+      pending: data.pending.present ? data.pending.value : this.pending,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
   }
@@ -4063,8 +4399,12 @@ class MeetingRow extends DataClass implements Insertable<MeetingRow> {
           ..write('status: $status, ')
           ..write('startMin: $startMin, ')
           ..write('location: $location, ')
+          ..write('locationId: $locationId, ')
           ..write('note: $note, ')
           ..write('tableNo: $tableNo, ')
+          ..write('durationMin: $durationMin, ')
+          ..write('unreadCount: $unreadCount, ')
+          ..write('pending: $pending, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
         .toString();
@@ -4078,8 +4418,12 @@ class MeetingRow extends DataClass implements Insertable<MeetingRow> {
     status,
     startMin,
     location,
+    locationId,
     note,
     tableNo,
+    durationMin,
+    unreadCount,
+    pending,
     updatedAt,
   );
   @override
@@ -4092,8 +4436,12 @@ class MeetingRow extends DataClass implements Insertable<MeetingRow> {
           other.status == this.status &&
           other.startMin == this.startMin &&
           other.location == this.location &&
+          other.locationId == this.locationId &&
           other.note == this.note &&
           other.tableNo == this.tableNo &&
+          other.durationMin == this.durationMin &&
+          other.unreadCount == this.unreadCount &&
+          other.pending == this.pending &&
           other.updatedAt == this.updatedAt);
 }
 
@@ -4104,8 +4452,12 @@ class MeetingsCompanion extends UpdateCompanion<MeetingRow> {
   final Value<String> status;
   final Value<int> startMin;
   final Value<String> location;
+  final Value<String?> locationId;
   final Value<String> note;
   final Value<int?> tableNo;
+  final Value<int> durationMin;
+  final Value<int> unreadCount;
+  final Value<bool> pending;
   final Value<DateTime?> updatedAt;
   final Value<int> rowid;
   const MeetingsCompanion({
@@ -4115,8 +4467,12 @@ class MeetingsCompanion extends UpdateCompanion<MeetingRow> {
     this.status = const Value.absent(),
     this.startMin = const Value.absent(),
     this.location = const Value.absent(),
+    this.locationId = const Value.absent(),
     this.note = const Value.absent(),
     this.tableNo = const Value.absent(),
+    this.durationMin = const Value.absent(),
+    this.unreadCount = const Value.absent(),
+    this.pending = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -4127,8 +4483,12 @@ class MeetingsCompanion extends UpdateCompanion<MeetingRow> {
     required String status,
     required int startMin,
     required String location,
+    this.locationId = const Value.absent(),
     this.note = const Value.absent(),
     this.tableNo = const Value.absent(),
+    this.durationMin = const Value.absent(),
+    this.unreadCount = const Value.absent(),
+    this.pending = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
@@ -4144,8 +4504,12 @@ class MeetingsCompanion extends UpdateCompanion<MeetingRow> {
     Expression<String>? status,
     Expression<int>? startMin,
     Expression<String>? location,
+    Expression<String>? locationId,
     Expression<String>? note,
     Expression<int>? tableNo,
+    Expression<int>? durationMin,
+    Expression<int>? unreadCount,
+    Expression<bool>? pending,
     Expression<DateTime>? updatedAt,
     Expression<int>? rowid,
   }) {
@@ -4156,8 +4520,12 @@ class MeetingsCompanion extends UpdateCompanion<MeetingRow> {
       if (status != null) 'status': status,
       if (startMin != null) 'start_min': startMin,
       if (location != null) 'location': location,
+      if (locationId != null) 'location_id': locationId,
       if (note != null) 'note': note,
       if (tableNo != null) 'table_no': tableNo,
+      if (durationMin != null) 'duration_min': durationMin,
+      if (unreadCount != null) 'unread_count': unreadCount,
+      if (pending != null) 'pending': pending,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (rowid != null) 'rowid': rowid,
     });
@@ -4170,8 +4538,12 @@ class MeetingsCompanion extends UpdateCompanion<MeetingRow> {
     Value<String>? status,
     Value<int>? startMin,
     Value<String>? location,
+    Value<String?>? locationId,
     Value<String>? note,
     Value<int?>? tableNo,
+    Value<int>? durationMin,
+    Value<int>? unreadCount,
+    Value<bool>? pending,
     Value<DateTime?>? updatedAt,
     Value<int>? rowid,
   }) {
@@ -4182,8 +4554,12 @@ class MeetingsCompanion extends UpdateCompanion<MeetingRow> {
       status: status ?? this.status,
       startMin: startMin ?? this.startMin,
       location: location ?? this.location,
+      locationId: locationId ?? this.locationId,
       note: note ?? this.note,
       tableNo: tableNo ?? this.tableNo,
+      durationMin: durationMin ?? this.durationMin,
+      unreadCount: unreadCount ?? this.unreadCount,
+      pending: pending ?? this.pending,
       updatedAt: updatedAt ?? this.updatedAt,
       rowid: rowid ?? this.rowid,
     );
@@ -4210,11 +4586,23 @@ class MeetingsCompanion extends UpdateCompanion<MeetingRow> {
     if (location.present) {
       map['location'] = Variable<String>(location.value);
     }
+    if (locationId.present) {
+      map['location_id'] = Variable<String>(locationId.value);
+    }
     if (note.present) {
       map['note'] = Variable<String>(note.value);
     }
     if (tableNo.present) {
       map['table_no'] = Variable<int>(tableNo.value);
+    }
+    if (durationMin.present) {
+      map['duration_min'] = Variable<int>(durationMin.value);
+    }
+    if (unreadCount.present) {
+      map['unread_count'] = Variable<int>(unreadCount.value);
+    }
+    if (pending.present) {
+      map['pending'] = Variable<bool>(pending.value);
     }
     if (updatedAt.present) {
       map['updated_at'] = Variable<DateTime>(updatedAt.value);
@@ -4234,270 +4622,13 @@ class MeetingsCompanion extends UpdateCompanion<MeetingRow> {
           ..write('status: $status, ')
           ..write('startMin: $startMin, ')
           ..write('location: $location, ')
+          ..write('locationId: $locationId, ')
           ..write('note: $note, ')
           ..write('tableNo: $tableNo, ')
+          ..write('durationMin: $durationMin, ')
+          ..write('unreadCount: $unreadCount, ')
+          ..write('pending: $pending, ')
           ..write('updatedAt: $updatedAt, ')
-          ..write('rowid: $rowid')
-          ..write(')'))
-        .toString();
-  }
-}
-
-class $MeetingLocationsTable extends MeetingLocations
-    with TableInfo<$MeetingLocationsTable, MeetingLocationRow> {
-  @override
-  final GeneratedDatabase attachedDatabase;
-  final String? _alias;
-  $MeetingLocationsTable(this.attachedDatabase, [this._alias]);
-  static const VerificationMeta _nameMeta = const VerificationMeta('name');
-  @override
-  late final GeneratedColumn<String> name = GeneratedColumn<String>(
-    'name',
-    aliasedName,
-    false,
-    type: DriftSqlType.string,
-    requiredDuringInsert: true,
-  );
-  static const VerificationMeta _tablesMeta = const VerificationMeta('tables');
-  @override
-  late final GeneratedColumn<int> tables = GeneratedColumn<int>(
-    'tables',
-    aliasedName,
-    false,
-    type: DriftSqlType.int,
-    requiredDuringInsert: true,
-  );
-  static const VerificationMeta _sortOrderMeta = const VerificationMeta(
-    'sortOrder',
-  );
-  @override
-  late final GeneratedColumn<int> sortOrder = GeneratedColumn<int>(
-    'sort_order',
-    aliasedName,
-    false,
-    type: DriftSqlType.int,
-    requiredDuringInsert: false,
-    defaultValue: const Constant(0),
-  );
-  @override
-  List<GeneratedColumn> get $columns => [name, tables, sortOrder];
-  @override
-  String get aliasedName => _alias ?? actualTableName;
-  @override
-  String get actualTableName => $name;
-  static const String $name = 'meeting_locations';
-  @override
-  VerificationContext validateIntegrity(
-    Insertable<MeetingLocationRow> instance, {
-    bool isInserting = false,
-  }) {
-    final context = VerificationContext();
-    final data = instance.toColumns(true);
-    if (data.containsKey('name')) {
-      context.handle(
-        _nameMeta,
-        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_nameMeta);
-    }
-    if (data.containsKey('tables')) {
-      context.handle(
-        _tablesMeta,
-        tables.isAcceptableOrUnknown(data['tables']!, _tablesMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_tablesMeta);
-    }
-    if (data.containsKey('sort_order')) {
-      context.handle(
-        _sortOrderMeta,
-        sortOrder.isAcceptableOrUnknown(data['sort_order']!, _sortOrderMeta),
-      );
-    }
-    return context;
-  }
-
-  @override
-  Set<GeneratedColumn> get $primaryKey => {name};
-  @override
-  MeetingLocationRow map(Map<String, dynamic> data, {String? tablePrefix}) {
-    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return MeetingLocationRow(
-      name: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}name'],
-      )!,
-      tables: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}tables'],
-      )!,
-      sortOrder: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}sort_order'],
-      )!,
-    );
-  }
-
-  @override
-  $MeetingLocationsTable createAlias(String alias) {
-    return $MeetingLocationsTable(attachedDatabase, alias);
-  }
-}
-
-class MeetingLocationRow extends DataClass
-    implements Insertable<MeetingLocationRow> {
-  final String name;
-  final int tables;
-  final int sortOrder;
-  const MeetingLocationRow({
-    required this.name,
-    required this.tables,
-    required this.sortOrder,
-  });
-  @override
-  Map<String, Expression> toColumns(bool nullToAbsent) {
-    final map = <String, Expression>{};
-    map['name'] = Variable<String>(name);
-    map['tables'] = Variable<int>(tables);
-    map['sort_order'] = Variable<int>(sortOrder);
-    return map;
-  }
-
-  MeetingLocationsCompanion toCompanion(bool nullToAbsent) {
-    return MeetingLocationsCompanion(
-      name: Value(name),
-      tables: Value(tables),
-      sortOrder: Value(sortOrder),
-    );
-  }
-
-  factory MeetingLocationRow.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
-    serializer ??= driftRuntimeOptions.defaultSerializer;
-    return MeetingLocationRow(
-      name: serializer.fromJson<String>(json['name']),
-      tables: serializer.fromJson<int>(json['tables']),
-      sortOrder: serializer.fromJson<int>(json['sortOrder']),
-    );
-  }
-  @override
-  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
-    serializer ??= driftRuntimeOptions.defaultSerializer;
-    return <String, dynamic>{
-      'name': serializer.toJson<String>(name),
-      'tables': serializer.toJson<int>(tables),
-      'sortOrder': serializer.toJson<int>(sortOrder),
-    };
-  }
-
-  MeetingLocationRow copyWith({String? name, int? tables, int? sortOrder}) =>
-      MeetingLocationRow(
-        name: name ?? this.name,
-        tables: tables ?? this.tables,
-        sortOrder: sortOrder ?? this.sortOrder,
-      );
-  MeetingLocationRow copyWithCompanion(MeetingLocationsCompanion data) {
-    return MeetingLocationRow(
-      name: data.name.present ? data.name.value : this.name,
-      tables: data.tables.present ? data.tables.value : this.tables,
-      sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
-    );
-  }
-
-  @override
-  String toString() {
-    return (StringBuffer('MeetingLocationRow(')
-          ..write('name: $name, ')
-          ..write('tables: $tables, ')
-          ..write('sortOrder: $sortOrder')
-          ..write(')'))
-        .toString();
-  }
-
-  @override
-  int get hashCode => Object.hash(name, tables, sortOrder);
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      (other is MeetingLocationRow &&
-          other.name == this.name &&
-          other.tables == this.tables &&
-          other.sortOrder == this.sortOrder);
-}
-
-class MeetingLocationsCompanion extends UpdateCompanion<MeetingLocationRow> {
-  final Value<String> name;
-  final Value<int> tables;
-  final Value<int> sortOrder;
-  final Value<int> rowid;
-  const MeetingLocationsCompanion({
-    this.name = const Value.absent(),
-    this.tables = const Value.absent(),
-    this.sortOrder = const Value.absent(),
-    this.rowid = const Value.absent(),
-  });
-  MeetingLocationsCompanion.insert({
-    required String name,
-    required int tables,
-    this.sortOrder = const Value.absent(),
-    this.rowid = const Value.absent(),
-  }) : name = Value(name),
-       tables = Value(tables);
-  static Insertable<MeetingLocationRow> custom({
-    Expression<String>? name,
-    Expression<int>? tables,
-    Expression<int>? sortOrder,
-    Expression<int>? rowid,
-  }) {
-    return RawValuesInsertable({
-      if (name != null) 'name': name,
-      if (tables != null) 'tables': tables,
-      if (sortOrder != null) 'sort_order': sortOrder,
-      if (rowid != null) 'rowid': rowid,
-    });
-  }
-
-  MeetingLocationsCompanion copyWith({
-    Value<String>? name,
-    Value<int>? tables,
-    Value<int>? sortOrder,
-    Value<int>? rowid,
-  }) {
-    return MeetingLocationsCompanion(
-      name: name ?? this.name,
-      tables: tables ?? this.tables,
-      sortOrder: sortOrder ?? this.sortOrder,
-      rowid: rowid ?? this.rowid,
-    );
-  }
-
-  @override
-  Map<String, Expression> toColumns(bool nullToAbsent) {
-    final map = <String, Expression>{};
-    if (name.present) {
-      map['name'] = Variable<String>(name.value);
-    }
-    if (tables.present) {
-      map['tables'] = Variable<int>(tables.value);
-    }
-    if (sortOrder.present) {
-      map['sort_order'] = Variable<int>(sortOrder.value);
-    }
-    if (rowid.present) {
-      map['rowid'] = Variable<int>(rowid.value);
-    }
-    return map;
-  }
-
-  @override
-  String toString() {
-    return (StringBuffer('MeetingLocationsCompanion(')
-          ..write('name: $name, ')
-          ..write('tables: $tables, ')
-          ..write('sortOrder: $sortOrder, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -4519,12 +4650,12 @@ class $ChatMessagesTable extends ChatMessages
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _personIdMeta = const VerificationMeta(
-    'personId',
+  static const VerificationMeta _meetingIdMeta = const VerificationMeta(
+    'meetingId',
   );
   @override
-  late final GeneratedColumn<String> personId = GeneratedColumn<String>(
-    'person_id',
+  late final GeneratedColumn<String> meetingId = GeneratedColumn<String>(
+    'meeting_id',
     aliasedName,
     false,
     type: DriftSqlType.string,
@@ -4541,6 +4672,16 @@ class $ChatMessagesTable extends ChatMessages
     defaultConstraints: GeneratedColumn.constraintIsAlways(
       'CHECK ("from_me" IN (0, 1))',
     ),
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('text'),
   );
   static const VerificationMeta _bodyMeta = const VerificationMeta('body');
   @override
@@ -4560,8 +4701,41 @@ class $ChatMessagesTable extends ChatMessages
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _readAtMeta = const VerificationMeta('readAt');
   @override
-  List<GeneratedColumn> get $columns => [id, personId, fromMe, body, sentAt];
+  late final GeneratedColumn<DateTime> readAt = GeneratedColumn<DateTime>(
+    'read_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _pendingMeta = const VerificationMeta(
+    'pending',
+  );
+  @override
+  late final GeneratedColumn<bool> pending = GeneratedColumn<bool>(
+    'pending',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("pending" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    meetingId,
+    fromMe,
+    kind,
+    body,
+    sentAt,
+    readAt,
+    pending,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -4579,13 +4753,13 @@ class $ChatMessagesTable extends ChatMessages
     } else if (isInserting) {
       context.missing(_idMeta);
     }
-    if (data.containsKey('person_id')) {
+    if (data.containsKey('meeting_id')) {
       context.handle(
-        _personIdMeta,
-        personId.isAcceptableOrUnknown(data['person_id']!, _personIdMeta),
+        _meetingIdMeta,
+        meetingId.isAcceptableOrUnknown(data['meeting_id']!, _meetingIdMeta),
       );
     } else if (isInserting) {
-      context.missing(_personIdMeta);
+      context.missing(_meetingIdMeta);
     }
     if (data.containsKey('from_me')) {
       context.handle(
@@ -4594,6 +4768,12 @@ class $ChatMessagesTable extends ChatMessages
       );
     } else if (isInserting) {
       context.missing(_fromMeMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
     }
     if (data.containsKey('body')) {
       context.handle(
@@ -4611,6 +4791,18 @@ class $ChatMessagesTable extends ChatMessages
     } else if (isInserting) {
       context.missing(_sentAtMeta);
     }
+    if (data.containsKey('read_at')) {
+      context.handle(
+        _readAtMeta,
+        readAt.isAcceptableOrUnknown(data['read_at']!, _readAtMeta),
+      );
+    }
+    if (data.containsKey('pending')) {
+      context.handle(
+        _pendingMeta,
+        pending.isAcceptableOrUnknown(data['pending']!, _pendingMeta),
+      );
+    }
     return context;
   }
 
@@ -4624,13 +4816,17 @@ class $ChatMessagesTable extends ChatMessages
         DriftSqlType.string,
         data['${effectivePrefix}id'],
       )!,
-      personId: attachedDatabase.typeMapping.read(
+      meetingId: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
-        data['${effectivePrefix}person_id'],
+        data['${effectivePrefix}meeting_id'],
       )!,
       fromMe: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
         data['${effectivePrefix}from_me'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
       )!,
       body: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
@@ -4639,6 +4835,14 @@ class $ChatMessagesTable extends ChatMessages
       sentAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}sent_at'],
+      )!,
+      readAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}read_at'],
+      ),
+      pending: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}pending'],
       )!,
     );
   }
@@ -4651,35 +4855,51 @@ class $ChatMessagesTable extends ChatMessages
 
 class ChatMessageRow extends DataClass implements Insertable<ChatMessageRow> {
   final String id;
-  final String personId;
+  final String meetingId;
   final bool fromMe;
+  final String kind;
   final String body;
   final DateTime sentAt;
+  final DateTime? readAt;
+  final bool pending;
   const ChatMessageRow({
     required this.id,
-    required this.personId,
+    required this.meetingId,
     required this.fromMe,
+    required this.kind,
     required this.body,
     required this.sentAt,
+    this.readAt,
+    required this.pending,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     map['id'] = Variable<String>(id);
-    map['person_id'] = Variable<String>(personId);
+    map['meeting_id'] = Variable<String>(meetingId);
     map['from_me'] = Variable<bool>(fromMe);
+    map['kind'] = Variable<String>(kind);
     map['body'] = Variable<String>(body);
     map['sent_at'] = Variable<DateTime>(sentAt);
+    if (!nullToAbsent || readAt != null) {
+      map['read_at'] = Variable<DateTime>(readAt);
+    }
+    map['pending'] = Variable<bool>(pending);
     return map;
   }
 
   ChatMessagesCompanion toCompanion(bool nullToAbsent) {
     return ChatMessagesCompanion(
       id: Value(id),
-      personId: Value(personId),
+      meetingId: Value(meetingId),
       fromMe: Value(fromMe),
+      kind: Value(kind),
       body: Value(body),
       sentAt: Value(sentAt),
+      readAt: readAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(readAt),
+      pending: Value(pending),
     );
   }
 
@@ -4690,10 +4910,13 @@ class ChatMessageRow extends DataClass implements Insertable<ChatMessageRow> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return ChatMessageRow(
       id: serializer.fromJson<String>(json['id']),
-      personId: serializer.fromJson<String>(json['personId']),
+      meetingId: serializer.fromJson<String>(json['meetingId']),
       fromMe: serializer.fromJson<bool>(json['fromMe']),
+      kind: serializer.fromJson<String>(json['kind']),
       body: serializer.fromJson<String>(json['body']),
       sentAt: serializer.fromJson<DateTime>(json['sentAt']),
+      readAt: serializer.fromJson<DateTime?>(json['readAt']),
+      pending: serializer.fromJson<bool>(json['pending']),
     );
   }
   @override
@@ -4701,33 +4924,45 @@ class ChatMessageRow extends DataClass implements Insertable<ChatMessageRow> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
       'id': serializer.toJson<String>(id),
-      'personId': serializer.toJson<String>(personId),
+      'meetingId': serializer.toJson<String>(meetingId),
       'fromMe': serializer.toJson<bool>(fromMe),
+      'kind': serializer.toJson<String>(kind),
       'body': serializer.toJson<String>(body),
       'sentAt': serializer.toJson<DateTime>(sentAt),
+      'readAt': serializer.toJson<DateTime?>(readAt),
+      'pending': serializer.toJson<bool>(pending),
     };
   }
 
   ChatMessageRow copyWith({
     String? id,
-    String? personId,
+    String? meetingId,
     bool? fromMe,
+    String? kind,
     String? body,
     DateTime? sentAt,
+    Value<DateTime?> readAt = const Value.absent(),
+    bool? pending,
   }) => ChatMessageRow(
     id: id ?? this.id,
-    personId: personId ?? this.personId,
+    meetingId: meetingId ?? this.meetingId,
     fromMe: fromMe ?? this.fromMe,
+    kind: kind ?? this.kind,
     body: body ?? this.body,
     sentAt: sentAt ?? this.sentAt,
+    readAt: readAt.present ? readAt.value : this.readAt,
+    pending: pending ?? this.pending,
   );
   ChatMessageRow copyWithCompanion(ChatMessagesCompanion data) {
     return ChatMessageRow(
       id: data.id.present ? data.id.value : this.id,
-      personId: data.personId.present ? data.personId.value : this.personId,
+      meetingId: data.meetingId.present ? data.meetingId.value : this.meetingId,
       fromMe: data.fromMe.present ? data.fromMe.value : this.fromMe,
+      kind: data.kind.present ? data.kind.value : this.kind,
       body: data.body.present ? data.body.value : this.body,
       sentAt: data.sentAt.present ? data.sentAt.value : this.sentAt,
+      readAt: data.readAt.present ? data.readAt.value : this.readAt,
+      pending: data.pending.present ? data.pending.value : this.pending,
     );
   }
 
@@ -4735,86 +4970,114 @@ class ChatMessageRow extends DataClass implements Insertable<ChatMessageRow> {
   String toString() {
     return (StringBuffer('ChatMessageRow(')
           ..write('id: $id, ')
-          ..write('personId: $personId, ')
+          ..write('meetingId: $meetingId, ')
           ..write('fromMe: $fromMe, ')
+          ..write('kind: $kind, ')
           ..write('body: $body, ')
-          ..write('sentAt: $sentAt')
+          ..write('sentAt: $sentAt, ')
+          ..write('readAt: $readAt, ')
+          ..write('pending: $pending')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, personId, fromMe, body, sentAt);
+  int get hashCode =>
+      Object.hash(id, meetingId, fromMe, kind, body, sentAt, readAt, pending);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is ChatMessageRow &&
           other.id == this.id &&
-          other.personId == this.personId &&
+          other.meetingId == this.meetingId &&
           other.fromMe == this.fromMe &&
+          other.kind == this.kind &&
           other.body == this.body &&
-          other.sentAt == this.sentAt);
+          other.sentAt == this.sentAt &&
+          other.readAt == this.readAt &&
+          other.pending == this.pending);
 }
 
 class ChatMessagesCompanion extends UpdateCompanion<ChatMessageRow> {
   final Value<String> id;
-  final Value<String> personId;
+  final Value<String> meetingId;
   final Value<bool> fromMe;
+  final Value<String> kind;
   final Value<String> body;
   final Value<DateTime> sentAt;
+  final Value<DateTime?> readAt;
+  final Value<bool> pending;
   final Value<int> rowid;
   const ChatMessagesCompanion({
     this.id = const Value.absent(),
-    this.personId = const Value.absent(),
+    this.meetingId = const Value.absent(),
     this.fromMe = const Value.absent(),
+    this.kind = const Value.absent(),
     this.body = const Value.absent(),
     this.sentAt = const Value.absent(),
+    this.readAt = const Value.absent(),
+    this.pending = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   ChatMessagesCompanion.insert({
     required String id,
-    required String personId,
+    required String meetingId,
     required bool fromMe,
+    this.kind = const Value.absent(),
     required String body,
     required DateTime sentAt,
+    this.readAt = const Value.absent(),
+    this.pending = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
-       personId = Value(personId),
+       meetingId = Value(meetingId),
        fromMe = Value(fromMe),
        body = Value(body),
        sentAt = Value(sentAt);
   static Insertable<ChatMessageRow> custom({
     Expression<String>? id,
-    Expression<String>? personId,
+    Expression<String>? meetingId,
     Expression<bool>? fromMe,
+    Expression<String>? kind,
     Expression<String>? body,
     Expression<DateTime>? sentAt,
+    Expression<DateTime>? readAt,
+    Expression<bool>? pending,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
-      if (personId != null) 'person_id': personId,
+      if (meetingId != null) 'meeting_id': meetingId,
       if (fromMe != null) 'from_me': fromMe,
+      if (kind != null) 'kind': kind,
       if (body != null) 'body': body,
       if (sentAt != null) 'sent_at': sentAt,
+      if (readAt != null) 'read_at': readAt,
+      if (pending != null) 'pending': pending,
       if (rowid != null) 'rowid': rowid,
     });
   }
 
   ChatMessagesCompanion copyWith({
     Value<String>? id,
-    Value<String>? personId,
+    Value<String>? meetingId,
     Value<bool>? fromMe,
+    Value<String>? kind,
     Value<String>? body,
     Value<DateTime>? sentAt,
+    Value<DateTime?>? readAt,
+    Value<bool>? pending,
     Value<int>? rowid,
   }) {
     return ChatMessagesCompanion(
       id: id ?? this.id,
-      personId: personId ?? this.personId,
+      meetingId: meetingId ?? this.meetingId,
       fromMe: fromMe ?? this.fromMe,
+      kind: kind ?? this.kind,
       body: body ?? this.body,
       sentAt: sentAt ?? this.sentAt,
+      readAt: readAt ?? this.readAt,
+      pending: pending ?? this.pending,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -4825,17 +5088,26 @@ class ChatMessagesCompanion extends UpdateCompanion<ChatMessageRow> {
     if (id.present) {
       map['id'] = Variable<String>(id.value);
     }
-    if (personId.present) {
-      map['person_id'] = Variable<String>(personId.value);
+    if (meetingId.present) {
+      map['meeting_id'] = Variable<String>(meetingId.value);
     }
     if (fromMe.present) {
       map['from_me'] = Variable<bool>(fromMe.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
     }
     if (body.present) {
       map['body'] = Variable<String>(body.value);
     }
     if (sentAt.present) {
       map['sent_at'] = Variable<DateTime>(sentAt.value);
+    }
+    if (readAt.present) {
+      map['read_at'] = Variable<DateTime>(readAt.value);
+    }
+    if (pending.present) {
+      map['pending'] = Variable<bool>(pending.value);
     }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
@@ -4847,10 +5119,13 @@ class ChatMessagesCompanion extends UpdateCompanion<ChatMessageRow> {
   String toString() {
     return (StringBuffer('ChatMessagesCompanion(')
           ..write('id: $id, ')
-          ..write('personId: $personId, ')
+          ..write('meetingId: $meetingId, ')
           ..write('fromMe: $fromMe, ')
+          ..write('kind: $kind, ')
           ..write('body: $body, ')
           ..write('sentAt: $sentAt, ')
+          ..write('readAt: $readAt, ')
+          ..write('pending: $pending, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -4978,6 +5253,15 @@ class $InboxItemsTable extends InboxItems
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _pushIdMeta = const VerificationMeta('pushId');
+  @override
+  late final GeneratedColumn<String> pushId = GeneratedColumn<String>(
+    'push_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -4991,6 +5275,7 @@ class $InboxItemsTable extends InboxItems
     personId,
     sponsor,
     deepLink,
+    pushId,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -5079,6 +5364,12 @@ class $InboxItemsTable extends InboxItems
         deepLink.isAcceptableOrUnknown(data['deep_link']!, _deepLinkMeta),
       );
     }
+    if (data.containsKey('push_id')) {
+      context.handle(
+        _pushIdMeta,
+        pushId.isAcceptableOrUnknown(data['push_id']!, _pushIdMeta),
+      );
+    }
     return context;
   }
 
@@ -5132,6 +5423,10 @@ class $InboxItemsTable extends InboxItems
         DriftSqlType.string,
         data['${effectivePrefix}deep_link'],
       ),
+      pushId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}push_id'],
+      ),
     );
   }
 
@@ -5153,6 +5448,7 @@ class InboxItemRow extends DataClass implements Insertable<InboxItemRow> {
   final String? personId;
   final String? sponsor;
   final String? deepLink;
+  final String? pushId;
   const InboxItemRow({
     required this.id,
     required this.kind,
@@ -5165,6 +5461,7 @@ class InboxItemRow extends DataClass implements Insertable<InboxItemRow> {
     this.personId,
     this.sponsor,
     this.deepLink,
+    this.pushId,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -5187,6 +5484,9 @@ class InboxItemRow extends DataClass implements Insertable<InboxItemRow> {
     }
     if (!nullToAbsent || deepLink != null) {
       map['deep_link'] = Variable<String>(deepLink);
+    }
+    if (!nullToAbsent || pushId != null) {
+      map['push_id'] = Variable<String>(pushId);
     }
     return map;
   }
@@ -5212,6 +5512,9 @@ class InboxItemRow extends DataClass implements Insertable<InboxItemRow> {
       deepLink: deepLink == null && nullToAbsent
           ? const Value.absent()
           : Value(deepLink),
+      pushId: pushId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(pushId),
     );
   }
 
@@ -5232,6 +5535,7 @@ class InboxItemRow extends DataClass implements Insertable<InboxItemRow> {
       personId: serializer.fromJson<String?>(json['personId']),
       sponsor: serializer.fromJson<String?>(json['sponsor']),
       deepLink: serializer.fromJson<String?>(json['deepLink']),
+      pushId: serializer.fromJson<String?>(json['pushId']),
     );
   }
   @override
@@ -5249,6 +5553,7 @@ class InboxItemRow extends DataClass implements Insertable<InboxItemRow> {
       'personId': serializer.toJson<String?>(personId),
       'sponsor': serializer.toJson<String?>(sponsor),
       'deepLink': serializer.toJson<String?>(deepLink),
+      'pushId': serializer.toJson<String?>(pushId),
     };
   }
 
@@ -5264,6 +5569,7 @@ class InboxItemRow extends DataClass implements Insertable<InboxItemRow> {
     Value<String?> personId = const Value.absent(),
     Value<String?> sponsor = const Value.absent(),
     Value<String?> deepLink = const Value.absent(),
+    Value<String?> pushId = const Value.absent(),
   }) => InboxItemRow(
     id: id ?? this.id,
     kind: kind ?? this.kind,
@@ -5276,6 +5582,7 @@ class InboxItemRow extends DataClass implements Insertable<InboxItemRow> {
     personId: personId.present ? personId.value : this.personId,
     sponsor: sponsor.present ? sponsor.value : this.sponsor,
     deepLink: deepLink.present ? deepLink.value : this.deepLink,
+    pushId: pushId.present ? pushId.value : this.pushId,
   );
   InboxItemRow copyWithCompanion(InboxItemsCompanion data) {
     return InboxItemRow(
@@ -5290,6 +5597,7 @@ class InboxItemRow extends DataClass implements Insertable<InboxItemRow> {
       personId: data.personId.present ? data.personId.value : this.personId,
       sponsor: data.sponsor.present ? data.sponsor.value : this.sponsor,
       deepLink: data.deepLink.present ? data.deepLink.value : this.deepLink,
+      pushId: data.pushId.present ? data.pushId.value : this.pushId,
     );
   }
 
@@ -5306,7 +5614,8 @@ class InboxItemRow extends DataClass implements Insertable<InboxItemRow> {
           ..write('sessionId: $sessionId, ')
           ..write('personId: $personId, ')
           ..write('sponsor: $sponsor, ')
-          ..write('deepLink: $deepLink')
+          ..write('deepLink: $deepLink, ')
+          ..write('pushId: $pushId')
           ..write(')'))
         .toString();
   }
@@ -5324,6 +5633,7 @@ class InboxItemRow extends DataClass implements Insertable<InboxItemRow> {
     personId,
     sponsor,
     deepLink,
+    pushId,
   );
   @override
   bool operator ==(Object other) =>
@@ -5339,7 +5649,8 @@ class InboxItemRow extends DataClass implements Insertable<InboxItemRow> {
           other.sessionId == this.sessionId &&
           other.personId == this.personId &&
           other.sponsor == this.sponsor &&
-          other.deepLink == this.deepLink);
+          other.deepLink == this.deepLink &&
+          other.pushId == this.pushId);
 }
 
 class InboxItemsCompanion extends UpdateCompanion<InboxItemRow> {
@@ -5354,6 +5665,7 @@ class InboxItemsCompanion extends UpdateCompanion<InboxItemRow> {
   final Value<String?> personId;
   final Value<String?> sponsor;
   final Value<String?> deepLink;
+  final Value<String?> pushId;
   final Value<int> rowid;
   const InboxItemsCompanion({
     this.id = const Value.absent(),
@@ -5367,6 +5679,7 @@ class InboxItemsCompanion extends UpdateCompanion<InboxItemRow> {
     this.personId = const Value.absent(),
     this.sponsor = const Value.absent(),
     this.deepLink = const Value.absent(),
+    this.pushId = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   InboxItemsCompanion.insert({
@@ -5381,6 +5694,7 @@ class InboxItemsCompanion extends UpdateCompanion<InboxItemRow> {
     this.personId = const Value.absent(),
     this.sponsor = const Value.absent(),
     this.deepLink = const Value.absent(),
+    this.pushId = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        kind = Value(kind),
@@ -5400,6 +5714,7 @@ class InboxItemsCompanion extends UpdateCompanion<InboxItemRow> {
     Expression<String>? personId,
     Expression<String>? sponsor,
     Expression<String>? deepLink,
+    Expression<String>? pushId,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -5414,6 +5729,7 @@ class InboxItemsCompanion extends UpdateCompanion<InboxItemRow> {
       if (personId != null) 'person_id': personId,
       if (sponsor != null) 'sponsor': sponsor,
       if (deepLink != null) 'deep_link': deepLink,
+      if (pushId != null) 'push_id': pushId,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -5430,6 +5746,7 @@ class InboxItemsCompanion extends UpdateCompanion<InboxItemRow> {
     Value<String?>? personId,
     Value<String?>? sponsor,
     Value<String?>? deepLink,
+    Value<String?>? pushId,
     Value<int>? rowid,
   }) {
     return InboxItemsCompanion(
@@ -5444,6 +5761,7 @@ class InboxItemsCompanion extends UpdateCompanion<InboxItemRow> {
       personId: personId ?? this.personId,
       sponsor: sponsor ?? this.sponsor,
       deepLink: deepLink ?? this.deepLink,
+      pushId: pushId ?? this.pushId,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -5484,6 +5802,9 @@ class InboxItemsCompanion extends UpdateCompanion<InboxItemRow> {
     if (deepLink.present) {
       map['deep_link'] = Variable<String>(deepLink.value);
     }
+    if (pushId.present) {
+      map['push_id'] = Variable<String>(pushId.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -5504,6 +5825,7 @@ class InboxItemsCompanion extends UpdateCompanion<InboxItemRow> {
           ..write('personId: $personId, ')
           ..write('sponsor: $sponsor, ')
           ..write('deepLink: $deepLink, ')
+          ..write('pushId: $pushId, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -5937,17 +6259,6 @@ class $ContactsTable extends Contacts
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _metAtLabelMeta = const VerificationMeta(
-    'metAtLabel',
-  );
-  @override
-  late final GeneratedColumn<String> metAtLabel = GeneratedColumn<String>(
-    'met_at_label',
-    aliasedName,
-    false,
-    type: DriftSqlType.string,
-    requiredDuringInsert: true,
-  );
   static const VerificationMeta _metAtMeta = const VerificationMeta('metAt');
   @override
   late final GeneratedColumn<DateTime> metAt = GeneratedColumn<DateTime>(
@@ -5957,8 +6268,48 @@ class $ContactsTable extends Contacts
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _sourceMeta = const VerificationMeta('source');
   @override
-  List<GeneratedColumn> get $columns => [personId, metAtLabel, metAt];
+  late final GeneratedColumn<String> source = GeneratedColumn<String>(
+    'source',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('scan'),
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _pendingMeta = const VerificationMeta(
+    'pending',
+  );
+  @override
+  late final GeneratedColumn<bool> pending = GeneratedColumn<bool>(
+    'pending',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("pending" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    personId,
+    metAt,
+    source,
+    note,
+    pending,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -5979,17 +6330,6 @@ class $ContactsTable extends Contacts
     } else if (isInserting) {
       context.missing(_personIdMeta);
     }
-    if (data.containsKey('met_at_label')) {
-      context.handle(
-        _metAtLabelMeta,
-        metAtLabel.isAcceptableOrUnknown(
-          data['met_at_label']!,
-          _metAtLabelMeta,
-        ),
-      );
-    } else if (isInserting) {
-      context.missing(_metAtLabelMeta);
-    }
     if (data.containsKey('met_at')) {
       context.handle(
         _metAtMeta,
@@ -5997,6 +6337,24 @@ class $ContactsTable extends Contacts
       );
     } else if (isInserting) {
       context.missing(_metAtMeta);
+    }
+    if (data.containsKey('source')) {
+      context.handle(
+        _sourceMeta,
+        source.isAcceptableOrUnknown(data['source']!, _sourceMeta),
+      );
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('pending')) {
+      context.handle(
+        _pendingMeta,
+        pending.isAcceptableOrUnknown(data['pending']!, _pendingMeta),
+      );
     }
     return context;
   }
@@ -6011,13 +6369,21 @@ class $ContactsTable extends Contacts
         DriftSqlType.string,
         data['${effectivePrefix}person_id'],
       )!,
-      metAtLabel: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}met_at_label'],
-      )!,
       metAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}met_at'],
+      )!,
+      source: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source'],
+      )!,
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
+      pending: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}pending'],
       )!,
     );
   }
@@ -6030,27 +6396,37 @@ class $ContactsTable extends Contacts
 
 class ContactRow extends DataClass implements Insertable<ContactRow> {
   final String personId;
-  final String metAtLabel;
   final DateTime metAt;
+  final String source;
+  final String? note;
+  final bool pending;
   const ContactRow({
     required this.personId,
-    required this.metAtLabel,
     required this.metAt,
+    required this.source,
+    this.note,
+    required this.pending,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     map['person_id'] = Variable<String>(personId);
-    map['met_at_label'] = Variable<String>(metAtLabel);
     map['met_at'] = Variable<DateTime>(metAt);
+    map['source'] = Variable<String>(source);
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
+    map['pending'] = Variable<bool>(pending);
     return map;
   }
 
   ContactsCompanion toCompanion(bool nullToAbsent) {
     return ContactsCompanion(
       personId: Value(personId),
-      metAtLabel: Value(metAtLabel),
       metAt: Value(metAt),
+      source: Value(source),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+      pending: Value(pending),
     );
   }
 
@@ -6061,8 +6437,10 @@ class ContactRow extends DataClass implements Insertable<ContactRow> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return ContactRow(
       personId: serializer.fromJson<String>(json['personId']),
-      metAtLabel: serializer.fromJson<String>(json['metAtLabel']),
       metAt: serializer.fromJson<DateTime>(json['metAt']),
+      source: serializer.fromJson<String>(json['source']),
+      note: serializer.fromJson<String?>(json['note']),
+      pending: serializer.fromJson<bool>(json['pending']),
     );
   }
   @override
@@ -6070,27 +6448,33 @@ class ContactRow extends DataClass implements Insertable<ContactRow> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
       'personId': serializer.toJson<String>(personId),
-      'metAtLabel': serializer.toJson<String>(metAtLabel),
       'metAt': serializer.toJson<DateTime>(metAt),
+      'source': serializer.toJson<String>(source),
+      'note': serializer.toJson<String?>(note),
+      'pending': serializer.toJson<bool>(pending),
     };
   }
 
   ContactRow copyWith({
     String? personId,
-    String? metAtLabel,
     DateTime? metAt,
+    String? source,
+    Value<String?> note = const Value.absent(),
+    bool? pending,
   }) => ContactRow(
     personId: personId ?? this.personId,
-    metAtLabel: metAtLabel ?? this.metAtLabel,
     metAt: metAt ?? this.metAt,
+    source: source ?? this.source,
+    note: note.present ? note.value : this.note,
+    pending: pending ?? this.pending,
   );
   ContactRow copyWithCompanion(ContactsCompanion data) {
     return ContactRow(
       personId: data.personId.present ? data.personId.value : this.personId,
-      metAtLabel: data.metAtLabel.present
-          ? data.metAtLabel.value
-          : this.metAtLabel,
       metAt: data.metAt.present ? data.metAt.value : this.metAt,
+      source: data.source.present ? data.source.value : this.source,
+      note: data.note.present ? data.note.value : this.note,
+      pending: data.pending.present ? data.pending.value : this.pending,
     );
   }
 
@@ -6098,66 +6482,83 @@ class ContactRow extends DataClass implements Insertable<ContactRow> {
   String toString() {
     return (StringBuffer('ContactRow(')
           ..write('personId: $personId, ')
-          ..write('metAtLabel: $metAtLabel, ')
-          ..write('metAt: $metAt')
+          ..write('metAt: $metAt, ')
+          ..write('source: $source, ')
+          ..write('note: $note, ')
+          ..write('pending: $pending')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(personId, metAtLabel, metAt);
+  int get hashCode => Object.hash(personId, metAt, source, note, pending);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is ContactRow &&
           other.personId == this.personId &&
-          other.metAtLabel == this.metAtLabel &&
-          other.metAt == this.metAt);
+          other.metAt == this.metAt &&
+          other.source == this.source &&
+          other.note == this.note &&
+          other.pending == this.pending);
 }
 
 class ContactsCompanion extends UpdateCompanion<ContactRow> {
   final Value<String> personId;
-  final Value<String> metAtLabel;
   final Value<DateTime> metAt;
+  final Value<String> source;
+  final Value<String?> note;
+  final Value<bool> pending;
   final Value<int> rowid;
   const ContactsCompanion({
     this.personId = const Value.absent(),
-    this.metAtLabel = const Value.absent(),
     this.metAt = const Value.absent(),
+    this.source = const Value.absent(),
+    this.note = const Value.absent(),
+    this.pending = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   ContactsCompanion.insert({
     required String personId,
-    required String metAtLabel,
     required DateTime metAt,
+    this.source = const Value.absent(),
+    this.note = const Value.absent(),
+    this.pending = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : personId = Value(personId),
-       metAtLabel = Value(metAtLabel),
        metAt = Value(metAt);
   static Insertable<ContactRow> custom({
     Expression<String>? personId,
-    Expression<String>? metAtLabel,
     Expression<DateTime>? metAt,
+    Expression<String>? source,
+    Expression<String>? note,
+    Expression<bool>? pending,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (personId != null) 'person_id': personId,
-      if (metAtLabel != null) 'met_at_label': metAtLabel,
       if (metAt != null) 'met_at': metAt,
+      if (source != null) 'source': source,
+      if (note != null) 'note': note,
+      if (pending != null) 'pending': pending,
       if (rowid != null) 'rowid': rowid,
     });
   }
 
   ContactsCompanion copyWith({
     Value<String>? personId,
-    Value<String>? metAtLabel,
     Value<DateTime>? metAt,
+    Value<String>? source,
+    Value<String?>? note,
+    Value<bool>? pending,
     Value<int>? rowid,
   }) {
     return ContactsCompanion(
       personId: personId ?? this.personId,
-      metAtLabel: metAtLabel ?? this.metAtLabel,
       metAt: metAt ?? this.metAt,
+      source: source ?? this.source,
+      note: note ?? this.note,
+      pending: pending ?? this.pending,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -6168,11 +6569,17 @@ class ContactsCompanion extends UpdateCompanion<ContactRow> {
     if (personId.present) {
       map['person_id'] = Variable<String>(personId.value);
     }
-    if (metAtLabel.present) {
-      map['met_at_label'] = Variable<String>(metAtLabel.value);
-    }
     if (metAt.present) {
       map['met_at'] = Variable<DateTime>(metAt.value);
+    }
+    if (source.present) {
+      map['source'] = Variable<String>(source.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (pending.present) {
+      map['pending'] = Variable<bool>(pending.value);
     }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
@@ -6184,8 +6591,10 @@ class ContactsCompanion extends UpdateCompanion<ContactRow> {
   String toString() {
     return (StringBuffer('ContactsCompanion(')
           ..write('personId: $personId, ')
-          ..write('metAtLabel: $metAtLabel, ')
           ..write('metAt: $metAt, ')
+          ..write('source: $source, ')
+          ..write('note: $note, ')
+          ..write('pending: $pending, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -8534,9 +8943,6 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     this,
   );
   late final $MeetingsTable meetings = $MeetingsTable(this);
-  late final $MeetingLocationsTable meetingLocations = $MeetingLocationsTable(
-    this,
-  );
   late final $ChatMessagesTable chatMessages = $ChatMessagesTable(this);
   late final $InboxItemsTable inboxItems = $InboxItemsTable(this);
   late final $RatingsTable ratings = $RatingsTable(this);
@@ -8550,6 +8956,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     this,
   );
   late final SessionsDao sessionsDao = SessionsDao(this as AppDatabase);
+  late final SocialDao socialDao = SocialDao(this as AppDatabase);
   late final AgendaDao agendaDao = AgendaDao(this as AppDatabase);
   late final InboxDao inboxDao = InboxDao(this as AppDatabase);
   late final ContentDao contentDao = ContentDao(this as AppDatabase);
@@ -8570,7 +8977,6 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     attendees,
     recommendations,
     meetings,
-    meetingLocations,
     chatMessages,
     inboxItems,
     ratings,
@@ -10203,6 +10609,9 @@ typedef $$AttendeesTableCreateCompanionBuilder = AttendeesCompanion Function({
   Value<String> interestsJson,
   Value<String> busyJson,
   Value<String?> photoUrl,
+  Value<String?> title,
+  Value<String?> company,
+  Value<String?> email,
   Value<int> rowid,
 });
 typedef $$AttendeesTableUpdateCompanionBuilder = AttendeesCompanion Function({
@@ -10214,6 +10623,9 @@ typedef $$AttendeesTableUpdateCompanionBuilder = AttendeesCompanion Function({
   Value<String> interestsJson,
   Value<String> busyJson,
   Value<String?> photoUrl,
+  Value<String?> title,
+  Value<String?> company,
+  Value<String?> email,
   Value<int> rowid,
 });
 
@@ -10263,6 +10675,21 @@ class $$AttendeesTableFilterComposer
 
   ColumnFilters<String> get photoUrl => $composableBuilder(
     column: $table.photoUrl,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get company => $composableBuilder(
+    column: $table.company,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get email => $composableBuilder(
+    column: $table.email,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -10315,6 +10742,21 @@ class $$AttendeesTableOrderingComposer
     column: $table.photoUrl,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get company => $composableBuilder(
+    column: $table.company,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get email => $composableBuilder(
+    column: $table.email,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$AttendeesTableAnnotationComposer
@@ -10351,6 +10793,15 @@ class $$AttendeesTableAnnotationComposer
 
   GeneratedColumn<String> get photoUrl =>
       $composableBuilder(column: $table.photoUrl, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get company =>
+      $composableBuilder(column: $table.company, builder: (column) => column);
+
+  GeneratedColumn<String> get email =>
+      $composableBuilder(column: $table.email, builder: (column) => column);
 }
 
 class $$AttendeesTableTableManager
@@ -10392,6 +10843,9 @@ class $$AttendeesTableTableManager
                 Value<String> interestsJson = const Value.absent(),
                 Value<String> busyJson = const Value.absent(),
                 Value<String?> photoUrl = const Value.absent(),
+                Value<String?> title = const Value.absent(),
+                Value<String?> company = const Value.absent(),
+                Value<String?> email = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => AttendeesCompanion(
                 id: id,
@@ -10402,6 +10856,9 @@ class $$AttendeesTableTableManager
                 interestsJson: interestsJson,
                 busyJson: busyJson,
                 photoUrl: photoUrl,
+                title: title,
+                company: company,
+                email: email,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -10414,6 +10871,9 @@ class $$AttendeesTableTableManager
                 Value<String> interestsJson = const Value.absent(),
                 Value<String> busyJson = const Value.absent(),
                 Value<String?> photoUrl = const Value.absent(),
+                Value<String?> title = const Value.absent(),
+                Value<String?> company = const Value.absent(),
+                Value<String?> email = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => AttendeesCompanion.insert(
                 id: id,
@@ -10424,6 +10884,9 @@ class $$AttendeesTableTableManager
                 interestsJson: interestsJson,
                 busyJson: busyJson,
                 photoUrl: photoUrl,
+                title: title,
+                company: company,
+                email: email,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -10463,14 +10926,16 @@ typedef $$AttendeesTableProcessedTableManager =
 typedef $$RecommendationsTableCreateCompanionBuilder =
     RecommendationsCompanion Function({
       required String personId,
-      required String reason,
+      Value<String> reasonJson,
+      Value<int> score,
       required int rank,
       Value<int> rowid,
     });
 typedef $$RecommendationsTableUpdateCompanionBuilder =
     RecommendationsCompanion Function({
       Value<String> personId,
-      Value<String> reason,
+      Value<String> reasonJson,
+      Value<int> score,
       Value<int> rank,
       Value<int> rowid,
     });
@@ -10489,8 +10954,13 @@ class $$RecommendationsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<String> get reason => $composableBuilder(
-    column: $table.reason,
+  ColumnFilters<String> get reasonJson => $composableBuilder(
+    column: $table.reasonJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get score => $composableBuilder(
+    column: $table.score,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -10514,8 +10984,13 @@ class $$RecommendationsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<String> get reason => $composableBuilder(
-    column: $table.reason,
+  ColumnOrderings<String> get reasonJson => $composableBuilder(
+    column: $table.reasonJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get score => $composableBuilder(
+    column: $table.score,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -10537,8 +11012,13 @@ class $$RecommendationsTableAnnotationComposer
   GeneratedColumn<String> get personId =>
       $composableBuilder(column: $table.personId, builder: (column) => column);
 
-  GeneratedColumn<String> get reason =>
-      $composableBuilder(column: $table.reason, builder: (column) => column);
+  GeneratedColumn<String> get reasonJson => $composableBuilder(
+    column: $table.reasonJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get score =>
+      $composableBuilder(column: $table.score, builder: (column) => column);
 
   GeneratedColumn<int> get rank =>
       $composableBuilder(column: $table.rank, builder: (column) => column);
@@ -10582,24 +11062,28 @@ class $$RecommendationsTableTableManager
           updateCompanionCallback:
               ({
                 Value<String> personId = const Value.absent(),
-                Value<String> reason = const Value.absent(),
+                Value<String> reasonJson = const Value.absent(),
+                Value<int> score = const Value.absent(),
                 Value<int> rank = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => RecommendationsCompanion(
                 personId: personId,
-                reason: reason,
+                reasonJson: reasonJson,
+                score: score,
                 rank: rank,
                 rowid: rowid,
               ),
           createCompanionCallback:
               ({
                 required String personId,
-                required String reason,
+                Value<String> reasonJson = const Value.absent(),
+                Value<int> score = const Value.absent(),
                 required int rank,
                 Value<int> rowid = const Value.absent(),
               }) => RecommendationsCompanion.insert(
                 personId: personId,
-                reason: reason,
+                reasonJson: reasonJson,
+                score: score,
                 rank: rank,
                 rowid: rowid,
               ),
@@ -10644,8 +11128,12 @@ typedef $$MeetingsTableCreateCompanionBuilder = MeetingsCompanion Function({
   required String status,
   required int startMin,
   required String location,
+  Value<String?> locationId,
   Value<String> note,
   Value<int?> tableNo,
+  Value<int> durationMin,
+  Value<int> unreadCount,
+  Value<bool> pending,
   Value<DateTime?> updatedAt,
   Value<int> rowid,
 });
@@ -10656,8 +11144,12 @@ typedef $$MeetingsTableUpdateCompanionBuilder = MeetingsCompanion Function({
   Value<String> status,
   Value<int> startMin,
   Value<String> location,
+  Value<String?> locationId,
   Value<String> note,
   Value<int?> tableNo,
+  Value<int> durationMin,
+  Value<int> unreadCount,
+  Value<bool> pending,
   Value<DateTime?> updatedAt,
   Value<int> rowid,
 });
@@ -10701,6 +11193,11 @@ class $$MeetingsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<String> get locationId => $composableBuilder(
+    column: $table.locationId,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<String> get note => $composableBuilder(
     column: $table.note,
     builder: (column) => ColumnFilters(column),
@@ -10708,6 +11205,21 @@ class $$MeetingsTableFilterComposer
 
   ColumnFilters<int> get tableNo => $composableBuilder(
     column: $table.tableNo,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get durationMin => $composableBuilder(
+    column: $table.durationMin,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get unreadCount => $composableBuilder(
+    column: $table.unreadCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get pending => $composableBuilder(
+    column: $table.pending,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -10756,6 +11268,11 @@ class $$MeetingsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get locationId => $composableBuilder(
+    column: $table.locationId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get note => $composableBuilder(
     column: $table.note,
     builder: (column) => ColumnOrderings(column),
@@ -10763,6 +11280,21 @@ class $$MeetingsTableOrderingComposer
 
   ColumnOrderings<int> get tableNo => $composableBuilder(
     column: $table.tableNo,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get durationMin => $composableBuilder(
+    column: $table.durationMin,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get unreadCount => $composableBuilder(
+    column: $table.unreadCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get pending => $composableBuilder(
+    column: $table.pending,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -10799,11 +11331,29 @@ class $$MeetingsTableAnnotationComposer
   GeneratedColumn<String> get location =>
       $composableBuilder(column: $table.location, builder: (column) => column);
 
+  GeneratedColumn<String> get locationId => $composableBuilder(
+    column: $table.locationId,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get note =>
       $composableBuilder(column: $table.note, builder: (column) => column);
 
   GeneratedColumn<int> get tableNo =>
       $composableBuilder(column: $table.tableNo, builder: (column) => column);
+
+  GeneratedColumn<int> get durationMin => $composableBuilder(
+    column: $table.durationMin,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get unreadCount => $composableBuilder(
+    column: $table.unreadCount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get pending =>
+      $composableBuilder(column: $table.pending, builder: (column) => column);
 
   GeneratedColumn<DateTime> get updatedAt =>
       $composableBuilder(column: $table.updatedAt, builder: (column) => column);
@@ -10846,8 +11396,12 @@ class $$MeetingsTableTableManager
                 Value<String> status = const Value.absent(),
                 Value<int> startMin = const Value.absent(),
                 Value<String> location = const Value.absent(),
+                Value<String?> locationId = const Value.absent(),
                 Value<String> note = const Value.absent(),
                 Value<int?> tableNo = const Value.absent(),
+                Value<int> durationMin = const Value.absent(),
+                Value<int> unreadCount = const Value.absent(),
+                Value<bool> pending = const Value.absent(),
                 Value<DateTime?> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MeetingsCompanion(
@@ -10857,8 +11411,12 @@ class $$MeetingsTableTableManager
                 status: status,
                 startMin: startMin,
                 location: location,
+                locationId: locationId,
                 note: note,
                 tableNo: tableNo,
+                durationMin: durationMin,
+                unreadCount: unreadCount,
+                pending: pending,
                 updatedAt: updatedAt,
                 rowid: rowid,
               ),
@@ -10870,8 +11428,12 @@ class $$MeetingsTableTableManager
                 required String status,
                 required int startMin,
                 required String location,
+                Value<String?> locationId = const Value.absent(),
                 Value<String> note = const Value.absent(),
                 Value<int?> tableNo = const Value.absent(),
+                Value<int> durationMin = const Value.absent(),
+                Value<int> unreadCount = const Value.absent(),
+                Value<bool> pending = const Value.absent(),
                 Value<DateTime?> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MeetingsCompanion.insert(
@@ -10881,8 +11443,12 @@ class $$MeetingsTableTableManager
                 status: status,
                 startMin: startMin,
                 location: location,
+                locationId: locationId,
                 note: note,
                 tableNo: tableNo,
+                durationMin: durationMin,
+                unreadCount: unreadCount,
+                pending: pending,
                 updatedAt: updatedAt,
                 rowid: rowid,
               ),
@@ -10917,205 +11483,28 @@ typedef $$MeetingsTableProcessedTableManager =
       MeetingRow,
       PrefetchHooks Function()
     >;
-typedef $$MeetingLocationsTableCreateCompanionBuilder =
-    MeetingLocationsCompanion Function({
-      required String name,
-      required int tables,
-      Value<int> sortOrder,
-      Value<int> rowid,
-    });
-typedef $$MeetingLocationsTableUpdateCompanionBuilder =
-    MeetingLocationsCompanion Function({
-      Value<String> name,
-      Value<int> tables,
-      Value<int> sortOrder,
-      Value<int> rowid,
-    });
-
-class $$MeetingLocationsTableFilterComposer
-    extends Composer<_$AppDatabase, $MeetingLocationsTable> {
-  $$MeetingLocationsTableFilterComposer({
-    required super.$db,
-    required super.$table,
-    super.joinBuilder,
-    super.$addJoinBuilderToRootComposer,
-    super.$removeJoinBuilderFromRootComposer,
-  });
-  ColumnFilters<String> get name => $composableBuilder(
-    column: $table.name,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<int> get tables => $composableBuilder(
-    column: $table.tables,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<int> get sortOrder => $composableBuilder(
-    column: $table.sortOrder,
-    builder: (column) => ColumnFilters(column),
-  );
-}
-
-class $$MeetingLocationsTableOrderingComposer
-    extends Composer<_$AppDatabase, $MeetingLocationsTable> {
-  $$MeetingLocationsTableOrderingComposer({
-    required super.$db,
-    required super.$table,
-    super.joinBuilder,
-    super.$addJoinBuilderToRootComposer,
-    super.$removeJoinBuilderFromRootComposer,
-  });
-  ColumnOrderings<String> get name => $composableBuilder(
-    column: $table.name,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<int> get tables => $composableBuilder(
-    column: $table.tables,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<int> get sortOrder => $composableBuilder(
-    column: $table.sortOrder,
-    builder: (column) => ColumnOrderings(column),
-  );
-}
-
-class $$MeetingLocationsTableAnnotationComposer
-    extends Composer<_$AppDatabase, $MeetingLocationsTable> {
-  $$MeetingLocationsTableAnnotationComposer({
-    required super.$db,
-    required super.$table,
-    super.joinBuilder,
-    super.$addJoinBuilderToRootComposer,
-    super.$removeJoinBuilderFromRootComposer,
-  });
-  GeneratedColumn<String> get name =>
-      $composableBuilder(column: $table.name, builder: (column) => column);
-
-  GeneratedColumn<int> get tables =>
-      $composableBuilder(column: $table.tables, builder: (column) => column);
-
-  GeneratedColumn<int> get sortOrder =>
-      $composableBuilder(column: $table.sortOrder, builder: (column) => column);
-}
-
-class $$MeetingLocationsTableTableManager
-    extends
-        RootTableManager<
-          _$AppDatabase,
-          $MeetingLocationsTable,
-          MeetingLocationRow,
-          $$MeetingLocationsTableFilterComposer,
-          $$MeetingLocationsTableOrderingComposer,
-          $$MeetingLocationsTableAnnotationComposer,
-          $$MeetingLocationsTableCreateCompanionBuilder,
-          $$MeetingLocationsTableUpdateCompanionBuilder,
-          (
-            MeetingLocationRow,
-            BaseReferences<
-              _$AppDatabase,
-              $MeetingLocationsTable,
-              MeetingLocationRow
-            >,
-          ),
-          MeetingLocationRow,
-          PrefetchHooks Function()
-        > {
-  $$MeetingLocationsTableTableManager(
-    _$AppDatabase db,
-    $MeetingLocationsTable table,
-  ) : super(
-        TableManagerState(
-          db: db,
-          table: table,
-          createFilteringComposer: () =>
-              $$MeetingLocationsTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$MeetingLocationsTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$MeetingLocationsTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback:
-              ({
-                Value<String> name = const Value.absent(),
-                Value<int> tables = const Value.absent(),
-                Value<int> sortOrder = const Value.absent(),
-                Value<int> rowid = const Value.absent(),
-              }) => MeetingLocationsCompanion(
-                name: name,
-                tables: tables,
-                sortOrder: sortOrder,
-                rowid: rowid,
-              ),
-          createCompanionCallback:
-              ({
-                required String name,
-                required int tables,
-                Value<int> sortOrder = const Value.absent(),
-                Value<int> rowid = const Value.absent(),
-              }) => MeetingLocationsCompanion.insert(
-                name: name,
-                tables: tables,
-                sortOrder: sortOrder,
-                rowid: rowid,
-              ),
-          withReferenceMapper: (p0) => p0
-              .map(
-                (e) => (
-                  e.readTable<$MeetingLocationsTable, MeetingLocationRow>(
-                    table,
-                  ),
-                  BaseReferences<
-                    _$AppDatabase,
-                    $MeetingLocationsTable,
-                    MeetingLocationRow
-                  >(db, table, e),
-                ),
-              )
-              .toList(),
-          prefetchHooksCallback: null,
-        ),
-      );
-}
-
-typedef $$MeetingLocationsTableProcessedTableManager =
-    ProcessedTableManager<
-      _$AppDatabase,
-      $MeetingLocationsTable,
-      MeetingLocationRow,
-      $$MeetingLocationsTableFilterComposer,
-      $$MeetingLocationsTableOrderingComposer,
-      $$MeetingLocationsTableAnnotationComposer,
-      $$MeetingLocationsTableCreateCompanionBuilder,
-      $$MeetingLocationsTableUpdateCompanionBuilder,
-      (
-        MeetingLocationRow,
-        BaseReferences<
-          _$AppDatabase,
-          $MeetingLocationsTable,
-          MeetingLocationRow
-        >,
-      ),
-      MeetingLocationRow,
-      PrefetchHooks Function()
-    >;
 typedef $$ChatMessagesTableCreateCompanionBuilder =
     ChatMessagesCompanion Function({
       required String id,
-      required String personId,
+      required String meetingId,
       required bool fromMe,
+      Value<String> kind,
       required String body,
       required DateTime sentAt,
+      Value<DateTime?> readAt,
+      Value<bool> pending,
       Value<int> rowid,
     });
 typedef $$ChatMessagesTableUpdateCompanionBuilder =
     ChatMessagesCompanion Function({
       Value<String> id,
-      Value<String> personId,
+      Value<String> meetingId,
       Value<bool> fromMe,
+      Value<String> kind,
       Value<String> body,
       Value<DateTime> sentAt,
+      Value<DateTime?> readAt,
+      Value<bool> pending,
       Value<int> rowid,
     });
 
@@ -11133,13 +11522,18 @@ class $$ChatMessagesTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<String> get personId => $composableBuilder(
-    column: $table.personId,
+  ColumnFilters<String> get meetingId => $composableBuilder(
+    column: $table.meetingId,
     builder: (column) => ColumnFilters(column),
   );
 
   ColumnFilters<bool> get fromMe => $composableBuilder(
     column: $table.fromMe,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -11150,6 +11544,16 @@ class $$ChatMessagesTableFilterComposer
 
   ColumnFilters<DateTime> get sentAt => $composableBuilder(
     column: $table.sentAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get readAt => $composableBuilder(
+    column: $table.readAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get pending => $composableBuilder(
+    column: $table.pending,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -11168,13 +11572,18 @@ class $$ChatMessagesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<String> get personId => $composableBuilder(
-    column: $table.personId,
+  ColumnOrderings<String> get meetingId => $composableBuilder(
+    column: $table.meetingId,
     builder: (column) => ColumnOrderings(column),
   );
 
   ColumnOrderings<bool> get fromMe => $composableBuilder(
     column: $table.fromMe,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -11185,6 +11594,16 @@ class $$ChatMessagesTableOrderingComposer
 
   ColumnOrderings<DateTime> get sentAt => $composableBuilder(
     column: $table.sentAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get readAt => $composableBuilder(
+    column: $table.readAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get pending => $composableBuilder(
+    column: $table.pending,
     builder: (column) => ColumnOrderings(column),
   );
 }
@@ -11201,17 +11620,26 @@ class $$ChatMessagesTableAnnotationComposer
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<String> get personId =>
-      $composableBuilder(column: $table.personId, builder: (column) => column);
+  GeneratedColumn<String> get meetingId =>
+      $composableBuilder(column: $table.meetingId, builder: (column) => column);
 
   GeneratedColumn<bool> get fromMe =>
       $composableBuilder(column: $table.fromMe, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
 
   GeneratedColumn<String> get body =>
       $composableBuilder(column: $table.body, builder: (column) => column);
 
   GeneratedColumn<DateTime> get sentAt =>
       $composableBuilder(column: $table.sentAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get readAt =>
+      $composableBuilder(column: $table.readAt, builder: (column) => column);
+
+  GeneratedColumn<bool> get pending =>
+      $composableBuilder(column: $table.pending, builder: (column) => column);
 }
 
 class $$ChatMessagesTableTableManager
@@ -11246,33 +11674,45 @@ class $$ChatMessagesTableTableManager
           updateCompanionCallback:
               ({
                 Value<String> id = const Value.absent(),
-                Value<String> personId = const Value.absent(),
+                Value<String> meetingId = const Value.absent(),
                 Value<bool> fromMe = const Value.absent(),
+                Value<String> kind = const Value.absent(),
                 Value<String> body = const Value.absent(),
                 Value<DateTime> sentAt = const Value.absent(),
+                Value<DateTime?> readAt = const Value.absent(),
+                Value<bool> pending = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ChatMessagesCompanion(
                 id: id,
-                personId: personId,
+                meetingId: meetingId,
                 fromMe: fromMe,
+                kind: kind,
                 body: body,
                 sentAt: sentAt,
+                readAt: readAt,
+                pending: pending,
                 rowid: rowid,
               ),
           createCompanionCallback:
               ({
                 required String id,
-                required String personId,
+                required String meetingId,
                 required bool fromMe,
+                Value<String> kind = const Value.absent(),
                 required String body,
                 required DateTime sentAt,
+                Value<DateTime?> readAt = const Value.absent(),
+                Value<bool> pending = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ChatMessagesCompanion.insert(
                 id: id,
-                personId: personId,
+                meetingId: meetingId,
                 fromMe: fromMe,
+                kind: kind,
                 body: body,
                 sentAt: sentAt,
+                readAt: readAt,
+                pending: pending,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -11321,6 +11761,7 @@ typedef $$InboxItemsTableCreateCompanionBuilder = InboxItemsCompanion Function({
   Value<String?> personId,
   Value<String?> sponsor,
   Value<String?> deepLink,
+  Value<String?> pushId,
   Value<int> rowid,
 });
 typedef $$InboxItemsTableUpdateCompanionBuilder = InboxItemsCompanion Function({
@@ -11335,6 +11776,7 @@ typedef $$InboxItemsTableUpdateCompanionBuilder = InboxItemsCompanion Function({
   Value<String?> personId,
   Value<String?> sponsor,
   Value<String?> deepLink,
+  Value<String?> pushId,
   Value<int> rowid,
 });
 
@@ -11399,6 +11841,11 @@ class $$InboxItemsTableFilterComposer
 
   ColumnFilters<String> get deepLink => $composableBuilder(
     column: $table.deepLink,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get pushId => $composableBuilder(
+    column: $table.pushId,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -11466,6 +11913,11 @@ class $$InboxItemsTableOrderingComposer
     column: $table.deepLink,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get pushId => $composableBuilder(
+    column: $table.pushId,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$InboxItemsTableAnnotationComposer
@@ -11509,6 +11961,9 @@ class $$InboxItemsTableAnnotationComposer
 
   GeneratedColumn<String> get deepLink =>
       $composableBuilder(column: $table.deepLink, builder: (column) => column);
+
+  GeneratedColumn<String> get pushId =>
+      $composableBuilder(column: $table.pushId, builder: (column) => column);
 }
 
 class $$InboxItemsTableTableManager
@@ -11553,6 +12008,7 @@ class $$InboxItemsTableTableManager
                 Value<String?> personId = const Value.absent(),
                 Value<String?> sponsor = const Value.absent(),
                 Value<String?> deepLink = const Value.absent(),
+                Value<String?> pushId = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => InboxItemsCompanion(
                 id: id,
@@ -11566,6 +12022,7 @@ class $$InboxItemsTableTableManager
                 personId: personId,
                 sponsor: sponsor,
                 deepLink: deepLink,
+                pushId: pushId,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -11581,6 +12038,7 @@ class $$InboxItemsTableTableManager
                 Value<String?> personId = const Value.absent(),
                 Value<String?> sponsor = const Value.absent(),
                 Value<String?> deepLink = const Value.absent(),
+                Value<String?> pushId = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => InboxItemsCompanion.insert(
                 id: id,
@@ -11594,6 +12052,7 @@ class $$InboxItemsTableTableManager
                 personId: personId,
                 sponsor: sponsor,
                 deepLink: deepLink,
+                pushId: pushId,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -11852,14 +12311,18 @@ typedef $$RatingsTableProcessedTableManager =
     >;
 typedef $$ContactsTableCreateCompanionBuilder = ContactsCompanion Function({
   required String personId,
-  required String metAtLabel,
   required DateTime metAt,
+  Value<String> source,
+  Value<String?> note,
+  Value<bool> pending,
   Value<int> rowid,
 });
 typedef $$ContactsTableUpdateCompanionBuilder = ContactsCompanion Function({
   Value<String> personId,
-  Value<String> metAtLabel,
   Value<DateTime> metAt,
+  Value<String> source,
+  Value<String?> note,
+  Value<bool> pending,
   Value<int> rowid,
 });
 
@@ -11877,13 +12340,23 @@ class $$ContactsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<String> get metAtLabel => $composableBuilder(
-    column: $table.metAtLabel,
+  ColumnFilters<DateTime> get metAt => $composableBuilder(
+    column: $table.metAt,
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<DateTime> get metAt => $composableBuilder(
-    column: $table.metAt,
+  ColumnFilters<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get pending => $composableBuilder(
+    column: $table.pending,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -11902,13 +12375,23 @@ class $$ContactsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<String> get metAtLabel => $composableBuilder(
-    column: $table.metAtLabel,
+  ColumnOrderings<DateTime> get metAt => $composableBuilder(
+    column: $table.metAt,
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<DateTime> get metAt => $composableBuilder(
-    column: $table.metAt,
+  ColumnOrderings<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get pending => $composableBuilder(
+    column: $table.pending,
     builder: (column) => ColumnOrderings(column),
   );
 }
@@ -11925,13 +12408,17 @@ class $$ContactsTableAnnotationComposer
   GeneratedColumn<String> get personId =>
       $composableBuilder(column: $table.personId, builder: (column) => column);
 
-  GeneratedColumn<String> get metAtLabel => $composableBuilder(
-    column: $table.metAtLabel,
-    builder: (column) => column,
-  );
-
   GeneratedColumn<DateTime> get metAt =>
       $composableBuilder(column: $table.metAt, builder: (column) => column);
+
+  GeneratedColumn<String> get source =>
+      $composableBuilder(column: $table.source, builder: (column) => column);
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<bool> get pending =>
+      $composableBuilder(column: $table.pending, builder: (column) => column);
 }
 
 class $$ContactsTableTableManager
@@ -11966,25 +12453,33 @@ class $$ContactsTableTableManager
           updateCompanionCallback:
               ({
                 Value<String> personId = const Value.absent(),
-                Value<String> metAtLabel = const Value.absent(),
                 Value<DateTime> metAt = const Value.absent(),
+                Value<String> source = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<bool> pending = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ContactsCompanion(
                 personId: personId,
-                metAtLabel: metAtLabel,
                 metAt: metAt,
+                source: source,
+                note: note,
+                pending: pending,
                 rowid: rowid,
               ),
           createCompanionCallback:
               ({
                 required String personId,
-                required String metAtLabel,
                 required DateTime metAt,
+                Value<String> source = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<bool> pending = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ContactsCompanion.insert(
                 personId: personId,
-                metAtLabel: metAtLabel,
                 metAt: metAt,
+                source: source,
+                note: note,
+                pending: pending,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -13341,8 +13836,6 @@ class $AppDatabaseManager {
       $$RecommendationsTableTableManager(_db, _db.recommendations);
   $$MeetingsTableTableManager get meetings =>
       $$MeetingsTableTableManager(_db, _db.meetings);
-  $$MeetingLocationsTableTableManager get meetingLocations =>
-      $$MeetingLocationsTableTableManager(_db, _db.meetingLocations);
   $$ChatMessagesTableTableManager get chatMessages =>
       $$ChatMessagesTableTableManager(_db, _db.chatMessages);
   $$InboxItemsTableTableManager get inboxItems =>

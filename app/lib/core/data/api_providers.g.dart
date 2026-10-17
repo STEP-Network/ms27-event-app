@@ -253,7 +253,89 @@ final class MeetingApiProvider
   }
 }
 
-String _$meetingApiHash() => r'1e34d191f41215ccb467486fd50aaff999053d40';
+String _$meetingApiHash() => r'5f8e211776ffe7e6ee275d03149ec0da77800c8c';
+
+@ProviderFor(directoryApi)
+final directoryApiProvider = DirectoryApiProvider._();
+
+final class DirectoryApiProvider
+    extends $FunctionalProvider<DirectoryApi, DirectoryApi, DirectoryApi>
+    with $Provider<DirectoryApi> {
+  DirectoryApiProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'directoryApiProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$directoryApiHash();
+
+  @$internal
+  @override
+  $ProviderElement<DirectoryApi> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  DirectoryApi create(Ref ref) {
+    return directoryApi(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(DirectoryApi value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<DirectoryApi>(value),
+    );
+  }
+}
+
+String _$directoryApiHash() => r'b1ff8987d67563dd511c2e0ec8672e50a9cba64a';
+
+@ProviderFor(contactApi)
+final contactApiProvider = ContactApiProvider._();
+
+final class ContactApiProvider
+    extends $FunctionalProvider<ContactApi, ContactApi, ContactApi>
+    with $Provider<ContactApi> {
+  ContactApiProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'contactApiProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$contactApiHash();
+
+  @$internal
+  @override
+  $ProviderElement<ContactApi> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  ContactApi create(Ref ref) {
+    return contactApi(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(ContactApi value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<ContactApi>(value),
+    );
+  }
+}
+
+String _$contactApiHash() => r'e6f90b75b472ca3577e4cd0452e46f910651d4c7';
 
 @ProviderFor(profileApi)
 final profileApiProvider = ProfileApiProvider._();

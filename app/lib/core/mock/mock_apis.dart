@@ -91,9 +91,10 @@ class MockContentApi implements ContentApi {
 
   @override
   Future<DocFetch<Map<String, Object?>>> fetchDoc(String key, {String? etag}) async {
-    if (etag == 'mock-$key-1') return const DocFetch.notModified();
+    final version = MockServer.manifestVersions[key] ?? 1;
+    if (etag == 'mock-$key-$version') return const DocFetch.notModified();
     final body = await _call(_server, 'GET', '/content/$key');
-    return DocFetch.value((body['data']! as Map).cast<String, Object?>(), etag: 'mock-$key-1', version: 1);
+    return DocFetch.value((body['data']! as Map).cast<String, Object?>(), etag: 'mock-$key-$version', version: version);
   }
 
   @override

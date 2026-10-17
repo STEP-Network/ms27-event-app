@@ -1,7 +1,7 @@
 {
-  "chat": false,
-  "qa": false,
-  "polls": false,
+  "chat": true,
+  "qa": true,
+  "polls": true,
   "ratings": true,
   "nps": true,
   "leads": true,
@@ -11,5 +11,8 @@
   "recordings": false,
   "wallet": false,
   "strip": true,
-  "minAppVersion": {"ios": "0.1.0", "android": "0.1.0"}
+  "minAppVersion": {
+    "ios": "0.1.0",
+    "android": "0.1.0"
+  }
 }

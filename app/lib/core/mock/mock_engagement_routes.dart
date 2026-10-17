@@ -254,7 +254,7 @@ extension MockEngagementRoutes on MockServer {
     if (qr.trim() == MockServer.mockQrPayload) {
       final parts = profile.name.split(' ');
       return _MockTicket(
-        id: 'ticket-${m.group(1)}',
+        id: _ticketId(m.group(1)!),
         accountId: MockServer.mockAccountId,
         firstName: parts.first,
         lastName: parts.skip(1).join(' '),
@@ -268,15 +268,19 @@ extension MockEngagementRoutes on MockServer {
     }
     final n = int.tryParse(m.group(1)!, radix: 16);
     if (n == null || n < 0x1000 || n >= 0x1000 + people.length) return null;
-    return _ticketFor(people[n - 0x1000], 'ticket-${m.group(1)}', n);
+    return _ticketFor(people[n - 0x1000], _ticketId(m.group(1)!), n);
   }
+
+  /// A uuid-shaped ticket id whose first 8 hex chars are the QR short id, so
+  /// the app's `MS27-<8 hex>` reference reads like the real one.
+  static String _ticketId(String shortId) => '${shortId.toLowerCase().padLeft(8, '0')}-0000-4000-8000-000000000000';
 
   _MockTicket? _ticketByNo(String? no) {
     final v = no?.trim().toLowerCase().replaceAll('ms27-', '');
     if (v == null || v.isEmpty) return null;
     final n = int.tryParse(v, radix: 16);
     if (n == null || n < 0x1000 || n >= 0x1000 + people.length) return null;
-    return _ticketFor(people[n - 0x1000], 'ticket-$v', n);
+    return _ticketFor(people[n - 0x1000], _ticketId(v), n);
   }
 
   _MockTicket _ticketFor(Person p, String id, int n) => _MockTicket(

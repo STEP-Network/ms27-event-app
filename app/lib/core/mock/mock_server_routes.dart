@@ -111,11 +111,11 @@ extension _MockRoutes on MockServer {
 
       // ---- content ----
       case 'GET content/manifest':
-        return MockResponse(200, {'serverTime': DateTime.now().toUtc().toIso8601String(), 'versions': manifestVersions});
+        return MockResponse(200, {'serverTime': DateTime.now().toUtc().toIso8601String(), 'versions': MockServer.manifestVersions});
       case 'GET content/:id':
         final doc = docs[seg[1]];
         if (doc == null) return MockServer._error(404, 'not_found');
-        return MockResponse(200, {'key': seg[1], 'version': 1, 'publishedAt': null, 'data': doc});
+        return MockResponse(200, {'key': seg[1], 'version': MockServer.manifestVersions[seg[1]] ?? 1, 'publishedAt': null, 'data': doc});
 
       // ---- partners + analytics ----
       case 'GET partners':
@@ -136,18 +136,6 @@ extension _MockRoutes on MockServer {
     }
     return MockServer._error(404, 'not_found', 'No mock route for $key');
   }
-
-  static const manifestVersions = {
-    'program': 1,
-    'speakers': 1,
-    'lists': 1,
-    'share_templates': 1,
-    'practical_info': 1,
-    'app_texts': 1,
-    'venue_map': 1,
-    'feature_flags': 1,
-    'event_config': 1,
-  };
 
   String? _email(Map<String, Object?> body) {
     final email = (body['email'] as String?)?.trim().toLowerCase() ?? '';

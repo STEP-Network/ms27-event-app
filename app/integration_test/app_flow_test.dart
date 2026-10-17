@@ -7,13 +7,19 @@ import 'package:integration_test/integration_test.dart';
 import 'package:ms27_app/app/app.dart';
 import 'package:ms27_app/app/bootstrap.dart';
 import 'package:ms27_app/app/router.dart';
+import 'package:ms27_app/core/clock/clock_providers.dart';
+import 'package:ms27_app/core/clock/event_clock.dart';
+import 'package:ms27_app/core/logic/time.dart';
 import 'package:ms27_app/core/mock/mock_server.dart';
 import 'package:ms27_app/core/notifications/reminder_scheduler.dart';
+import 'package:ms27_app/core/sync/sync_engine.dart';
 import 'package:ms27_app/core/widgets/ms_avatar.dart';
 import 'package:ms27_app/core/widgets/ms_button.dart';
 import 'package:ms27_app/core/widgets/ms_chip.dart';
+import 'package:ms27_app/core/widgets/ms_stars.dart';
 import 'package:ms27_app/core/widgets/ms_tag.dart';
 import 'package:ms27_app/features/auth/data/auth_repository_impl.dart';
+import 'package:ms27_app/features/checkin/presentation/checkin_screen.dart';
 import 'package:ms27_app/features/contacts/data/cached_contact_repository.dart';
 import 'package:ms27_app/features/contacts/presentation/contact_scan_sheet.dart';
 import 'package:ms27_app/features/contacts/presentation/people_i_met_screen.dart';
@@ -21,19 +27,30 @@ import 'package:ms27_app/features/inbox/presentation/inbox_screen.dart';
 import 'package:ms27_app/features/info/presentation/practical_info_screen.dart';
 import 'package:ms27_app/features/kit/presentation/kit_screen.dart';
 import 'package:ms27_app/features/kit/presentation/kit_variant_card.dart';
+import 'package:ms27_app/features/leads/data/lead_repository.dart';
+import 'package:ms27_app/features/leads/presentation/lead_result_card.dart';
+import 'package:ms27_app/features/leads/presentation/leads_screen.dart';
+import 'package:ms27_app/features/live/presentation/poll_card.dart';
+import 'package:ms27_app/features/live/presentation/question_list.dart';
 import 'package:ms27_app/features/meet/presentation/chat_screen.dart';
 import 'package:ms27_app/features/meet/presentation/meet_screen.dart';
 import 'package:ms27_app/features/meet/presentation/meeting_request_sheet.dart';
 import 'package:ms27_app/features/meet/presentation/person_screen.dart';
 import 'package:ms27_app/features/more/presentation/settings_screen.dart';
+import 'package:ms27_app/features/nps/presentation/nps_sheet.dart';
 import 'package:ms27_app/features/onboarding/presentation/code_input.dart';
 import 'package:ms27_app/features/onboarding/presentation/onboard_screen.dart';
+import 'package:ms27_app/features/onboarding/presentation/onboard_steps.dart';
 import 'package:ms27_app/features/onboarding/presentation/setup_screen.dart';
 import 'package:ms27_app/features/partners/presentation/partners_screen.dart';
 import 'package:ms27_app/features/profile/presentation/photo_pipeline.dart';
 import 'package:ms27_app/features/profile/presentation/profile_photo_controller.dart';
 import 'package:ms27_app/features/profile/presentation/profile_screen.dart';
+import 'package:ms27_app/features/program/presentation/program_cards.dart';
 import 'package:ms27_app/features/program/presentation/program_screen.dart';
+import 'package:ms27_app/features/program/presentation/session_screen.dart';
+import 'package:ms27_app/features/ratings/presentation/rate_sheet.dart';
+import 'package:ms27_app/features/ratings/presentation/rating_block.dart';
 import 'package:ms27_app/features/ticket/presentation/ticket_screen.dart';
 import 'package:ms27_app/features/venue/presentation/venue_map_screen.dart';
 
@@ -216,5 +233,140 @@ void main() {
     await _waitFor(tester, find.byType(InboxScreen));
     await _settle(tester);
     await _shot(binding, 'app-inbox');
+
+    // ---- Phase 4 ----
+    final clock = container.read(eventClockProvider) as OverridableEventClock;
+
+    // Live poll + Q&A: m3 (09:40–10:10) is live at 09:50 (the 09:28 chip is
+    // "next up", not live, so the test moves the clock inside the slot).
+    clock.setMinutesOfDay(mins('09:50'));
+    router.go(Routes.program);
+    await _settle(tester, 5);
+    unawaited(router.push(Routes.session('m3')));
+    await _waitFor(tester, find.byType(SessionScreen));
+    await _waitFor(tester, find.byType(PollCard));
+    await _waitFor(tester, find.byType(QuestionRow));
+    await _settle(tester);
+    await _shot(binding, 'app-session-live');
+    // Vote for the second option → bars with percentages, disabled.
+    final optionText = find.descendant(of: find.byType(PollCard), matching: find.byType(Text)).at(2);
+    await tester.tap(optionText);
+    await _waitFor(tester, find.textContaining('%'));
+    // Ask a question (Enter submits) → it joins the list as "You".
+    await tester.enterText(find.descendant(of: find.byType(QuestionInput), matching: find.byType(TextField)), 'Any numbers for the Nordic market?');
+    await tester.pump();
+    await tester.testTextInput.receiveAction(TextInputAction.send);
+    await _settle(tester, 10);
+    await _shot(binding, 'app-session-voted');
+
+    // Ratings: 24:00 → the prompt banner for the latest ended session in My
+    // day, then the Program rate card → sheet → 5 stars → Send.
+    router.go(Routes.program);
+    await _settle(tester, 5);
+    clock.setMinutesOfDay(mins('24:00'));
+    await _settle(tester, 18);
+    await _shot(binding, 'app-rate-prompt');
+    await _waitFor(tester, find.byType(RateCard));
+    await tester.tap(find.byType(RateCard));
+    await _waitFor(tester, find.byType(RateSheet));
+    // Let the sheet finish sliding up before tapping inside it.
+    await _settle(tester, 8);
+    await tester.tap(find.bySemanticsLabel('5 stars'));
+    await _settle(tester, 3);
+    await tester.tap(find.descendant(of: find.byType(RateSheet), matching: find.byType(MsChip)).first);
+    await _settle(tester, 3);
+    await _shot(binding, 'app-rate-sheet');
+    final sendRating = find.descendant(of: find.byType(RateSheet), matching: find.byType(MsButton)).last;
+    await tester.ensureVisible(sendRating);
+    await tester.tap(sendRating);
+    await _settle(tester, 8);
+    await _shot(binding, 'app-rate-sent');
+    // The rated session shows the rating block with Edit.
+    final rated = container.read(mockServerProvider).ratings.keys.first;
+    unawaited(router.push(Routes.session(rated)));
+    await _waitFor(tester, find.byType(SessionRatingBlock));
+    await _waitFor(tester, find.byType(MsStars));
+    await _settle(tester);
+    await _shot(binding, 'app-session-rated');
+
+    // NPS: the end-of-day prompt sits in the inbox; the More row opens the sheet.
+    router.go(Routes.more);
+    await _settle(tester, 5);
+    unawaited(showNpsSheet(rootNavigatorKey.currentContext!));
+    await _waitFor(tester, find.byType(NpsSheet));
+    await _settle(tester, 8);
+    await tester.tap(find.descendant(of: find.byType(NpsSheet), matching: find.text('9')));
+    await _settle(tester, 3);
+    await _shot(binding, 'app-nps');
+    final sendNps = find.descendant(of: find.byType(NpsSheet), matching: find.byType(MsButton)).last;
+    await tester.ensureVisible(sendNps);
+    await tester.tap(sendNps);
+    await _settle(tester, 8);
+    expect(find.byType(NpsSheet), findsNothing);
+
+    // Settings: notification mutes + Shared with (the Adform lead note landed at 40 s).
+    router.go(Routes.settings);
+    await _waitFor(tester, find.byType(SettingsScreen));
+    await _settle(tester, 5);
+    await tester.drag(find.byType(ListView).first, const Offset(0, -700));
+    await _settle(tester, 5);
+    await _shot(binding, 'app-settings-notifications');
+
+    // Exhibitor staff: "I'm exhibitor staff / organiser" → email → code → Leads.
+    await _staffLogin(tester, container, 'stand@adform.com');
+    // (mock server handle reused from the contact step)
+    await container.read(leadRepositoryProvider).scan(mock.sampleQrFor(mock.people[2]));
+    unawaited(
+      Navigator.of(rootNavigatorKey.currentContext!, rootNavigator: true).push(
+        MaterialPageRoute<void>(builder: (_) => LeadsScreen(scanner: (_, {required title, required hint}) async => mock.sampleQrFor(mock.people[1]))),
+      ),
+    );
+    await _waitFor(tester, find.byType(LeadsScreen));
+    await _settle(tester, 5);
+    await tester.tap(find.descendant(of: find.byType(LeadsScreen), matching: find.byType(MsButton)).first);
+    await _waitFor(tester, find.byType(LeadResultCard));
+    await _settle(tester, 8);
+    await _shot(binding, 'app-leads');
+    Navigator.of(rootNavigatorKey.currentContext!, rootNavigator: true).pop();
+    await _settle(tester, 5);
+
+    // Organiser: door scan with the big result card.
+    await _staffLogin(tester, container, 'organiser@stepnetwork.dk');
+    unawaited(
+      Navigator.of(rootNavigatorKey.currentContext!, rootNavigator: true).push(
+        MaterialPageRoute<void>(builder: (_) => CheckinScreen(scanner: (_, {required title, required hint}) async => mock.sampleQrFor(mock.people[3]))),
+      ),
+    );
+    await _waitFor(tester, find.byType(CheckinScreen));
+    await _settle(tester, 8);
+    await tester.tap(find.descendant(of: find.byType(CheckinScreen), matching: find.byType(MsButton)).first);
+    await _waitFor(tester, find.byType(MsAvatar));
+    await _settle(tester, 8);
+    await _shot(binding, 'app-checkin');
   });
+}
+
+/// Signs out and back in as a ticket-less staff account through the onboarding
+/// screen's staff link (`POST /auth/staff/*`), then finishes setup.
+Future<void> _staffLogin(WidgetTester tester, ProviderContainer container, String email) async {
+  await container.read(authRepositoryProvider).logout();
+  container.read(syncEngineProvider).resetPersonal();
+  await _waitFor(tester, find.byType(OnboardScreen));
+  await _settle(tester, 5);
+  await tester.tap(find.descendant(of: find.byType(OnboardScreen), matching: find.byType(TextButton)).first);
+  await _waitFor(tester, find.byType(EmailStep));
+  // The step switcher cross-fades for 200 ms; tap only once the old step is gone.
+  await _settle(tester, 5);
+  await tester.enterText(find.descendant(of: find.byType(EmailStep), matching: find.byType(TextField)), email);
+  await tester.pump();
+  await tester.tap(find.descendant(of: find.byType(EmailStep), matching: find.byType(MsButton)).first);
+  await _waitFor(tester, find.byType(CodeInput));
+  // Let the step switcher finish so the code lands in the code field, not the
+  // outgoing email field.
+  await _settle(tester, 5);
+  await tester.enterText(find.descendant(of: find.byType(CodeInput), matching: find.byType(TextField)), MockServer.validCode);
+  await _waitFor(tester, find.byType(SetupScreen));
+  await tester.tap(find.byType(MsButton).last);
+  await _waitFor(tester, find.byType(ProgramScreen));
+  await _settle(tester, 10);
 }

@@ -72,6 +72,20 @@ class MockServer {
   /// The one code the mock accepts (`POST /auth/verify`).
   static const validCode = '123456';
 
+  /// `GET /content/manifest` versions. Bump a key when its fixture changes so
+  /// installs that cached the old document (ETag) pull the new one.
+  static const manifestVersions = {
+    'program': 1,
+    'speakers': 1,
+    'lists': 1,
+    'share_templates': 1,
+    'practical_info': 1,
+    'app_texts': 1,
+    'venue_map': 1,
+    'feature_flags': 2,
+    'event_config': 1,
+  };
+
   final AssetBundle _bundle;
   final Random _random;
   final Duration minLatency;

@@ -91,7 +91,8 @@ class MsColors extends ThemeExtension<MsColors> {
     line2: Color(0x331A1A2E),
     tx: Color(0xFF1A1A2E),
     mut: Color(0xFF444452),
-    dim: Color(0xFF6E6A85),
+    // Prototype #6E6A85 reads 4.43:1 on surf2; nudged so small text passes AA.
+    dim: Color(0xFF65617C),
     priBg: Color(0xFF1E5AC8),
     priTx: Color(0xFFFFFFFF),
     onBg: Color(0xFF1E5AC8),
@@ -104,7 +105,8 @@ class MsColors extends ThemeExtension<MsColors> {
     warn: Color(0xFFB4235E),
     gold: Color(0xFF8A5D00),
     ok: Color(0xFF17664F),
-    mcTag: Color(0xFFD97AA5),
+    // Tag dot (non-text, 3:1): prototype #D97AA5 was 2.7:1 on white.
+    mcTag: Color(0xFFC2538A),
     bodyBg: Color(0xFFE3EBFA),
     hasShadow: true,
   );
@@ -126,7 +128,8 @@ class MsColors extends ThemeExtension<MsColors> {
     toastBg: Color(0xFFFFFFFF),
     toastTx: Color(0xFF1A1A2E),
     toastAcc: Color(0xFF1E5AC8),
-    accent: Color(0xFF009FE3),
+    // Summit cyan lifted a step so accent text passes AA on surf2 (#1F2D5F).
+    accent: Color(0xFF1FADEC),
     warn: Color(0xFFF8C9DF),
     gold: Color(0xFFF2C46B),
     ok: Color(0xFFA7E0D0),

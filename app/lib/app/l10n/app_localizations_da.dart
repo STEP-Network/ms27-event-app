@@ -840,4 +840,179 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get markAllRead => 'Markér alle som læst';
+
+  @override
+  String get kitIntro =>
+      'Fem færdige billeder med dit foto, hver med en opslagstekst du kan redigere. Gem billedet, kopiér teksten og slå det op på LinkedIn.';
+
+  @override
+  String get kitAddPhotoFirst => 'Tilføj dit foto først';
+
+  @override
+  String get kitAddPhotoFirstSub =>
+      'Billederne bliver meget bedre med dit ansigt på';
+
+  @override
+  String get kitLangEnglish => 'English';
+
+  @override
+  String get kitLangDanish => 'Dansk';
+
+  @override
+  String get kitCreating => 'Laver billede…';
+
+  @override
+  String get kitRenderFailed => 'Billedet kunne ikke laves';
+
+  @override
+  String get kitSaveImage => 'Gem billede';
+
+  @override
+  String get kitSaving => 'Gemmer…';
+
+  @override
+  String get kitCopyText => 'Kopiér tekst';
+
+  @override
+  String get kitWriteWithAi => 'Skriv en personlig version med AI';
+
+  @override
+  String get kitAiStub => 'AI-forslag kommer i en senere fase';
+
+  @override
+  String get kitImageSaved => 'Billedet er gemt i dine fotos';
+
+  @override
+  String get kitSaveDenied =>
+      'Giv adgang til fotos i Indstillinger for at gemme billeder';
+
+  @override
+  String get kitSaveFailed => 'Billedet kunne ikke gemmes';
+
+  @override
+  String get kitTextCopied => 'Tekst kopieret';
+
+  @override
+  String get kitFooterNote =>
+      'På LinkedIn: start et opslag, tilføj billedet, indsæt teksten. Billederne er 1200 × 627, LinkedIns anbefalede størrelse.';
+
+  @override
+  String get kitNoTemplates =>
+      'Delingspakken er på vej. Kig forbi igen, når du er online.';
+
+  @override
+  String kitImageLabel(int n, String label) {
+    return 'LinkedIn-billede $n: $label';
+  }
+
+  @override
+  String kitPostLabel(int n) {
+    return 'Opslagstekst $n';
+  }
+
+  @override
+  String get profileTitle => 'Min profil';
+
+  @override
+  String get profilePhotoLabel => 'Upload et profilbillede';
+
+  @override
+  String get profileTapToChange => 'Tryk på billedet for at skifte det';
+
+  @override
+  String get profileAddPhotoHint =>
+      'Tilføj et billede, så folk kan genkende dig';
+
+  @override
+  String get profileName => 'Navn';
+
+  @override
+  String get profileTitleField => 'Titel';
+
+  @override
+  String get profileTitlePlaceholder => 'f.eks. Head of Media';
+
+  @override
+  String get profileCompany => 'Virksomhed';
+
+  @override
+  String get profileNote =>
+      'Navn og virksomhed kommer fra din billet. Det er det, andre deltagere ser.';
+
+  @override
+  String get photoSheetTitle => 'Profilbillede';
+
+  @override
+  String get photoTakePhoto => 'Tag et billede';
+
+  @override
+  String get photoChooseLibrary => 'Vælg fra biblioteket';
+
+  @override
+  String get photoSample => 'Brug et eksempelbillede (dev)';
+
+  @override
+  String get photoRemove => 'Fjern billede';
+
+  @override
+  String get photoCropTitle => 'Beskær dit billede';
+
+  @override
+  String get photoUse => 'Brug billede';
+
+  @override
+  String get photoCropping => 'Beskærer…';
+
+  @override
+  String get photoUpdated => 'Billedet er opdateret';
+
+  @override
+  String get photoRemoved => 'Billedet er fjernet';
+
+  @override
+  String get photoUploadFailed => 'Billedet kunne ikke uploades. Prøv igen.';
+
+  @override
+  String get photoPermissionDenied =>
+      'Giv adgang til kamera eller fotos i Indstillinger for at tilføje et billede.';
+
+  @override
+  String get photoUnavailable => 'Billedet kunne ikke åbnes';
+
+  @override
+  String get venueTitle => 'Stedet';
+
+  @override
+  String get mapNoFloors =>
+      'Kortet kommer sammen med den endelige plantegning.';
+
+  @override
+  String mapFloorLabel(String floor) {
+    return 'Plantegning: $floor';
+  }
+
+  @override
+  String get infoEmpty => 'Praktisk info kommer tættere på dagen.';
+
+  @override
+  String get partnersEmpty =>
+      'Partnere offentliggøres, efterhånden som aftalerne lander.';
+
+  @override
+  String get partnerVisitWebsite => 'Besøg hjemmeside';
+
+  @override
+  String partnerStand(String stand) {
+    return 'Stand $stand';
+  }
+
+  @override
+  String rateSummitThanks(int score) {
+    return 'Tak, du gav $score/10';
+  }
+
+  @override
+  String rateSummitOneMore(int count) {
+    return 'Du har bedømt $count sessioner. Et sidste spørgsmål';
+  }
 }

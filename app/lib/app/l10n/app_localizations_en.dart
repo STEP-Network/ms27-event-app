@@ -842,4 +842,175 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get markAllRead => 'Mark all read';
+
+  @override
+  String get kitIntro =>
+      'Five ready-made images with your photo, each with a post text you can edit. Save the image, copy the text, and post it on LinkedIn.';
+
+  @override
+  String get kitAddPhotoFirst => 'Add your photo first';
+
+  @override
+  String get kitAddPhotoFirstSub =>
+      'The images look much better with your face on them';
+
+  @override
+  String get kitLangEnglish => 'English';
+
+  @override
+  String get kitLangDanish => 'Dansk';
+
+  @override
+  String get kitCreating => 'Creating image…';
+
+  @override
+  String get kitRenderFailed => 'Couldn\'t create this image';
+
+  @override
+  String get kitSaveImage => 'Save image';
+
+  @override
+  String get kitSaving => 'Saving…';
+
+  @override
+  String get kitCopyText => 'Copy text';
+
+  @override
+  String get kitWriteWithAi => 'Write a personal version with AI';
+
+  @override
+  String get kitAiStub => 'AI suggestions arrive in a later phase';
+
+  @override
+  String get kitImageSaved => 'Image saved to your photos';
+
+  @override
+  String get kitSaveDenied => 'Allow photo access in Settings to save images';
+
+  @override
+  String get kitSaveFailed => 'Couldn\'t save the image';
+
+  @override
+  String get kitTextCopied => 'Text copied';
+
+  @override
+  String get kitFooterNote =>
+      'On LinkedIn: start a post, add the image, paste the text. Images are 1200 × 627, LinkedIn\'s recommended size.';
+
+  @override
+  String get kitNoTemplates =>
+      'The share kit is on its way. Check back when you\'re online.';
+
+  @override
+  String kitImageLabel(int n, String label) {
+    return 'LinkedIn image $n: $label';
+  }
+
+  @override
+  String kitPostLabel(int n) {
+    return 'Post text $n';
+  }
+
+  @override
+  String get profileTitle => 'My profile';
+
+  @override
+  String get profilePhotoLabel => 'Upload a profile photo';
+
+  @override
+  String get profileTapToChange => 'Tap the photo to change it';
+
+  @override
+  String get profileAddPhotoHint => 'Add a photo so people recognise you';
+
+  @override
+  String get profileName => 'Name';
+
+  @override
+  String get profileTitleField => 'Title';
+
+  @override
+  String get profileTitlePlaceholder => 'e.g. Head of Media';
+
+  @override
+  String get profileCompany => 'Company';
+
+  @override
+  String get profileNote =>
+      'Name and company come from your ticket. This is what other attendees see.';
+
+  @override
+  String get photoSheetTitle => 'Profile photo';
+
+  @override
+  String get photoTakePhoto => 'Take a photo';
+
+  @override
+  String get photoChooseLibrary => 'Choose from library';
+
+  @override
+  String get photoSample => 'Use a sample photo (dev)';
+
+  @override
+  String get photoRemove => 'Remove photo';
+
+  @override
+  String get photoCropTitle => 'Crop your photo';
+
+  @override
+  String get photoUse => 'Use photo';
+
+  @override
+  String get photoCropping => 'Cropping…';
+
+  @override
+  String get photoUpdated => 'Photo updated';
+
+  @override
+  String get photoRemoved => 'Photo removed';
+
+  @override
+  String get photoUploadFailed => 'Couldn\'t upload your photo. Try again.';
+
+  @override
+  String get photoPermissionDenied =>
+      'Allow camera or photo access in Settings to add a photo.';
+
+  @override
+  String get photoUnavailable => 'Couldn\'t open that picture';
+
+  @override
+  String get venueTitle => 'Venue';
+
+  @override
+  String get mapNoFloors => 'The venue map arrives with the final floor plan.';
+
+  @override
+  String mapFloorLabel(String floor) {
+    return 'Floor plan: $floor';
+  }
+
+  @override
+  String get infoEmpty => 'Practical info arrives closer to the day.';
+
+  @override
+  String get partnersEmpty => 'Partners are announced as contracts sign.';
+
+  @override
+  String get partnerVisitWebsite => 'Visit website';
+
+  @override
+  String partnerStand(String stand) {
+    return 'Stand $stand';
+  }
+
+  @override
+  String rateSummitThanks(int score) {
+    return 'Thanks, you gave $score/10';
+  }
+
+  @override
+  String rateSummitOneMore(int count) {
+    return 'You rated $count sessions. One last question';
+  }
 }

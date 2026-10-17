@@ -27,7 +27,13 @@
   "onboardScanSoonTitle": "Scanning arrives in the next phase",
   "onboardScanSoonBody": "For now, use the email you bought your ticket with.",
   "ticketFoundWelcome": "Ticket found. Welcome, {firstName}",
-  "@ticketFoundWelcome": { "placeholders": { "firstName": { "type": "String" } } },
+  "@ticketFoundWelcome": {
+    "placeholders": {
+      "firstName": {
+        "type": "String"
+      }
+    }
+  },
   "setupStep": "Step 2 of 2",
   "setupTitle": "Make it yours",
   "setupIntro": "Tell us a bit about you. We'll flag sessions and people for you. Change it any time under More.",
@@ -53,28 +59,70 @@
   "filterMasterclass": "Masterclass",
   "programMasterclassNote": "On the 1st floor, with limited seats. Book to secure your place.",
   "programForYouNote": "Matched to {interests}.",
-  "@programForYouNote": { "placeholders": { "interests": { "type": "String" } } },
+  "@programForYouNote": {
+    "placeholders": {
+      "interests": {
+        "type": "String"
+      }
+    }
+  },
   "programNoMatch": "No sessions match \"{query}\"",
-  "@programNoMatch": { "placeholders": { "query": { "type": "String" } } },
+  "@programNoMatch": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
   "programNoMatchHint": "Try a speaker name, a room like Charlie, or a stage.",
   "programEmpty": "Nothing here yet.",
   "nextInYourDay": "Next in your day, in {minutes} min",
-  "@nextInYourDay": { "placeholders": { "minutes": { "type": "int" } } },
+  "@nextInYourDay": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "live": "Live",
   "liveUntil": "{place}, until {time}. Q&A open",
-  "@liveUntil": { "placeholders": { "place": { "type": "String" }, "time": { "type": "String" } } },
+  "@liveUntil": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "forYou": "For you",
   "mainStage": "Main Stage",
   "masterclass": "Masterclass",
   "masterclassRoom": "Masterclass, {room}",
-  "@masterclassRoom": { "placeholders": { "room": { "type": "String" } } },
+  "@masterclassRoom": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
   "breakTag": "Break",
   "meetingTag": "Meeting",
   "youreBooked": "You're booked",
   "fullWaitlistOpen": "Full, waitlist open",
   "fullYoureWaiting": "Full, you're on the waitlist",
   "seatsLeftOf": "{left} of {capacity} seats left",
-  "@seatsLeftOf": { "placeholders": { "left": { "type": "int" }, "capacity": { "type": "int" } } },
+  "@seatsLeftOf": {
+    "placeholders": {
+      "left": {
+        "type": "int"
+      },
+      "capacity": {
+        "type": "int"
+      }
+    }
+  },
   "overlapsYourDay": "Overlaps your day",
   "book": "Book",
   "booked": "Booked",
@@ -83,20 +131,50 @@
   "addToMyDay": "Add to My day",
   "removeFromMyDay": "Remove from My day",
   "addToMyDayLabel": "Add to My day: {title}",
-  "@addToMyDayLabel": { "placeholders": { "title": { "type": "String" } } },
+  "@addToMyDayLabel": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "removeFromMyDayLabel": "Remove from My day: {title}",
-  "@removeFromMyDayLabel": { "placeholders": { "title": { "type": "String" } } },
+  "@removeFromMyDayLabel": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "inMyDay": "In My day",
   "programDemoNote": "Sample programme. Event clock: {clock}. Change it under More.",
-  "@programDemoNote": { "placeholders": { "clock": { "type": "String" } } },
+  "@programDemoNote": {
+    "placeholders": {
+      "clock": {
+        "type": "String"
+      }
+    }
+  },
   "afterTheEvent": "after the event",
   "toastAddedToMyDay": "Added to My day",
   "toastAddedOverlaps": "Added. Overlaps {title}",
-  "@toastAddedOverlaps": { "placeholders": { "title": { "type": "String" } } },
+  "@toastAddedOverlaps": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "toastRemovedFromMyDay": "Removed from My day",
   "toastSeatBooked": "Seat booked",
   "toastSeatBookedOverlaps": "Seat booked. Overlaps {title}",
-  "@toastSeatBookedOverlaps": { "placeholders": { "title": { "type": "String" } } },
+  "@toastSeatBookedOverlaps": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "toastSeatCancelled": "Seat cancelled",
   "toastOnWaitlist": "You're on the waitlist",
   "toastMeetingCancelled": "Meeting cancelled",
@@ -104,14 +182,53 @@
   "sessionOverlaps": "Overlaps",
   "sessionWouldOverlap": "Would overlap",
   "sessionOverlapsDetail": "{verb} {title} ({from}–{to}){more} in your day.",
-  "@sessionOverlapsDetail": { "placeholders": { "verb": { "type": "String" }, "title": { "type": "String" }, "from": { "type": "String" }, "to": { "type": "String" }, "more": { "type": "String" } } },
+  "@sessionOverlapsDetail": {
+    "placeholders": {
+      "verb": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "more": {
+        "type": "String"
+      }
+    }
+  },
   "andNMore": " and {count} more",
-  "@andNMore": { "placeholders": { "count": { "type": "int" } } },
+  "@andNMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "yourSeatIsBooked": "Your seat is booked",
   "seatsLeft": "{left} seats left",
-  "@seatsLeft": { "placeholders": { "left": { "type": "int" } } },
+  "@seatsLeft": {
+    "placeholders": {
+      "left": {
+        "type": "int"
+      }
+    }
+  },
   "bookedOfCapacity": "{booked} of {capacity} booked",
-  "@bookedOfCapacity": { "placeholders": { "booked": { "type": "int" }, "capacity": { "type": "int" } } },
+  "@bookedOfCapacity": {
+    "placeholders": {
+      "booked": {
+        "type": "int"
+      },
+      "capacity": {
+        "type": "int"
+      }
+    }
+  },
   "cancelMySeat": "Cancel my seat",
   "cancelFreesSeat": "Cancelling frees the seat for the waitlist.",
   "bookASeat": "Book a seat",
@@ -120,33 +237,84 @@
   "waitlistPushNote": "We'll send a push if a seat opens.",
   "joinWaitlist": "Join waitlist",
   "peopleWaiting": "{count} people are waiting.",
-  "@peopleWaiting": { "placeholders": { "count": { "type": "int" } } },
+  "@peopleWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "about": "About",
   "showOnMap": "Show on map",
   "placeMasterclass": "{room}, 1st floor",
-  "@placeMasterclass": { "placeholders": { "room": { "type": "String" } } },
+  "@placeMasterclass": {
+    "placeholders": {
+      "room": {
+        "type": "String"
+      }
+    }
+  },
   "placeMainStage": "Main Stage, Hall A",
   "placeTrackStage": "{track} stage",
-  "@placeTrackStage": { "placeholders": { "track": { "type": "String" } } },
+  "@placeTrackStage": {
+    "placeholders": {
+      "track": {
+        "type": "String"
+      }
+    }
+  },
   "myDayTitle": "My day",
   "myDayItemsPlanned": "{count, plural, =0{Nothing planned yet} =1{1 item planned} other{{count} items planned}}",
-  "@myDayItemsPlanned": { "placeholders": { "count": { "type": "int" } } },
+  "@myDayItemsPlanned": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "myDayNext": ". Next: {title} at {time}",
-  "@myDayNext": { "placeholders": { "title": { "type": "String" }, "time": { "type": "String" } } },
+  "@myDayNext": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "addToCalendar": "Add to calendar",
   "addToCalendarStub": "In the real app this adds your day to your calendar",
   "myDayEmptyTitle": "Nothing planned yet",
   "myDayEmptyBody": "Tap the plus on any session in the program to build your day.",
   "openTheProgram": "Open the program",
   "itemsOverlap": "{count} items overlap",
-  "@itemsOverlap": { "placeholders": { "count": { "type": "int" } } },
+  "@itemsOverlap": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "itemsOverlapHint": "Remove the one you'll skip, right in the list below.",
   "remindersOnNote": "Reminders on: we nudge you 10 min before each item.",
   "nowLabel": "Now {time}",
-  "@nowLabel": { "placeholders": { "time": { "type": "String" } } },
+  "@nowLabel": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "overlaps": "Overlaps",
   "meetingWith": "Meeting, {where}",
-  "@meetingWith": { "placeholders": { "where": { "type": "String" } } },
+  "@meetingWith": {
+    "placeholders": {
+      "where": {
+        "type": "String"
+      }
+    }
+  },
   "ticketSummitPass": "Summit pass",
   "ticketWorksOffline": "Works offline",
   "ticketDate": "Date",
@@ -162,13 +330,25 @@
   "shareOnLinkedIn": "Share on LinkedIn",
   "shareOnLinkedInSub": "5 ready-made posts with your photo",
   "unreadCount": "{count} unread",
-  "@unreadCount": { "placeholders": { "count": { "type": "int" } } },
+  "@unreadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "allCaughtUp": "All caught up",
   "practicalInfoSub": "Getting there, wifi, wardrobe",
   "venueMapSub": "Stages and rooms",
   "peopleIMet": "People I met",
   "savedCount": "{count} saved",
-  "@savedCount": { "placeholders": { "count": { "type": "int" } } },
+  "@savedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "partnersSub": "Sponsors and afsendere",
   "rateSummit": "Rate Media Summit '27",
   "rateSummitSub": "Takes 20 seconds",
@@ -179,7 +359,13 @@
   "eventClock": "Event clock",
   "eventClockHint": "Jump through the day to see live rows, next-up and post-event states.",
   "clockSetTo": "Clock set to {label}",
-  "@clockSetTo": { "placeholders": { "label": { "type": "String" } } },
+  "@clockSetTo": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
   "signOutAndReset": "Sign out and reset",
   "designGallery": "Design-system gallery",
   "appearance": "Appearance",
@@ -205,24 +391,48 @@
   "onboardSending": "Sending…",
   "onboardCodeTitle": "Enter your code",
   "onboardCodeIntro": "We sent a 6-digit code to {email}. It expires in 10 minutes.",
-  "@onboardCodeIntro": { "placeholders": { "email": { "type": "String" } } },
+  "@onboardCodeIntro": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
   "onboardCodeLabel": "6-digit code",
   "onboardVerify": "Verify",
   "onboardVerifying": "Checking…",
   "onboardResend": "Resend code",
   "onboardResendIn": "Resend code in {seconds} s",
-  "@onboardResendIn": { "placeholders": { "seconds": { "type": "int" } } },
+  "@onboardResendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
   "onboardCodeResent": "We sent a new code",
   "onboardUseDifferentEmail": "Use a different email",
   "onboardErrorInvalidCode": "That code is not right. Check the email and try again.",
   "onboardErrorRateLimited": "Too many attempts. Request a new code.",
   "onboardErrorTicketNotFound": "We couldn't find a ticket for that confirmation. Try the email you bought it with.",
   "onboardErrorRebind": "This ticket is already in use on another phone. We sent a code to {email}. Enter that email to continue.",
-  "@onboardErrorRebind": { "placeholders": { "email": { "type": "String" } } },
+  "@onboardErrorRebind": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
   "onboardErrorNetwork": "No connection. Check your internet and try again.",
   "onboardErrorGeneric": "Something went wrong. Please try again.",
   "onboardDevNote": "Development build: any email works, the code is {code}.",
-  "@onboardDevNote": { "placeholders": { "code": { "type": "String" } } },
+  "@onboardDevNote": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
   "scanTitle": "Scan your ticket confirmation",
   "scanHint": "Hold the QR code from your confirmation email or PDF inside the frame.",
   "scanCameraDeniedTitle": "Camera access is off",
@@ -252,7 +462,16 @@
   "deleteAccountDone": "Your account has been deleted",
   "deleteAccountFailed": "We couldn't delete your account. Try again later.",
   "versionFooter": "Media Summit '27 app {version} ({build})",
-  "@versionFooter": { "placeholders": { "version": { "type": "String" }, "build": { "type": "String" } } },
+  "@versionFooter": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "build": {
+        "type": "String"
+      }
+    }
+  },
   "waitlistClosed": "The waitlist is closed for this session",
   "calendarShared": "Your day is ready to add to your calendar",
   "calendarEmpty": "Add something to My day first",
@@ -261,18 +480,135 @@
   "kitCardSub": "5 LinkedIn posts with your photo, ready to share",
   "dismiss": "Dismiss",
   "rateCardTitle": "How was \"{title}\"?",
-  "@rateCardTitle": { "placeholders": { "title": { "type": "String" } } },
+  "@rateCardTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "rateCardSub": "Rate it and send the speaker feedback",
   "rateCardMore": "{count} sessions to rate. ",
-  "@rateCardMore": { "placeholders": { "count": { "type": "int" } } },
+  "@rateCardMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "rateStub": "Ratings open in the next phase",
   "ticketNumberPending": "Ticket number arrives with your pass",
   "reminderTitle": "Starting in {minutes} min: {title}",
-  "@reminderTitle": { "placeholders": { "minutes": { "type": "int" }, "title": { "type": "String" } } },
+  "@reminderTitle": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "reminderChannelName": "Session reminders",
   "reminderChannelDescription": "10 minutes before each item in My day",
   "reminderInboxTitle": "Starting soon",
   "inboxEmpty": "Nothing here yet",
   "inboxEmptyBody": "Reminders, seat updates and messages from the organisers land here.",
-  "markAllRead": "Mark all read"
+  "markAllRead": "Mark all read",
+  "kitIntro": "Five ready-made images with your photo, each with a post text you can edit. Save the image, copy the text, and post it on LinkedIn.",
+  "kitAddPhotoFirst": "Add your photo first",
+  "kitAddPhotoFirstSub": "The images look much better with your face on them",
+  "kitLangEnglish": "English",
+  "kitLangDanish": "Dansk",
+  "kitCreating": "Creating image…",
+  "kitRenderFailed": "Couldn't create this image",
+  "kitSaveImage": "Save image",
+  "kitSaving": "Saving…",
+  "kitCopyText": "Copy text",
+  "kitWriteWithAi": "Write a personal version with AI",
+  "kitAiStub": "AI suggestions arrive in a later phase",
+  "kitImageSaved": "Image saved to your photos",
+  "kitSaveDenied": "Allow photo access in Settings to save images",
+  "kitSaveFailed": "Couldn't save the image",
+  "kitTextCopied": "Text copied",
+  "kitFooterNote": "On LinkedIn: start a post, add the image, paste the text. Images are 1200 × 627, LinkedIn's recommended size.",
+  "kitNoTemplates": "The share kit is on its way. Check back when you're online.",
+  "kitImageLabel": "LinkedIn image {n}: {label}",
+  "@kitImageLabel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "kitPostLabel": "Post text {n}",
+  "@kitPostLabel": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "profileTitle": "My profile",
+  "profilePhotoLabel": "Upload a profile photo",
+  "profileTapToChange": "Tap the photo to change it",
+  "profileAddPhotoHint": "Add a photo so people recognise you",
+  "profileName": "Name",
+  "profileTitleField": "Title",
+  "profileTitlePlaceholder": "e.g. Head of Media",
+  "profileCompany": "Company",
+  "profileNote": "Name and company come from your ticket. This is what other attendees see.",
+  "photoSheetTitle": "Profile photo",
+  "photoTakePhoto": "Take a photo",
+  "photoChooseLibrary": "Choose from library",
+  "photoSample": "Use a sample photo (dev)",
+  "photoRemove": "Remove photo",
+  "photoCropTitle": "Crop your photo",
+  "photoUse": "Use photo",
+  "photoCropping": "Cropping…",
+  "photoUpdated": "Photo updated",
+  "photoRemoved": "Photo removed",
+  "photoUploadFailed": "Couldn't upload your photo. Try again.",
+  "photoPermissionDenied": "Allow camera or photo access in Settings to add a photo.",
+  "photoUnavailable": "Couldn't open that picture",
+  "venueTitle": "Venue",
+  "mapNoFloors": "The venue map arrives with the final floor plan.",
+  "mapFloorLabel": "Floor plan: {floor}",
+  "@mapFloorLabel": {
+    "placeholders": {
+      "floor": {
+        "type": "String"
+      }
+    }
+  },
+  "infoEmpty": "Practical info arrives closer to the day.",
+  "partnersEmpty": "Partners are announced as contracts sign.",
+  "partnerVisitWebsite": "Visit website",
+  "partnerStand": "Stand {stand}",
+  "@partnerStand": {
+    "placeholders": {
+      "stand": {
+        "type": "String"
+      }
+    }
+  },
+  "rateSummitThanks": "Thanks, you gave {score}/10",
+  "@rateSummitThanks": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "rateSummitOneMore": "You rated {count} sessions. One last question",
+  "@rateSummitOneMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

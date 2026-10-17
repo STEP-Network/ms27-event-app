@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ms27_app/app/l10n/app_localizations.dart';
+import 'package:ms27_app/app/l10n/locale_setting.dart';
 import 'package:ms27_app/app/theme/ms_theme.dart';
 import 'package:ms27_app/core/clock/clock_providers.dart';
 import 'package:ms27_app/core/clock/event_clock.dart';
@@ -83,6 +84,7 @@ List<Override> screenOverrides({
     meetingsProvider.overrideWith((_) => Stream.value(const <Meeting>[])),
     inboxUnreadProvider.overrideWith((_) => Stream.value(0)),
     profileProvider.overrideWith((_) => Stream.value(profile)),
+    uiLanguageCodeProvider.overrideWithValue('en'),
     eventClockProvider.overrideWithValue(clock),
     nowProvider.overrideWith((_) => Stream.value(EventDate.at(mins(now)))),
     agendaFailuresProvider.overrideWith((_) => const Stream<AgendaFailure>.empty()),

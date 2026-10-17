@@ -8,15 +8,20 @@ import '../features/agenda/presentation/my_day_screen.dart';
 import '../features/auth/data/auth_repository_impl.dart';
 import '../features/dev/gallery_screen.dart';
 import '../features/inbox/presentation/inbox_screen.dart';
+import '../features/info/presentation/practical_info_screen.dart';
+import '../features/kit/presentation/kit_screen.dart';
 import '../features/meet/presentation/meet_screen.dart';
 import '../features/more/presentation/more_screen.dart';
 import '../features/more/presentation/placeholder_screen.dart';
 import '../features/more/presentation/settings_screen.dart';
 import '../features/onboarding/presentation/onboard_screen.dart';
 import '../features/onboarding/presentation/setup_screen.dart';
+import '../features/partners/presentation/partners_screen.dart';
+import '../features/profile/presentation/profile_screen.dart';
 import '../features/program/presentation/program_screen.dart';
 import '../features/program/presentation/session_screen.dart';
 import '../features/ticket/presentation/ticket_screen.dart';
+import '../features/venue/presentation/venue_map_screen.dart';
 import 'env.dart';
 import 'shell.dart';
 
@@ -100,7 +105,7 @@ GoRouter router(Ref ref) {
               GoRoute(
                 path: Routes.ticket,
                 builder: (_, _) => const TicketScreen(),
-                routes: [_mapRoute(), _simple('info', PlaceholderKind.info)],
+                routes: [_mapRoute(), _infoRoute()],
               ),
             ],
           ),
@@ -125,10 +130,10 @@ GoRouter router(Ref ref) {
                 routes: [
                   _inboxRoute(),
                   _mapRoute(),
-                  _simple('partners', PlaceholderKind.partners),
-                  _simple('info', PlaceholderKind.info),
-                  _simple('profile', PlaceholderKind.profile),
-                  _simple('kit', PlaceholderKind.kit),
+                  GoRoute(path: 'partners', builder: (_, s) => PartnersScreen(openId: s.uri.queryParameters['id'])),
+                  _infoRoute(),
+                  GoRoute(path: 'profile', builder: (_, _) => const ProfileScreen()),
+                  GoRoute(path: 'kit', builder: (_, _) => const KitScreen()),
                   _simple('leads', PlaceholderKind.leads),
                   _simple('met', PlaceholderKind.met),
                   GoRoute(path: 'settings', builder: (_, _) => const SettingsScreen()),
@@ -149,8 +154,9 @@ List<GoRoute> _sessionRoutes() => [
 GoRoute _personRoute() =>
     GoRoute(path: 'person/:id', builder: (_, s) => PlaceholderScreen(kind: PlaceholderKind.person, id: s.pathParameters['id']));
 
-GoRoute _mapRoute() =>
-    GoRoute(path: 'map', builder: (_, s) => PlaceholderScreen(kind: PlaceholderKind.map, id: s.uri.queryParameters['loc']));
+GoRoute _mapRoute() => GoRoute(path: 'map', builder: (_, s) => VenueMapScreen(loc: s.uri.queryParameters['loc']));
+
+GoRoute _infoRoute() => GoRoute(path: 'info', builder: (_, _) => const PracticalInfoScreen());
 
 GoRoute _inboxRoute() => GoRoute(path: 'inbox', builder: (_, _) => const InboxScreen());
 

@@ -1543,6 +1543,312 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mark all read'**
   String get markAllRead;
+
+  /// No description provided for @kitIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Five ready-made images with your photo, each with a post text you can edit. Save the image, copy the text, and post it on LinkedIn.'**
+  String get kitIntro;
+
+  /// No description provided for @kitAddPhotoFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your photo first'**
+  String get kitAddPhotoFirst;
+
+  /// No description provided for @kitAddPhotoFirstSub.
+  ///
+  /// In en, this message translates to:
+  /// **'The images look much better with your face on them'**
+  String get kitAddPhotoFirstSub;
+
+  /// No description provided for @kitLangEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get kitLangEnglish;
+
+  /// No description provided for @kitLangDanish.
+  ///
+  /// In en, this message translates to:
+  /// **'Dansk'**
+  String get kitLangDanish;
+
+  /// No description provided for @kitCreating.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating image…'**
+  String get kitCreating;
+
+  /// No description provided for @kitRenderFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t create this image'**
+  String get kitRenderFailed;
+
+  /// No description provided for @kitSaveImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Save image'**
+  String get kitSaveImage;
+
+  /// No description provided for @kitSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get kitSaving;
+
+  /// No description provided for @kitCopyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy text'**
+  String get kitCopyText;
+
+  /// No description provided for @kitWriteWithAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a personal version with AI'**
+  String get kitWriteWithAi;
+
+  /// No description provided for @kitAiStub.
+  ///
+  /// In en, this message translates to:
+  /// **'AI suggestions arrive in a later phase'**
+  String get kitAiStub;
+
+  /// No description provided for @kitImageSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Image saved to your photos'**
+  String get kitImageSaved;
+
+  /// No description provided for @kitSaveDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow photo access in Settings to save images'**
+  String get kitSaveDenied;
+
+  /// No description provided for @kitSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the image'**
+  String get kitSaveFailed;
+
+  /// No description provided for @kitTextCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Text copied'**
+  String get kitTextCopied;
+
+  /// No description provided for @kitFooterNote.
+  ///
+  /// In en, this message translates to:
+  /// **'On LinkedIn: start a post, add the image, paste the text. Images are 1200 × 627, LinkedIn\'s recommended size.'**
+  String get kitFooterNote;
+
+  /// No description provided for @kitNoTemplates.
+  ///
+  /// In en, this message translates to:
+  /// **'The share kit is on its way. Check back when you\'re online.'**
+  String get kitNoTemplates;
+
+  /// No description provided for @kitImageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'LinkedIn image {n}: {label}'**
+  String kitImageLabel(int n, String label);
+
+  /// No description provided for @kitPostLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Post text {n}'**
+  String kitPostLabel(int n);
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My profile'**
+  String get profileTitle;
+
+  /// No description provided for @profilePhotoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload a profile photo'**
+  String get profilePhotoLabel;
+
+  /// No description provided for @profileTapToChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the photo to change it'**
+  String get profileTapToChange;
+
+  /// No description provided for @profileAddPhotoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo so people recognise you'**
+  String get profileAddPhotoHint;
+
+  /// No description provided for @profileName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get profileName;
+
+  /// No description provided for @profileTitleField.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get profileTitleField;
+
+  /// No description provided for @profileTitlePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Head of Media'**
+  String get profileTitlePlaceholder;
+
+  /// No description provided for @profileCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Company'**
+  String get profileCompany;
+
+  /// No description provided for @profileNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Name and company come from your ticket. This is what other attendees see.'**
+  String get profileNote;
+
+  /// No description provided for @photoSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile photo'**
+  String get photoSheetTitle;
+
+  /// No description provided for @photoTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get photoTakePhoto;
+
+  /// No description provided for @photoChooseLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from library'**
+  String get photoChooseLibrary;
+
+  /// No description provided for @photoSample.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a sample photo (dev)'**
+  String get photoSample;
+
+  /// No description provided for @photoRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get photoRemove;
+
+  /// No description provided for @photoCropTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop your photo'**
+  String get photoCropTitle;
+
+  /// No description provided for @photoUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use photo'**
+  String get photoUse;
+
+  /// No description provided for @photoCropping.
+  ///
+  /// In en, this message translates to:
+  /// **'Cropping…'**
+  String get photoCropping;
+
+  /// No description provided for @photoUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo updated'**
+  String get photoUpdated;
+
+  /// No description provided for @photoRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo removed'**
+  String get photoRemoved;
+
+  /// No description provided for @photoUploadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t upload your photo. Try again.'**
+  String get photoUploadFailed;
+
+  /// No description provided for @photoPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow camera or photo access in Settings to add a photo.'**
+  String get photoPermissionDenied;
+
+  /// No description provided for @photoUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open that picture'**
+  String get photoUnavailable;
+
+  /// No description provided for @venueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Venue'**
+  String get venueTitle;
+
+  /// No description provided for @mapNoFloors.
+  ///
+  /// In en, this message translates to:
+  /// **'The venue map arrives with the final floor plan.'**
+  String get mapNoFloors;
+
+  /// No description provided for @mapFloorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Floor plan: {floor}'**
+  String mapFloorLabel(String floor);
+
+  /// No description provided for @infoEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Practical info arrives closer to the day.'**
+  String get infoEmpty;
+
+  /// No description provided for @partnersEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Partners are announced as contracts sign.'**
+  String get partnersEmpty;
+
+  /// No description provided for @partnerVisitWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit website'**
+  String get partnerVisitWebsite;
+
+  /// No description provided for @partnerStand.
+  ///
+  /// In en, this message translates to:
+  /// **'Stand {stand}'**
+  String partnerStand(String stand);
+
+  /// No description provided for @rateSummitThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks, you gave {score}/10'**
+  String rateSummitThanks(int score);
+
+  /// No description provided for @rateSummitOneMore.
+  ///
+  /// In en, this message translates to:
+  /// **'You rated {count} sessions. One last question'**
+  String rateSummitOneMore(int count);
 }
 
 class _AppLocalizationsDelegate

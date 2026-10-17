@@ -17,6 +17,7 @@ import '../../auth/data/auth_repository_impl.dart';
 import '../../content/data/cached_content_repository.dart';
 import '../../inbox/data/cached_inbox_repository.dart';
 import '../../profile/data/cached_profile_repository.dart';
+import 'more_providers.dart';
 
 /// vMore: profile row, LinkedIn kit, inbox, 2×2 tiles, NPS, settings and the
 /// dev-only prototype controls (event clock + reset).
@@ -29,6 +30,14 @@ class MoreScreen extends ConsumerWidget {
     final c = context.ms;
     final profile = ref.watch(profileProvider).value ?? const Profile();
     final unread = ref.watch(inboxUnreadProvider).value ?? 0;
+    final met = ref.watch(peopleMetCountProvider).value ?? 0;
+    final rated = ref.watch(ratedSessionsCountProvider).value ?? 0;
+    final nps = ref.watch(npsScoreProvider).value;
+    final rateSub = nps != null
+        ? l10n.rateSummitThanks(nps)
+        : rated > 0
+            ? l10n.rateSummitOneMore(rated)
+            : l10n.rateSummitSub;
     final bottom = MediaQuery.paddingOf(context).bottom + 40;
     String p(String sub) => '${Routes.more}/$sub';
 
@@ -71,7 +80,7 @@ class MoreScreen extends ConsumerWidget {
                   children: [
                     _Tile(icon: 'info', bg: const Color(0x26009FE3), fg: c.accent, title: l10n.practicalInfo, sub: l10n.practicalInfoSub, onTap: () => context.push(p('info'))),
                     _Tile(icon: 'map', bg: const Color(0x261E5AC8), fg: c.accent, title: l10n.venueMap, sub: l10n.venueMapSub, onTap: () => context.push(p('map'))),
-                    _Tile(icon: 'meet', bg: const Color(0x4DA7E0D0), fg: c.ok, title: l10n.peopleIMet, sub: l10n.savedCount(0), onTap: () => context.push(p('met'))),
+                    _Tile(icon: 'meet', bg: const Color(0x4DA7E0D0), fg: c.ok, title: l10n.peopleIMet, sub: l10n.savedCount(met), onTap: () => context.push(p('met'))),
                     _Tile(icon: 'heart', bg: const Color(0x59F8C9DF), fg: c.warn, title: l10n.partners, sub: l10n.partnersSub, onTap: () => context.push(p('partners'))),
                   ],
                 ),
@@ -79,7 +88,7 @@ class MoreScreen extends ConsumerWidget {
                 _Row(
                   leading: MsAvatar(color: const Color(0x2EF2C46B), child: MsIcon('star', color: c.gold)),
                   title: l10n.rateSummit,
-                  subtitle: l10n.rateSummitSub,
+                  subtitle: rateSub,
                   onTap: () => ref.read(toastControllerProvider.notifier).show(l10n.rateSummitStub),
                 ),
                 _Row(

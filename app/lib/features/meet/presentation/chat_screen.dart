@@ -129,7 +129,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                 children: [for (final q in lists.quickReplies) MsChip(label: q, onTap: () => _send(q, quick: true))],
               ),
             Padding(
-              padding: EdgeInsets.fromLTRB(20, 10, 20, 12 + MediaQuery.paddingOf(context).bottom),
+              // Clears the tab bar and the raised Ticket button like the scroll inset does.
+              padding: EdgeInsets.fromLTRB(20, 10, 20, 10 + MediaQuery.paddingOf(context).bottom + kTabBarRaisedOverhang),
               child: Container(
                 padding: const EdgeInsets.fromLTRB(14, 6, 6, 6),
                 decoration: BoxDecoration(color: c.surf, borderRadius: BorderRadius.circular(MsRadius.field), border: Border.all(color: c.line)),

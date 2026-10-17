@@ -8,6 +8,7 @@ extension MockScripted on MockServer {
   void startScripted() {
     if (_scriptedStarted) return;
     _scriptedStarted = true;
+    debugPrint('mock: scripted events armed (sponsored 22 s, lead 40 s, critical 60 s)');
     _after(const Duration(seconds: 22), () {
       if (!onboardingCompleted || !scriptedSent.add('sp1')) return;
       _push(

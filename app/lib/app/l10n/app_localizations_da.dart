@@ -1143,9 +1143,6 @@ class AppLocalizationsDa extends AppLocalizations {
   String get pickATime => 'Vælg et tidspunkt';
 
   @override
-  String get lunchSlotSuffix => 'frokost';
-
-  @override
   String slotYouBusy(String time) {
     return '$time, du er optaget';
   }

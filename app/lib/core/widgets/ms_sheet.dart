@@ -6,7 +6,9 @@ import '../../app/theme/ms_theme.dart';
 import 'ms_icon.dart';
 
 /// `.sheet`: bottom sheet with 28 px top radius, max 90 % height and the light palette
-/// regardless of the app theme. The builder's widget may wrap itself in [PopScope].
+/// regardless of the app theme. Pushed on the root navigator so it covers the
+/// tab bar (and its raised Ticket button) like the prototype's sheet does. The
+/// builder's widget may wrap itself in [PopScope].
 Future<T?> showMsSheet<T>(
   BuildContext context, {
   required WidgetBuilder builder,
@@ -16,6 +18,7 @@ Future<T?> showMsSheet<T>(
   return showModalBottomSheet<T>(
     context: context,
     isScrollControlled: true,
+    useRootNavigator: true,
     useSafeArea: true,
     isDismissible: isDismissible,
     barrierColor: const Color(0x99050314),

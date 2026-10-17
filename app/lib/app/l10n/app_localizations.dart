@@ -2066,12 +2066,6 @@ abstract class AppLocalizations {
   /// **'Pick a time'**
   String get pickATime;
 
-  /// No description provided for @lunchSlotSuffix.
-  ///
-  /// In en, this message translates to:
-  /// **'lunch'**
-  String get lunchSlotSuffix;
-
   /// No description provided for @slotYouBusy.
   ///
   /// In en, this message translates to:

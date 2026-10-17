@@ -1141,9 +1141,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pickATime => 'Pick a time';
 
   @override
-  String get lunchSlotSuffix => 'lunch';
-
-  @override
   String slotYouBusy(String time) {
     return '$time, you are busy';
   }

@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../app/env.dart';
@@ -89,10 +88,7 @@ void mockPushBridge(Ref ref) {
   });
   ref.onDispose(sub.cancel);
   ref.listen(appGateProvider, (_, gate) {
-    if (gate?.inApp == true) {
-      debugPrint('mock: scripted events armed');
-      server.startScripted();
-    }
+    if (gate?.inApp == true) server.startScripted();
   }, fireImmediately: true);
   // Keep the profile stream warm so `leadsAllowed` is current for the lead note.
   ref.listen(profileProvider, (_, _) {});

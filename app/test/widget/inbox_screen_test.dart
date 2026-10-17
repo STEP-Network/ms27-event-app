@@ -13,7 +13,7 @@ class _InboxRepo extends Mock implements InboxRepository {}
 class _MeetingRepo extends Mock implements MeetingRepository {}
 
 void main() {
-  final day = DateTime(2027, 1, 28, 9, 28);
+  final day = DateTime.now();
   final items = [
     InboxItem(id: 'sp1', kind: InboxKind.sponsored, sponsor: 'Adform', title: 'Meet Adform at the expo', body: 'Drop by the stand.', createdAt: day, deepLink: 'ms27://more/inbox', pushId: 'push-sp1'),
     InboxItem(id: 'n3', kind: InboxKind.request, title: 'Jonas Sørensen wants to meet', body: 'Proposed 12:30 at the coffee bar.', createdAt: day.subtract(const Duration(days: 1)), personId: 'p2', deepLink: 'ms27://meet/person/p2'),
@@ -60,6 +60,7 @@ void main() {
     expect(find.text('Sponsored by Adform'), findsOneWidget);
     expect(find.text('Mark all read'), findsOneWidget);
     expect(find.text('Yesterday'), findsNWidgets(2));
+    expect(find.text('now'), findsOneWidget);
     expect(find.text('Accept'), findsOneWidget);
     expect(find.text('Other time'), findsOneWidget);
     await tester.tap(find.text('Accept'));

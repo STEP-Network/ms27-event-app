@@ -67,7 +67,10 @@ class InboxScreen extends ConsumerWidget {
     final people = ref.watch(peopleByIdProvider);
     final meetings = ref.watch(meetingByPersonProvider);
     final repo = ref.read(inboxRepositoryProvider);
-    final now = ref.watch(nowProvider).value ?? DateTime.now();
+    // Inbox rows carry real timestamps, so they are labelled against the wall
+    // clock (the dev event clock would turn every fresh row into a date).
+    ref.watch(nowProvider);
+    final now = DateTime.now();
     final locale = ref.watch(uiLanguageCodeProvider);
     final actions = MeetingActions(ref, l10n);
 

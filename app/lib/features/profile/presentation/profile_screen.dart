@@ -18,6 +18,9 @@ import 'profile_photo_controller.dart';
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
 
+  /// The tappable photo (integration tests drive the picker through it).
+  static const photoKey = Key('profile-photo');
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
@@ -48,6 +51,7 @@ class ProfileScreen extends ConsumerWidget {
                           button: true,
                           label: l10n.profilePhotoLabel,
                           child: GestureDetector(
+                            key: ProfileScreen.photoKey,
                             onTap: busy ? null : () => changeProfilePhoto(context, ref, hasPhoto: hasPhoto),
                             child: SizedBox(
                               width: 132,

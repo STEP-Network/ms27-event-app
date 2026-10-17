@@ -6,14 +6,23 @@ import 'package:ms27_app/app/app.dart';
 import 'package:ms27_app/app/bootstrap.dart';
 import 'package:ms27_app/app/router.dart';
 import 'package:ms27_app/core/mock/mock_server.dart';
+import 'package:ms27_app/core/notifications/reminder_scheduler.dart';
 import 'package:ms27_app/core/widgets/ms_button.dart';
 import 'package:ms27_app/features/auth/data/auth_repository_impl.dart';
+import 'package:ms27_app/features/info/presentation/practical_info_screen.dart';
+import 'package:ms27_app/features/kit/presentation/kit_screen.dart';
+import 'package:ms27_app/features/kit/presentation/kit_variant_card.dart';
 import 'package:ms27_app/features/more/presentation/settings_screen.dart';
 import 'package:ms27_app/features/onboarding/presentation/code_input.dart';
 import 'package:ms27_app/features/onboarding/presentation/onboard_screen.dart';
 import 'package:ms27_app/features/onboarding/presentation/setup_screen.dart';
+import 'package:ms27_app/features/partners/presentation/partners_screen.dart';
+import 'package:ms27_app/features/profile/presentation/photo_pipeline.dart';
+import 'package:ms27_app/features/profile/presentation/profile_photo_controller.dart';
+import 'package:ms27_app/features/profile/presentation/profile_screen.dart';
 import 'package:ms27_app/features/program/presentation/program_screen.dart';
 import 'package:ms27_app/features/ticket/presentation/ticket_screen.dart';
+import 'package:ms27_app/features/venue/presentation/venue_map_screen.dart';
 
 /// Pumps frames until [finder] matches (pumpAndSettle never returns while the live
 /// badge pulses, and router redirects need a few frames).
@@ -24,6 +33,16 @@ Future<void> _waitFor(WidgetTester tester, Finder finder, {Duration timeout = co
     if (finder.evaluate().isNotEmpty) return;
   }
   expect(finder, findsWidgets);
+}
+
+/// Screenshot hook: the host (`tools/drive_shots.sh`) watches the drive log for
+/// `SHOT <name>` and grabs the simulator screen with `simctl`, so each capture
+/// shows the screen at that moment (in-app captures are collected only at the
+/// end of the test and come back blank on recent iOS simulators).
+Future<void> _shot(IntegrationTestWidgetsFlutterBinding binding, String name) async {
+  debugPrint('SHOT $name');
+  await Future<void>.delayed(const Duration(milliseconds: 2500));
+  await binding.takeScreenshot(name);
 }
 
 Future<void> _settle(WidgetTester tester, [int frames = 15]) async {
@@ -40,12 +59,14 @@ void main() {
 
   testWidgets('email + code → setup → program → ticket → settings', (tester) async {
     final container = await bootstrap();
-    // Start from a clean account so the flow is the same on every run.
+    // Start from a clean account so the flow is the same on every run. No OS
+    // permission alert: it cannot be answered from here and would cover the UI.
     await container.read(authRepositoryProvider).logout();
+    container.read(reminderSchedulerProvider).promptEnabled = false;
     await tester.pumpWidget(UncontrolledProviderScope(container: container, child: const Ms27App()));
     await _waitFor(tester, find.byType(OnboardScreen));
     await _settle(tester);
-    await binding.takeScreenshot('app-onboard');
+    await _shot(binding, 'app-onboard');
 
     // Landing: scan (primary) + "find by email" (ghost).
     await tester.tap(find.byType(MsButton).at(1));
@@ -55,7 +76,7 @@ void main() {
     await tester.tap(find.byType(MsButton).first);
     await _waitFor(tester, find.byType(CodeInput));
     await _settle(tester, 5);
-    await binding.takeScreenshot('app-code');
+    await _shot(binding, 'app-code');
 
     await tester.enterText(find.byType(TextField).first, MockServer.validCode);
     await _waitFor(tester, find.byType(SetupScreen));
@@ -63,17 +84,55 @@ void main() {
     await tester.tap(find.byType(MsButton).last);
     await _waitFor(tester, find.byType(ProgramScreen));
     await _settle(tester);
-    await binding.takeScreenshot('app-program');
+    await _shot(binding, 'app-program');
 
     final router = container.read(routerProvider);
     router.go(Routes.ticket);
     await _waitFor(tester, find.byType(TicketScreen));
     await _settle(tester);
-    await binding.takeScreenshot('app-ticket');
+    await _shot(binding, 'app-ticket');
 
     router.go('${Routes.more}/settings');
     await _waitFor(tester, find.byType(SettingsScreen));
     await _settle(tester);
-    await binding.takeScreenshot('app-settings');
+    await _shot(binding, 'app-settings');
+
+    // Phase 3a: profile photo through the same pipeline the picker uses (the
+    // sample portrait replaces camera/crop, which cannot be driven on a simulator):
+    // resize to 512 px JPEG → upload → mock stores a file → avatar + kit use it.
+    router.go(Routes.profile);
+    await _waitFor(tester, find.byType(ProfileScreen));
+    await _settle(tester);
+    await _shot(binding, 'app-profile-empty');
+    final uploaded = await container.read(profilePhotoControllerProvider.notifier).useImage(await samplePortraitPng());
+    expect(uploaded, isTrue);
+    await _waitFor(tester, find.text('Tap the photo to change it'), timeout: const Duration(seconds: 30));
+    await _settle(tester);
+    await _shot(binding, 'app-profile');
+
+    router.go(Routes.kit);
+    await _waitFor(tester, find.byType(KitScreen));
+    await _waitFor(tester, find.byType(KitVariantCard));
+    await _settle(tester, 40);
+    await _shot(binding, 'app-kit');
+
+    router.go(Routes.map(branch: Routes.more, loc: 'main'));
+    await _waitFor(tester, find.byType(VenueMapScreen));
+    await _settle(tester);
+    await _shot(binding, 'app-map');
+
+    router.go(Routes.info);
+    await _waitFor(tester, find.byType(PracticalInfoScreen));
+    await _settle(tester);
+    await _shot(binding, 'app-info');
+
+    router.go(Routes.partners);
+    await _waitFor(tester, find.byType(PartnersScreen));
+    await _settle(tester);
+    await _shot(binding, 'app-partners');
+
+    router.go(Routes.more);
+    await _settle(tester);
+    await _shot(binding, 'app-more');
   });
 }

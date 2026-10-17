@@ -41,6 +41,10 @@ class ReminderScheduler {
   bool _initialised = false;
   bool _exact = false;
 
+  /// Integration tests turn this off: the OS permission alert cannot be
+  /// dismissed from a test and would sit over every screenshot.
+  bool promptEnabled = true;
+
   AppDatabase get _db => _ref.read(appDatabaseProvider);
 
   Future<void> init() async {
@@ -74,6 +78,7 @@ class ReminderScheduler {
   /// POST_NOTIFICATIONS (Android 13+) / alert+badge+sound (iOS). Called once
   /// onboarding completes.
   Future<bool> requestPermission() async {
+    if (!promptEnabled) return false;
     try {
       if (Platform.isIOS) {
         return await _plugin.resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>()?.requestPermissions(alert: true, badge: true, sound: true) ?? false;

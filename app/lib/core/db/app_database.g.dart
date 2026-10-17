@@ -149,6 +149,54 @@ class $SessionsTable extends Sessions
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _qaEnabledMeta = const VerificationMeta(
+    'qaEnabled',
+  );
+  @override
+  late final GeneratedColumn<bool> qaEnabled = GeneratedColumn<bool>(
+    'qa_enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("qa_enabled" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _slidesUrlMeta = const VerificationMeta(
+    'slidesUrl',
+  );
+  @override
+  late final GeneratedColumn<String> slidesUrl = GeneratedColumn<String>(
+    'slides_url',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _recordingUrlMeta = const VerificationMeta(
+    'recordingUrl',
+  );
+  @override
+  late final GeneratedColumn<String> recordingUrl = GeneratedColumn<String>(
+    'recording_url',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _materialsReleasedAtMeta =
+      const VerificationMeta('materialsReleasedAt');
+  @override
+  late final GeneratedColumn<DateTime> materialsReleasedAt =
+      GeneratedColumn<DateTime>(
+        'materials_released_at',
+        aliasedName,
+        true,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: false,
+      );
   static const VerificationMeta _versionMeta = const VerificationMeta(
     'version',
   );
@@ -188,6 +236,10 @@ class $SessionsTable extends Sessions
     capacity,
     baseBooked,
     pollJson,
+    qaEnabled,
+    slidesUrl,
+    recordingUrl,
+    materialsReleasedAt,
     version,
     updatedAt,
   ];
@@ -304,6 +356,36 @@ class $SessionsTable extends Sessions
         pollJson.isAcceptableOrUnknown(data['poll_json']!, _pollJsonMeta),
       );
     }
+    if (data.containsKey('qa_enabled')) {
+      context.handle(
+        _qaEnabledMeta,
+        qaEnabled.isAcceptableOrUnknown(data['qa_enabled']!, _qaEnabledMeta),
+      );
+    }
+    if (data.containsKey('slides_url')) {
+      context.handle(
+        _slidesUrlMeta,
+        slidesUrl.isAcceptableOrUnknown(data['slides_url']!, _slidesUrlMeta),
+      );
+    }
+    if (data.containsKey('recording_url')) {
+      context.handle(
+        _recordingUrlMeta,
+        recordingUrl.isAcceptableOrUnknown(
+          data['recording_url']!,
+          _recordingUrlMeta,
+        ),
+      );
+    }
+    if (data.containsKey('materials_released_at')) {
+      context.handle(
+        _materialsReleasedAtMeta,
+        materialsReleasedAt.isAcceptableOrUnknown(
+          data['materials_released_at']!,
+          _materialsReleasedAtMeta,
+        ),
+      );
+    }
     if (data.containsKey('version')) {
       context.handle(
         _versionMeta,
@@ -381,6 +463,22 @@ class $SessionsTable extends Sessions
         DriftSqlType.string,
         data['${effectivePrefix}poll_json'],
       ),
+      qaEnabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}qa_enabled'],
+      )!,
+      slidesUrl: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}slides_url'],
+      ),
+      recordingUrl: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}recording_url'],
+      ),
+      materialsReleasedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}materials_released_at'],
+      ),
       version: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}version'],
@@ -413,6 +511,10 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
   final int? capacity;
   final int? baseBooked;
   final String? pollJson;
+  final bool qaEnabled;
+  final String? slidesUrl;
+  final String? recordingUrl;
+  final DateTime? materialsReleasedAt;
   final int version;
   final DateTime? updatedAt;
   const SessionRow({
@@ -430,6 +532,10 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
     this.capacity,
     this.baseBooked,
     this.pollJson,
+    required this.qaEnabled,
+    this.slidesUrl,
+    this.recordingUrl,
+    this.materialsReleasedAt,
     required this.version,
     this.updatedAt,
   });
@@ -459,6 +565,16 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
     }
     if (!nullToAbsent || pollJson != null) {
       map['poll_json'] = Variable<String>(pollJson);
+    }
+    map['qa_enabled'] = Variable<bool>(qaEnabled);
+    if (!nullToAbsent || slidesUrl != null) {
+      map['slides_url'] = Variable<String>(slidesUrl);
+    }
+    if (!nullToAbsent || recordingUrl != null) {
+      map['recording_url'] = Variable<String>(recordingUrl);
+    }
+    if (!nullToAbsent || materialsReleasedAt != null) {
+      map['materials_released_at'] = Variable<DateTime>(materialsReleasedAt);
     }
     map['version'] = Variable<int>(version);
     if (!nullToAbsent || updatedAt != null) {
@@ -491,6 +607,16 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
       pollJson: pollJson == null && nullToAbsent
           ? const Value.absent()
           : Value(pollJson),
+      qaEnabled: Value(qaEnabled),
+      slidesUrl: slidesUrl == null && nullToAbsent
+          ? const Value.absent()
+          : Value(slidesUrl),
+      recordingUrl: recordingUrl == null && nullToAbsent
+          ? const Value.absent()
+          : Value(recordingUrl),
+      materialsReleasedAt: materialsReleasedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(materialsReleasedAt),
       version: Value(version),
       updatedAt: updatedAt == null && nullToAbsent
           ? const Value.absent()
@@ -518,6 +644,12 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
       capacity: serializer.fromJson<int?>(json['capacity']),
       baseBooked: serializer.fromJson<int?>(json['baseBooked']),
       pollJson: serializer.fromJson<String?>(json['pollJson']),
+      qaEnabled: serializer.fromJson<bool>(json['qaEnabled']),
+      slidesUrl: serializer.fromJson<String?>(json['slidesUrl']),
+      recordingUrl: serializer.fromJson<String?>(json['recordingUrl']),
+      materialsReleasedAt: serializer.fromJson<DateTime?>(
+        json['materialsReleasedAt'],
+      ),
       version: serializer.fromJson<int>(json['version']),
       updatedAt: serializer.fromJson<DateTime?>(json['updatedAt']),
     );
@@ -540,6 +672,10 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
       'capacity': serializer.toJson<int?>(capacity),
       'baseBooked': serializer.toJson<int?>(baseBooked),
       'pollJson': serializer.toJson<String?>(pollJson),
+      'qaEnabled': serializer.toJson<bool>(qaEnabled),
+      'slidesUrl': serializer.toJson<String?>(slidesUrl),
+      'recordingUrl': serializer.toJson<String?>(recordingUrl),
+      'materialsReleasedAt': serializer.toJson<DateTime?>(materialsReleasedAt),
       'version': serializer.toJson<int>(version),
       'updatedAt': serializer.toJson<DateTime?>(updatedAt),
     };
@@ -560,6 +696,10 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
     Value<int?> capacity = const Value.absent(),
     Value<int?> baseBooked = const Value.absent(),
     Value<String?> pollJson = const Value.absent(),
+    bool? qaEnabled,
+    Value<String?> slidesUrl = const Value.absent(),
+    Value<String?> recordingUrl = const Value.absent(),
+    Value<DateTime?> materialsReleasedAt = const Value.absent(),
     int? version,
     Value<DateTime?> updatedAt = const Value.absent(),
   }) => SessionRow(
@@ -577,6 +717,12 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
     capacity: capacity.present ? capacity.value : this.capacity,
     baseBooked: baseBooked.present ? baseBooked.value : this.baseBooked,
     pollJson: pollJson.present ? pollJson.value : this.pollJson,
+    qaEnabled: qaEnabled ?? this.qaEnabled,
+    slidesUrl: slidesUrl.present ? slidesUrl.value : this.slidesUrl,
+    recordingUrl: recordingUrl.present ? recordingUrl.value : this.recordingUrl,
+    materialsReleasedAt: materialsReleasedAt.present
+        ? materialsReleasedAt.value
+        : this.materialsReleasedAt,
     version: version ?? this.version,
     updatedAt: updatedAt.present ? updatedAt.value : this.updatedAt,
   );
@@ -602,6 +748,14 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
           ? data.baseBooked.value
           : this.baseBooked,
       pollJson: data.pollJson.present ? data.pollJson.value : this.pollJson,
+      qaEnabled: data.qaEnabled.present ? data.qaEnabled.value : this.qaEnabled,
+      slidesUrl: data.slidesUrl.present ? data.slidesUrl.value : this.slidesUrl,
+      recordingUrl: data.recordingUrl.present
+          ? data.recordingUrl.value
+          : this.recordingUrl,
+      materialsReleasedAt: data.materialsReleasedAt.present
+          ? data.materialsReleasedAt.value
+          : this.materialsReleasedAt,
       version: data.version.present ? data.version.value : this.version,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
@@ -624,6 +778,10 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
           ..write('capacity: $capacity, ')
           ..write('baseBooked: $baseBooked, ')
           ..write('pollJson: $pollJson, ')
+          ..write('qaEnabled: $qaEnabled, ')
+          ..write('slidesUrl: $slidesUrl, ')
+          ..write('recordingUrl: $recordingUrl, ')
+          ..write('materialsReleasedAt: $materialsReleasedAt, ')
           ..write('version: $version, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
@@ -646,6 +804,10 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
     capacity,
     baseBooked,
     pollJson,
+    qaEnabled,
+    slidesUrl,
+    recordingUrl,
+    materialsReleasedAt,
     version,
     updatedAt,
   );
@@ -667,6 +829,10 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
           other.capacity == this.capacity &&
           other.baseBooked == this.baseBooked &&
           other.pollJson == this.pollJson &&
+          other.qaEnabled == this.qaEnabled &&
+          other.slidesUrl == this.slidesUrl &&
+          other.recordingUrl == this.recordingUrl &&
+          other.materialsReleasedAt == this.materialsReleasedAt &&
           other.version == this.version &&
           other.updatedAt == this.updatedAt);
 }
@@ -686,6 +852,10 @@ class SessionsCompanion extends UpdateCompanion<SessionRow> {
   final Value<int?> capacity;
   final Value<int?> baseBooked;
   final Value<String?> pollJson;
+  final Value<bool> qaEnabled;
+  final Value<String?> slidesUrl;
+  final Value<String?> recordingUrl;
+  final Value<DateTime?> materialsReleasedAt;
   final Value<int> version;
   final Value<DateTime?> updatedAt;
   final Value<int> rowid;
@@ -704,6 +874,10 @@ class SessionsCompanion extends UpdateCompanion<SessionRow> {
     this.capacity = const Value.absent(),
     this.baseBooked = const Value.absent(),
     this.pollJson = const Value.absent(),
+    this.qaEnabled = const Value.absent(),
+    this.slidesUrl = const Value.absent(),
+    this.recordingUrl = const Value.absent(),
+    this.materialsReleasedAt = const Value.absent(),
     this.version = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -723,6 +897,10 @@ class SessionsCompanion extends UpdateCompanion<SessionRow> {
     this.capacity = const Value.absent(),
     this.baseBooked = const Value.absent(),
     this.pollJson = const Value.absent(),
+    this.qaEnabled = const Value.absent(),
+    this.slidesUrl = const Value.absent(),
+    this.recordingUrl = const Value.absent(),
+    this.materialsReleasedAt = const Value.absent(),
     this.version = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -748,6 +926,10 @@ class SessionsCompanion extends UpdateCompanion<SessionRow> {
     Expression<int>? capacity,
     Expression<int>? baseBooked,
     Expression<String>? pollJson,
+    Expression<bool>? qaEnabled,
+    Expression<String>? slidesUrl,
+    Expression<String>? recordingUrl,
+    Expression<DateTime>? materialsReleasedAt,
     Expression<int>? version,
     Expression<DateTime>? updatedAt,
     Expression<int>? rowid,
@@ -767,6 +949,11 @@ class SessionsCompanion extends UpdateCompanion<SessionRow> {
       if (capacity != null) 'capacity': capacity,
       if (baseBooked != null) 'base_booked': baseBooked,
       if (pollJson != null) 'poll_json': pollJson,
+      if (qaEnabled != null) 'qa_enabled': qaEnabled,
+      if (slidesUrl != null) 'slides_url': slidesUrl,
+      if (recordingUrl != null) 'recording_url': recordingUrl,
+      if (materialsReleasedAt != null)
+        'materials_released_at': materialsReleasedAt,
       if (version != null) 'version': version,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (rowid != null) 'rowid': rowid,
@@ -788,6 +975,10 @@ class SessionsCompanion extends UpdateCompanion<SessionRow> {
     Value<int?>? capacity,
     Value<int?>? baseBooked,
     Value<String?>? pollJson,
+    Value<bool>? qaEnabled,
+    Value<String?>? slidesUrl,
+    Value<String?>? recordingUrl,
+    Value<DateTime?>? materialsReleasedAt,
     Value<int>? version,
     Value<DateTime?>? updatedAt,
     Value<int>? rowid,
@@ -807,6 +998,10 @@ class SessionsCompanion extends UpdateCompanion<SessionRow> {
       capacity: capacity ?? this.capacity,
       baseBooked: baseBooked ?? this.baseBooked,
       pollJson: pollJson ?? this.pollJson,
+      qaEnabled: qaEnabled ?? this.qaEnabled,
+      slidesUrl: slidesUrl ?? this.slidesUrl,
+      recordingUrl: recordingUrl ?? this.recordingUrl,
+      materialsReleasedAt: materialsReleasedAt ?? this.materialsReleasedAt,
       version: version ?? this.version,
       updatedAt: updatedAt ?? this.updatedAt,
       rowid: rowid ?? this.rowid,
@@ -858,6 +1053,20 @@ class SessionsCompanion extends UpdateCompanion<SessionRow> {
     if (pollJson.present) {
       map['poll_json'] = Variable<String>(pollJson.value);
     }
+    if (qaEnabled.present) {
+      map['qa_enabled'] = Variable<bool>(qaEnabled.value);
+    }
+    if (slidesUrl.present) {
+      map['slides_url'] = Variable<String>(slidesUrl.value);
+    }
+    if (recordingUrl.present) {
+      map['recording_url'] = Variable<String>(recordingUrl.value);
+    }
+    if (materialsReleasedAt.present) {
+      map['materials_released_at'] = Variable<DateTime>(
+        materialsReleasedAt.value,
+      );
+    }
     if (version.present) {
       map['version'] = Variable<int>(version.value);
     }
@@ -887,6 +1096,10 @@ class SessionsCompanion extends UpdateCompanion<SessionRow> {
           ..write('capacity: $capacity, ')
           ..write('baseBooked: $baseBooked, ')
           ..write('pollJson: $pollJson, ')
+          ..write('qaEnabled: $qaEnabled, ')
+          ..write('slidesUrl: $slidesUrl, ')
+          ..write('recordingUrl: $recordingUrl, ')
+          ..write('materialsReleasedAt: $materialsReleasedAt, ')
           ..write('version: $version, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('rowid: $rowid')
@@ -6615,24 +6828,14 @@ class $LeadsTable extends Leads with TableInfo<$LeadsTable, LeadRow> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  static const VerificationMeta _jsonMeta = const VerificationMeta('json');
   @override
-  late final GeneratedColumn<String> name = GeneratedColumn<String>(
-    'name',
+  late final GeneratedColumn<String> json = GeneratedColumn<String>(
+    'json',
     aliasedName,
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: true,
-  );
-  static const VerificationMeta _standMeta = const VerificationMeta('stand');
-  @override
-  late final GeneratedColumn<String> stand = GeneratedColumn<String>(
-    'stand',
-    aliasedName,
-    false,
-    type: DriftSqlType.string,
-    requiredDuringInsert: false,
-    defaultValue: const Constant(''),
   );
   static const VerificationMeta _scannedAtMeta = const VerificationMeta(
     'scannedAt',
@@ -6645,8 +6848,23 @@ class $LeadsTable extends Leads with TableInfo<$LeadsTable, LeadRow> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _pendingMeta = const VerificationMeta(
+    'pending',
+  );
   @override
-  List<GeneratedColumn> get $columns => [id, name, stand, scannedAt];
+  late final GeneratedColumn<bool> pending = GeneratedColumn<bool>(
+    'pending',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("pending" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, json, scannedAt, pending];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -6664,19 +6882,13 @@ class $LeadsTable extends Leads with TableInfo<$LeadsTable, LeadRow> {
     } else if (isInserting) {
       context.missing(_idMeta);
     }
-    if (data.containsKey('name')) {
+    if (data.containsKey('json')) {
       context.handle(
-        _nameMeta,
-        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+        _jsonMeta,
+        json.isAcceptableOrUnknown(data['json']!, _jsonMeta),
       );
     } else if (isInserting) {
-      context.missing(_nameMeta);
-    }
-    if (data.containsKey('stand')) {
-      context.handle(
-        _standMeta,
-        stand.isAcceptableOrUnknown(data['stand']!, _standMeta),
-      );
+      context.missing(_jsonMeta);
     }
     if (data.containsKey('scanned_at')) {
       context.handle(
@@ -6685,6 +6897,12 @@ class $LeadsTable extends Leads with TableInfo<$LeadsTable, LeadRow> {
       );
     } else if (isInserting) {
       context.missing(_scannedAtMeta);
+    }
+    if (data.containsKey('pending')) {
+      context.handle(
+        _pendingMeta,
+        pending.isAcceptableOrUnknown(data['pending']!, _pendingMeta),
+      );
     }
     return context;
   }
@@ -6699,17 +6917,17 @@ class $LeadsTable extends Leads with TableInfo<$LeadsTable, LeadRow> {
         DriftSqlType.string,
         data['${effectivePrefix}id'],
       )!,
-      name: attachedDatabase.typeMapping.read(
+      json: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
-        data['${effectivePrefix}name'],
-      )!,
-      stand: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}stand'],
+        data['${effectivePrefix}json'],
       )!,
       scannedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}scanned_at'],
+      )!,
+      pending: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}pending'],
       )!,
     );
   }
@@ -6722,31 +6940,31 @@ class $LeadsTable extends Leads with TableInfo<$LeadsTable, LeadRow> {
 
 class LeadRow extends DataClass implements Insertable<LeadRow> {
   final String id;
-  final String name;
-  final String stand;
+  final String json;
   final DateTime scannedAt;
+  final bool pending;
   const LeadRow({
     required this.id,
-    required this.name,
-    required this.stand,
+    required this.json,
     required this.scannedAt,
+    required this.pending,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     map['id'] = Variable<String>(id);
-    map['name'] = Variable<String>(name);
-    map['stand'] = Variable<String>(stand);
+    map['json'] = Variable<String>(json);
     map['scanned_at'] = Variable<DateTime>(scannedAt);
+    map['pending'] = Variable<bool>(pending);
     return map;
   }
 
   LeadsCompanion toCompanion(bool nullToAbsent) {
     return LeadsCompanion(
       id: Value(id),
-      name: Value(name),
-      stand: Value(stand),
+      json: Value(json),
       scannedAt: Value(scannedAt),
+      pending: Value(pending),
     );
   }
 
@@ -6757,9 +6975,9 @@ class LeadRow extends DataClass implements Insertable<LeadRow> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return LeadRow(
       id: serializer.fromJson<String>(json['id']),
-      name: serializer.fromJson<String>(json['name']),
-      stand: serializer.fromJson<String>(json['stand']),
+      json: serializer.fromJson<String>(json['json']),
       scannedAt: serializer.fromJson<DateTime>(json['scannedAt']),
+      pending: serializer.fromJson<bool>(json['pending']),
     );
   }
   @override
@@ -6767,29 +6985,29 @@ class LeadRow extends DataClass implements Insertable<LeadRow> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
       'id': serializer.toJson<String>(id),
-      'name': serializer.toJson<String>(name),
-      'stand': serializer.toJson<String>(stand),
+      'json': serializer.toJson<String>(json),
       'scannedAt': serializer.toJson<DateTime>(scannedAt),
+      'pending': serializer.toJson<bool>(pending),
     };
   }
 
   LeadRow copyWith({
     String? id,
-    String? name,
-    String? stand,
+    String? json,
     DateTime? scannedAt,
+    bool? pending,
   }) => LeadRow(
     id: id ?? this.id,
-    name: name ?? this.name,
-    stand: stand ?? this.stand,
+    json: json ?? this.json,
     scannedAt: scannedAt ?? this.scannedAt,
+    pending: pending ?? this.pending,
   );
   LeadRow copyWithCompanion(LeadsCompanion data) {
     return LeadRow(
       id: data.id.present ? data.id.value : this.id,
-      name: data.name.present ? data.name.value : this.name,
-      stand: data.stand.present ? data.stand.value : this.stand,
+      json: data.json.present ? data.json.value : this.json,
       scannedAt: data.scannedAt.present ? data.scannedAt.value : this.scannedAt,
+      pending: data.pending.present ? data.pending.value : this.pending,
     );
   }
 
@@ -6797,75 +7015,75 @@ class LeadRow extends DataClass implements Insertable<LeadRow> {
   String toString() {
     return (StringBuffer('LeadRow(')
           ..write('id: $id, ')
-          ..write('name: $name, ')
-          ..write('stand: $stand, ')
-          ..write('scannedAt: $scannedAt')
+          ..write('json: $json, ')
+          ..write('scannedAt: $scannedAt, ')
+          ..write('pending: $pending')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, name, stand, scannedAt);
+  int get hashCode => Object.hash(id, json, scannedAt, pending);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is LeadRow &&
           other.id == this.id &&
-          other.name == this.name &&
-          other.stand == this.stand &&
-          other.scannedAt == this.scannedAt);
+          other.json == this.json &&
+          other.scannedAt == this.scannedAt &&
+          other.pending == this.pending);
 }
 
 class LeadsCompanion extends UpdateCompanion<LeadRow> {
   final Value<String> id;
-  final Value<String> name;
-  final Value<String> stand;
+  final Value<String> json;
   final Value<DateTime> scannedAt;
+  final Value<bool> pending;
   final Value<int> rowid;
   const LeadsCompanion({
     this.id = const Value.absent(),
-    this.name = const Value.absent(),
-    this.stand = const Value.absent(),
+    this.json = const Value.absent(),
     this.scannedAt = const Value.absent(),
+    this.pending = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   LeadsCompanion.insert({
     required String id,
-    required String name,
-    this.stand = const Value.absent(),
+    required String json,
     required DateTime scannedAt,
+    this.pending = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
-       name = Value(name),
+       json = Value(json),
        scannedAt = Value(scannedAt);
   static Insertable<LeadRow> custom({
     Expression<String>? id,
-    Expression<String>? name,
-    Expression<String>? stand,
+    Expression<String>? json,
     Expression<DateTime>? scannedAt,
+    Expression<bool>? pending,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
-      if (name != null) 'name': name,
-      if (stand != null) 'stand': stand,
+      if (json != null) 'json': json,
       if (scannedAt != null) 'scanned_at': scannedAt,
+      if (pending != null) 'pending': pending,
       if (rowid != null) 'rowid': rowid,
     });
   }
 
   LeadsCompanion copyWith({
     Value<String>? id,
-    Value<String>? name,
-    Value<String>? stand,
+    Value<String>? json,
     Value<DateTime>? scannedAt,
+    Value<bool>? pending,
     Value<int>? rowid,
   }) {
     return LeadsCompanion(
       id: id ?? this.id,
-      name: name ?? this.name,
-      stand: stand ?? this.stand,
+      json: json ?? this.json,
       scannedAt: scannedAt ?? this.scannedAt,
+      pending: pending ?? this.pending,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -6876,14 +7094,14 @@ class LeadsCompanion extends UpdateCompanion<LeadRow> {
     if (id.present) {
       map['id'] = Variable<String>(id.value);
     }
-    if (name.present) {
-      map['name'] = Variable<String>(name.value);
-    }
-    if (stand.present) {
-      map['stand'] = Variable<String>(stand.value);
+    if (json.present) {
+      map['json'] = Variable<String>(json.value);
     }
     if (scannedAt.present) {
       map['scanned_at'] = Variable<DateTime>(scannedAt.value);
+    }
+    if (pending.present) {
+      map['pending'] = Variable<bool>(pending.value);
     }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
@@ -6895,9 +7113,9 @@ class LeadsCompanion extends UpdateCompanion<LeadRow> {
   String toString() {
     return (StringBuffer('LeadsCompanion(')
           ..write('id: $id, ')
-          ..write('name: $name, ')
-          ..write('stand: $stand, ')
+          ..write('json: $json, ')
           ..write('scannedAt: $scannedAt, ')
+          ..write('pending: $pending, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -8962,6 +9180,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final ContentDao contentDao = ContentDao(this as AppDatabase);
   late final OutboxDao outboxDao = OutboxDao(this as AppDatabase);
   late final AnalyticsDao analyticsDao = AnalyticsDao(this as AppDatabase);
+  late final EngagementDao engagementDao = EngagementDao(this as AppDatabase);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -9005,6 +9224,10 @@ typedef $$SessionsTableCreateCompanionBuilder = SessionsCompanion Function({
   Value<int?> capacity,
   Value<int?> baseBooked,
   Value<String?> pollJson,
+  Value<bool> qaEnabled,
+  Value<String?> slidesUrl,
+  Value<String?> recordingUrl,
+  Value<DateTime?> materialsReleasedAt,
   Value<int> version,
   Value<DateTime?> updatedAt,
   Value<int> rowid,
@@ -9024,6 +9247,10 @@ typedef $$SessionsTableUpdateCompanionBuilder = SessionsCompanion Function({
   Value<int?> capacity,
   Value<int?> baseBooked,
   Value<String?> pollJson,
+  Value<bool> qaEnabled,
+  Value<String?> slidesUrl,
+  Value<String?> recordingUrl,
+  Value<DateTime?> materialsReleasedAt,
   Value<int> version,
   Value<DateTime?> updatedAt,
   Value<int> rowid,
@@ -9105,6 +9332,26 @@ class $$SessionsTableFilterComposer
 
   ColumnFilters<String> get pollJson => $composableBuilder(
     column: $table.pollJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get qaEnabled => $composableBuilder(
+    column: $table.qaEnabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get slidesUrl => $composableBuilder(
+    column: $table.slidesUrl,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get recordingUrl => $composableBuilder(
+    column: $table.recordingUrl,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get materialsReleasedAt => $composableBuilder(
+    column: $table.materialsReleasedAt,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -9198,6 +9445,26 @@ class $$SessionsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<bool> get qaEnabled => $composableBuilder(
+    column: $table.qaEnabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get slidesUrl => $composableBuilder(
+    column: $table.slidesUrl,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get recordingUrl => $composableBuilder(
+    column: $table.recordingUrl,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get materialsReleasedAt => $composableBuilder(
+    column: $table.materialsReleasedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get version => $composableBuilder(
     column: $table.version,
     builder: (column) => ColumnOrderings(column),
@@ -9266,6 +9533,22 @@ class $$SessionsTableAnnotationComposer
   GeneratedColumn<String> get pollJson =>
       $composableBuilder(column: $table.pollJson, builder: (column) => column);
 
+  GeneratedColumn<bool> get qaEnabled =>
+      $composableBuilder(column: $table.qaEnabled, builder: (column) => column);
+
+  GeneratedColumn<String> get slidesUrl =>
+      $composableBuilder(column: $table.slidesUrl, builder: (column) => column);
+
+  GeneratedColumn<String> get recordingUrl => $composableBuilder(
+    column: $table.recordingUrl,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get materialsReleasedAt => $composableBuilder(
+    column: $table.materialsReleasedAt,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<int> get version =>
       $composableBuilder(column: $table.version, builder: (column) => column);
 
@@ -9318,6 +9601,10 @@ class $$SessionsTableTableManager
                 Value<int?> capacity = const Value.absent(),
                 Value<int?> baseBooked = const Value.absent(),
                 Value<String?> pollJson = const Value.absent(),
+                Value<bool> qaEnabled = const Value.absent(),
+                Value<String?> slidesUrl = const Value.absent(),
+                Value<String?> recordingUrl = const Value.absent(),
+                Value<DateTime?> materialsReleasedAt = const Value.absent(),
                 Value<int> version = const Value.absent(),
                 Value<DateTime?> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -9336,6 +9623,10 @@ class $$SessionsTableTableManager
                 capacity: capacity,
                 baseBooked: baseBooked,
                 pollJson: pollJson,
+                qaEnabled: qaEnabled,
+                slidesUrl: slidesUrl,
+                recordingUrl: recordingUrl,
+                materialsReleasedAt: materialsReleasedAt,
                 version: version,
                 updatedAt: updatedAt,
                 rowid: rowid,
@@ -9356,6 +9647,10 @@ class $$SessionsTableTableManager
                 Value<int?> capacity = const Value.absent(),
                 Value<int?> baseBooked = const Value.absent(),
                 Value<String?> pollJson = const Value.absent(),
+                Value<bool> qaEnabled = const Value.absent(),
+                Value<String?> slidesUrl = const Value.absent(),
+                Value<String?> recordingUrl = const Value.absent(),
+                Value<DateTime?> materialsReleasedAt = const Value.absent(),
                 Value<int> version = const Value.absent(),
                 Value<DateTime?> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -9374,6 +9669,10 @@ class $$SessionsTableTableManager
                 capacity: capacity,
                 baseBooked: baseBooked,
                 pollJson: pollJson,
+                qaEnabled: qaEnabled,
+                slidesUrl: slidesUrl,
+                recordingUrl: recordingUrl,
+                materialsReleasedAt: materialsReleasedAt,
                 version: version,
                 updatedAt: updatedAt,
                 rowid: rowid,
@@ -12515,16 +12814,16 @@ typedef $$ContactsTableProcessedTableManager =
     >;
 typedef $$LeadsTableCreateCompanionBuilder = LeadsCompanion Function({
   required String id,
-  required String name,
-  Value<String> stand,
+  required String json,
   required DateTime scannedAt,
+  Value<bool> pending,
   Value<int> rowid,
 });
 typedef $$LeadsTableUpdateCompanionBuilder = LeadsCompanion Function({
   Value<String> id,
-  Value<String> name,
-  Value<String> stand,
+  Value<String> json,
   Value<DateTime> scannedAt,
+  Value<bool> pending,
   Value<int> rowid,
 });
 
@@ -12541,18 +12840,18 @@ class $$LeadsTableFilterComposer extends Composer<_$AppDatabase, $LeadsTable> {
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<String> get name => $composableBuilder(
-    column: $table.name,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<String> get stand => $composableBuilder(
-    column: $table.stand,
+  ColumnFilters<String> get json => $composableBuilder(
+    column: $table.json,
     builder: (column) => ColumnFilters(column),
   );
 
   ColumnFilters<DateTime> get scannedAt => $composableBuilder(
     column: $table.scannedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get pending => $composableBuilder(
+    column: $table.pending,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -12571,18 +12870,18 @@ class $$LeadsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<String> get name => $composableBuilder(
-    column: $table.name,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<String> get stand => $composableBuilder(
-    column: $table.stand,
+  ColumnOrderings<String> get json => $composableBuilder(
+    column: $table.json,
     builder: (column) => ColumnOrderings(column),
   );
 
   ColumnOrderings<DateTime> get scannedAt => $composableBuilder(
     column: $table.scannedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get pending => $composableBuilder(
+    column: $table.pending,
     builder: (column) => ColumnOrderings(column),
   );
 }
@@ -12599,14 +12898,14 @@ class $$LeadsTableAnnotationComposer
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<String> get name =>
-      $composableBuilder(column: $table.name, builder: (column) => column);
-
-  GeneratedColumn<String> get stand =>
-      $composableBuilder(column: $table.stand, builder: (column) => column);
+  GeneratedColumn<String> get json =>
+      $composableBuilder(column: $table.json, builder: (column) => column);
 
   GeneratedColumn<DateTime> get scannedAt =>
       $composableBuilder(column: $table.scannedAt, builder: (column) => column);
+
+  GeneratedColumn<bool> get pending =>
+      $composableBuilder(column: $table.pending, builder: (column) => column);
 }
 
 class $$LeadsTableTableManager
@@ -12638,29 +12937,29 @@ class $$LeadsTableTableManager
           updateCompanionCallback:
               ({
                 Value<String> id = const Value.absent(),
-                Value<String> name = const Value.absent(),
-                Value<String> stand = const Value.absent(),
+                Value<String> json = const Value.absent(),
                 Value<DateTime> scannedAt = const Value.absent(),
+                Value<bool> pending = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => LeadsCompanion(
                 id: id,
-                name: name,
-                stand: stand,
+                json: json,
                 scannedAt: scannedAt,
+                pending: pending,
                 rowid: rowid,
               ),
           createCompanionCallback:
               ({
                 required String id,
-                required String name,
-                Value<String> stand = const Value.absent(),
+                required String json,
                 required DateTime scannedAt,
+                Value<bool> pending = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => LeadsCompanion.insert(
                 id: id,
-                name: name,
-                stand: stand,
+                json: json,
                 scannedAt: scannedAt,
+                pending: pending,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

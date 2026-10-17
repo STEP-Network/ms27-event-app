@@ -15,6 +15,7 @@ extension _MockRoutes on MockServer {
         return const MockResponse(202, {'accepted': true});
       case 'POST auth/verify':
       case 'POST auth/staff/verify':
+        final staff = key.contains('staff');
         final email = _email(body);
         if (email == null) return MockServer._error(400, ApiErrorCodes.validationFailed, 'Enter a valid email');
         final attempts = codeAttempts[email] ?? 0;
@@ -23,7 +24,7 @@ extension _MockRoutes on MockServer {
           codeAttempts[email] = attempts + 1;
           return MockServer._error(400, ApiErrorCodes.invalidCode, 'That code is not right');
         }
-        return _bind(email);
+        return _bind(email, staff: staff);
       case 'POST auth/bind-qr':
         final qr = (body['qr'] as String?)?.trim() ?? '';
         if (qr == alreadyBoundQr) {
@@ -153,8 +154,26 @@ extension _MockRoutes on MockServer {
     return RegExp(r'^.+@.+\..+$').hasMatch(email) ? email : null;
   }
 
-  MockResponse _bind(String email) {
-    session = AuthSession(accountId: MockServer.mockAccountId, email: email, qrPayload: MockServer.mockQrPayload, ticketType: 'Attendee', contactCode: MockServer.mockContactCode);
+  /// Staff accounts (admin-created, ticket-less): an email with `organiser`
+  /// in it becomes an organiser (door scan), anything else exhibitor staff at
+  /// the Adform stand (leads). Attendees keep the ticket.
+  MockResponse _bind(String email, {bool staff = false}) {
+    role = !staff
+        ? 'attendee'
+        : email.contains('organiser') || email.contains('organizer')
+            ? 'organiser'
+            : 'exhibitor_staff';
+    session = AuthSession(
+      accountId: MockServer.mockAccountId,
+      email: email,
+      role: role,
+      qrPayload: staff ? null : MockServer.mockQrPayload,
+      ticketType: staff ? null : 'Attendee',
+      contactCode: MockServer.mockContactCode,
+      companyName: role == 'exhibitor_staff' ? mockCompany['name'] as String : null,
+      standNo: role == 'exhibitor_staff' ? mockCompany['standNo'] as String : null,
+      features: {'leads': role == 'exhibitor_staff', 'checkin': role == 'organiser'},
+    );
     return MockResponse(201, {
       'token': 'ms27_mock_${_random.nextInt(1 << 30)}',
       'account': _account(),
@@ -166,7 +185,7 @@ extension _MockRoutes on MockServer {
     final parts = profile.name.split(' ');
     return {
       'id': MockServer.mockAccountId,
-      'role': 'attendee',
+      'role': role,
       'email': session?.email ?? 'ulrik@stepnetwork.dk',
       'firstName': parts.first,
       'lastName': parts.length > 1 ? parts.sublist(1).join(' ') : '',
@@ -192,12 +211,18 @@ extension _MockRoutes on MockServer {
     return '${email[0]}***${email.substring(at)}';
   }
 
+  static const mockCompany = {'id': 'co-adform', 'name': 'Adform', 'standNo': '12'};
+
   Map<String, Object?> _me() => {
     'account': _account(),
-    'role': 'attendee',
-    'company': null,
-    'features': const {'leads': false, 'checkin': false},
-    'ticket': {'type': 'Attendee', 'qrPayload': MockServer.mockQrPayload, 'checkedInAt': null, 'shareConsent': true},
+    'role': role,
+    'company': role == 'exhibitor_staff' ? mockCompany : null,
+    'features': {
+      ...{for (final e in (docs['feature_flags'] ?? const {}).entries) if (e.value is bool) e.key: e.value},
+      'leads': role == 'exhibitor_staff' && (docs['feature_flags']?['leads'] as bool? ?? true),
+      'checkin': role == 'organiser',
+    },
+    'ticket': role == 'attendee' ? {'type': 'Attendee', 'qrPayload': MockServer.mockQrPayload, 'checkedInAt': null, 'shareConsent': true} : null,
     'prefs': Map.of(prefs),
     'onboardingCompleted': onboardingCompleted,
   };

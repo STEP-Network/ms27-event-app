@@ -17,6 +17,10 @@ class Sessions extends Table {
   IntColumn get capacity => integer().nullable()();
   IntColumn get baseBooked => integer().nullable()();
   TextColumn get pollJson => text().nullable()();
+  BoolColumn get qaEnabled => boolean().withDefault(const Constant(false))();
+  TextColumn get slidesUrl => text().nullable()();
+  TextColumn get recordingUrl => text().nullable()();
+  DateTimeColumn get materialsReleasedAt => dateTime().nullable()();
   IntColumn get version => integer().withDefault(const Constant(0))();
   DateTimeColumn get updatedAt => dateTime().nullable()();
 
@@ -208,12 +212,14 @@ class Contacts extends Table {
   Set<Column> get primaryKey => {personId};
 }
 
+/// Exhibitor leads (`GET /leads`) cached as the API row; `pending` while a
+/// note / rating edit waits in the outbox. Wiped on sign-out.
 @DataClassName('LeadRow')
 class Leads extends Table {
   TextColumn get id => text()();
-  TextColumn get name => text()();
-  TextColumn get stand => text().withDefault(const Constant(''))();
+  TextColumn get json => text()();
   DateTimeColumn get scannedAt => dateTime()();
+  BoolColumn get pending => boolean().withDefault(const Constant(false))();
 
   @override
   Set<Column> get primaryKey => {id};

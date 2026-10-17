@@ -980,12 +980,6 @@ abstract class AppLocalizations {
   /// **'Takes 20 seconds'**
   String get rateSummitSub;
 
-  /// No description provided for @rateSummitStub.
-  ///
-  /// In en, this message translates to:
-  /// **'The rating sheet arrives in a later phase'**
-  String get rateSummitStub;
-
   /// No description provided for @settingsAndPrivacy.
   ///
   /// In en, this message translates to:
@@ -1087,18 +1081,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Privacy'**
   String get privacy;
-
-  /// No description provided for @comingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Coming in a later phase'**
-  String get comingSoon;
-
-  /// No description provided for @comingSoonBody.
-  ///
-  /// In en, this message translates to:
-  /// **'This screen is built in a later phase of the app.'**
-  String get comingSoonBody;
 
   /// No description provided for @meetTitle.
   ///
@@ -1478,23 +1460,11 @@ abstract class AppLocalizations {
   /// **'How was \"{title}\"?'**
   String rateCardTitle(String title);
 
-  /// No description provided for @rateCardSub.
-  ///
-  /// In en, this message translates to:
-  /// **'Rate it and send the speaker feedback'**
-  String get rateCardSub;
-
   /// No description provided for @rateCardMore.
   ///
   /// In en, this message translates to:
   /// **'{count} sessions to rate. '**
   String rateCardMore(int count);
-
-  /// No description provided for @rateStub.
-  ///
-  /// In en, this message translates to:
-  /// **'Ratings open in the next phase'**
-  String get rateStub;
 
   /// No description provided for @ticketNumberPending.
   ///
@@ -2353,6 +2323,876 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This profile is hidden or no longer available.'**
   String get personNotFound;
+
+  /// No description provided for @rateHowWasIt.
+  ///
+  /// In en, this message translates to:
+  /// **'How was it?'**
+  String get rateHowWasIt;
+
+  /// No description provided for @rateRatingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get rateRatingLabel;
+
+  /// No description provided for @rateNStars.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 star} other{{count} stars}}'**
+  String rateNStars(int count);
+
+  /// No description provided for @rateTapAStar.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a star'**
+  String get rateTapAStar;
+
+  /// No description provided for @rateStar1.
+  ///
+  /// In en, this message translates to:
+  /// **'Not for me'**
+  String get rateStar1;
+
+  /// No description provided for @rateStar2.
+  ///
+  /// In en, this message translates to:
+  /// **'Below expectations'**
+  String get rateStar2;
+
+  /// No description provided for @rateStar3.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get rateStar3;
+
+  /// No description provided for @rateStar4.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get rateStar4;
+
+  /// No description provided for @rateStar5.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent'**
+  String get rateStar5;
+
+  /// No description provided for @rateWhatStoodOut.
+  ///
+  /// In en, this message translates to:
+  /// **'What stood out?'**
+  String get rateWhatStoodOut;
+
+  /// No description provided for @rateFeedbackTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback to {who}'**
+  String rateFeedbackTo(String who);
+
+  /// No description provided for @rateFeedbackPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'What worked, and what would make it even better?'**
+  String get rateFeedbackPlaceholder;
+
+  /// No description provided for @rateSendAnonymously.
+  ///
+  /// In en, this message translates to:
+  /// **'Send anonymously'**
+  String get rateSendAnonymously;
+
+  /// No description provided for @rateWontSeeYourName.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} won\'t see your name.'**
+  String rateWontSeeYourName(String name);
+
+  /// No description provided for @rateTheyWontSeeYourName.
+  ///
+  /// In en, this message translates to:
+  /// **'They won\'t see your name.'**
+  String get rateTheyWontSeeYourName;
+
+  /// No description provided for @rateReportNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Speakers get feedback in a report after the event. The organisers screen out anything abusive.'**
+  String get rateReportNote;
+
+  /// No description provided for @ratePickStarFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a star rating first.'**
+  String get ratePickStarFirst;
+
+  /// No description provided for @rateSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send rating'**
+  String get rateSend;
+
+  /// No description provided for @rateUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Update rating'**
+  String get rateUpdate;
+
+  /// No description provided for @rateTheSpeaker.
+  ///
+  /// In en, this message translates to:
+  /// **'the speaker'**
+  String get rateTheSpeaker;
+
+  /// No description provided for @rateTheSpeakers.
+  ///
+  /// In en, this message translates to:
+  /// **'the speakers'**
+  String get rateTheSpeakers;
+
+  /// No description provided for @rateThePanel.
+  ///
+  /// In en, this message translates to:
+  /// **'the panel'**
+  String get rateThePanel;
+
+  /// No description provided for @rateTheHosts.
+  ///
+  /// In en, this message translates to:
+  /// **'the hosts'**
+  String get rateTheHosts;
+
+  /// No description provided for @rateYourRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rating'**
+  String get rateYourRating;
+
+  /// No description provided for @rateYourRatingEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rating, edit'**
+  String get rateYourRatingEdit;
+
+  /// No description provided for @rateEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get rateEdit;
+
+  /// No description provided for @rateButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate'**
+  String get rateButton;
+
+  /// No description provided for @rateCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate it and give {who} feedback'**
+  String rateCta(String who);
+
+  /// No description provided for @rateSentTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to {who} after the event'**
+  String rateSentTo(String who);
+
+  /// No description provided for @rateSentToAnonymously.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent to {who} anonymously after the event'**
+  String rateSentToAnonymously(String who);
+
+  /// No description provided for @rateSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending…'**
+  String get rateSending;
+
+  /// No description provided for @rateCardSubNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate it and send {who} feedback'**
+  String rateCardSubNamed(String who);
+
+  /// No description provided for @ratePromptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How was {title}?'**
+  String ratePromptTitle(String title);
+
+  /// No description provided for @ratePromptBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate it and send {who} feedback. Takes 10 seconds.'**
+  String ratePromptBody(String who);
+
+  /// No description provided for @toastThanksMoreToRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks! {count} more to rate'**
+  String toastThanksMoreToRate(int count);
+
+  /// No description provided for @toastThanksForFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks for the feedback'**
+  String get toastThanksForFeedback;
+
+  /// No description provided for @toastRatingNotInAgenda.
+  ///
+  /// In en, this message translates to:
+  /// **'Only sessions in your day can be rated'**
+  String get toastRatingNotInAgenda;
+
+  /// No description provided for @toastRatingWindowClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Ratings are closed for this session'**
+  String get toastRatingWindowClosed;
+
+  /// No description provided for @myDayToRate.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 to rate.} other{{count} to rate.}}'**
+  String myDayToRate(int count);
+
+  /// No description provided for @myDayToRateSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your feedback goes to the speakers.'**
+  String get myDayToRateSub;
+
+  /// No description provided for @livePoll.
+  ///
+  /// In en, this message translates to:
+  /// **'Live poll'**
+  String get livePoll;
+
+  /// No description provided for @pollVoteToSee.
+  ///
+  /// In en, this message translates to:
+  /// **'Vote to see results.'**
+  String get pollVoteToSee;
+
+  /// No description provided for @pollVotesLed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 vote. Results show on the LED wall.} other{{count} votes. Results show on the LED wall.}}'**
+  String pollVotesLed(int count);
+
+  /// No description provided for @pollClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'The poll is closed.'**
+  String get pollClosed;
+
+  /// No description provided for @qaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Q&A'**
+  String get qaTitle;
+
+  /// No description provided for @qaQuestionCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 question} other{{count} questions}}'**
+  String qaQuestionCount(int count);
+
+  /// No description provided for @qaYourQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Your question'**
+  String get qaYourQuestion;
+
+  /// No description provided for @qaSendQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Send question'**
+  String get qaSendQuestion;
+
+  /// No description provided for @qaAskAQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a question'**
+  String get qaAskAQuestion;
+
+  /// No description provided for @qaAskNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask {name} a question'**
+  String qaAskNamed(String name);
+
+  /// No description provided for @qaUpvote.
+  ///
+  /// In en, this message translates to:
+  /// **'Upvote'**
+  String get qaUpvote;
+
+  /// No description provided for @qaYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get qaYou;
+
+  /// No description provided for @qaAnonymous.
+  ///
+  /// In en, this message translates to:
+  /// **'Anonymous'**
+  String get qaAnonymous;
+
+  /// No description provided for @qaAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'Answered'**
+  String get qaAnswered;
+
+  /// No description provided for @qaPinned.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned'**
+  String get qaPinned;
+
+  /// No description provided for @qaModeratorNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The moderator picks the top-voted questions.'**
+  String get qaModeratorNote;
+
+  /// No description provided for @toastQuestionSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Question sent'**
+  String get toastQuestionSent;
+
+  /// No description provided for @toastQaRateLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'One question every 20 seconds, please'**
+  String get toastQaRateLimited;
+
+  /// No description provided for @toastQaTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it under 200 characters'**
+  String get toastQaTooLong;
+
+  /// No description provided for @toastQaClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Q&A is closed for this session'**
+  String get toastQaClosed;
+
+  /// No description provided for @toastPollAlreadyVoted.
+  ///
+  /// In en, this message translates to:
+  /// **'You already voted'**
+  String get toastPollAlreadyVoted;
+
+  /// No description provided for @toastPollClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'The poll has closed'**
+  String get toastPollClosed;
+
+  /// No description provided for @materialsSlides.
+  ///
+  /// In en, this message translates to:
+  /// **'Slides'**
+  String get materialsSlides;
+
+  /// No description provided for @materialsWatchRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch recording'**
+  String get materialsWatchRecording;
+
+  /// No description provided for @materialsRecordingLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording after the event'**
+  String get materialsRecordingLater;
+
+  /// No description provided for @materialsOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the link'**
+  String get materialsOpenFailed;
+
+  /// No description provided for @npsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate Media Summit \'27'**
+  String get npsTitle;
+
+  /// No description provided for @npsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Helps us make MS28 better'**
+  String get npsSubtitle;
+
+  /// No description provided for @npsQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How likely are you to recommend Media Summit to a colleague?'**
+  String get npsQuestion;
+
+  /// No description provided for @npsNotLikely.
+  ///
+  /// In en, this message translates to:
+  /// **'Not likely'**
+  String get npsNotLikely;
+
+  /// No description provided for @npsVeryLikely.
+  ///
+  /// In en, this message translates to:
+  /// **'Very likely'**
+  String get npsVeryLikely;
+
+  /// No description provided for @npsChangeQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'What should we change for next year?'**
+  String get npsChangeQuestion;
+
+  /// No description provided for @npsPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Programme, venue, networking, anything'**
+  String get npsPlaceholder;
+
+  /// No description provided for @npsPickNumberFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a number first.'**
+  String get npsPickNumberFirst;
+
+  /// No description provided for @toastNpsThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you, see you at Media Summit \'28'**
+  String get toastNpsThanks;
+
+  /// No description provided for @prefMeetings.
+  ///
+  /// In en, this message translates to:
+  /// **'Meetings'**
+  String get prefMeetings;
+
+  /// No description provided for @prefMeetingsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests, replies and changes to your meetings.'**
+  String get prefMeetingsSub;
+
+  /// No description provided for @prefChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get prefChat;
+
+  /// No description provided for @prefChatSub.
+  ///
+  /// In en, this message translates to:
+  /// **'New messages from people you meet.'**
+  String get prefChatSub;
+
+  /// No description provided for @prefBroadcasts.
+  ///
+  /// In en, this message translates to:
+  /// **'Organiser updates'**
+  String get prefBroadcasts;
+
+  /// No description provided for @prefBroadcastsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Programme changes and news from the organisers.'**
+  String get prefBroadcastsSub;
+
+  /// No description provided for @prefSponsored.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner messages'**
+  String get prefSponsored;
+
+  /// No description provided for @prefSponsoredSub.
+  ///
+  /// In en, this message translates to:
+  /// **'A few sponsored messages a day, at most.'**
+  String get prefSponsoredSub;
+
+  /// No description provided for @prefRatingPrompts.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating prompts'**
+  String get prefRatingPrompts;
+
+  /// No description provided for @prefRatingPromptsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'A nudge to rate a session after it ends.'**
+  String get prefRatingPromptsSub;
+
+  /// No description provided for @prefCriticalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical messages from the organisers (safety, major changes) always arrive, whatever you mute.'**
+  String get prefCriticalNote;
+
+  /// No description provided for @sharedWithScannedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanned at {time}'**
+  String sharedWithScannedAt(String time);
+
+  /// No description provided for @sharedWithStandScannedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Stand {stand}, scanned at {time}'**
+  String sharedWithStandScannedAt(String stand, String time);
+
+  /// No description provided for @leadsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leads'**
+  String get leadsTitle;
+
+  /// No description provided for @leadsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan tickets at your stand'**
+  String get leadsSub;
+
+  /// No description provided for @leadsSubCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan tickets at the {company} stand'**
+  String leadsSubCompany(String company);
+
+  /// No description provided for @leadsStandLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{company}, stand {stand}'**
+  String leadsStandLine(String company, String stand);
+
+  /// No description provided for @leadsScanTicket.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan a ticket'**
+  String get leadsScanTicket;
+
+  /// No description provided for @leadsSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get leadsSaving;
+
+  /// No description provided for @leadScanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the attendee\'s ticket'**
+  String get leadScanTitle;
+
+  /// No description provided for @leadScanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The QR on their Ticket tab. Details are shared only if they agreed to it when buying the ticket.'**
+  String get leadScanHint;
+
+  /// No description provided for @simulateMyTicket.
+  ///
+  /// In en, this message translates to:
+  /// **'My ticket'**
+  String get simulateMyTicket;
+
+  /// No description provided for @leadSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Lead saved'**
+  String get leadSaved;
+
+  /// No description provided for @leadSavedNoDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan saved'**
+  String get leadSavedNoDetails;
+
+  /// No description provided for @leadTicketRef.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket {ref}'**
+  String leadTicketRef(String ref);
+
+  /// No description provided for @leadNoConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'This attendee hasn\'t shared their details. The scan counts, but no contact data was passed on.'**
+  String get leadNoConsent;
+
+  /// No description provided for @leadNoConsentShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Hasn\'t shared details'**
+  String get leadNoConsentShort;
+
+  /// No description provided for @leadScannedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanned at {time}'**
+  String leadScannedAt(String time);
+
+  /// No description provided for @leadNotePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a note (what they\'re interested in, follow-up…)'**
+  String get leadNotePlaceholder;
+
+  /// No description provided for @leadHot.
+  ///
+  /// In en, this message translates to:
+  /// **'Hot'**
+  String get leadHot;
+
+  /// No description provided for @leadWarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm'**
+  String get leadWarm;
+
+  /// No description provided for @leadCold.
+  ///
+  /// In en, this message translates to:
+  /// **'Cold'**
+  String get leadCold;
+
+  /// No description provided for @leadTicketNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s not a valid Media Summit ticket'**
+  String get leadTicketNotFound;
+
+  /// No description provided for @leadForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Lead scanning is for exhibitor staff'**
+  String get leadForbidden;
+
+  /// No description provided for @leadsToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s leads'**
+  String get leadsToday;
+
+  /// No description provided for @leadsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{total} scanned, {consented} shared details'**
+  String leadsCount(int total, int consented);
+
+  /// No description provided for @leadsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No leads yet'**
+  String get leadsEmptyTitle;
+
+  /// No description provided for @leadsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan an attendee\'s ticket QR to save them here. You get their contact details when they agreed to share them.'**
+  String get leadsEmptyBody;
+
+  /// No description provided for @leadsSearchPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Search name, company, note'**
+  String get leadsSearchPlaceholder;
+
+  /// No description provided for @leadsExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export CSV'**
+  String get leadsExport;
+
+  /// No description provided for @leadsCsvSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Media Summit \'27 leads'**
+  String get leadsCsvSubject;
+
+  /// No description provided for @leadsExportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Export failed, try again'**
+  String get leadsExportFailed;
+
+  /// No description provided for @checkinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Door scan'**
+  String get checkinTitle;
+
+  /// No description provided for @checkinSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Check attendees in at the entrance'**
+  String get checkinSub;
+
+  /// No description provided for @checkinScanTicket.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan a ticket'**
+  String get checkinScanTicket;
+
+  /// No description provided for @checkinEnterManually.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter ticket number'**
+  String get checkinEnterManually;
+
+  /// No description provided for @checkinScanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the ticket'**
+  String get checkinScanTitle;
+
+  /// No description provided for @checkinScanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The QR on the attendee\'s Ticket tab or their confirmation email.'**
+  String get checkinScanHint;
+
+  /// No description provided for @checkinManualTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket number'**
+  String get checkinManualTitle;
+
+  /// No description provided for @checkinManualSub.
+  ///
+  /// In en, this message translates to:
+  /// **'The code under the QR, e.g. MS27-6F1A2B3C'**
+  String get checkinManualSub;
+
+  /// No description provided for @checkinCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in'**
+  String get checkinCheckIn;
+
+  /// No description provided for @checkinStatCheckedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked in'**
+  String get checkinStatCheckedIn;
+
+  /// No description provided for @checkinStatTickets.
+  ///
+  /// In en, this message translates to:
+  /// **'Tickets'**
+  String get checkinStatTickets;
+
+  /// No description provided for @checkinStatBound.
+  ///
+  /// In en, this message translates to:
+  /// **'In the app'**
+  String get checkinStatBound;
+
+  /// No description provided for @checkinStatThisDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'This device'**
+  String get checkinStatThisDevice;
+
+  /// No description provided for @checkinWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked in at {time}. Welcome!'**
+  String checkinWelcome(String time);
+
+  /// No description provided for @checkinAlreadyAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Already checked in at {time}'**
+  String checkinAlreadyAt(String time);
+
+  /// No description provided for @checkinNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket not found'**
+  String get checkinNotFound;
+
+  /// No description provided for @checkinForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Door scan is for organisers'**
+  String get checkinForbidden;
+
+  /// No description provided for @checkinQueuedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved offline'**
+  String get checkinQueuedTitle;
+
+  /// No description provided for @checkinQueuedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection right now. The check-in is queued and sends itself when you\'re back online.'**
+  String get checkinQueuedBody;
+
+  /// No description provided for @checkinQueuedFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'A queued check-in was rejected by the server'**
+  String get checkinQueuedFailed;
+
+  /// No description provided for @checkinEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to scan'**
+  String get checkinEmptyTitle;
+
+  /// No description provided for @checkinEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan a ticket to check the attendee in. Each result shows name, company and ticket type.'**
+  String get checkinEmptyBody;
+
+  /// No description provided for @onboardStaffLink.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m exhibitor staff / organiser'**
+  String get onboardStaffLink;
+
+  /// No description provided for @onboardStaffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff sign-in'**
+  String get onboardStaffTitle;
+
+  /// No description provided for @onboardStaffIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the work email the organisers registered for you. We\'ll send a 6-digit code.'**
+  String get onboardStaffIntro;
+
+  /// No description provided for @forcedUpdateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update the app'**
+  String get forcedUpdateTitle;
+
+  /// No description provided for @forcedUpdateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This version is too old to talk to the summit servers. Install the latest update to continue.'**
+  String get forcedUpdateBody;
+
+  /// No description provided for @forcedUpdateCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the store'**
+  String get forcedUpdateCta;
 }
 
 class _AppLocalizationsDelegate

@@ -17,6 +17,8 @@ import '../../agenda/presentation/agenda_actions.dart';
 import '../../agenda/presentation/day_providers.dart';
 import '../../content/data/cached_content_repository.dart';
 import '../../profile/data/cached_profile_repository.dart';
+import '../../ratings/data/rating_repository.dart';
+import '../../ratings/presentation/rating_block.dart';
 import '../data/cached_program_repository.dart';
 import 'session_labels.dart';
 
@@ -75,8 +77,11 @@ class SessionRow extends ConsumerWidget {
     }
 
     final actions = AgendaActions(ref, l10n);
+    final rateable = ref.watch(canRateProvider(s.id));
     Widget? control;
-    if (s.isMasterclass) {
+    if (rateable) {
+      control = RatePill(sessionId: s.id);
+    } else if (s.isMasterclass) {
       if (mine) {
         control = _Pill(
           label: l10n.booked,
@@ -109,7 +114,7 @@ class SessionRow extends ConsumerWidget {
 
     final bar = s.tagKind.color(c);
     return Opacity(
-      opacity: past ? .55 : 1,
+      opacity: past && !rateable ? .55 : 1,
       child: Padding(
         padding: const EdgeInsets.only(top: 8),
         child: ClipRRect(

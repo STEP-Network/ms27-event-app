@@ -11,6 +11,7 @@ import '../core/data/api_providers.dart';
 import '../core/models/models.dart';
 import '../core/notifications/reminder_scheduler.dart';
 import '../core/outbox/outbox_worker.dart';
+import '../core/push/device_registration.dart';
 import '../core/push/push_service.dart';
 import '../core/storage/prefs.dart';
 import '../core/sync/sync_engine.dart';
@@ -44,6 +45,7 @@ Future<ProviderContainer> bootstrap() async {
   sync.start();
   unawaited(container.read(reminderSchedulerProvider).init());
   container.read(mockPushBridgeProvider);
+  container.read(deviceRegistrationProvider).start();
   return container;
 }
 

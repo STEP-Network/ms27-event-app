@@ -39,6 +39,12 @@ _Session _$SessionFromJson(Map<String, dynamic> json) => _Session(
   poll: json['poll'] == null
       ? null
       : Poll.fromJson(json['poll'] as Map<String, dynamic>),
+  qaEnabled: json['qaEnabled'] as bool? ?? false,
+  slidesUrl: json['slidesUrl'] as String?,
+  recordingUrl: json['recordingUrl'] as String?,
+  materialsReleasedAt: json['materialsReleasedAt'] == null
+      ? null
+      : DateTime.parse(json['materialsReleasedAt'] as String),
   version: (json['version'] as num?)?.toInt() ?? 0,
   updatedAt: json['updatedAt'] == null
       ? null
@@ -60,6 +66,10 @@ Map<String, dynamic> _$SessionToJson(_Session instance) => <String, dynamic>{
   'capacity': instance.capacity,
   'baseBooked': instance.baseBooked,
   'poll': instance.poll,
+  'qaEnabled': instance.qaEnabled,
+  'slidesUrl': instance.slidesUrl,
+  'recordingUrl': instance.recordingUrl,
+  'materialsReleasedAt': instance.materialsReleasedAt?.toIso8601String(),
   'version': instance.version,
   'updatedAt': instance.updatedAt?.toIso8601String(),
 };

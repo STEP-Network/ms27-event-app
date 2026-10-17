@@ -8,15 +8,13 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/router.dart';
 import '../../../app/theme/ms_colors.dart';
 import '../../../app/theme/ms_text.dart';
-import '../../../core/clock/clock_providers.dart';
-import '../../../core/logic/next_up.dart';
-import '../../../core/models/models.dart';
 import '../../../core/storage/prefs.dart';
 import '../../../core/sync/sync_status.dart';
 import '../../../core/widgets/widgets.dart';
-import '../../agenda/data/cached_agenda_repository.dart';
 import '../../content/data/cached_content_repository.dart';
-import '../data/cached_program_repository.dart';
+import '../../ratings/data/rating_repository.dart';
+import '../../ratings/domain/rating_rules.dart';
+import '../../ratings/presentation/rate_sheet.dart';
 
 part 'program_cards.g.dart';
 
@@ -32,17 +30,6 @@ class KitCardDismissed extends _$KitCardDismissed {
     state = true;
     await ref.read(prefsProvider).setBool(_kitDismissedKey, true);
   }
-}
-
-/// Sessions in My day that have ended and can be rated (prototype `toRate`).
-@riverpod
-List<Session> sessionsToRate(Ref ref) {
-  final now = ref.watch(nowMinutesProvider);
-  final mine = ref.watch(mineSessionIdsProvider);
-  return [
-    for (final s in ref.watch(sessionsProvider).value ?? const <Session>[])
-      if (mine.contains(s.id) && !s.isBreak && isPast(s, now)) s,
-  ]..sort((a, b) => b.endMin.compareTo(a.endMin));
 }
 
 /// "Tell your network you're going", behind the `kit` feature flag, dismissable.
@@ -93,24 +80,30 @@ class KitCard extends ConsumerWidget {
   }
 }
 
-/// "How was …?" for the latest ended session in My day, behind `ratings`.
-/// The rating sheet itself arrives in phase 4; tapping explains that for now.
+/// "How was …?" for the latest ended session in My day, behind `ratings`;
+/// opens the rate sheet.
 class RateCard extends ConsumerWidget {
   const RateCard({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    if (!ref.watch(featureFlagProvider('ratings'))) return const SizedBox.shrink();
     final toRate = ref.watch(sessionsToRateProvider);
     if (toRate.isEmpty) return const SizedBox.shrink();
     final l10n = AppLocalizations.of(context);
     final c = context.ms;
+    final first = toRate.first;
+    final who = switch (feedbackRecipientOf(first)) {
+      FeedbackRecipient.speaker => first.speakerName,
+      FeedbackRecipient.panel => l10n.rateThePanel,
+      FeedbackRecipient.hosts => l10n.rateTheHosts,
+      FeedbackRecipient.unannounced => l10n.rateTheSpeaker,
+    };
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
       child: MsCard(
         borderColor: const Color(0x80F2C46B),
         padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-        onTap: () => ref.read(toastControllerProvider.notifier).show(l10n.rateStub),
+        onTap: () => showRateSheet(context, first.id),
         child: Row(
           children: [
             MsAvatar(size: 40, color: const Color(0x2EF2C46B), child: MsIcon('star', color: c.gold)),
@@ -120,7 +113,7 @@ class RateCard extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(l10n.rateCardTitle(toRate.first.title), style: MsText.style(size: 14.5, weight: 700, color: c.tx), maxLines: 2, overflow: TextOverflow.ellipsis),
-                  Text('${toRate.length > 1 ? l10n.rateCardMore(toRate.length) : ''}${l10n.rateCardSub}', style: MsText.small.copyWith(color: c.dim)),
+                  Text('${toRate.length > 1 ? l10n.rateCardMore(toRate.length) : ''}${l10n.rateCardSubNamed(who)}', style: MsText.small.copyWith(color: c.dim)),
                 ],
               ),
             ),

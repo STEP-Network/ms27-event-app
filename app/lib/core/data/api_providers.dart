@@ -6,11 +6,14 @@ import '../../app/l10n/locale_setting.dart';
 import '../../features/profile/data/cached_profile_repository.dart';
 import '../db/app_database.dart';
 import '../mock/mock_apis.dart';
+import '../mock/mock_engagement_apis.dart';
 import '../mock/mock_server.dart';
 import '../network/dio_client.dart';
 import '../network/http_apis.dart';
+import '../network/http_engagement_apis.dart';
 import '../outbox/outbox_worker.dart';
 import 'apis.dart';
+import 'engagement_apis.dart';
 
 part 'api_providers.g.dart';
 
@@ -58,6 +61,24 @@ AuthApi authApi(Ref ref) => HttpAuthApi(ref.watch(dioProvider));
 @Riverpod(keepAlive: true)
 AnalyticsApi analyticsApi(Ref ref) => HttpAnalyticsApi(ref.watch(dioProvider));
 
+@Riverpod(keepAlive: true)
+RatingApi ratingApi(Ref ref) => HttpRatingApi(ref.watch(dioProvider));
+
+@Riverpod(keepAlive: true)
+QaApi qaApi(Ref ref) => HttpQaApi(ref.watch(dioProvider), locale: ProviderLocale(ref));
+
+@Riverpod(keepAlive: true)
+NpsApi npsApi(Ref ref) => HttpNpsApi(ref.watch(dioProvider));
+
+@Riverpod(keepAlive: true)
+LeadApi leadApi(Ref ref) => HttpLeadApi(ref.watch(dioProvider));
+
+@Riverpod(keepAlive: true)
+CheckinApi checkinApi(Ref ref) => HttpCheckinApi(ref.watch(dioProvider));
+
+@Riverpod(keepAlive: true)
+SharedWithApi sharedWithApi(Ref ref) => HttpSharedWithApi(ref.watch(dioProvider));
+
 /// Provider overrides that swap the HTTP seam for the in-memory mock server.
 /// `BACKEND=http` returns an empty list, so the defaults above apply.
 List<Override> backendOverrides(String backend) {
@@ -75,5 +96,11 @@ List<Override> backendOverrides(String backend) {
     authApiProvider.overrideWith((ref) => MockAuthApi(ref.watch(mockServerProvider))),
     analyticsApiProvider.overrideWith((ref) => MockAnalyticsApi(ref.watch(mockServerProvider))),
     outboxTransportProvider.overrideWith((ref) => MockOutboxTransport(ref.watch(mockServerProvider))),
+    ratingApiProvider.overrideWith((ref) => MockRatingApi(ref.watch(mockServerProvider))),
+    qaApiProvider.overrideWith((ref) => MockQaApi(ref.watch(mockServerProvider))),
+    npsApiProvider.overrideWith((ref) => MockNpsApi(ref.watch(mockServerProvider))),
+    leadApiProvider.overrideWith((ref) => MockLeadApi(ref.watch(mockServerProvider))),
+    checkinApiProvider.overrideWith((ref) => MockCheckinApi(ref.watch(mockServerProvider))),
+    sharedWithApiProvider.overrideWith((ref) => MockSharedWithApi(ref.watch(mockServerProvider))),
   ];
 }

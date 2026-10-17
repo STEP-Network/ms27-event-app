@@ -7,6 +7,7 @@ import '../../../core/db/app_database.dart';
 import '../../../core/db/daos/content_dao.dart';
 import '../../../core/models/models.dart';
 import '../domain/content_repository.dart';
+import '../domain/feature_flags.dart';
 
 part 'cached_content_repository.g.dart';
 
@@ -113,17 +114,13 @@ Stream<PracticalInfo> practicalInfo(Ref ref) => ref.watch(contentRepositoryProvi
 @Riverpod(keepAlive: true)
 Stream<KitTemplates?> kitTemplates(Ref ref) => ref.watch(contentRepositoryProvider).watchKit();
 
-/// `content/feature_flags` (plan cut order): missing keys read as off, except
-/// the never-cut core (`strip`) which defaults on.
+/// `content/feature_flags` (plan cut order): missing keys fall back to
+/// [featureFlagDefaults].
 @Riverpod(keepAlive: true)
 Stream<Map<String, Object?>?> featureFlagsDoc(Ref ref) => ref.watch(contentRepositoryProvider).watchDoc(ContentKeys.featureFlags);
 
 @riverpod
-bool featureFlag(Ref ref, String key) {
-  final doc = ref.watch(featureFlagsDocProvider).value;
-  final v = doc?[key];
-  return v is bool ? v : key == 'strip';
-}
+bool featureFlag(Ref ref, String key) => featureFlagValue(ref.watch(featureFlagsDocProvider).value, key);
 
 /// `content/event_config` (reminder lead, meeting hours…).
 @Riverpod(keepAlive: true)

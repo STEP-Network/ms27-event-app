@@ -21,6 +21,7 @@ import '../../meet/data/cached_meeting_repository.dart';
 import '../../profile/data/cached_profile_repository.dart';
 import '../../program/data/cached_program_repository.dart';
 import '../../program/presentation/session_labels.dart';
+import '../../ratings/data/rating_repository.dart';
 import 'day_providers.dart';
 import 'my_day_timeline.dart';
 
@@ -39,6 +40,7 @@ class MyDayScreen extends ConsumerWidget {
     final afterEvent = ref.watch(isAfterEventProvider);
     final remind = ref.watch(profileProvider).value?.remindersOn ?? true;
     final next = items.where((a) => a.startMin >= nowMin).firstOrNull;
+    final toRate = ref.watch(sessionsToRateProvider).length;
     final clashes = items.where((a) => a.clash && a.endMin > nowMin).length;
     final bottom = context.scrollBottomInset;
 
@@ -156,6 +158,31 @@ class MyDayScreen extends ConsumerWidget {
                                 ),
                               ),
                             ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              if (toRate > 0)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+                  child: MsCard(
+                    borderColor: const Color(0x80F2C46B),
+                    padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+                    child: Row(
+                      children: [
+                        MsIcon('star', color: c.gold),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text.rich(
+                            TextSpan(
+                              text: l10n.myDayToRate(toRate),
+                              style: MsText.style(size: 13.5, weight: 700, color: c.tx),
+                              children: [
+                                TextSpan(text: ' ${l10n.myDayToRateSub}', style: MsText.style(size: 13.5, weight: 400, color: c.tx)),
+                              ],
+                            ),
                           ),
                         ),
                       ],

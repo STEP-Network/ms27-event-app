@@ -35,10 +35,9 @@ void main() {
     final prefs = await SharedPreferences.getInstance();
     final image = (await tester.runAsync(_tinyImage))!;
     return [
-      ...screenOverrides(sessions: sessions, profile: profile),
+      ...screenOverrides(sessions: sessions, profile: profile, flags: {'kitAi': kitAi}),
       prefsProvider.overrideWithValue(prefs),
       kitTemplatesProvider.overrideWith((_) => Stream.value(_templates())),
-      featureFlagsDocProvider.overrideWith((_) => Stream.value({'kitAi': kitAi})),
       analyticsSinkProvider.overrideWithValue(const NoopAnalyticsSink()),
       kitImageProvider.overrideWith((ref, spec) async => image),
     ];

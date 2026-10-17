@@ -17,12 +17,16 @@ import '../../agenda/data/cached_agenda_repository.dart';
 import '../../agenda/presentation/agenda_actions.dart';
 import '../../agenda/presentation/day_providers.dart';
 import '../../content/data/cached_content_repository.dart';
+import '../../live/presentation/live_qa_section.dart';
+import '../../ratings/data/rating_repository.dart';
+import '../../ratings/presentation/rating_block.dart';
 import '../data/cached_program_repository.dart';
+import 'materials_row.dart';
 import 'session_labels.dart';
 
-/// vSession: gradient header, clash card, masterclass capacity card or add toggle,
-/// about, speaker row and the map link. Live Q&A, polls, ratings and recordings
-/// arrive in phase 4.
+/// vSession: gradient header, clash card, rating block / masterclass capacity
+/// card / add toggle, slides + recording after the end, live poll and Q&A while
+/// live, about, speaker row and the map link.
 class SessionScreen extends ConsumerWidget {
   const SessionScreen({super.key, required this.id});
 
@@ -44,6 +48,7 @@ class SessionScreen extends ConsumerWidget {
     final agenda = ref.watch(agendaBySessionProvider)[s.id];
     final mine = agenda?.isMine ?? false;
     final overlaps = past ? const <DayItem>[] : ref.watch(overlapsForSessionProvider(s.id));
+    final rateable = ref.watch(canRateProvider(s.id));
     final actions = AgendaActions(ref, l10n);
     ref.listen(agendaFailuresProvider, (_, next) {
       final f = next.value;
@@ -147,7 +152,9 @@ class SessionScreen extends ConsumerWidget {
                               ),
                             ),
                           ),
-                        if (s.isMasterclass && !past)
+                        if (rateable)
+                          SessionRatingBlock(session: s)
+                        else if (s.isMasterclass && !past)
                           _CapacityCard(session: s, mine: mine, waiting: agenda?.kind == AgendaKind.waitlisted, actions: actions)
                         else if (!past && !s.isBreak)
                           MsButton(
@@ -156,6 +163,8 @@ class SessionScreen extends ConsumerWidget {
                             variant: mine ? MsButtonVariant.ghost : MsButtonVariant.primary,
                             onPressed: () => actions.toggle(s),
                           ),
+                        if (past && !s.isBreak) MaterialsRow(session: s),
+                        if (!s.isBreak) LiveQaSection(session: s),
                         const SizedBox(height: 26),
                         Text(l10n.about, style: MsText.h2.copyWith(color: c.tx)),
                         const SizedBox(height: 10),

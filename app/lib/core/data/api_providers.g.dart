@@ -459,3 +459,247 @@ final class AnalyticsApiProvider
 }
 
 String _$analyticsApiHash() => r'3516cd996265695ea3dd9fccb05d79a5a9bc3781';
+
+@ProviderFor(ratingApi)
+final ratingApiProvider = RatingApiProvider._();
+
+final class RatingApiProvider
+    extends $FunctionalProvider<RatingApi, RatingApi, RatingApi>
+    with $Provider<RatingApi> {
+  RatingApiProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'ratingApiProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$ratingApiHash();
+
+  @$internal
+  @override
+  $ProviderElement<RatingApi> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  RatingApi create(Ref ref) {
+    return ratingApi(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(RatingApi value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<RatingApi>(value),
+    );
+  }
+}
+
+String _$ratingApiHash() => r'8a88791cf729353285c8442277ba85e19bad470c';
+
+@ProviderFor(qaApi)
+final qaApiProvider = QaApiProvider._();
+
+final class QaApiProvider extends $FunctionalProvider<QaApi, QaApi, QaApi>
+    with $Provider<QaApi> {
+  QaApiProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'qaApiProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$qaApiHash();
+
+  @$internal
+  @override
+  $ProviderElement<QaApi> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  QaApi create(Ref ref) {
+    return qaApi(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(QaApi value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<QaApi>(value),
+    );
+  }
+}
+
+String _$qaApiHash() => r'1c3109adee5a93380573ecd1c26029e99f82bddd';
+
+@ProviderFor(npsApi)
+final npsApiProvider = NpsApiProvider._();
+
+final class NpsApiProvider extends $FunctionalProvider<NpsApi, NpsApi, NpsApi>
+    with $Provider<NpsApi> {
+  NpsApiProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'npsApiProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$npsApiHash();
+
+  @$internal
+  @override
+  $ProviderElement<NpsApi> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  NpsApi create(Ref ref) {
+    return npsApi(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(NpsApi value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<NpsApi>(value),
+    );
+  }
+}
+
+String _$npsApiHash() => r'26671f138c9237964d5d7c0990699bd14b3929e3';
+
+@ProviderFor(leadApi)
+final leadApiProvider = LeadApiProvider._();
+
+final class LeadApiProvider
+    extends $FunctionalProvider<LeadApi, LeadApi, LeadApi>
+    with $Provider<LeadApi> {
+  LeadApiProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'leadApiProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$leadApiHash();
+
+  @$internal
+  @override
+  $ProviderElement<LeadApi> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  LeadApi create(Ref ref) {
+    return leadApi(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(LeadApi value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<LeadApi>(value),
+    );
+  }
+}
+
+String _$leadApiHash() => r'4b42c1977dfbf584b17d0b474d456f78b5a08dc7';
+
+@ProviderFor(checkinApi)
+final checkinApiProvider = CheckinApiProvider._();
+
+final class CheckinApiProvider
+    extends $FunctionalProvider<CheckinApi, CheckinApi, CheckinApi>
+    with $Provider<CheckinApi> {
+  CheckinApiProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'checkinApiProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$checkinApiHash();
+
+  @$internal
+  @override
+  $ProviderElement<CheckinApi> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  CheckinApi create(Ref ref) {
+    return checkinApi(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(CheckinApi value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<CheckinApi>(value),
+    );
+  }
+}
+
+String _$checkinApiHash() => r'1a4bde981c8e60fd0ba80aa31fc83fc7ed8c7093';
+
+@ProviderFor(sharedWithApi)
+final sharedWithApiProvider = SharedWithApiProvider._();
+
+final class SharedWithApiProvider
+    extends $FunctionalProvider<SharedWithApi, SharedWithApi, SharedWithApi>
+    with $Provider<SharedWithApi> {
+  SharedWithApiProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'sharedWithApiProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$sharedWithApiHash();
+
+  @$internal
+  @override
+  $ProviderElement<SharedWithApi> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  SharedWithApi create(Ref ref) {
+    return sharedWithApi(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(SharedWithApi value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SharedWithApi>(value),
+    );
+  }
+}
+
+String _$sharedWithApiHash() => r'2d09adfd3d449e0ab960d9353cfc98e397fc376a';

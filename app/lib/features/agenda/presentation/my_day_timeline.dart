@@ -14,6 +14,8 @@ import '../../content/data/cached_content_repository.dart';
 import '../../meet/data/cached_meeting_repository.dart';
 import '../../program/data/cached_program_repository.dart';
 import '../../program/presentation/session_labels.dart';
+import '../../ratings/data/rating_repository.dart';
+import '../../ratings/presentation/rating_block.dart';
 import 'agenda_actions.dart';
 
 /// `.tl`: vertical rule at 46 px, time labels in the gutter, now-line in cyan.
@@ -54,11 +56,13 @@ class DayTimeline extends ConsumerWidget {
       }
       final past = a.endMin <= nowMin;
       final clash = a.clash && !past;
+      final rateable = a.kind != DayItemKind.meeting && ref.watch(canRateProvider(a.id));
       children.add(
         _TimelineItem(
           item: a,
-          past: past,
+          past: past && !rateable,
           clash: clash,
+          rateable: rateable,
           subtitle: a.subtitleLabel(
             l10n,
             lists,
@@ -137,11 +141,13 @@ class _TimelineItem extends StatelessWidget {
     required this.subtitle,
     required this.onRemove,
     required this.removeLabel,
+    this.rateable = false,
   });
 
   final DayItem item;
   final bool past;
   final bool clash;
+  final bool rateable;
   final String subtitle;
   final VoidCallback? onRemove;
   final String removeLabel;
@@ -227,7 +233,16 @@ class _TimelineItem extends StatelessWidget {
                           ),
                         ),
                       ),
-                      if (onRemove != null)
+                      if (rateable)
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 6),
+                          decoration: BoxDecoration(
+                            border: Border(left: BorderSide(color: c.line)),
+                          ),
+                          alignment: Alignment.center,
+                          child: RatePill(sessionId: item.id, bordered: false),
+                        )
+                      else if (onRemove != null)
                         Semantics(
                           button: true,
                           label: '$removeLabel: ${item.title}',

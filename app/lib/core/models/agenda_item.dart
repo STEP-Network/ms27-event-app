@@ -89,17 +89,3 @@ abstract class MasterclassAvailability with _$MasterclassAvailability {
     );
   }
 }
-
-/// A session rating (prototype `st.ratings[id]`).
-@freezed
-abstract class Rating with _$Rating {
-  const factory Rating({
-    required String sessionId,
-    required int stars,
-    @Default(<String>[]) List<String> tags,
-    @Default('') String feedback,
-    @Default(true) bool anonymous,
-  }) = _Rating;
-
-  factory Rating.fromJson(Map<String, Object?> json) => _$RatingFromJson(json);
-}

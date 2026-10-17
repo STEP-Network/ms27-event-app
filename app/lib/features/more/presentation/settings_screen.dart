@@ -12,6 +12,7 @@ import '../../../core/widgets/widgets.dart';
 import '../../content/data/cached_content_repository.dart';
 import '../../profile/data/cached_profile_repository.dart';
 import 'settings_account.dart';
+import 'settings_notifications.dart';
 
 /// vSettings: appearance, language, work type, interests, reminders, visibility,
 /// "Shared with", account (sign out / delete) and the version footer.
@@ -105,15 +106,7 @@ class SettingsScreen extends ConsumerWidget {
                     ],
                   ),
                   h2(l10n.notifications),
-                  MsCard(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-                    child: MsToggleRow(
-                      title: l10n.sessionReminders,
-                      subtitle: l10n.sessionRemindersSub,
-                      value: profile.remindersOn,
-                      onChanged: (v) => repo.update((p) => p.copyWith(remindersOn: v)),
-                    ),
-                  ),
+                  const NotificationsSection(),
                   h2(l10n.privacy),
                   MsCard(
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
@@ -128,13 +121,7 @@ class SettingsScreen extends ConsumerWidget {
                     ),
                   ),
                   h2(l10n.sharedWith),
-                  // Lead scans arrive with the exhibitor feature (phase 4); until then
-                  // the list is empty and says so.
-                  MsCard(
-                    child: Text(l10n.sharedWithEmpty, style: MsText.body.copyWith(color: c.mut)),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(l10n.sharedWithNote, style: MsText.small.copyWith(color: c.dim)),
+                  const SharedWithSection(),
                   h2(l10n.account),
                   const AccountSection(),
                   const SizedBox(height: 26),

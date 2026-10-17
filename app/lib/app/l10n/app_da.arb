@@ -146,7 +146,6 @@
   "partnersSub": "Sponsorer og afsendere",
   "rateSummit": "Bedøm Media Summit '27",
   "rateSummitSub": "Tager 20 sekunder",
-  "rateSummitStub": "Bedømmelsen kommer i en senere fase",
   "settingsAndPrivacy": "Indstillinger og privatliv",
   "settingsSub": "Udseende, interesser, synlighed, påmindelser",
   "prototypeControls": "Prototypekontroller",
@@ -164,8 +163,6 @@
   "sessionReminders": "Sessionspåmindelser",
   "sessionRemindersSub": "10 minutter før hvert punkt i Min dag.",
   "privacy": "Privatliv",
-  "comingSoon": "Kommer i en senere fase",
-  "comingSoonBody": "Denne skærm bygges i en senere fase af appen.",
   "meetTitle": "Mød",
   "scanAPerson": "Scan en person",
   "speakerToBeAnnounced": "Taler annonceres senere",
@@ -274,7 +271,6 @@
       }
     }
   },
-  "rateCardSub": "Bedøm den og send taleren feedback",
   "rateCardMore": "{count} sessioner at bedømme. ",
   "@rateCardMore": {
     "placeholders": {
@@ -283,7 +279,6 @@
       }
     }
   },
-  "rateStub": "Bedømmelser åbner i næste fase",
   "ticketNumberPending": "Billetnummeret følger med dit pas",
   "reminderTitle": "Starter om {minutes} min: {title}",
   "@reminderTitle": {
@@ -481,5 +476,320 @@
   "sponsoredBy": "Sponsoreret af {name}",
   "yesterday": "I går",
   "justNow": "nu",
-  "personNotFound": "Denne profil er skjult eller ikke længere tilgængelig."
+  "personNotFound": "Denne profil er skjult eller ikke længere tilgængelig.",
+  "rateHowWasIt": "Hvordan var det?",
+  "rateRatingLabel": "Bedømmelse",
+  "rateNStars": "{count, plural, =1{1 stjerne} other{{count} stjerner}}",
+  "@rateNStars": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rateTapAStar": "Tryk på en stjerne",
+  "rateStar1": "Ikke noget for mig",
+  "rateStar2": "Under forventning",
+  "rateStar3": "OK",
+  "rateStar4": "God",
+  "rateStar5": "Fremragende",
+  "rateWhatStoodOut": "Hvad skilte sig ud?",
+  "rateFeedbackTo": "Feedback til {who}",
+  "@rateFeedbackTo": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "rateFeedbackPlaceholder": "Hvad virkede, og hvad ville gøre det endnu bedre?",
+  "rateSendAnonymously": "Send anonymt",
+  "rateWontSeeYourName": "{name} ser ikke dit navn.",
+  "@rateWontSeeYourName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rateTheyWontSeeYourName": "De ser ikke dit navn.",
+  "rateReportNote": "Talerne får feedback i en rapport efter eventet. Arrangørerne frasorterer alt krænkende.",
+  "ratePickStarFirst": "Vælg antal stjerner først.",
+  "rateSend": "Send bedømmelse",
+  "rateUpdate": "Opdatér bedømmelse",
+  "rateTheSpeaker": "taleren",
+  "rateTheSpeakers": "talerne",
+  "rateThePanel": "panelet",
+  "rateTheHosts": "værterne",
+  "rateYourRating": "Din bedømmelse",
+  "rateYourRatingEdit": "Din bedømmelse, redigér",
+  "rateEdit": "Redigér",
+  "rateButton": "Bedøm",
+  "rateCta": "Bedøm og giv {who} feedback",
+  "@rateCta": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "rateSentTo": "Sendes til {who} efter eventet",
+  "@rateSentTo": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "rateSentToAnonymously": "Sendes anonymt til {who} efter eventet",
+  "@rateSentToAnonymously": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "rateSending": "Sender…",
+  "rateCardSubNamed": "Bedøm og send {who} feedback",
+  "@rateCardSubNamed": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "ratePromptTitle": "Hvordan var {title}?",
+  "@ratePromptTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "ratePromptBody": "Bedøm og send {who} feedback. Tager 10 sekunder.",
+  "@ratePromptBody": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "toastThanksMoreToRate": "Tak! {count} mere at bedømme",
+  "@toastThanksMoreToRate": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "toastThanksForFeedback": "Tak for din feedback",
+  "toastRatingNotInAgenda": "Du kan kun bedømme sessioner i din dag",
+  "toastRatingWindowClosed": "Bedømmelser er lukket for denne session",
+  "myDayToRate": "{count, plural, =1{1 at bedømme.} other{{count} at bedømme.}}",
+  "@myDayToRate": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "myDayToRateSub": "Din feedback går til talerne.",
+  "livePoll": "Live-afstemning",
+  "pollVoteToSee": "Stem for at se resultatet.",
+  "pollVotesLed": "{count, plural, =1{1 stemme. Resultatet vises på LED-væggen.} other{{count} stemmer. Resultatet vises på LED-væggen.}}",
+  "@pollVotesLed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pollClosed": "Afstemningen er lukket.",
+  "qaTitle": "Q&A",
+  "qaQuestionCount": "{count, plural, =1{1 spørgsmål} other{{count} spørgsmål}}",
+  "@qaQuestionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "qaYourQuestion": "Dit spørgsmål",
+  "qaSendQuestion": "Send spørgsmål",
+  "qaAskAQuestion": "Stil et spørgsmål",
+  "qaAskNamed": "Stil {name} et spørgsmål",
+  "@qaAskNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "qaUpvote": "Stem op",
+  "qaYou": "Dig",
+  "qaAnonymous": "Anonym",
+  "qaAnswered": "Besvaret",
+  "qaPinned": "Fastgjort",
+  "qaModeratorNote": "Moderatoren vælger de spørgsmål med flest stemmer.",
+  "toastQuestionSent": "Spørgsmål sendt",
+  "toastQaRateLimited": "Ét spørgsmål hvert 20. sekund, tak",
+  "toastQaTooLong": "Hold det under 200 tegn",
+  "toastQaClosed": "Q&A er lukket for denne session",
+  "toastPollAlreadyVoted": "Du har allerede stemt",
+  "toastPollClosed": "Afstemningen er lukket",
+  "materialsSlides": "Slides",
+  "materialsWatchRecording": "Se optagelsen",
+  "materialsRecordingLater": "Optagelse efter eventet",
+  "materialsOpenFailed": "Kunne ikke åbne linket",
+  "npsTitle": "Bedøm Media Summit '27",
+  "npsSubtitle": "Hjælper os med at gøre MS28 bedre",
+  "npsQuestion": "Hvor sandsynligt er det, at du vil anbefale Media Summit til en kollega?",
+  "npsNotLikely": "Ikke sandsynligt",
+  "npsVeryLikely": "Meget sandsynligt",
+  "npsChangeQuestion": "Hvad skal vi ændre til næste år?",
+  "npsPlaceholder": "Program, sted, netværk, hvad som helst",
+  "npsPickNumberFirst": "Vælg et tal først.",
+  "toastNpsThanks": "Tak, vi ses til Media Summit '28",
+  "prefMeetings": "Møder",
+  "prefMeetingsSub": "Anmodninger, svar og ændringer til dine møder.",
+  "prefChat": "Chat",
+  "prefChatSub": "Nye beskeder fra folk, du møder.",
+  "prefBroadcasts": "Nyt fra arrangørerne",
+  "prefBroadcastsSub": "Programændringer og nyheder fra arrangørerne.",
+  "prefSponsored": "Partnerbeskeder",
+  "prefSponsoredSub": "Højst et par sponsorerede beskeder om dagen.",
+  "prefRatingPrompts": "Bedømmelsespåmindelser",
+  "prefRatingPromptsSub": "Et puf til at bedømme en session, når den er slut.",
+  "prefCriticalNote": "Kritiske beskeder fra arrangørerne (sikkerhed, store ændringer) kommer altid igennem, uanset hvad du slår fra.",
+  "sharedWithScannedAt": "Scannet kl. {time}",
+  "@sharedWithScannedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sharedWithStandScannedAt": "Stand {stand}, scannet kl. {time}",
+  "@sharedWithStandScannedAt": {
+    "placeholders": {
+      "stand": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "leadsTitle": "Leads",
+  "leadsSub": "Scan billetter på jeres stand",
+  "leadsSubCompany": "Scan billetter på {company}s stand",
+  "@leadsSubCompany": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "leadsStandLine": "{company}, stand {stand}",
+  "@leadsStandLine": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      },
+      "stand": {
+        "type": "String"
+      }
+    }
+  },
+  "leadsScanTicket": "Scan en billet",
+  "leadsSaving": "Gemmer…",
+  "leadScanTitle": "Scan deltagerens billet",
+  "leadScanHint": "QR-koden under Billet-fanen. Oplysninger deles kun, hvis de sagde ja ved billetkøbet.",
+  "simulateMyTicket": "Min billet",
+  "leadSaved": "Lead gemt",
+  "leadSavedNoDetails": "Scanning gemt",
+  "leadTicketRef": "Billet {ref}",
+  "@leadTicketRef": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "leadNoConsent": "Denne deltager har ikke delt sine oplysninger. Scanningen tæller, men der blev ikke videregivet kontaktdata.",
+  "leadNoConsentShort": "Har ikke delt oplysninger",
+  "leadScannedAt": "Scannet kl. {time}",
+  "@leadScannedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "leadNotePlaceholder": "Tilføj en note (interesser, opfølgning…)",
+  "leadHot": "Varm",
+  "leadWarm": "Lun",
+  "leadCold": "Kold",
+  "leadTicketNotFound": "Det er ikke en gyldig Media Summit-billet",
+  "leadForbidden": "Lead-scanning er for udstillerpersonale",
+  "leadsToday": "Dagens leads",
+  "leadsCount": "{total} scannet, {consented} delte oplysninger",
+  "@leadsCount": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "consented": {
+        "type": "int"
+      }
+    }
+  },
+  "leadsEmptyTitle": "Ingen leads endnu",
+  "leadsEmptyBody": "Scan en deltagers billet-QR for at gemme dem her. Du får deres kontaktoplysninger, når de har sagt ja til at dele dem.",
+  "leadsSearchPlaceholder": "Søg navn, virksomhed, note",
+  "leadsExport": "Eksportér CSV",
+  "leadsCsvSubject": "Media Summit '27 leads",
+  "leadsExportFailed": "Eksport mislykkedes, prøv igen",
+  "checkinTitle": "Dørscanning",
+  "checkinSub": "Tjek deltagere ind ved indgangen",
+  "checkinScanTicket": "Scan en billet",
+  "checkinEnterManually": "Indtast billetnummer",
+  "checkinScanTitle": "Scan billetten",
+  "checkinScanHint": "QR-koden under deltagerens Billet-fane eller i bekræftelsesmailen.",
+  "checkinManualTitle": "Billetnummer",
+  "checkinManualSub": "Koden under QR-koden, fx MS27-6F1A2B3C",
+  "checkinCheckIn": "Tjek ind",
+  "checkinStatCheckedIn": "Tjekket ind",
+  "checkinStatTickets": "Billetter",
+  "checkinStatBound": "I appen",
+  "checkinStatThisDevice": "Denne enhed",
+  "checkinWelcome": "Tjekket ind kl. {time}. Velkommen!",
+  "@checkinWelcome": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "checkinAlreadyAt": "Allerede tjekket ind kl. {time}",
+  "@checkinAlreadyAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "checkinNotFound": "Billetten blev ikke fundet",
+  "checkinForbidden": "Dørscanning er for arrangører",
+  "checkinQueuedTitle": "Gemt offline",
+  "checkinQueuedBody": "Ingen forbindelse lige nu. Indtjekningen er sat i kø og sendes, når du er online igen.",
+  "checkinQueuedFailed": "En indtjekning i køen blev afvist af serveren",
+  "checkinEmptyTitle": "Klar til at scanne",
+  "checkinEmptyBody": "Scan en billet for at tjekke deltageren ind. Resultatet viser navn, virksomhed og billettype.",
+  "onboardStaffLink": "Jeg er udstillerpersonale / arrangør",
+  "onboardStaffTitle": "Log ind som personale",
+  "onboardStaffIntro": "Brug den arbejdsmail, arrangørerne har registreret til dig. Vi sender en 6-cifret kode.",
+  "forcedUpdateTitle": "Opdatér appen",
+  "forcedUpdateBody": "Denne version er for gammel til at tale med summit-serverne. Installér den nyeste opdatering for at fortsætte.",
+  "forcedUpdateCta": "Åbn butikken"
 }

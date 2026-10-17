@@ -16,6 +16,8 @@ import '../../../core/widgets/widgets.dart';
 import '../../auth/data/auth_repository_impl.dart';
 import '../../content/data/cached_content_repository.dart';
 import '../../inbox/data/cached_inbox_repository.dart';
+import '../../nps/data/nps_repository.dart';
+import '../../nps/presentation/nps_sheet.dart';
 import '../../profile/data/cached_profile_repository.dart';
 import 'more_providers.dart';
 
@@ -32,7 +34,9 @@ class MoreScreen extends ConsumerWidget {
     final unread = ref.watch(inboxUnreadProvider).value ?? 0;
     final met = ref.watch(peopleMetCountProvider).value ?? 0;
     final rated = ref.watch(ratedSessionsCountProvider).value ?? 0;
-    final nps = ref.watch(npsScoreProvider).value;
+    final nps = ref.watch(npsAnswerProvider).value?.score;
+    final npsOn = ref.watch(featureFlagProvider('nps'));
+    final session = ref.watch(authSessionProvider).value;
     final rateSub = nps != null
         ? l10n.rateSummitThanks(nps)
         : rated > 0
@@ -85,12 +89,27 @@ class MoreScreen extends ConsumerWidget {
                   ],
                 ),
                 const SizedBox(height: 10),
-                _Row(
-                  leading: MsAvatar(color: const Color(0x2EF2C46B), child: MsIcon('star', color: c.gold)),
-                  title: l10n.rateSummit,
-                  subtitle: rateSub,
-                  onTap: () => ref.read(toastControllerProvider.notifier).show(l10n.rateSummitStub),
-                ),
+                if (session?.feature('leads') == true && ref.watch(featureFlagProvider('leads')))
+                  _Row(
+                    leading: MsAvatar(color: const Color(0x26009FE3), child: MsIcon('scan', color: c.accent)),
+                    title: l10n.leadsTitle,
+                    subtitle: session?.companyName == null ? l10n.leadsSub : l10n.leadsSubCompany(session!.companyName!),
+                    onTap: () => context.push(p('leads')),
+                  ),
+                if (session?.feature('checkin') == true)
+                  _Row(
+                    leading: MsAvatar(color: const Color(0x4DA7E0D0), child: MsIcon('ticket', color: c.ok)),
+                    title: l10n.checkinTitle,
+                    subtitle: l10n.checkinSub,
+                    onTap: () => context.push(p('checkin')),
+                  ),
+                if (npsOn)
+                  _Row(
+                    leading: MsAvatar(color: const Color(0x2EF2C46B), child: MsIcon('star', color: c.gold)),
+                    title: l10n.rateSummit,
+                    subtitle: rateSub,
+                    onTap: () => showNpsSheet(context),
+                  ),
                 _Row(
                   leading: MsAvatar(color: c.surf2, child: MsIcon('gear', color: c.tx)),
                   title: l10n.settingsAndPrivacy,

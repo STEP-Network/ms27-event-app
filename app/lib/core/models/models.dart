@@ -1,6 +1,8 @@
 export 'agenda_item.dart';
 export 'chat_message.dart';
 export 'contact.dart';
+export 'engagement.dart';
+export 'engagement_staff.dart';
 export 'event_lists.dart';
 export 'inbox_item.dart';
 export 'kit.dart';

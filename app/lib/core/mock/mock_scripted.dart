@@ -28,6 +28,7 @@ extension MockScripted on MockServer {
     });
     _after(const Duration(seconds: 40), () {
       if (!profile.leadsAllowed || !scriptedSent.add('lead1')) return;
+      _recordSharedWith();
       _push(
         InboxItem(
           id: 'lead1',
@@ -102,6 +103,24 @@ extension MockScripted on MockServer {
         ),
       );
     });
+  }
+
+  /// End of the day (the app's clock passed the closing session): the NPS
+  /// prompt the server would push after the event. Once per account.
+  void sendNpsPrompt() {
+    if (!onboardingCompleted || nps != null || !scriptedSent.add('nps1')) return;
+    _push(
+      InboxItem(
+        id: 'nps1',
+        kind: InboxKind.nps,
+        title: "How was Media Summit '27?",
+        body: 'One question, 20 seconds. It shapes next year.',
+        createdAt: DateTime.now(),
+        deepLink: 'ms27://more/nps',
+        pushId: 'push-nps1',
+      ),
+      source: 'From the organisers',
+    );
   }
 
   void _after(Duration d, void Function() fn) => _timers.add(Timer(d, fn));

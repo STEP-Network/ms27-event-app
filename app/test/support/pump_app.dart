@@ -19,13 +19,20 @@ import 'package:ms27_app/features/contacts/domain/contact_repository.dart';
 import 'package:ms27_app/features/content/data/cached_content_repository.dart';
 import 'package:ms27_app/features/inbox/data/cached_inbox_repository.dart';
 import 'package:ms27_app/features/inbox/domain/inbox_repository.dart';
+import 'package:ms27_app/features/leads/data/lead_repository.dart';
+import 'package:ms27_app/features/live/data/qa_repository.dart';
 import 'package:ms27_app/features/meet/data/cached_directory_repository.dart';
 import 'package:ms27_app/features/meet/data/cached_meeting_repository.dart';
 import 'package:ms27_app/features/meet/data/chat_repository_impl.dart';
 import 'package:ms27_app/features/meet/domain/chat_repository.dart';
 import 'package:ms27_app/features/meet/domain/meeting_repository.dart';
+import 'package:ms27_app/features/more/data/notification_prefs_repository.dart';
+import 'package:ms27_app/features/more/domain/prefs_diff.dart';
+import 'package:ms27_app/features/nps/data/nps_repository.dart';
 import 'package:ms27_app/features/profile/data/cached_profile_repository.dart';
 import 'package:ms27_app/features/program/data/cached_program_repository.dart';
+import 'package:ms27_app/features/program/presentation/program_cards.dart';
+import 'package:ms27_app/features/ratings/data/rating_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart' show Override;
 import 'package:timezone/data/latest_all.dart' as tzdata;
 
@@ -90,7 +97,11 @@ const testPeople = [
 const testEventConfig = <String, Object?>{
   'meetingHours': {'from': '08:00', 'to': '18:30', 'stepMin': 5},
   'suggestedSlots': ['10:45', '11:15', '12:30', '14:00', '15:00', '16:15'],
+  'ratingWindowClosesAt': '2027-02-04T23:59:00+01:00',
 };
+
+/// Flags for screen tests: engagement on, the kit card (needs prefs) off.
+const testFeatureFlags = <String, Object?>{'kit': false, 'ratings': true, 'qa': true, 'polls': true, 'nps': true, 'leads': true, 'strip': true};
 
 /// Riverpod overrides that make a screen fully testable without Drift or the mock
 /// server. [agendaRepo] receives the writes (mock it with mocktail).
@@ -111,6 +122,18 @@ List<Override> screenOverrides({
   ChatRepository? chatRepo,
   ContactRepository? contactRepo,
   InboxRepository? inboxRepo,
+  List<Rating> ratings = const [],
+  Map<String, SessionLive> live = const {},
+  NpsAnswer? nps,
+  Map<String, bool> prefs = defaultNotificationPrefs,
+  List<SharedCompany> sharedWith = const [],
+  List<Lead> leads = const [],
+  Map<String, Object?> flags = testFeatureFlags,
+  CachedRatingRepository? ratingRepo,
+  QaRepository? qaRepo,
+  NpsRepository? npsRepo,
+  LeadRepository? leadRepo,
+  NotificationPrefsRepository? prefsRepo,
 }) {
   ensureTimeZones();
   final clock = OverridableEventClock(defaultMinutes: mins(now));
@@ -127,6 +150,21 @@ List<Override> screenOverrides({
     serverRecommendationsProvider.overrideWith((_) => Stream.value(recommendations)),
     meetingLocationsProvider.overrideWith((_) => Stream.value(const <MeetingLocation>[])),
     eventConfigDocProvider.overrideWith((_) => Stream.value(testEventConfig)),
+    featureFlagsDocProvider.overrideWith((_) => Stream.value(flags)),
+    // The kit card reads shared_preferences; screens under test never show it.
+    kitCardDismissedProvider.overrideWith(() => _DismissedKitCard()),
+    ratingsProvider.overrideWith((_) => Stream.value(ratings)),
+    ratingFailuresProvider.overrideWith((_) => const Stream<RatingFailure>.empty()),
+    liveStateProvider.overrideWith((ref, id) => live[id] == null ? const Stream<SessionLive>.empty() : Stream.value(live[id]!)),
+    npsAnswerProvider.overrideWith((_) => Stream.value(nps)),
+    notificationPrefsProvider.overrideWith((_) => Stream.value(prefs)),
+    sharedWithProvider.overrideWith((_) => Stream.value(sharedWith)),
+    leadsProvider.overrideWith((_) => Stream.value(leads)),
+    if (ratingRepo != null) ratingRepositoryProvider.overrideWithValue(ratingRepo),
+    if (qaRepo != null) qaRepositoryProvider.overrideWithValue(qaRepo),
+    if (npsRepo != null) npsRepositoryProvider.overrideWithValue(npsRepo),
+    if (leadRepo != null) leadRepositoryProvider.overrideWithValue(leadRepo),
+    if (prefsRepo != null) notificationPrefsRepositoryProvider.overrideWithValue(prefsRepo),
     meetingFailuresProvider.overrideWith((_) => const Stream<MeetingFailure>.empty()),
     chatPollerProvider.overrideWith((ref, id, {every = const Duration(seconds: 5)}) => const Stream<void>.empty()),
     chatMessagesProvider.overrideWith((ref, id) => Stream.value(chats[id] ?? const <ChatMessage>[])),
@@ -141,6 +179,11 @@ List<Override> screenOverrides({
     agendaFailuresProvider.overrideWith((_) => const Stream<AgendaFailure>.empty()),
     if (agendaRepo != null) cachedAgendaRepositoryProvider.overrideWithValue(agendaRepo),
   ];
+}
+
+class _DismissedKitCard extends KitCardDismissed {
+  @override
+  bool build() => true;
 }
 
 Future<void> pumpScreen(WidgetTester tester, Widget screen, {required List<Override> overrides}) async {

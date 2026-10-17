@@ -352,7 +352,6 @@
   "partnersSub": "Sponsors and afsendere",
   "rateSummit": "Rate Media Summit '27",
   "rateSummitSub": "Takes 20 seconds",
-  "rateSummitStub": "The rating sheet arrives in a later phase",
   "settingsAndPrivacy": "Settings and privacy",
   "settingsSub": "Appearance, interests, visibility, reminders",
   "prototypeControls": "Prototype controls",
@@ -377,8 +376,6 @@
   "sessionReminders": "Session reminders",
   "sessionRemindersSub": "10 minutes before each item in My day.",
   "privacy": "Privacy",
-  "comingSoon": "Coming in a later phase",
-  "comingSoonBody": "This screen is built in a later phase of the app.",
   "meetTitle": "Meet",
   "scanAPerson": "Scan a person",
   "speakerToBeAnnounced": "Speaker to be announced",
@@ -487,7 +484,6 @@
       }
     }
   },
-  "rateCardSub": "Rate it and send the speaker feedback",
   "rateCardMore": "{count} sessions to rate. ",
   "@rateCardMore": {
     "placeholders": {
@@ -496,7 +492,6 @@
       }
     }
   },
-  "rateStub": "Ratings open in the next phase",
   "ticketNumberPending": "Ticket number arrives with your pass",
   "reminderTitle": "Starting in {minutes} min: {title}",
   "@reminderTitle": {
@@ -866,5 +861,320 @@
   },
   "yesterday": "Yesterday",
   "justNow": "now",
-  "personNotFound": "This profile is hidden or no longer available."
+  "personNotFound": "This profile is hidden or no longer available.",
+  "rateHowWasIt": "How was it?",
+  "rateRatingLabel": "Rating",
+  "rateNStars": "{count, plural, =1{1 star} other{{count} stars}}",
+  "@rateNStars": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rateTapAStar": "Tap a star",
+  "rateStar1": "Not for me",
+  "rateStar2": "Below expectations",
+  "rateStar3": "OK",
+  "rateStar4": "Good",
+  "rateStar5": "Excellent",
+  "rateWhatStoodOut": "What stood out?",
+  "rateFeedbackTo": "Feedback to {who}",
+  "@rateFeedbackTo": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "rateFeedbackPlaceholder": "What worked, and what would make it even better?",
+  "rateSendAnonymously": "Send anonymously",
+  "rateWontSeeYourName": "{name} won't see your name.",
+  "@rateWontSeeYourName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rateTheyWontSeeYourName": "They won't see your name.",
+  "rateReportNote": "Speakers get feedback in a report after the event. The organisers screen out anything abusive.",
+  "ratePickStarFirst": "Pick a star rating first.",
+  "rateSend": "Send rating",
+  "rateUpdate": "Update rating",
+  "rateTheSpeaker": "the speaker",
+  "rateTheSpeakers": "the speakers",
+  "rateThePanel": "the panel",
+  "rateTheHosts": "the hosts",
+  "rateYourRating": "Your rating",
+  "rateYourRatingEdit": "Your rating, edit",
+  "rateEdit": "Edit",
+  "rateButton": "Rate",
+  "rateCta": "Rate it and give {who} feedback",
+  "@rateCta": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "rateSentTo": "Sent to {who} after the event",
+  "@rateSentTo": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "rateSentToAnonymously": "Sent to {who} anonymously after the event",
+  "@rateSentToAnonymously": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "rateSending": "Sending…",
+  "rateCardSubNamed": "Rate it and send {who} feedback",
+  "@rateCardSubNamed": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "ratePromptTitle": "How was {title}?",
+  "@ratePromptTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "ratePromptBody": "Rate it and send {who} feedback. Takes 10 seconds.",
+  "@ratePromptBody": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "toastThanksMoreToRate": "Thanks! {count} more to rate",
+  "@toastThanksMoreToRate": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "toastThanksForFeedback": "Thanks for the feedback",
+  "toastRatingNotInAgenda": "Only sessions in your day can be rated",
+  "toastRatingWindowClosed": "Ratings are closed for this session",
+  "myDayToRate": "{count, plural, =1{1 to rate.} other{{count} to rate.}}",
+  "@myDayToRate": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "myDayToRateSub": "Your feedback goes to the speakers.",
+  "livePoll": "Live poll",
+  "pollVoteToSee": "Vote to see results.",
+  "pollVotesLed": "{count, plural, =1{1 vote. Results show on the LED wall.} other{{count} votes. Results show on the LED wall.}}",
+  "@pollVotesLed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pollClosed": "The poll is closed.",
+  "qaTitle": "Q&A",
+  "qaQuestionCount": "{count, plural, =1{1 question} other{{count} questions}}",
+  "@qaQuestionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "qaYourQuestion": "Your question",
+  "qaSendQuestion": "Send question",
+  "qaAskAQuestion": "Ask a question",
+  "qaAskNamed": "Ask {name} a question",
+  "@qaAskNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "qaUpvote": "Upvote",
+  "qaYou": "You",
+  "qaAnonymous": "Anonymous",
+  "qaAnswered": "Answered",
+  "qaPinned": "Pinned",
+  "qaModeratorNote": "The moderator picks the top-voted questions.",
+  "toastQuestionSent": "Question sent",
+  "toastQaRateLimited": "One question every 20 seconds, please",
+  "toastQaTooLong": "Keep it under 200 characters",
+  "toastQaClosed": "Q&A is closed for this session",
+  "toastPollAlreadyVoted": "You already voted",
+  "toastPollClosed": "The poll has closed",
+  "materialsSlides": "Slides",
+  "materialsWatchRecording": "Watch recording",
+  "materialsRecordingLater": "Recording after the event",
+  "materialsOpenFailed": "Could not open the link",
+  "npsTitle": "Rate Media Summit '27",
+  "npsSubtitle": "Helps us make MS28 better",
+  "npsQuestion": "How likely are you to recommend Media Summit to a colleague?",
+  "npsNotLikely": "Not likely",
+  "npsVeryLikely": "Very likely",
+  "npsChangeQuestion": "What should we change for next year?",
+  "npsPlaceholder": "Programme, venue, networking, anything",
+  "npsPickNumberFirst": "Pick a number first.",
+  "toastNpsThanks": "Thank you, see you at Media Summit '28",
+  "prefMeetings": "Meetings",
+  "prefMeetingsSub": "Requests, replies and changes to your meetings.",
+  "prefChat": "Chat",
+  "prefChatSub": "New messages from people you meet.",
+  "prefBroadcasts": "Organiser updates",
+  "prefBroadcastsSub": "Programme changes and news from the organisers.",
+  "prefSponsored": "Partner messages",
+  "prefSponsoredSub": "A few sponsored messages a day, at most.",
+  "prefRatingPrompts": "Rating prompts",
+  "prefRatingPromptsSub": "A nudge to rate a session after it ends.",
+  "prefCriticalNote": "Critical messages from the organisers (safety, major changes) always arrive, whatever you mute.",
+  "sharedWithScannedAt": "Scanned at {time}",
+  "@sharedWithScannedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sharedWithStandScannedAt": "Stand {stand}, scanned at {time}",
+  "@sharedWithStandScannedAt": {
+    "placeholders": {
+      "stand": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "leadsTitle": "Leads",
+  "leadsSub": "Scan tickets at your stand",
+  "leadsSubCompany": "Scan tickets at the {company} stand",
+  "@leadsSubCompany": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "leadsStandLine": "{company}, stand {stand}",
+  "@leadsStandLine": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      },
+      "stand": {
+        "type": "String"
+      }
+    }
+  },
+  "leadsScanTicket": "Scan a ticket",
+  "leadsSaving": "Saving…",
+  "leadScanTitle": "Scan the attendee's ticket",
+  "leadScanHint": "The QR on their Ticket tab. Details are shared only if they agreed to it when buying the ticket.",
+  "simulateMyTicket": "My ticket",
+  "leadSaved": "Lead saved",
+  "leadSavedNoDetails": "Scan saved",
+  "leadTicketRef": "Ticket {ref}",
+  "@leadTicketRef": {
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "leadNoConsent": "This attendee hasn't shared their details. The scan counts, but no contact data was passed on.",
+  "leadNoConsentShort": "Hasn't shared details",
+  "leadScannedAt": "Scanned at {time}",
+  "@leadScannedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "leadNotePlaceholder": "Add a note (what they're interested in, follow-up…)",
+  "leadHot": "Hot",
+  "leadWarm": "Warm",
+  "leadCold": "Cold",
+  "leadTicketNotFound": "That's not a valid Media Summit ticket",
+  "leadForbidden": "Lead scanning is for exhibitor staff",
+  "leadsToday": "Today's leads",
+  "leadsCount": "{total} scanned, {consented} shared details",
+  "@leadsCount": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "consented": {
+        "type": "int"
+      }
+    }
+  },
+  "leadsEmptyTitle": "No leads yet",
+  "leadsEmptyBody": "Scan an attendee's ticket QR to save them here. You get their contact details when they agreed to share them.",
+  "leadsSearchPlaceholder": "Search name, company, note",
+  "leadsExport": "Export CSV",
+  "leadsCsvSubject": "Media Summit '27 leads",
+  "leadsExportFailed": "Export failed, try again",
+  "checkinTitle": "Door scan",
+  "checkinSub": "Check attendees in at the entrance",
+  "checkinScanTicket": "Scan a ticket",
+  "checkinEnterManually": "Enter ticket number",
+  "checkinScanTitle": "Scan the ticket",
+  "checkinScanHint": "The QR on the attendee's Ticket tab or their confirmation email.",
+  "checkinManualTitle": "Ticket number",
+  "checkinManualSub": "The code under the QR, e.g. MS27-6F1A2B3C",
+  "checkinCheckIn": "Check in",
+  "checkinStatCheckedIn": "Checked in",
+  "checkinStatTickets": "Tickets",
+  "checkinStatBound": "In the app",
+  "checkinStatThisDevice": "This device",
+  "checkinWelcome": "Checked in at {time}. Welcome!",
+  "@checkinWelcome": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "checkinAlreadyAt": "Already checked in at {time}",
+  "@checkinAlreadyAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "checkinNotFound": "Ticket not found",
+  "checkinForbidden": "Door scan is for organisers",
+  "checkinQueuedTitle": "Saved offline",
+  "checkinQueuedBody": "No connection right now. The check-in is queued and sends itself when you're back online.",
+  "checkinQueuedFailed": "A queued check-in was rejected by the server",
+  "checkinEmptyTitle": "Ready to scan",
+  "checkinEmptyBody": "Scan a ticket to check the attendee in. Each result shows name, company and ticket type.",
+  "onboardStaffLink": "I'm exhibitor staff / organiser",
+  "onboardStaffTitle": "Staff sign-in",
+  "onboardStaffIntro": "Use the work email the organisers registered for you. We'll send a 6-digit code.",
+  "forcedUpdateTitle": "Update the app",
+  "forcedUpdateBody": "This version is too old to talk to the summit servers. Install the latest update to continue.",
+  "forcedUpdateCta": "Open the store"
 }

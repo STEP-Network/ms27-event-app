@@ -16,7 +16,3 @@ Stream<int> ratedSessionsCount(Ref ref) {
   final count = countAll();
   return (db.selectOnly(db.ratings)..addColumns([count])).watchSingle().map((r) => r.read(count) ?? 0);
 }
-
-/// NPS answer once given (kv `nps`), null until the sheet exists (phase 3b).
-@Riverpod(keepAlive: true)
-Stream<int?> npsScore(Ref ref) => ref.watch(appDatabaseProvider).kvWatch('nps').map((v) => v == null ? null : int.tryParse(v));

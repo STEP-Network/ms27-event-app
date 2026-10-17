@@ -9,11 +9,12 @@ import 'code_input.dart';
 
 /// Step 0: scan first (decision D6), email as the fallback.
 class LandingStep extends StatelessWidget {
-  const LandingStep({super.key, required this.state, required this.onScan, required this.onEmail});
+  const LandingStep({super.key, required this.state, required this.onScan, required this.onEmail, required this.onStaff});
 
   final AuthFlowState state;
   final VoidCallback onScan;
   final VoidCallback onEmail;
+  final VoidCallback onStaff;
 
   @override
   Widget build(BuildContext context) {
@@ -29,6 +30,11 @@ class LandingStep extends StatelessWidget {
         const SizedBox(height: 12),
         MsButton.ghost(label: l10n.onboardFindByEmail, onHero: true, onPressed: state.busy ? null : onEmail),
         ErrorLine(error: state.error),
+        const SizedBox(height: 4),
+        TextButton(
+          onPressed: state.busy ? null : onStaff,
+          child: Text(l10n.onboardStaffLink, style: MsText.style(size: 14, weight: 700, color: Colors.white)),
+        ),
       ],
     );
   }
@@ -49,10 +55,14 @@ class EmailStep extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(l10n.onboardFindYourTicket, style: MsText.style(size: 20, weight: 700, color: Colors.white)),
+        Text(state.staff ? l10n.onboardStaffTitle : l10n.onboardFindYourTicket, style: MsText.style(size: 20, weight: 700, color: Colors.white)),
         const SizedBox(height: 6),
         Text(
-          state.rebindEmail != null ? l10n.onboardErrorRebind(state.rebindEmail!.isEmpty ? '…' : state.rebindEmail!) : l10n.onboardEmailIntro,
+          state.staff
+              ? l10n.onboardStaffIntro
+              : state.rebindEmail != null
+                  ? l10n.onboardErrorRebind(state.rebindEmail!.isEmpty ? '…' : state.rebindEmail!)
+                  : l10n.onboardEmailIntro,
           style: MsText.body.copyWith(color: const Color(0xD9FFFFFF)),
         ),
         const SizedBox(height: 12),
@@ -68,7 +78,7 @@ class EmailStep extends StatelessWidget {
         const SizedBox(height: 16),
         MsButton(label: state.busy ? l10n.onboardSending : l10n.onboardSendCode, onHero: true, onPressed: state.busy ? null : onSubmit),
         const SizedBox(height: 12),
-        MsButton.ghost(label: l10n.onboardScanPrimary, icon: const MsIcon('scan'), onHero: true, onPressed: state.busy ? null : onBack),
+        if (!state.staff) MsButton.ghost(label: l10n.onboardScanPrimary, icon: const MsIcon('scan'), onHero: true, onPressed: state.busy ? null : onBack),
       ],
     );
   }

@@ -65,6 +65,10 @@ abstract class Session with _$Session implements Timed {
     int? capacity,
     int? baseBooked,
     Poll? poll,
+    @Default(false) bool qaEnabled,
+    String? slidesUrl,
+    String? recordingUrl,
+    DateTime? materialsReleasedAt,
     @Default(0) int version,
     DateTime? updatedAt,
   }) = _Session;
@@ -132,6 +136,10 @@ abstract class Session with _$Session implements Timed {
       room: kind == SessionKind.masterclass ? (mapLocation?.isNotEmpty == true ? mapLocation : stage?.name) : null,
       capacity: (j['capacity'] as num?)?.toInt(),
       baseBooked: (j['bookedCount'] as num?)?.toInt(),
+      qaEnabled: j['qaEnabled'] == true,
+      slidesUrl: _httpsOnly(j['slidesUrl'] as String?),
+      recordingUrl: _httpsOnly(j['recordingUrl'] as String?),
+      materialsReleasedAt: DateTime.tryParse((j['materialsReleasedAt'] as String?) ?? ''),
       version: version,
       updatedAt: DateTime.tryParse((j['updatedAt'] as String?) ?? ''),
     );
@@ -156,4 +164,15 @@ abstract class Session with _$Session implements Timed {
   }
 
   bool get speakerAnnounced => !RegExp('announced|^Panel|^Hosts').hasMatch(who);
+
+  /// Slides / recording links may be shown once the organiser released them
+  /// (`materialsReleasedAt` in the past, or unset) and the session has ended.
+  bool materialsReleased(DateTime now) =>
+      (slidesUrl != null || recordingUrl != null) && (materialsReleasedAt == null || !materialsReleasedAt!.isAfter(now));
+
+  /// Only web links from the published programme are ever opened.
+  static String? _httpsOnly(String? url) {
+    final u = url == null ? null : Uri.tryParse(url.trim());
+    return u != null && (u.scheme == 'https' || u.scheme == 'http') && u.host.isNotEmpty ? u.toString() : null;
+  }
 }

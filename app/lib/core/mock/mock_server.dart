@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../clock/clock_providers.dart';
 import '../clock/event_date.dart';
 import '../data/api_exception.dart';
 import '../logic/clash.dart';
@@ -19,6 +20,7 @@ part 'mock_server.g.dart';
 part 'mock_server_routes.dart';
 part 'mock_social_routes.dart';
 part 'mock_scripted.dart';
+part 'mock_engagement_routes.dart';
 
 /// Response of a simulated request.
 class MockResponse {
@@ -99,6 +101,24 @@ class MockServer {
   /// Server-side seat counts excluding the mock attendee.
   final Map<String, int> bookedByOthers = {};
   final Map<String, int> waitlistCounts = {};
+
+  /// Minutes of the event day as the app sees them (the dev clock), so live
+  /// state, rating windows and Q&A gates follow the prototype's clock chips.
+  int Function() clockMinutes = () => 9 * 60 + 28;
+
+  /// Phase-4 personal state: ratings, Q&A votes, poll votes, NPS, leads,
+  /// check-ins, "shared with", and the role of the bound account.
+  final Map<String, Map<String, Object?>> ratings = {};
+  final Map<String, List<Map<String, Object?>>> questions = {};
+  final Set<String> questionVotes = {};
+  final Map<String, String> pollVotes = {};
+  final Map<String, int> liveVersion = {};
+  final Map<String, int> questionRate = {};
+  Map<String, Object?>? nps;
+  final List<Map<String, Object?>> leads = [];
+  final Map<String, DateTime> checkedIn = {};
+  final List<Map<String, Object?>> sharedWith = [];
+  String role = 'attendee';
 
   /// Personal state of the one mock account.
   final Map<String, AgendaKind> agenda = {};
@@ -218,6 +238,17 @@ class MockServer {
     profile = mockProfile;
     session = null;
     onboardingCompleted = false;
+    role = 'attendee';
+    ratings.clear();
+    questions.clear();
+    questionVotes.clear();
+    pollVotes.clear();
+    liveVersion.clear();
+    questionRate.clear();
+    nps = null;
+    leads.clear();
+    checkedIn.clear();
+    sharedWith.clear();
     codeAttempts.clear();
     codesIssued.clear();
   }
@@ -257,10 +288,9 @@ class MockServer {
     final uri = Uri.parse(path);
     final seg = uri.path.split('/').where((s) => s.isNotEmpty).toList();
     final key = '$method ${_pattern(seg)}';
-    final res = await _route(key, seg, body ?? const {});
-    if (res.status == 404 && (res.body['error'] as Map?)?['message'] == 'No mock route for $key') {
-      return _socialRoute(key, seg, body ?? const {}, uri.queryParameters);
-    }
+    var res = await _route(key, seg, body ?? const {});
+    if (_unrouted(res, key)) res = await _socialRoute(key, seg, body ?? const {}, uri.queryParameters);
+    if (_unrouted(res, key)) res = await _engagementRoute(key, seg, body ?? const {});
     return res;
   }
 
@@ -271,12 +301,15 @@ class MockServer {
     _pushes.close();
   }
 
+  static bool _unrouted(MockResponse res, String key) => res.status == 404 && (res.body['error'] as Map?)?['message'] == 'No mock route for $key';
+
   static String _pattern(List<String> seg) {
     if (seg.isEmpty) return '';
     final out = <String>[seg[0]];
     for (var i = 1; i < seg.length; i++) {
       final isId =
-          (seg[0] == 'sessions' || seg[0] == 'directory' || seg[0] == 'pushes') && i == 1 ||
+          (seg[0] == 'sessions' || seg[0] == 'directory' || seg[0] == 'pushes' || seg[0] == 'questions' || seg[0] == 'polls') && i == 1 ||
+          seg[0] == 'leads' && i == 1 && seg[1] != 'scan' ||
           seg[0] == 'meetings' && i == 1 && seg[1] != 'availability' ||
           seg[0] == 'contacts' && i == 1 && seg[1] != 'scan' ||
           seg[0] == 'me' && seg.length > 2 && i == 2 && (seg[1] == 'agenda' || seg[1] == 'devices') ||
@@ -328,7 +361,7 @@ class MockMeeting {
 
 @Riverpod(keepAlive: true)
 MockServer mockServer(Ref ref) {
-  final server = MockServer();
+  final server = MockServer()..clockMinutes = () => ref.read(eventClockProvider).nowMinutesOfDay;
   ref.onDispose(server.dispose);
   return server;
 }

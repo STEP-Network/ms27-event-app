@@ -524,9 +524,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rateSummitSub => 'Takes 20 seconds';
 
   @override
-  String get rateSummitStub => 'The rating sheet arrives in a later phase';
-
-  @override
   String get settingsAndPrivacy => 'Settings and privacy';
 
   @override
@@ -579,13 +576,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacy => 'Privacy';
-
-  @override
-  String get comingSoon => 'Coming in a later phase';
-
-  @override
-  String get comingSoonBody =>
-      'This screen is built in a later phase of the app.';
 
   @override
   String get meetTitle => 'Meet';
@@ -805,15 +795,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get rateCardSub => 'Rate it and send the speaker feedback';
-
-  @override
   String rateCardMore(int count) {
     return '$count sessions to rate. ';
   }
-
-  @override
-  String get rateStub => 'Ratings open in the next phase';
 
   @override
   String get ticketNumberPending => 'Ticket number arrives with your pass';
@@ -1314,4 +1298,525 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get personNotFound => 'This profile is hidden or no longer available.';
+
+  @override
+  String get rateHowWasIt => 'How was it?';
+
+  @override
+  String get rateRatingLabel => 'Rating';
+
+  @override
+  String rateNStars(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stars',
+      one: '1 star',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rateTapAStar => 'Tap a star';
+
+  @override
+  String get rateStar1 => 'Not for me';
+
+  @override
+  String get rateStar2 => 'Below expectations';
+
+  @override
+  String get rateStar3 => 'OK';
+
+  @override
+  String get rateStar4 => 'Good';
+
+  @override
+  String get rateStar5 => 'Excellent';
+
+  @override
+  String get rateWhatStoodOut => 'What stood out?';
+
+  @override
+  String rateFeedbackTo(String who) {
+    return 'Feedback to $who';
+  }
+
+  @override
+  String get rateFeedbackPlaceholder =>
+      'What worked, and what would make it even better?';
+
+  @override
+  String get rateSendAnonymously => 'Send anonymously';
+
+  @override
+  String rateWontSeeYourName(String name) {
+    return '$name won\'t see your name.';
+  }
+
+  @override
+  String get rateTheyWontSeeYourName => 'They won\'t see your name.';
+
+  @override
+  String get rateReportNote =>
+      'Speakers get feedback in a report after the event. The organisers screen out anything abusive.';
+
+  @override
+  String get ratePickStarFirst => 'Pick a star rating first.';
+
+  @override
+  String get rateSend => 'Send rating';
+
+  @override
+  String get rateUpdate => 'Update rating';
+
+  @override
+  String get rateTheSpeaker => 'the speaker';
+
+  @override
+  String get rateTheSpeakers => 'the speakers';
+
+  @override
+  String get rateThePanel => 'the panel';
+
+  @override
+  String get rateTheHosts => 'the hosts';
+
+  @override
+  String get rateYourRating => 'Your rating';
+
+  @override
+  String get rateYourRatingEdit => 'Your rating, edit';
+
+  @override
+  String get rateEdit => 'Edit';
+
+  @override
+  String get rateButton => 'Rate';
+
+  @override
+  String rateCta(String who) {
+    return 'Rate it and give $who feedback';
+  }
+
+  @override
+  String rateSentTo(String who) {
+    return 'Sent to $who after the event';
+  }
+
+  @override
+  String rateSentToAnonymously(String who) {
+    return 'Sent to $who anonymously after the event';
+  }
+
+  @override
+  String get rateSending => 'Sending…';
+
+  @override
+  String rateCardSubNamed(String who) {
+    return 'Rate it and send $who feedback';
+  }
+
+  @override
+  String ratePromptTitle(String title) {
+    return 'How was $title?';
+  }
+
+  @override
+  String ratePromptBody(String who) {
+    return 'Rate it and send $who feedback. Takes 10 seconds.';
+  }
+
+  @override
+  String toastThanksMoreToRate(int count) {
+    return 'Thanks! $count more to rate';
+  }
+
+  @override
+  String get toastThanksForFeedback => 'Thanks for the feedback';
+
+  @override
+  String get toastRatingNotInAgenda => 'Only sessions in your day can be rated';
+
+  @override
+  String get toastRatingWindowClosed => 'Ratings are closed for this session';
+
+  @override
+  String myDayToRate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count to rate.',
+      one: '1 to rate.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get myDayToRateSub => 'Your feedback goes to the speakers.';
+
+  @override
+  String get livePoll => 'Live poll';
+
+  @override
+  String get pollVoteToSee => 'Vote to see results.';
+
+  @override
+  String pollVotesLed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count votes. Results show on the LED wall.',
+      one: '1 vote. Results show on the LED wall.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pollClosed => 'The poll is closed.';
+
+  @override
+  String get qaTitle => 'Q&A';
+
+  @override
+  String qaQuestionCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count questions',
+      one: '1 question',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get qaYourQuestion => 'Your question';
+
+  @override
+  String get qaSendQuestion => 'Send question';
+
+  @override
+  String get qaAskAQuestion => 'Ask a question';
+
+  @override
+  String qaAskNamed(String name) {
+    return 'Ask $name a question';
+  }
+
+  @override
+  String get qaUpvote => 'Upvote';
+
+  @override
+  String get qaYou => 'You';
+
+  @override
+  String get qaAnonymous => 'Anonymous';
+
+  @override
+  String get qaAnswered => 'Answered';
+
+  @override
+  String get qaPinned => 'Pinned';
+
+  @override
+  String get qaModeratorNote => 'The moderator picks the top-voted questions.';
+
+  @override
+  String get toastQuestionSent => 'Question sent';
+
+  @override
+  String get toastQaRateLimited => 'One question every 20 seconds, please';
+
+  @override
+  String get toastQaTooLong => 'Keep it under 200 characters';
+
+  @override
+  String get toastQaClosed => 'Q&A is closed for this session';
+
+  @override
+  String get toastPollAlreadyVoted => 'You already voted';
+
+  @override
+  String get toastPollClosed => 'The poll has closed';
+
+  @override
+  String get materialsSlides => 'Slides';
+
+  @override
+  String get materialsWatchRecording => 'Watch recording';
+
+  @override
+  String get materialsRecordingLater => 'Recording after the event';
+
+  @override
+  String get materialsOpenFailed => 'Could not open the link';
+
+  @override
+  String get npsTitle => 'Rate Media Summit \'27';
+
+  @override
+  String get npsSubtitle => 'Helps us make MS28 better';
+
+  @override
+  String get npsQuestion =>
+      'How likely are you to recommend Media Summit to a colleague?';
+
+  @override
+  String get npsNotLikely => 'Not likely';
+
+  @override
+  String get npsVeryLikely => 'Very likely';
+
+  @override
+  String get npsChangeQuestion => 'What should we change for next year?';
+
+  @override
+  String get npsPlaceholder => 'Programme, venue, networking, anything';
+
+  @override
+  String get npsPickNumberFirst => 'Pick a number first.';
+
+  @override
+  String get toastNpsThanks => 'Thank you, see you at Media Summit \'28';
+
+  @override
+  String get prefMeetings => 'Meetings';
+
+  @override
+  String get prefMeetingsSub =>
+      'Requests, replies and changes to your meetings.';
+
+  @override
+  String get prefChat => 'Chat';
+
+  @override
+  String get prefChatSub => 'New messages from people you meet.';
+
+  @override
+  String get prefBroadcasts => 'Organiser updates';
+
+  @override
+  String get prefBroadcastsSub =>
+      'Programme changes and news from the organisers.';
+
+  @override
+  String get prefSponsored => 'Partner messages';
+
+  @override
+  String get prefSponsoredSub => 'A few sponsored messages a day, at most.';
+
+  @override
+  String get prefRatingPrompts => 'Rating prompts';
+
+  @override
+  String get prefRatingPromptsSub => 'A nudge to rate a session after it ends.';
+
+  @override
+  String get prefCriticalNote =>
+      'Critical messages from the organisers (safety, major changes) always arrive, whatever you mute.';
+
+  @override
+  String sharedWithScannedAt(String time) {
+    return 'Scanned at $time';
+  }
+
+  @override
+  String sharedWithStandScannedAt(String stand, String time) {
+    return 'Stand $stand, scanned at $time';
+  }
+
+  @override
+  String get leadsTitle => 'Leads';
+
+  @override
+  String get leadsSub => 'Scan tickets at your stand';
+
+  @override
+  String leadsSubCompany(String company) {
+    return 'Scan tickets at the $company stand';
+  }
+
+  @override
+  String leadsStandLine(String company, String stand) {
+    return '$company, stand $stand';
+  }
+
+  @override
+  String get leadsScanTicket => 'Scan a ticket';
+
+  @override
+  String get leadsSaving => 'Saving…';
+
+  @override
+  String get leadScanTitle => 'Scan the attendee\'s ticket';
+
+  @override
+  String get leadScanHint =>
+      'The QR on their Ticket tab. Details are shared only if they agreed to it when buying the ticket.';
+
+  @override
+  String get simulateMyTicket => 'My ticket';
+
+  @override
+  String get leadSaved => 'Lead saved';
+
+  @override
+  String get leadSavedNoDetails => 'Scan saved';
+
+  @override
+  String leadTicketRef(String ref) {
+    return 'Ticket $ref';
+  }
+
+  @override
+  String get leadNoConsent =>
+      'This attendee hasn\'t shared their details. The scan counts, but no contact data was passed on.';
+
+  @override
+  String get leadNoConsentShort => 'Hasn\'t shared details';
+
+  @override
+  String leadScannedAt(String time) {
+    return 'Scanned at $time';
+  }
+
+  @override
+  String get leadNotePlaceholder =>
+      'Add a note (what they\'re interested in, follow-up…)';
+
+  @override
+  String get leadHot => 'Hot';
+
+  @override
+  String get leadWarm => 'Warm';
+
+  @override
+  String get leadCold => 'Cold';
+
+  @override
+  String get leadTicketNotFound => 'That\'s not a valid Media Summit ticket';
+
+  @override
+  String get leadForbidden => 'Lead scanning is for exhibitor staff';
+
+  @override
+  String get leadsToday => 'Today\'s leads';
+
+  @override
+  String leadsCount(int total, int consented) {
+    return '$total scanned, $consented shared details';
+  }
+
+  @override
+  String get leadsEmptyTitle => 'No leads yet';
+
+  @override
+  String get leadsEmptyBody =>
+      'Scan an attendee\'s ticket QR to save them here. You get their contact details when they agreed to share them.';
+
+  @override
+  String get leadsSearchPlaceholder => 'Search name, company, note';
+
+  @override
+  String get leadsExport => 'Export CSV';
+
+  @override
+  String get leadsCsvSubject => 'Media Summit \'27 leads';
+
+  @override
+  String get leadsExportFailed => 'Export failed, try again';
+
+  @override
+  String get checkinTitle => 'Door scan';
+
+  @override
+  String get checkinSub => 'Check attendees in at the entrance';
+
+  @override
+  String get checkinScanTicket => 'Scan a ticket';
+
+  @override
+  String get checkinEnterManually => 'Enter ticket number';
+
+  @override
+  String get checkinScanTitle => 'Scan the ticket';
+
+  @override
+  String get checkinScanHint =>
+      'The QR on the attendee\'s Ticket tab or their confirmation email.';
+
+  @override
+  String get checkinManualTitle => 'Ticket number';
+
+  @override
+  String get checkinManualSub => 'The code under the QR, e.g. MS27-6F1A2B3C';
+
+  @override
+  String get checkinCheckIn => 'Check in';
+
+  @override
+  String get checkinStatCheckedIn => 'Checked in';
+
+  @override
+  String get checkinStatTickets => 'Tickets';
+
+  @override
+  String get checkinStatBound => 'In the app';
+
+  @override
+  String get checkinStatThisDevice => 'This device';
+
+  @override
+  String checkinWelcome(String time) {
+    return 'Checked in at $time. Welcome!';
+  }
+
+  @override
+  String checkinAlreadyAt(String time) {
+    return 'Already checked in at $time';
+  }
+
+  @override
+  String get checkinNotFound => 'Ticket not found';
+
+  @override
+  String get checkinForbidden => 'Door scan is for organisers';
+
+  @override
+  String get checkinQueuedTitle => 'Saved offline';
+
+  @override
+  String get checkinQueuedBody =>
+      'No connection right now. The check-in is queued and sends itself when you\'re back online.';
+
+  @override
+  String get checkinQueuedFailed =>
+      'A queued check-in was rejected by the server';
+
+  @override
+  String get checkinEmptyTitle => 'Ready to scan';
+
+  @override
+  String get checkinEmptyBody =>
+      'Scan a ticket to check the attendee in. Each result shows name, company and ticket type.';
+
+  @override
+  String get onboardStaffLink => 'I\'m exhibitor staff / organiser';
+
+  @override
+  String get onboardStaffTitle => 'Staff sign-in';
+
+  @override
+  String get onboardStaffIntro =>
+      'Use the work email the organisers registered for you. We\'ll send a 6-digit code.';
+
+  @override
+  String get forcedUpdateTitle => 'Update the app';
+
+  @override
+  String get forcedUpdateBody =>
+      'This version is too old to talk to the summit servers. Install the latest update to continue.';
+
+  @override
+  String get forcedUpdateCta => 'Open the store';
 }

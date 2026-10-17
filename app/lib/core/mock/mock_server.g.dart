@@ -48,4 +48,4 @@ final class MockServerProvider
   }
 }
 
-String _$mockServerHash() => r'1d2bbc806808dd733994b90ac246730c177bb500';
+String _$mockServerHash() => r'84d2564bab9f762562397c622cb85950e7a11712';

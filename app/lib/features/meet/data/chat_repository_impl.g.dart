@@ -247,7 +247,7 @@ final class ActiveChatProvider extends $NotifierProvider<ActiveChat, String?> {
   }
 }
 
-String _$activeChatHash() => r'f35bff99457f275c47bde0914a4cebe16ef632cc';
+String _$activeChatHash() => r'753f13aae06585a8c495866493b13309fb0d57c4';
 
 /// The meeting whose chat is on screen (its pushes refresh silently instead of a banner).
 

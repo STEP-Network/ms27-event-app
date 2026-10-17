@@ -8,7 +8,10 @@ import '../../features/auth/data/auth_repository_impl.dart';
 import '../../features/inbox/data/cached_inbox_repository.dart';
 import '../../features/meet/data/cached_meeting_repository.dart';
 import '../../features/meet/data/chat_repository_impl.dart';
+import '../../features/nps/presentation/nps_sheet.dart';
 import '../../features/profile/data/cached_profile_repository.dart';
+import '../../features/ratings/presentation/rate_sheet.dart';
+import '../clock/clock_providers.dart';
 import '../deeplinks/payload_router.dart';
 import '../mock/mock_server.dart';
 import '../models/models.dart';
@@ -69,6 +72,15 @@ class PushService {
   void open(InboxItem item) {
     unawaited(_ref.read(inboxRepositoryProvider).markRead(item.id));
     if (item.pushId != null) unawaited(_ref.read(inboxRepositoryProvider).pushOpened(item.pushId!));
+    final ctx = rootNavigatorKey.currentContext;
+    if (item.kind == InboxKind.nps && ctx != null) {
+      unawaited(showNpsSheet(ctx));
+      return;
+    }
+    if (item.kind == InboxKind.rate && item.sessionId != null && ctx != null) {
+      unawaited(showRateSheet(ctx, item.sessionId!));
+      return;
+    }
     final link = item.deepLink == null ? null : PayloadRouter.resolveLink(item.deepLink!);
     _ref.read(routerProvider).go(link ?? Routes.inbox);
   }
@@ -92,4 +104,8 @@ void mockPushBridge(Ref ref) {
   }, fireImmediately: true);
   // Keep the profile stream warm so `leadsAllowed` is current for the lead note.
   ref.listen(profileProvider, (_, _) {});
+  // End of the day on the dev clock: the NPS prompt the server would push.
+  ref.listen(isAfterEventProvider, (_, after) {
+    if (after && ref.read(appGateProvider)?.inApp == true) server.sendNpsPrompt();
+  });
 }

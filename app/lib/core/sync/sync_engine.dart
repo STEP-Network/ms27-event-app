@@ -9,10 +9,14 @@ import '../../features/auth/data/auth_repository_impl.dart';
 import '../../features/contacts/data/cached_contact_repository.dart';
 import '../../features/content/data/cached_content_repository.dart';
 import '../../features/inbox/data/cached_inbox_repository.dart';
+import '../../features/leads/data/lead_repository.dart';
 import '../../features/meet/data/cached_directory_repository.dart';
 import '../../features/meet/data/cached_meeting_repository.dart';
+import '../../features/more/data/notification_prefs_repository.dart';
+import '../../features/nps/data/nps_repository.dart';
 import '../../features/profile/data/cached_profile_repository.dart';
 import '../../features/program/data/cached_program_repository.dart';
+import '../../features/ratings/data/rating_repository.dart';
 import '../data/api_exception.dart';
 import '../data/api_providers.dart';
 import '../db/app_database.dart';
@@ -142,14 +146,21 @@ class SyncEngine {
     _personalSeeded = true;
   }
 
-  /// Directory, contacts, suggestions and meeting locations: each on its own so
-  /// one unpublished endpoint never blocks the rest.
+  /// Directory, contacts, suggestions, meeting locations, then the phase-4
+  /// personal state (ratings, NPS, notification prefs + shared-with, leads for
+  /// exhibitor staff): each on its own so one unpublished endpoint never
+  /// blocks the rest.
   Future<void> _refreshSocial() async {
+    final session = await _ref.read(authRepositoryProvider).currentSession();
     for (final step in [
       _ref.read(directoryRepositoryProvider).refresh,
       _ref.read(contactRepositoryProvider).refresh,
       _ref.read(directoryRepositoryProvider).refreshRecommendations,
       _ref.read(meetingRepositoryProvider).refreshLocations,
+      _ref.read(ratingRepositoryProvider).refresh,
+      _ref.read(npsRepositoryProvider).refresh,
+      _ref.read(notificationPrefsRepositoryProvider).refresh,
+      if (session?.feature('leads') == true) _ref.read(leadRepositoryProvider).refresh,
     ]) {
       try {
         await step();

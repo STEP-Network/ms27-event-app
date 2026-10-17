@@ -93,7 +93,7 @@ final class AuthFlowControllerProvider
 }
 
 String _$authFlowControllerHash() =>
-    r'60666f0c5707ad6174625663a2effea4055f95d0';
+    r'64411dfadece6a2274fa171d3be6fcddc889f355';
 
 abstract class _$AuthFlowController extends $Notifier<AuthFlowState> {
   AuthFlowState build();

@@ -86,12 +86,16 @@ class _OnboardScreenState extends ConsumerState<OnboardScreen> {
           _flow.showEmail();
           _email.text = state.email;
         },
+        onStaff: () {
+          _flow.showEmail(staff: true);
+          _email.text = state.email;
+        },
       ),
       AuthStep.email => EmailStep(
         state: state,
         controller: _email,
         onSubmit: () => _flow.submitEmail(_email.text),
-        onBack: _scan,
+        onBack: state.staff ? _flow.back : _scan,
       ),
       AuthStep.code => CodeStep(
         state: state,

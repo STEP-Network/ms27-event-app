@@ -48,21 +48,3 @@ Map<String, dynamic> _$MasterclassAvailabilityToJson(
   'waitlistEnabled': instance.waitlistEnabled,
   'myStatus': instance.myStatus,
 };
-
-_Rating _$RatingFromJson(Map<String, dynamic> json) => _Rating(
-  sessionId: json['sessionId'] as String,
-  stars: (json['stars'] as num).toInt(),
-  tags:
-      (json['tags'] as List<dynamic>?)?.map((e) => e as String).toList() ??
-      const <String>[],
-  feedback: json['feedback'] as String? ?? '',
-  anonymous: json['anonymous'] as bool? ?? true,
-);
-
-Map<String, dynamic> _$RatingToJson(_Rating instance) => <String, dynamic>{
-  'sessionId': instance.sessionId,
-  'stars': instance.stars,
-  'tags': instance.tags,
-  'feedback': instance.feedback,
-  'anonymous': instance.anonymous,
-};

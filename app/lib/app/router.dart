@@ -6,16 +6,18 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../core/deeplinks/payload_router.dart';
 import '../features/agenda/presentation/my_day_screen.dart';
 import '../features/auth/data/auth_repository_impl.dart';
+import '../features/checkin/presentation/checkin_screen.dart';
 import '../features/contacts/presentation/people_i_met_screen.dart';
+import '../features/content/presentation/forced_update_screen.dart';
 import '../features/dev/gallery_screen.dart';
 import '../features/inbox/presentation/inbox_screen.dart';
 import '../features/info/presentation/practical_info_screen.dart';
 import '../features/kit/presentation/kit_screen.dart';
+import '../features/leads/presentation/leads_screen.dart';
 import '../features/meet/presentation/chat_screen.dart';
 import '../features/meet/presentation/meet_screen.dart';
 import '../features/meet/presentation/person_screen.dart';
 import '../features/more/presentation/more_screen.dart';
-import '../features/more/presentation/placeholder_screen.dart';
 import '../features/more/presentation/settings_screen.dart';
 import '../features/onboarding/presentation/onboard_screen.dart';
 import '../features/onboarding/presentation/setup_screen.dart';
@@ -49,6 +51,9 @@ abstract final class Routes {
   static const info = '$more/info';
   static const inbox = '$more/inbox';
   static const settings = '$more/settings';
+  static const leads = '$more/leads';
+  static const checkin = '$more/checkin';
+  static const update = '/update';
   static const met = '$meet/met';
 
   static String session(String id, {String branch = program}) => '$branch/session/$id';
@@ -61,6 +66,7 @@ abstract final class Routes {
 GoRouter router(Ref ref) {
   final refresh = ValueNotifier(0);
   ref.listen(appGateProvider, (_, _) => refresh.value++);
+  ref.listen(forcedUpdateRequiredProvider, (_, _) => refresh.value++);
   ref.onDispose(refresh.dispose);
 
   return GoRouter(
@@ -74,6 +80,9 @@ GoRouter router(Ref ref) {
       if (state.uri.scheme == PayloadRouter.scheme) return PayloadRouter.resolve(state.uri) ?? Routes.program;
       final gate = ref.read(appGateProvider);
       final path = state.uri.path;
+      // Below `feature_flags.minAppVersion`: nothing but the update screen.
+      if (ref.read(forcedUpdateRequiredProvider)) return path == Routes.update ? null : Routes.update;
+      if (path == Routes.update) return Routes.program;
       if (gate == null) return null;
       if (path.startsWith('/dev') && !Env.showDevTools) return Routes.program;
       if (!gate.bound) return path == Routes.onboard ? null : Routes.onboard;
@@ -86,6 +95,7 @@ GoRouter router(Ref ref) {
       GoRoute(path: Routes.onboard, builder: (_, _) => const OnboardScreen()),
       GoRoute(path: Routes.setup, builder: (_, _) => const SetupScreen()),
       GoRoute(path: Routes.gallery, builder: (_, _) => const GalleryScreen()),
+      GoRoute(path: Routes.update, builder: (_, _) => const ForcedUpdateScreen()),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => AppShell(navigationShell: shell),
         branches: [
@@ -141,7 +151,8 @@ GoRouter router(Ref ref) {
                   _infoRoute(),
                   GoRoute(path: 'profile', builder: (_, _) => const ProfileScreen()),
                   GoRoute(path: 'kit', builder: (_, _) => const KitScreen()),
-                  GoRoute(path: 'leads', builder: (_, _) => const PlaceholderScreen(kind: PlaceholderKind.leads)),
+                  GoRoute(path: 'leads', builder: (_, _) => const LeadsScreen()),
+                  GoRoute(path: 'checkin', builder: (_, _) => const CheckinScreen()),
                   _metRoute(),
                   GoRoute(path: 'settings', builder: (_, _) => const SettingsScreen()),
                 ],

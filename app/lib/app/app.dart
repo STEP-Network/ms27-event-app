@@ -6,6 +6,7 @@ import '../core/data/api_exception.dart';
 import '../core/network/session_expiry.dart';
 import '../core/outbox/outbox_worker.dart';
 import '../core/widgets/ms_overlays.dart';
+import '../features/ratings/presentation/rating_prompts.dart';
 import 'l10n/app_localizations.dart';
 import 'l10n/locale_setting.dart';
 import 'router.dart';
@@ -35,7 +36,7 @@ class Ms27App extends ConsumerWidget {
       ],
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: router,
-      builder: (context, child) => _AppListeners(child: MsOverlayHost(child: child ?? const SizedBox.shrink())),
+      builder: (context, child) => _AppListeners(child: RatingFailureListener(child: MsOverlayHost(child: child ?? const SizedBox.shrink()))),
     );
   }
 }
@@ -59,7 +60,8 @@ class _AppListeners extends ConsumerWidget {
       final f = next.value;
       if (f == null) return;
       final tag = f.row.tag ?? '';
-      if (tag.startsWith('profile') || tag.startsWith('prefs')) toast.show(l10n.toastSaveFailed);
+      if (tag.startsWith('profile') || tag.startsWith('prefs') || tag.startsWith('nps') || tag.startsWith('lead')) toast.show(l10n.toastSaveFailed);
+      if (tag.startsWith('checkin')) toast.show(l10n.checkinQueuedFailed);
     });
     return child;
   }

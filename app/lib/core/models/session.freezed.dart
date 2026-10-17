@@ -304,7 +304,7 @@ as List<int>,
 /// @nodoc
 mixin _$Session {
 
- String get id; SessionKind get kind; String get title; String get who; int get startMin; int get endMin; String get loc; List<String> get interests; String get description; String? get track; String? get room; int? get capacity; int? get baseBooked; Poll? get poll; int get version; DateTime? get updatedAt;
+ String get id; SessionKind get kind; String get title; String get who; int get startMin; int get endMin; String get loc; List<String> get interests; String get description; String? get track; String? get room; int? get capacity; int? get baseBooked; Poll? get poll; bool get qaEnabled; String? get slidesUrl; String? get recordingUrl; DateTime? get materialsReleasedAt; int get version; DateTime? get updatedAt;
 /// Create a copy of Session
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -318,20 +318,20 @@ $SessionCopyWith<Session> get copyWith => _$SessionCopyWithImpl<Session>(this as
 @override
 bool operator ==(Object other) {
   final _this = this as Session;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Session&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.who, _this.who) || other.who == _this.who)&&(identical(other.startMin, _this.startMin) || other.startMin == _this.startMin)&&(identical(other.endMin, _this.endMin) || other.endMin == _this.endMin)&&(identical(other.loc, _this.loc) || other.loc == _this.loc)&&const DeepCollectionEquality().equals(other.interests, _this.interests)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.track, _this.track) || other.track == _this.track)&&(identical(other.room, _this.room) || other.room == _this.room)&&(identical(other.capacity, _this.capacity) || other.capacity == _this.capacity)&&(identical(other.baseBooked, _this.baseBooked) || other.baseBooked == _this.baseBooked)&&(identical(other.poll, _this.poll) || other.poll == _this.poll)&&(identical(other.version, _this.version) || other.version == _this.version)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Session&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.who, _this.who) || other.who == _this.who)&&(identical(other.startMin, _this.startMin) || other.startMin == _this.startMin)&&(identical(other.endMin, _this.endMin) || other.endMin == _this.endMin)&&(identical(other.loc, _this.loc) || other.loc == _this.loc)&&const DeepCollectionEquality().equals(other.interests, _this.interests)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.track, _this.track) || other.track == _this.track)&&(identical(other.room, _this.room) || other.room == _this.room)&&(identical(other.capacity, _this.capacity) || other.capacity == _this.capacity)&&(identical(other.baseBooked, _this.baseBooked) || other.baseBooked == _this.baseBooked)&&(identical(other.poll, _this.poll) || other.poll == _this.poll)&&(identical(other.qaEnabled, _this.qaEnabled) || other.qaEnabled == _this.qaEnabled)&&(identical(other.slidesUrl, _this.slidesUrl) || other.slidesUrl == _this.slidesUrl)&&(identical(other.recordingUrl, _this.recordingUrl) || other.recordingUrl == _this.recordingUrl)&&(identical(other.materialsReleasedAt, _this.materialsReleasedAt) || other.materialsReleasedAt == _this.materialsReleasedAt)&&(identical(other.version, _this.version) || other.version == _this.version)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Session;
-  return Object.hash(runtimeType,_this.id,_this.kind,_this.title,_this.who,_this.startMin,_this.endMin,_this.loc,const DeepCollectionEquality().hash(_this.interests),_this.description,_this.track,_this.room,_this.capacity,_this.baseBooked,_this.poll,_this.version,_this.updatedAt);
+  return Object.hashAll([runtimeType,_this.id,_this.kind,_this.title,_this.who,_this.startMin,_this.endMin,_this.loc,const DeepCollectionEquality().hash(_this.interests),_this.description,_this.track,_this.room,_this.capacity,_this.baseBooked,_this.poll,_this.qaEnabled,_this.slidesUrl,_this.recordingUrl,_this.materialsReleasedAt,_this.version,_this.updatedAt]);
 }
 
 @override
 String toString() {
   final _this = this as Session;
-  return 'Session(id: ${_this.id}, kind: ${_this.kind}, title: ${_this.title}, who: ${_this.who}, startMin: ${_this.startMin}, endMin: ${_this.endMin}, loc: ${_this.loc}, interests: ${_this.interests}, description: ${_this.description}, track: ${_this.track}, room: ${_this.room}, capacity: ${_this.capacity}, baseBooked: ${_this.baseBooked}, poll: ${_this.poll}, version: ${_this.version}, updatedAt: ${_this.updatedAt})';
+  return 'Session(id: ${_this.id}, kind: ${_this.kind}, title: ${_this.title}, who: ${_this.who}, startMin: ${_this.startMin}, endMin: ${_this.endMin}, loc: ${_this.loc}, interests: ${_this.interests}, description: ${_this.description}, track: ${_this.track}, room: ${_this.room}, capacity: ${_this.capacity}, baseBooked: ${_this.baseBooked}, poll: ${_this.poll}, qaEnabled: ${_this.qaEnabled}, slidesUrl: ${_this.slidesUrl}, recordingUrl: ${_this.recordingUrl}, materialsReleasedAt: ${_this.materialsReleasedAt}, version: ${_this.version}, updatedAt: ${_this.updatedAt})';
 }
 
 
@@ -342,7 +342,7 @@ abstract mixin class $SessionCopyWith<$Res>  {
   factory $SessionCopyWith(Session value, $Res Function(Session) _then) = _$SessionCopyWithImpl;
 @useResult
 $Res call({
- String id, SessionKind kind, String title, String who, int startMin, int endMin, String loc, List<String> interests, String description, String? track, String? room, int? capacity, int? baseBooked, Poll? poll, int version, DateTime? updatedAt
+ String id, SessionKind kind, String title, String who, int startMin, int endMin, String loc, List<String> interests, String description, String? track, String? room, int? capacity, int? baseBooked, Poll? poll, bool qaEnabled, String? slidesUrl, String? recordingUrl, DateTime? materialsReleasedAt, int version, DateTime? updatedAt
 });
 
 
@@ -359,7 +359,7 @@ class _$SessionCopyWithImpl<$Res>
 
 /// Create a copy of Session
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? kind = null,Object? title = null,Object? who = null,Object? startMin = null,Object? endMin = null,Object? loc = null,Object? interests = null,Object? description = null,Object? track = freezed,Object? room = freezed,Object? capacity = freezed,Object? baseBooked = freezed,Object? poll = freezed,Object? version = null,Object? updatedAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? kind = null,Object? title = null,Object? who = null,Object? startMin = null,Object? endMin = null,Object? loc = null,Object? interests = null,Object? description = null,Object? track = freezed,Object? room = freezed,Object? capacity = freezed,Object? baseBooked = freezed,Object? poll = freezed,Object? qaEnabled = null,Object? slidesUrl = freezed,Object? recordingUrl = freezed,Object? materialsReleasedAt = freezed,Object? version = null,Object? updatedAt = freezed,}) {
   return _then(Session(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
@@ -375,7 +375,11 @@ as String?,room: freezed == room ? _self.room : room // ignore: cast_nullable_to
 as String?,capacity: freezed == capacity ? _self.capacity : capacity // ignore: cast_nullable_to_non_nullable
 as int?,baseBooked: freezed == baseBooked ? _self.baseBooked : baseBooked // ignore: cast_nullable_to_non_nullable
 as int?,poll: freezed == poll ? _self.poll : poll // ignore: cast_nullable_to_non_nullable
-as Poll?,version: null == version ? _self.version : version // ignore: cast_nullable_to_non_nullable
+as Poll?,qaEnabled: null == qaEnabled ? _self.qaEnabled : qaEnabled // ignore: cast_nullable_to_non_nullable
+as bool,slidesUrl: freezed == slidesUrl ? _self.slidesUrl : slidesUrl // ignore: cast_nullable_to_non_nullable
+as String?,recordingUrl: freezed == recordingUrl ? _self.recordingUrl : recordingUrl // ignore: cast_nullable_to_non_nullable
+as String?,materialsReleasedAt: freezed == materialsReleasedAt ? _self.materialsReleasedAt : materialsReleasedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,version: null == version ? _self.version : version // ignore: cast_nullable_to_non_nullable
 as int,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,
   ));
@@ -474,10 +478,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  SessionKind kind,  String title,  String who,  int startMin,  int endMin,  String loc,  List<String> interests,  String description,  String? track,  String? room,  int? capacity,  int? baseBooked,  Poll? poll,  int version,  DateTime? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  SessionKind kind,  String title,  String who,  int startMin,  int endMin,  String loc,  List<String> interests,  String description,  String? track,  String? room,  int? capacity,  int? baseBooked,  Poll? poll,  bool qaEnabled,  String? slidesUrl,  String? recordingUrl,  DateTime? materialsReleasedAt,  int version,  DateTime? updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Session() when $default != null:
-return $default(_that.id,_that.kind,_that.title,_that.who,_that.startMin,_that.endMin,_that.loc,_that.interests,_that.description,_that.track,_that.room,_that.capacity,_that.baseBooked,_that.poll,_that.version,_that.updatedAt);case _:
+return $default(_that.id,_that.kind,_that.title,_that.who,_that.startMin,_that.endMin,_that.loc,_that.interests,_that.description,_that.track,_that.room,_that.capacity,_that.baseBooked,_that.poll,_that.qaEnabled,_that.slidesUrl,_that.recordingUrl,_that.materialsReleasedAt,_that.version,_that.updatedAt);case _:
   return orElse();
 
 }
@@ -495,10 +499,10 @@ return $default(_that.id,_that.kind,_that.title,_that.who,_that.startMin,_that.e
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  SessionKind kind,  String title,  String who,  int startMin,  int endMin,  String loc,  List<String> interests,  String description,  String? track,  String? room,  int? capacity,  int? baseBooked,  Poll? poll,  int version,  DateTime? updatedAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  SessionKind kind,  String title,  String who,  int startMin,  int endMin,  String loc,  List<String> interests,  String description,  String? track,  String? room,  int? capacity,  int? baseBooked,  Poll? poll,  bool qaEnabled,  String? slidesUrl,  String? recordingUrl,  DateTime? materialsReleasedAt,  int version,  DateTime? updatedAt)  $default,) {final _that = this;
 switch (_that) {
 case _Session():
-return $default(_that.id,_that.kind,_that.title,_that.who,_that.startMin,_that.endMin,_that.loc,_that.interests,_that.description,_that.track,_that.room,_that.capacity,_that.baseBooked,_that.poll,_that.version,_that.updatedAt);case _:
+return $default(_that.id,_that.kind,_that.title,_that.who,_that.startMin,_that.endMin,_that.loc,_that.interests,_that.description,_that.track,_that.room,_that.capacity,_that.baseBooked,_that.poll,_that.qaEnabled,_that.slidesUrl,_that.recordingUrl,_that.materialsReleasedAt,_that.version,_that.updatedAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -515,10 +519,10 @@ return $default(_that.id,_that.kind,_that.title,_that.who,_that.startMin,_that.e
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  SessionKind kind,  String title,  String who,  int startMin,  int endMin,  String loc,  List<String> interests,  String description,  String? track,  String? room,  int? capacity,  int? baseBooked,  Poll? poll,  int version,  DateTime? updatedAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  SessionKind kind,  String title,  String who,  int startMin,  int endMin,  String loc,  List<String> interests,  String description,  String? track,  String? room,  int? capacity,  int? baseBooked,  Poll? poll,  bool qaEnabled,  String? slidesUrl,  String? recordingUrl,  DateTime? materialsReleasedAt,  int version,  DateTime? updatedAt)?  $default,) {final _that = this;
 switch (_that) {
 case _Session() when $default != null:
-return $default(_that.id,_that.kind,_that.title,_that.who,_that.startMin,_that.endMin,_that.loc,_that.interests,_that.description,_that.track,_that.room,_that.capacity,_that.baseBooked,_that.poll,_that.version,_that.updatedAt);case _:
+return $default(_that.id,_that.kind,_that.title,_that.who,_that.startMin,_that.endMin,_that.loc,_that.interests,_that.description,_that.track,_that.room,_that.capacity,_that.baseBooked,_that.poll,_that.qaEnabled,_that.slidesUrl,_that.recordingUrl,_that.materialsReleasedAt,_that.version,_that.updatedAt);case _:
   return null;
 
 }
@@ -530,7 +534,7 @@ return $default(_that.id,_that.kind,_that.title,_that.who,_that.startMin,_that.e
 @JsonSerializable()
 
 class _Session extends Session {
-  const _Session({required this.id, required this.kind, required this.title, required this.who, required this.startMin, required this.endMin, required this.loc,  List<String> interests = const <String>[], this.description = '', this.track, this.room, this.capacity, this.baseBooked, this.poll, this.version = 0, this.updatedAt}): _interests = interests,super._();
+  const _Session({required this.id, required this.kind, required this.title, required this.who, required this.startMin, required this.endMin, required this.loc,  List<String> interests = const <String>[], this.description = '', this.track, this.room, this.capacity, this.baseBooked, this.poll, this.qaEnabled = false, this.slidesUrl, this.recordingUrl, this.materialsReleasedAt, this.version = 0, this.updatedAt}): _interests = interests,super._();
   factory _Session.fromJson(Map<String, dynamic> json) => _$SessionFromJson(json);
 
 @override final  String id;
@@ -553,6 +557,10 @@ class _Session extends Session {
 @override final  int? capacity;
 @override final  int? baseBooked;
 @override final  Poll? poll;
+@override@JsonKey() final  bool qaEnabled;
+@override final  String? slidesUrl;
+@override final  String? recordingUrl;
+@override final  DateTime? materialsReleasedAt;
 @override@JsonKey() final  int version;
 @override final  DateTime? updatedAt;
 
@@ -569,18 +577,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Session&&(identical(other.id, id) || other.id == id)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.title, title) || other.title == title)&&(identical(other.who, who) || other.who == who)&&(identical(other.startMin, startMin) || other.startMin == startMin)&&(identical(other.endMin, endMin) || other.endMin == endMin)&&(identical(other.loc, loc) || other.loc == loc)&&const DeepCollectionEquality().equals(other.interests, _interests)&&(identical(other.description, description) || other.description == description)&&(identical(other.track, track) || other.track == track)&&(identical(other.room, room) || other.room == room)&&(identical(other.capacity, capacity) || other.capacity == capacity)&&(identical(other.baseBooked, baseBooked) || other.baseBooked == baseBooked)&&(identical(other.poll, poll) || other.poll == poll)&&(identical(other.version, version) || other.version == version)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Session&&(identical(other.id, id) || other.id == id)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.title, title) || other.title == title)&&(identical(other.who, who) || other.who == who)&&(identical(other.startMin, startMin) || other.startMin == startMin)&&(identical(other.endMin, endMin) || other.endMin == endMin)&&(identical(other.loc, loc) || other.loc == loc)&&const DeepCollectionEquality().equals(other.interests, _interests)&&(identical(other.description, description) || other.description == description)&&(identical(other.track, track) || other.track == track)&&(identical(other.room, room) || other.room == room)&&(identical(other.capacity, capacity) || other.capacity == capacity)&&(identical(other.baseBooked, baseBooked) || other.baseBooked == baseBooked)&&(identical(other.poll, poll) || other.poll == poll)&&(identical(other.qaEnabled, qaEnabled) || other.qaEnabled == qaEnabled)&&(identical(other.slidesUrl, slidesUrl) || other.slidesUrl == slidesUrl)&&(identical(other.recordingUrl, recordingUrl) || other.recordingUrl == recordingUrl)&&(identical(other.materialsReleasedAt, materialsReleasedAt) || other.materialsReleasedAt == materialsReleasedAt)&&(identical(other.version, version) || other.version == version)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,kind,title,who,startMin,endMin,loc,const DeepCollectionEquality().hash(_interests),description,track,room,capacity,baseBooked,poll,version,updatedAt);
+    return Object.hashAll([runtimeType,id,kind,title,who,startMin,endMin,loc,const DeepCollectionEquality().hash(_interests),description,track,room,capacity,baseBooked,poll,qaEnabled,slidesUrl,recordingUrl,materialsReleasedAt,version,updatedAt]);
 }
 
 @override
 String toString() {
-    return 'Session(id: $id, kind: $kind, title: $title, who: $who, startMin: $startMin, endMin: $endMin, loc: $loc, interests: $interests, description: $description, track: $track, room: $room, capacity: $capacity, baseBooked: $baseBooked, poll: $poll, version: $version, updatedAt: $updatedAt)';
+    return 'Session(id: $id, kind: $kind, title: $title, who: $who, startMin: $startMin, endMin: $endMin, loc: $loc, interests: $interests, description: $description, track: $track, room: $room, capacity: $capacity, baseBooked: $baseBooked, poll: $poll, qaEnabled: $qaEnabled, slidesUrl: $slidesUrl, recordingUrl: $recordingUrl, materialsReleasedAt: $materialsReleasedAt, version: $version, updatedAt: $updatedAt)';
 }
 
 
@@ -591,7 +599,7 @@ abstract mixin class _$SessionCopyWith<$Res> implements $SessionCopyWith<$Res> {
   factory _$SessionCopyWith(_Session value, $Res Function(_Session) _then) = __$SessionCopyWithImpl;
 @override @useResult
 $Res call({
- String id, SessionKind kind, String title, String who, int startMin, int endMin, String loc, List<String> interests, String description, String? track, String? room, int? capacity, int? baseBooked, Poll? poll, int version, DateTime? updatedAt
+ String id, SessionKind kind, String title, String who, int startMin, int endMin, String loc, List<String> interests, String description, String? track, String? room, int? capacity, int? baseBooked, Poll? poll, bool qaEnabled, String? slidesUrl, String? recordingUrl, DateTime? materialsReleasedAt, int version, DateTime? updatedAt
 });
 
 
@@ -608,7 +616,7 @@ class __$SessionCopyWithImpl<$Res>
 
 /// Create a copy of Session
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? kind = null,Object? title = null,Object? who = null,Object? startMin = null,Object? endMin = null,Object? loc = null,Object? interests = null,Object? description = null,Object? track = freezed,Object? room = freezed,Object? capacity = freezed,Object? baseBooked = freezed,Object? poll = freezed,Object? version = null,Object? updatedAt = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? kind = null,Object? title = null,Object? who = null,Object? startMin = null,Object? endMin = null,Object? loc = null,Object? interests = null,Object? description = null,Object? track = freezed,Object? room = freezed,Object? capacity = freezed,Object? baseBooked = freezed,Object? poll = freezed,Object? qaEnabled = null,Object? slidesUrl = freezed,Object? recordingUrl = freezed,Object? materialsReleasedAt = freezed,Object? version = null,Object? updatedAt = freezed,}) {
   return _then(_Session(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
@@ -624,7 +632,11 @@ as String?,room: freezed == room ? _self.room : room // ignore: cast_nullable_to
 as String?,capacity: freezed == capacity ? _self.capacity : capacity // ignore: cast_nullable_to_non_nullable
 as int?,baseBooked: freezed == baseBooked ? _self.baseBooked : baseBooked // ignore: cast_nullable_to_non_nullable
 as int?,poll: freezed == poll ? _self.poll : poll // ignore: cast_nullable_to_non_nullable
-as Poll?,version: null == version ? _self.version : version // ignore: cast_nullable_to_non_nullable
+as Poll?,qaEnabled: null == qaEnabled ? _self.qaEnabled : qaEnabled // ignore: cast_nullable_to_non_nullable
+as bool,slidesUrl: freezed == slidesUrl ? _self.slidesUrl : slidesUrl // ignore: cast_nullable_to_non_nullable
+as String?,recordingUrl: freezed == recordingUrl ? _self.recordingUrl : recordingUrl // ignore: cast_nullable_to_non_nullable
+as String?,materialsReleasedAt: freezed == materialsReleasedAt ? _self.materialsReleasedAt : materialsReleasedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,version: null == version ? _self.version : version // ignore: cast_nullable_to_non_nullable
 as int,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,
   ));

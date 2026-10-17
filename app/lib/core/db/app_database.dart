@@ -5,6 +5,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'daos/agenda_dao.dart';
 import 'daos/analytics_dao.dart';
 import 'daos/content_dao.dart';
+import 'daos/engagement_dao.dart';
 import 'daos/inbox_dao.dart';
 import 'daos/outbox_dao.dart';
 import 'daos/sessions_dao.dart';
@@ -38,7 +39,7 @@ part 'app_database.g.dart';
     SyncState,
     AnalyticsEvents,
   ],
-  daos: [SessionsDao, SocialDao, AgendaDao, InboxDao, ContentDao, OutboxDao, AnalyticsDao],
+  daos: [SessionsDao, SocialDao, AgendaDao, InboxDao, ContentDao, OutboxDao, AnalyticsDao, EngagementDao],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _open());
@@ -51,7 +52,7 @@ class AppDatabase extends _$AppDatabase {
   );
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -72,6 +73,14 @@ class AppDatabase extends _$AppDatabase {
         for (final table in <TableInfo<Table, Object?>>[attendees, recommendations, meetings, chatMessages, inboxItems, contacts]) {
           await m.createTable(table);
         }
+      }
+      if (from < 5) {
+        // Phase 4: Q&A flag + materials on sessions; leads become API rows.
+        for (final column in <GeneratedColumn<Object>>[sessions.qaEnabled, sessions.slidesUrl, sessions.recordingUrl, sessions.materialsReleasedAt]) {
+          await m.addColumn(sessions, column);
+        }
+        await m.deleteTable('leads');
+        await m.createTable(leads);
       }
     },
     beforeOpen: (details) async {

@@ -32,12 +32,15 @@ enum InboxKind {
   @JsonValue('meeting')
   meeting,
   @JsonValue('system')
-  system;
+  system,
+  @JsonValue('nps')
+  nps;
 
   static InboxKind fromPrototype(String k) =>
       InboxKind.values.firstWhere((v) => _proto[v] == k, orElse: () => InboxKind.organiser);
 
-  /// API `kind` enum: org, critical, sponsored, meeting, seat, lead, rating, chat, system.
+  /// API `kind` enum: org, critical, sponsored, meeting, seat, lead, rating, chat,
+  /// system (+ `nps` for the end-of-day prompt).
   static InboxKind fromApi(String? k) => switch (k) {
     'critical' => InboxKind.critical,
     'sponsored' => InboxKind.sponsored,
@@ -47,6 +50,7 @@ enum InboxKind {
     'rating' => InboxKind.rate,
     'chat' => InboxKind.chat,
     'system' => InboxKind.system,
+    'nps' => InboxKind.nps,
     _ => InboxKind.organiser,
   };
 
@@ -59,6 +63,7 @@ enum InboxKind {
     InboxKind.rate => 'rating',
     InboxKind.chat => 'chat',
     InboxKind.system => 'system',
+    InboxKind.nps => 'nps',
     _ => 'org',
   };
 
@@ -78,6 +83,7 @@ enum InboxKind {
     InboxKind.sponsored: 'spon',
     InboxKind.stamp: 'stamp',
     InboxKind.award: 'dma',
+    InboxKind.nps: 'nps',
   };
 }
 

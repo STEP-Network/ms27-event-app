@@ -23,6 +23,7 @@ class AuthFlowState {
     this.rebindEmail,
     this.resendAvailableAt,
     this.codeResent = false,
+    this.staff = false,
   });
 
   final AuthStep step;
@@ -35,6 +36,9 @@ class AuthFlowState {
   final String? rebindEmail;
   final DateTime? resendAvailableAt;
   final bool codeResent;
+
+  /// Ticket-less exhibitor / organiser account: `POST /auth/staff/*`.
+  final bool staff;
 
   bool canResend(DateTime now) => resendAvailableAt == null || !now.isBefore(resendAvailableAt!);
 
@@ -49,6 +53,7 @@ class AuthFlowState {
     String? Function()? rebindEmail,
     DateTime? Function()? resendAvailableAt,
     bool? codeResent,
+    bool? staff,
   }) => AuthFlowState(
     step: step ?? this.step,
     email: email ?? this.email,
@@ -57,6 +62,7 @@ class AuthFlowState {
     rebindEmail: rebindEmail == null ? this.rebindEmail : rebindEmail(),
     resendAvailableAt: resendAvailableAt == null ? this.resendAvailableAt : resendAvailableAt(),
     codeResent: codeResent ?? this.codeResent,
+    staff: staff ?? this.staff,
   );
 }
 
@@ -84,12 +90,13 @@ class AuthFlowController extends _$AuthFlowController {
   AuthRepository get _repo => ref.read(authRepositoryProvider);
   DateTime get _now => ref.read(authFlowClockProvider)();
 
-  void showEmail() => state = state.copyWith(step: AuthStep.email, error: AuthFlowError.none, rebindEmail: () => null);
+  void showEmail({bool staff = false}) =>
+      state = state.copyWith(step: AuthStep.email, error: AuthFlowError.none, rebindEmail: () => null, staff: staff);
 
   void back() {
     state = switch (state.step) {
       AuthStep.code => state.copyWith(step: AuthStep.email, error: AuthFlowError.none, codeResent: false),
-      _ => state.copyWith(step: AuthStep.landing, error: AuthFlowError.none),
+      _ => state.copyWith(step: AuthStep.landing, error: AuthFlowError.none, staff: false),
     };
   }
 
@@ -124,7 +131,7 @@ class AuthFlowController extends _$AuthFlowController {
     }
     state = state.copyWith(step: AuthStep.email, email: email, busy: true, error: AuthFlowError.none);
     try {
-      await _repo.start(email);
+      await (state.staff ? _repo.staffRequestCode(email) : _repo.start(email));
       state = state.copyWith(step: AuthStep.code, busy: false, codeResent: false, resendAvailableAt: () => _now.add(resendCooldown));
     } on ApiException catch (e) {
       state = state.copyWith(busy: false, error: _mapError(e));
@@ -135,7 +142,7 @@ class AuthFlowController extends _$AuthFlowController {
     if (!state.canResend(_now) || state.busy) return;
     state = state.copyWith(busy: true, error: AuthFlowError.none);
     try {
-      await _repo.start(state.email);
+      await (state.staff ? _repo.staffRequestCode(state.email) : _repo.start(state.email));
       state = state.copyWith(busy: false, codeResent: true, resendAvailableAt: () => _now.add(resendCooldown));
     } on ApiException catch (e) {
       state = state.copyWith(busy: false, error: _mapError(e));
@@ -151,7 +158,7 @@ class AuthFlowController extends _$AuthFlowController {
     }
     state = state.copyWith(busy: true, error: AuthFlowError.none);
     try {
-      final session = await _repo.verify(state.email, code);
+      final session = await (state.staff ? _repo.staffVerify(state.email, code) : _repo.verify(state.email, code));
       state = state.copyWith(busy: false);
       return session;
     } on ApiException catch (e) {

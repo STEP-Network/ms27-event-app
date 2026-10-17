@@ -52,4 +52,5 @@ const _$InboxKindEnumMap = {
   InboxKind.award: 'dma',
   InboxKind.meeting: 'meeting',
   InboxKind.system: 'system',
+  InboxKind.nps: 'nps',
 };

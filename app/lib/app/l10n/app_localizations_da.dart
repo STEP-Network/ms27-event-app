@@ -524,9 +524,6 @@ class AppLocalizationsDa extends AppLocalizations {
   String get rateSummitSub => 'Tager 20 sekunder';
 
   @override
-  String get rateSummitStub => 'Bedømmelsen kommer i en senere fase';
-
-  @override
   String get settingsAndPrivacy => 'Indstillinger og privatliv';
 
   @override
@@ -579,12 +576,6 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get privacy => 'Privatliv';
-
-  @override
-  String get comingSoon => 'Kommer i en senere fase';
-
-  @override
-  String get comingSoonBody => 'Denne skærm bygges i en senere fase af appen.';
 
   @override
   String get meetTitle => 'Mød';
@@ -803,15 +794,9 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
-  String get rateCardSub => 'Bedøm den og send taleren feedback';
-
-  @override
   String rateCardMore(int count) {
     return '$count sessioner at bedømme. ';
   }
-
-  @override
-  String get rateStub => 'Bedømmelser åbner i næste fase';
 
   @override
   String get ticketNumberPending => 'Billetnummeret følger med dit pas';
@@ -1317,4 +1302,527 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get personNotFound =>
       'Denne profil er skjult eller ikke længere tilgængelig.';
+
+  @override
+  String get rateHowWasIt => 'Hvordan var det?';
+
+  @override
+  String get rateRatingLabel => 'Bedømmelse';
+
+  @override
+  String rateNStars(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stjerner',
+      one: '1 stjerne',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rateTapAStar => 'Tryk på en stjerne';
+
+  @override
+  String get rateStar1 => 'Ikke noget for mig';
+
+  @override
+  String get rateStar2 => 'Under forventning';
+
+  @override
+  String get rateStar3 => 'OK';
+
+  @override
+  String get rateStar4 => 'God';
+
+  @override
+  String get rateStar5 => 'Fremragende';
+
+  @override
+  String get rateWhatStoodOut => 'Hvad skilte sig ud?';
+
+  @override
+  String rateFeedbackTo(String who) {
+    return 'Feedback til $who';
+  }
+
+  @override
+  String get rateFeedbackPlaceholder =>
+      'Hvad virkede, og hvad ville gøre det endnu bedre?';
+
+  @override
+  String get rateSendAnonymously => 'Send anonymt';
+
+  @override
+  String rateWontSeeYourName(String name) {
+    return '$name ser ikke dit navn.';
+  }
+
+  @override
+  String get rateTheyWontSeeYourName => 'De ser ikke dit navn.';
+
+  @override
+  String get rateReportNote =>
+      'Talerne får feedback i en rapport efter eventet. Arrangørerne frasorterer alt krænkende.';
+
+  @override
+  String get ratePickStarFirst => 'Vælg antal stjerner først.';
+
+  @override
+  String get rateSend => 'Send bedømmelse';
+
+  @override
+  String get rateUpdate => 'Opdatér bedømmelse';
+
+  @override
+  String get rateTheSpeaker => 'taleren';
+
+  @override
+  String get rateTheSpeakers => 'talerne';
+
+  @override
+  String get rateThePanel => 'panelet';
+
+  @override
+  String get rateTheHosts => 'værterne';
+
+  @override
+  String get rateYourRating => 'Din bedømmelse';
+
+  @override
+  String get rateYourRatingEdit => 'Din bedømmelse, redigér';
+
+  @override
+  String get rateEdit => 'Redigér';
+
+  @override
+  String get rateButton => 'Bedøm';
+
+  @override
+  String rateCta(String who) {
+    return 'Bedøm og giv $who feedback';
+  }
+
+  @override
+  String rateSentTo(String who) {
+    return 'Sendes til $who efter eventet';
+  }
+
+  @override
+  String rateSentToAnonymously(String who) {
+    return 'Sendes anonymt til $who efter eventet';
+  }
+
+  @override
+  String get rateSending => 'Sender…';
+
+  @override
+  String rateCardSubNamed(String who) {
+    return 'Bedøm og send $who feedback';
+  }
+
+  @override
+  String ratePromptTitle(String title) {
+    return 'Hvordan var $title?';
+  }
+
+  @override
+  String ratePromptBody(String who) {
+    return 'Bedøm og send $who feedback. Tager 10 sekunder.';
+  }
+
+  @override
+  String toastThanksMoreToRate(int count) {
+    return 'Tak! $count mere at bedømme';
+  }
+
+  @override
+  String get toastThanksForFeedback => 'Tak for din feedback';
+
+  @override
+  String get toastRatingNotInAgenda => 'Du kan kun bedømme sessioner i din dag';
+
+  @override
+  String get toastRatingWindowClosed =>
+      'Bedømmelser er lukket for denne session';
+
+  @override
+  String myDayToRate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count at bedømme.',
+      one: '1 at bedømme.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get myDayToRateSub => 'Din feedback går til talerne.';
+
+  @override
+  String get livePoll => 'Live-afstemning';
+
+  @override
+  String get pollVoteToSee => 'Stem for at se resultatet.';
+
+  @override
+  String pollVotesLed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stemmer. Resultatet vises på LED-væggen.',
+      one: '1 stemme. Resultatet vises på LED-væggen.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pollClosed => 'Afstemningen er lukket.';
+
+  @override
+  String get qaTitle => 'Q&A';
+
+  @override
+  String qaQuestionCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count spørgsmål',
+      one: '1 spørgsmål',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get qaYourQuestion => 'Dit spørgsmål';
+
+  @override
+  String get qaSendQuestion => 'Send spørgsmål';
+
+  @override
+  String get qaAskAQuestion => 'Stil et spørgsmål';
+
+  @override
+  String qaAskNamed(String name) {
+    return 'Stil $name et spørgsmål';
+  }
+
+  @override
+  String get qaUpvote => 'Stem op';
+
+  @override
+  String get qaYou => 'Dig';
+
+  @override
+  String get qaAnonymous => 'Anonym';
+
+  @override
+  String get qaAnswered => 'Besvaret';
+
+  @override
+  String get qaPinned => 'Fastgjort';
+
+  @override
+  String get qaModeratorNote =>
+      'Moderatoren vælger de spørgsmål med flest stemmer.';
+
+  @override
+  String get toastQuestionSent => 'Spørgsmål sendt';
+
+  @override
+  String get toastQaRateLimited => 'Ét spørgsmål hvert 20. sekund, tak';
+
+  @override
+  String get toastQaTooLong => 'Hold det under 200 tegn';
+
+  @override
+  String get toastQaClosed => 'Q&A er lukket for denne session';
+
+  @override
+  String get toastPollAlreadyVoted => 'Du har allerede stemt';
+
+  @override
+  String get toastPollClosed => 'Afstemningen er lukket';
+
+  @override
+  String get materialsSlides => 'Slides';
+
+  @override
+  String get materialsWatchRecording => 'Se optagelsen';
+
+  @override
+  String get materialsRecordingLater => 'Optagelse efter eventet';
+
+  @override
+  String get materialsOpenFailed => 'Kunne ikke åbne linket';
+
+  @override
+  String get npsTitle => 'Bedøm Media Summit \'27';
+
+  @override
+  String get npsSubtitle => 'Hjælper os med at gøre MS28 bedre';
+
+  @override
+  String get npsQuestion =>
+      'Hvor sandsynligt er det, at du vil anbefale Media Summit til en kollega?';
+
+  @override
+  String get npsNotLikely => 'Ikke sandsynligt';
+
+  @override
+  String get npsVeryLikely => 'Meget sandsynligt';
+
+  @override
+  String get npsChangeQuestion => 'Hvad skal vi ændre til næste år?';
+
+  @override
+  String get npsPlaceholder => 'Program, sted, netværk, hvad som helst';
+
+  @override
+  String get npsPickNumberFirst => 'Vælg et tal først.';
+
+  @override
+  String get toastNpsThanks => 'Tak, vi ses til Media Summit \'28';
+
+  @override
+  String get prefMeetings => 'Møder';
+
+  @override
+  String get prefMeetingsSub =>
+      'Anmodninger, svar og ændringer til dine møder.';
+
+  @override
+  String get prefChat => 'Chat';
+
+  @override
+  String get prefChatSub => 'Nye beskeder fra folk, du møder.';
+
+  @override
+  String get prefBroadcasts => 'Nyt fra arrangørerne';
+
+  @override
+  String get prefBroadcastsSub =>
+      'Programændringer og nyheder fra arrangørerne.';
+
+  @override
+  String get prefSponsored => 'Partnerbeskeder';
+
+  @override
+  String get prefSponsoredSub => 'Højst et par sponsorerede beskeder om dagen.';
+
+  @override
+  String get prefRatingPrompts => 'Bedømmelsespåmindelser';
+
+  @override
+  String get prefRatingPromptsSub =>
+      'Et puf til at bedømme en session, når den er slut.';
+
+  @override
+  String get prefCriticalNote =>
+      'Kritiske beskeder fra arrangørerne (sikkerhed, store ændringer) kommer altid igennem, uanset hvad du slår fra.';
+
+  @override
+  String sharedWithScannedAt(String time) {
+    return 'Scannet kl. $time';
+  }
+
+  @override
+  String sharedWithStandScannedAt(String stand, String time) {
+    return 'Stand $stand, scannet kl. $time';
+  }
+
+  @override
+  String get leadsTitle => 'Leads';
+
+  @override
+  String get leadsSub => 'Scan billetter på jeres stand';
+
+  @override
+  String leadsSubCompany(String company) {
+    return 'Scan billetter på ${company}s stand';
+  }
+
+  @override
+  String leadsStandLine(String company, String stand) {
+    return '$company, stand $stand';
+  }
+
+  @override
+  String get leadsScanTicket => 'Scan en billet';
+
+  @override
+  String get leadsSaving => 'Gemmer…';
+
+  @override
+  String get leadScanTitle => 'Scan deltagerens billet';
+
+  @override
+  String get leadScanHint =>
+      'QR-koden under Billet-fanen. Oplysninger deles kun, hvis de sagde ja ved billetkøbet.';
+
+  @override
+  String get simulateMyTicket => 'Min billet';
+
+  @override
+  String get leadSaved => 'Lead gemt';
+
+  @override
+  String get leadSavedNoDetails => 'Scanning gemt';
+
+  @override
+  String leadTicketRef(String ref) {
+    return 'Billet $ref';
+  }
+
+  @override
+  String get leadNoConsent =>
+      'Denne deltager har ikke delt sine oplysninger. Scanningen tæller, men der blev ikke videregivet kontaktdata.';
+
+  @override
+  String get leadNoConsentShort => 'Har ikke delt oplysninger';
+
+  @override
+  String leadScannedAt(String time) {
+    return 'Scannet kl. $time';
+  }
+
+  @override
+  String get leadNotePlaceholder => 'Tilføj en note (interesser, opfølgning…)';
+
+  @override
+  String get leadHot => 'Varm';
+
+  @override
+  String get leadWarm => 'Lun';
+
+  @override
+  String get leadCold => 'Kold';
+
+  @override
+  String get leadTicketNotFound => 'Det er ikke en gyldig Media Summit-billet';
+
+  @override
+  String get leadForbidden => 'Lead-scanning er for udstillerpersonale';
+
+  @override
+  String get leadsToday => 'Dagens leads';
+
+  @override
+  String leadsCount(int total, int consented) {
+    return '$total scannet, $consented delte oplysninger';
+  }
+
+  @override
+  String get leadsEmptyTitle => 'Ingen leads endnu';
+
+  @override
+  String get leadsEmptyBody =>
+      'Scan en deltagers billet-QR for at gemme dem her. Du får deres kontaktoplysninger, når de har sagt ja til at dele dem.';
+
+  @override
+  String get leadsSearchPlaceholder => 'Søg navn, virksomhed, note';
+
+  @override
+  String get leadsExport => 'Eksportér CSV';
+
+  @override
+  String get leadsCsvSubject => 'Media Summit \'27 leads';
+
+  @override
+  String get leadsExportFailed => 'Eksport mislykkedes, prøv igen';
+
+  @override
+  String get checkinTitle => 'Dørscanning';
+
+  @override
+  String get checkinSub => 'Tjek deltagere ind ved indgangen';
+
+  @override
+  String get checkinScanTicket => 'Scan en billet';
+
+  @override
+  String get checkinEnterManually => 'Indtast billetnummer';
+
+  @override
+  String get checkinScanTitle => 'Scan billetten';
+
+  @override
+  String get checkinScanHint =>
+      'QR-koden under deltagerens Billet-fane eller i bekræftelsesmailen.';
+
+  @override
+  String get checkinManualTitle => 'Billetnummer';
+
+  @override
+  String get checkinManualSub => 'Koden under QR-koden, fx MS27-6F1A2B3C';
+
+  @override
+  String get checkinCheckIn => 'Tjek ind';
+
+  @override
+  String get checkinStatCheckedIn => 'Tjekket ind';
+
+  @override
+  String get checkinStatTickets => 'Billetter';
+
+  @override
+  String get checkinStatBound => 'I appen';
+
+  @override
+  String get checkinStatThisDevice => 'Denne enhed';
+
+  @override
+  String checkinWelcome(String time) {
+    return 'Tjekket ind kl. $time. Velkommen!';
+  }
+
+  @override
+  String checkinAlreadyAt(String time) {
+    return 'Allerede tjekket ind kl. $time';
+  }
+
+  @override
+  String get checkinNotFound => 'Billetten blev ikke fundet';
+
+  @override
+  String get checkinForbidden => 'Dørscanning er for arrangører';
+
+  @override
+  String get checkinQueuedTitle => 'Gemt offline';
+
+  @override
+  String get checkinQueuedBody =>
+      'Ingen forbindelse lige nu. Indtjekningen er sat i kø og sendes, når du er online igen.';
+
+  @override
+  String get checkinQueuedFailed =>
+      'En indtjekning i køen blev afvist af serveren';
+
+  @override
+  String get checkinEmptyTitle => 'Klar til at scanne';
+
+  @override
+  String get checkinEmptyBody =>
+      'Scan en billet for at tjekke deltageren ind. Resultatet viser navn, virksomhed og billettype.';
+
+  @override
+  String get onboardStaffLink => 'Jeg er udstillerpersonale / arrangør';
+
+  @override
+  String get onboardStaffTitle => 'Log ind som personale';
+
+  @override
+  String get onboardStaffIntro =>
+      'Brug den arbejdsmail, arrangørerne har registreret til dig. Vi sender en 6-cifret kode.';
+
+  @override
+  String get forcedUpdateTitle => 'Opdatér appen';
+
+  @override
+  String get forcedUpdateBody =>
+      'Denne version er for gammel til at tale med summit-serverne. Installér den nyeste opdatering for at fortsætte.';
+
+  @override
+  String get forcedUpdateCta => 'Åbn butikken';
 }

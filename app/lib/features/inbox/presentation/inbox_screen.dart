@@ -14,6 +14,8 @@ import '../../../core/widgets/widgets.dart';
 import '../../meet/data/cached_directory_repository.dart';
 import '../../meet/data/cached_meeting_repository.dart';
 import '../../meet/presentation/meeting_actions.dart';
+import '../../nps/presentation/nps_sheet.dart';
+import '../../ratings/presentation/rate_sheet.dart';
 import '../data/cached_inbox_repository.dart';
 import 'inbox_row.dart';
 
@@ -39,12 +41,17 @@ class InboxRate extends InboxTarget {
   final String? sessionId;
 }
 
+class InboxNps extends InboxTarget {
+  const InboxNps();
+}
+
 class InboxStay extends InboxTarget {
   const InboxStay();
 }
 
 InboxTarget inboxTargetFor(InboxItem item, {required String branch}) {
   if (item.kind == InboxKind.rate) return InboxRate(item.sessionId);
+  if (item.kind == InboxKind.nps) return const InboxNps();
   if (item.kind == InboxKind.lead) return const InboxGo(Routes.settings);
   if (item.sessionId != null) return InboxPush(Routes.session(item.sessionId!, branch: branch));
   if (item.kind == InboxKind.chat && item.personId != null) return InboxGo(Routes.chat(item.personId!));
@@ -84,8 +91,14 @@ class InboxScreen extends ConsumerWidget {
           context.go(location);
         case InboxPush(:final location):
           context.push(location);
-        case InboxRate():
-          ref.read(toastControllerProvider.notifier).show(l10n.rateStub);
+        case InboxRate(:final sessionId):
+          if (sessionId != null) {
+            showRateSheet(context, sessionId);
+          } else {
+            context.go(Routes.program);
+          }
+        case InboxNps():
+          showNpsSheet(context);
         case InboxStay():
           break;
       }

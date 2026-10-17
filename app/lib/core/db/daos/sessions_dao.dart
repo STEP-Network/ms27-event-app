@@ -107,6 +107,10 @@ class SessionsDao extends DatabaseAccessor<AppDatabase> with _$SessionsDaoMixin 
     capacity: r.capacity,
     baseBooked: r.baseBooked,
     poll: r.pollJson == null ? null : Poll.fromJson(jsonDecode(r.pollJson!) as Map<String, Object?>),
+    qaEnabled: r.qaEnabled,
+    slidesUrl: r.slidesUrl,
+    recordingUrl: r.recordingUrl,
+    materialsReleasedAt: r.materialsReleasedAt,
     version: r.version,
     updatedAt: r.updatedAt,
   );
@@ -126,6 +130,10 @@ class SessionsDao extends DatabaseAccessor<AppDatabase> with _$SessionsDaoMixin 
     capacity: Value(s.capacity),
     baseBooked: Value(s.baseBooked),
     pollJson: Value(s.poll == null ? null : jsonEncode(s.poll!.toJson())),
+    qaEnabled: Value(s.qaEnabled),
+    slidesUrl: Value(s.slidesUrl),
+    recordingUrl: Value(s.recordingUrl),
+    materialsReleasedAt: Value(s.materialsReleasedAt),
     version: Value(s.version),
     updatedAt: Value(s.updatedAt ?? DateTime.now()),
   );

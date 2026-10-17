@@ -14,10 +14,10 @@ bool stripVisibleFor(String location) {
   final path = Uri.parse(location).path;
   final seg = path.split('/').where((s) => s.isNotEmpty).toList();
   if (seg.isEmpty) return false;
-  if (seg.first == 'onboard' || seg.first == 'setup' || seg.first == 'dev') return false;
+  if (seg.first == 'onboard' || seg.first == 'setup' || seg.first == 'dev' || seg.first == 'update') return false;
   if (seg.length == 1) return seg.first != 'ticket';
   if (seg.contains('session') || seg.contains('person') || seg.contains('chat')) return false;
-  return !const {'map', 'partners', 'kit'}.contains(seg.last);
+  return !const {'map', 'partners', 'kit', 'checkin'}.contains(seg.last);
 }
 
 /// Partner strip + branch navigator + tab bar around the five stateful branches.

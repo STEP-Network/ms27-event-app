@@ -296,14 +296,14 @@ final class KitTemplatesProvider
 
 String _$kitTemplatesHash() => r'4c9fb2c169be4a6423655e6793aa54e175141410';
 
-/// `content/feature_flags` (plan cut order): missing keys read as off, except
-/// the never-cut core (`strip`) which defaults on.
+/// `content/feature_flags` (plan cut order): missing keys fall back to
+/// [featureFlagDefaults].
 
 @ProviderFor(featureFlagsDoc)
 final featureFlagsDocProvider = FeatureFlagsDocProvider._();
 
-/// `content/feature_flags` (plan cut order): missing keys read as off, except
-/// the never-cut core (`strip`) which defaults on.
+/// `content/feature_flags` (plan cut order): missing keys fall back to
+/// [featureFlagDefaults].
 
 final class FeatureFlagsDocProvider
     extends
@@ -315,8 +315,8 @@ final class FeatureFlagsDocProvider
     with
         $FutureModifier<Map<String, Object?>?>,
         $StreamProvider<Map<String, Object?>?> {
-  /// `content/feature_flags` (plan cut order): missing keys read as off, except
-  /// the never-cut core (`strip`) which defaults on.
+  /// `content/feature_flags` (plan cut order): missing keys fall back to
+  /// [featureFlagDefaults].
   FeatureFlagsDocProvider._()
     : super(
         from: null,
@@ -401,7 +401,7 @@ final class FeatureFlagProvider extends $FunctionalProvider<bool, bool, bool>
   }
 }
 
-String _$featureFlagHash() => r'c899f0e76671f0e6af35ca0c5ebc93b721212d02';
+String _$featureFlagHash() => r'edea96b750ad644bea3af11a3490dfdd6b987030';
 
 final class FeatureFlagFamily extends $Family
     with $FunctionalFamilyOverride<bool, String> {

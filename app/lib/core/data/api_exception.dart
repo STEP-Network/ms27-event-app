@@ -45,6 +45,10 @@ abstract final class ApiErrorCodes {
   static const slotUnavailable = 'slot_unavailable';
   static const chatNotAllowed = 'chat_not_allowed';
   static const notFound = 'not_found';
+  static const ratingWindowClosed = 'rating_window_closed';
+  static const questionTooLong = 'question_too_long';
+  static const alreadyVoted = 'already_voted';
+  static const consentMissing = 'consent_missing';
 
   /// Scan path: the ticket is bound to another active device.
   static const rebindVerificationRequired = 'rebind_verification_required';

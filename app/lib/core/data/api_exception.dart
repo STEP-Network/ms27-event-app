@@ -12,6 +12,9 @@ class ApiException implements Exception {
   /// 5xx and transport errors are retried by the outbox; 4xx are terminal.
   bool get isRetryable => statusCode == 0 || statusCode == 408 || statusCode == 429 || statusCode >= 500;
 
+  /// No response at all (offline, DNS, timeout): retried without limit.
+  bool get isTransport => statusCode == 0;
+
   bool get isConflict => statusCode == 409;
 
   bool get isUnauthorized => statusCode == 401;

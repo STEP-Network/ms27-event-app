@@ -58,13 +58,18 @@ class MockOutboxTransport implements OutboxTransport {
 
   @override
   Future<OutboxResult> send(OutboxRow row) async {
-    final res = await _server.handle(
-      row.method,
-      row.path,
-      row.bodyJson == null ? null : jsonDecode(row.bodyJson!) as Map<String, Object?>,
-    );
-    if (res.isError) return OutboxResult.failed(res.toException());
-    return OutboxResult.ok(res.status, res.body);
+    try {
+      final res = await _server.handle(
+        row.method,
+        row.path,
+        row.bodyJson == null ? null : jsonDecode(row.bodyJson!) as Map<String, Object?>,
+        idempotencyKey: row.id,
+      );
+      if (res.isError) return OutboxResult.failed(res.toException());
+      return OutboxResult.ok(res.status, res.body);
+    } on ApiException catch (e) {
+      return OutboxResult.failed(e);
+    }
   }
 }
 
@@ -146,7 +151,10 @@ class OutboxWorker {
           if (result.isOk) {
             await _db.outboxDao.markDone(row.id);
             await _complete(row, result);
-          } else if (result.error!.isRetryable && row.attempts + 1 < maxAttempts) {
+          } else if (result.error!.isRetryable && (result.error!.isTransport || row.attempts + 1 < maxAttempts)) {
+            // Transport errors (offline) never exhaust the attempts: the row waits,
+            // with capped backoff, until the network is back; a reconnect calls
+            // [drainNow].
             final attempts = row.attempts + 1;
             final delay = baseDelay * pow(2, attempts - 1).toDouble();
             final capped = delay > const Duration(minutes: 10) ? const Duration(minutes: 10) : delay;
@@ -182,6 +190,13 @@ class OutboxWorker {
   void _scheduleRetry(Duration after) {
     _retryTimer?.cancel();
     _retryTimer = Timer(after, () => unawaited(drain()));
+  }
+
+  /// Reconnect path: every pending row becomes due at once, then drains in order.
+  Future<void> drainNow() async {
+    await _db.outboxDao.makeAllDue(DateTime.now());
+    _retryTimer?.cancel();
+    await drain();
   }
 
   void start() => unawaited(drain());

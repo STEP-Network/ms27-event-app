@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../../app/env.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/router.dart';
 import '../../../app/theme/ms_colors.dart';
@@ -132,7 +131,7 @@ class OfflineChip extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final status = ref.watch(syncStatusProvider);
-    if (Env.isMock || !status.offline) return const SizedBox.shrink();
+    if (!status.offline) return const SizedBox.shrink();
     final l10n = AppLocalizations.of(context);
     final c = context.ms;
     return Padding(

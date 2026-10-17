@@ -10,6 +10,7 @@ import '../../../app/theme/ms_text.dart';
 import '../../../app/theme/ms_theme.dart';
 import '../../../core/clock/clock_providers.dart';
 import '../../../core/clock/event_clock.dart';
+import '../../../core/mock/mock_server.dart';
 import '../../../core/models/models.dart';
 import '../../../core/sync/sync_engine.dart';
 import '../../../core/widgets/widgets.dart';
@@ -248,6 +249,25 @@ class _DevControls extends ConsumerWidget {
                       ),
                   ],
                 ),
+                if (Env.isMock) ...[
+                  const SizedBox(height: 6),
+                  ValueListenableBuilder<bool>(
+                    valueListenable: ref.read(mockServerProvider).offlineListenable,
+                    builder: (_, offline, _) => MsToggleRow(
+                      title: l10n.devOffline,
+                      subtitle: l10n.devOfflineSub,
+                      value: offline,
+                      onChanged: (v) {
+                        ref.read(mockServerProvider).offline = v;
+                        if (v) {
+                          ref.read(syncEngineProvider).tick();
+                        } else {
+                          ref.read(syncEngineProvider).reconnected();
+                        }
+                      },
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 14),
                 MsButton.small(
                   label: l10n.signOutAndReset,

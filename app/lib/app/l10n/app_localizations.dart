@@ -3193,6 +3193,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open the store'**
   String get forcedUpdateCta;
+
+  /// No description provided for @devOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline (mock)'**
+  String get devOffline;
+
+  /// No description provided for @devOfflineSub.
+  ///
+  /// In en, this message translates to:
+  /// **'No network: screens read the cache, writes wait in the outbox.'**
+  String get devOfflineSub;
 }
 
 class _AppLocalizationsDelegate

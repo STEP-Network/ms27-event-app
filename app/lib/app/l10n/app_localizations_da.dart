@@ -1825,4 +1825,11 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get forcedUpdateCta => 'Åbn butikken';
+
+  @override
+  String get devOffline => 'Offline (mock)';
+
+  @override
+  String get devOfflineSub =>
+      'Intet netværk: skærmene læser fra cachen, og ændringer venter i udbakken.';
 }

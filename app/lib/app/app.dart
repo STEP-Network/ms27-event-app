@@ -7,6 +7,7 @@ import '../core/network/session_expiry.dart';
 import '../core/outbox/outbox_worker.dart';
 import '../core/widgets/ms_overlays.dart';
 import '../features/ratings/presentation/rating_prompts.dart';
+import 'env.dart';
 import 'l10n/app_localizations.dart';
 import 'l10n/locale_setting.dart';
 import 'router.dart';
@@ -36,9 +37,23 @@ class Ms27App extends ConsumerWidget {
       ],
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: router,
-      builder: (context, child) => _AppListeners(child: RatingFailureListener(child: MsOverlayHost(child: child ?? const SizedBox.shrink()))),
+      builder: (context, child) => _devMediaQuery(context, _AppListeners(child: RatingFailureListener(child: MsOverlayHost(child: child ?? const SizedBox.shrink())))),
     );
   }
+}
+
+/// Dev drives force text scale / reduced motion through `--dart-define` so the
+/// screenshot flows can cover 130 %, 200 % and `disableAnimations` without
+/// touching the simulator's settings. No-op outside dev builds.
+Widget _devMediaQuery(BuildContext context, Widget child) {
+  final scale = Env.textScaleOverride;
+  final reduce = Env.reduceMotionOverride;
+  if (scale == null && !reduce) return child;
+  final mq = MediaQuery.of(context);
+  return MediaQuery(
+    data: mq.copyWith(textScaler: scale == null ? null : TextScaler.linear(scale), disableAnimations: reduce ? true : null),
+    child: child,
+  );
 }
 
 /// App-wide reactions that need localisation: the session-expired toast and

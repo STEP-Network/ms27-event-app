@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/widgets.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -47,6 +48,7 @@ class SyncEngine {
   Timer? _timer;
   AppLifecycleListener? _lifecycle;
   StreamSubscription<void>? _drainSub;
+  StreamSubscription<List<ConnectivityResult>>? _connectivitySub;
   bool _running = false;
   bool _ticking = false;
   bool _personalSeeded = false;
@@ -75,7 +77,19 @@ class SyncEngine {
     _timer = Timer.periodic(interval, (_) => unawaited(tick()));
     _lifecycle = AppLifecycleListener(onResume: () => unawaited(tick()));
     _drainSub = _ref.read(outboxWorkerProvider).drained.listen((_) => unawaited(tick(personalOnly: true)));
+    if (!Env.isMock) {
+      _connectivitySub = Connectivity().onConnectivityChanged.listen((results) {
+        if (results.any((r) => r != ConnectivityResult.none)) unawaited(reconnected());
+      });
+    }
     unawaited(tick());
+  }
+
+  /// Network is back (OS connectivity event, or the mock's offline switch):
+  /// replay the outbox first, in order, then refresh.
+  Future<void> reconnected() async {
+    await _ref.read(outboxWorkerProvider).drainNow();
+    await tick();
   }
 
   Future<void> tick({bool personalOnly = false}) async {
@@ -184,6 +198,7 @@ class SyncEngine {
   void resetPersonal() => _personalSeeded = false;
 
   void dispose() {
+    _connectivitySub?.cancel();
     _timer?.cancel();
     _lifecycle?.dispose();
     unawaited(_drainSub?.cancel());

@@ -2,10 +2,11 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 
-import 'package:flutter/foundation.dart' show debugPrint;
+import 'package:flutter/foundation.dart' show ValueNotifier, debugPrint;
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../app/env.dart';
 import '../clock/clock_providers.dart';
 import '../clock/event_date.dart';
 import '../data/api_exception.dart';
@@ -106,6 +107,18 @@ class MockServer {
   /// Raw `GET /partners` / `GET /partner-slots` bodies (plan shape).
   late Map<String, Object?> partners;
   late Map<String, Object?> partnerSlots;
+
+  /// Simulated loss of network: while set, every call fails with a transport
+  /// error (`ApiException.network`) after the usual latency, so sync marks the
+  /// app offline and the outbox keeps its rows. Toggled from the dev controls
+  /// or started that way with `--dart-define=MOCK_OFFLINE=true`.
+  final ValueNotifier<bool> offlineListenable = ValueNotifier<bool>(Env.mockOffline);
+  bool get offline => offlineListenable.value;
+  set offline(bool v) => offlineListenable.value = v;
+
+  /// Responses already given for an `Idempotency-Key` (outbox row id): a replayed
+  /// write returns the stored response instead of acting twice.
+  final Map<String, MockResponse> _idempotent = {};
 
   /// Idempotency keys already accepted by `POST /analytics/batch`.
   final Set<String> analyticsKeys = {};
@@ -265,6 +278,7 @@ class MockServer {
     sharedWith.clear();
     codeAttempts.clear();
     codesIssued.clear();
+    _idempotent.clear();
   }
 
   /// Base-32-style contact code per seeded person (`CODEAA`, `CODEAB`, …); the
@@ -274,9 +288,12 @@ class MockServer {
     return 'CODE${String.fromCharCode(65 + i ~/ 26)}${String.fromCharCode(65 + i % 26)}';
   }
 
-  Future<void> latency() => Future<void>.delayed(
-    Duration(milliseconds: minLatency.inMilliseconds + _random.nextInt(max(1, maxLatency.inMilliseconds - minLatency.inMilliseconds))),
-  );
+  Future<void> latency() async {
+    await Future<void>.delayed(
+      Duration(milliseconds: minLatency.inMilliseconds + _random.nextInt(max(1, maxLatency.inMilliseconds - minLatency.inMilliseconds))),
+    );
+    if (offline) throw const ApiException.network('mock offline');
+  }
 
   List<MasterclassAvailability> availability() => [
     for (final s in sessions)
@@ -295,10 +312,22 @@ class MockServer {
     },
   );
 
-  /// Simulated endpoint. Paths mirror the portal API (plan C4).
-  Future<MockResponse> handle(String method, String path, Map<String, Object?>? body) async {
+  /// Simulated endpoint. Paths mirror the portal API (plan C4). With an
+  /// [idempotencyKey] (the outbox row id) a repeated write returns the first
+  /// response, like the real API's `Idempotency-Key` handling.
+  Future<MockResponse> handle(String method, String path, Map<String, Object?>? body, {String? idempotencyKey}) async {
     await ensureLoaded();
     await latency();
+    if (idempotencyKey != null) {
+      final seen = _idempotent[idempotencyKey];
+      if (seen != null) return seen;
+    }
+    final res = await _dispatch(method, path, body);
+    if (idempotencyKey != null && method != 'GET' && res.status < 500) _idempotent[idempotencyKey] = res;
+    return res;
+  }
+
+  Future<MockResponse> _dispatch(String method, String path, Map<String, Object?>? body) async {
     final uri = Uri.parse(path);
     final seg = uri.path.split('/').where((s) => s.isNotEmpty).toList();
     final key = '$method ${_pattern(seg)}';
@@ -313,6 +342,7 @@ class MockServer {
       t.cancel();
     }
     _pushes.close();
+    offlineListenable.dispose();
   }
 
   static bool _unrouted(MockResponse res, String key) => res.status == 404 && (res.body['error'] as Map?)?['message'] == 'No mock route for $key';

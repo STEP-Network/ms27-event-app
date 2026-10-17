@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../core/storage/prefs.dart';
+import '../env.dart';
 
 part 'theme_mode_provider.g.dart';
 
@@ -13,7 +14,7 @@ const _key = 'theme_mode';
 class ThemeModeSetting extends _$ThemeModeSetting {
   @override
   ThemeMode build() {
-    final stored = ref.watch(prefsProvider).getString(_key);
+    final stored = Env.themeOverride ?? ref.watch(prefsProvider).getString(_key);
     return ThemeMode.values.firstWhere(
       (m) => m.name == stored,
       orElse: () => ThemeMode.light,

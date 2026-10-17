@@ -1176,5 +1176,7 @@
   "onboardStaffIntro": "Use the work email the organisers registered for you. We'll send a 6-digit code.",
   "forcedUpdateTitle": "Update the app",
   "forcedUpdateBody": "This version is too old to talk to the summit servers. Install the latest update to continue.",
-  "forcedUpdateCta": "Open the store"
+  "forcedUpdateCta": "Open the store",
+  "devOffline": "Offline (mock)",
+  "devOfflineSub": "No network: screens read the cache, writes wait in the outbox."
 }

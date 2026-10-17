@@ -1819,4 +1819,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get forcedUpdateCta => 'Open the store';
+
+  @override
+  String get devOffline => 'Offline (mock)';
+
+  @override
+  String get devOfflineSub =>
+      'No network: screens read the cache, writes wait in the outbox.';
 }

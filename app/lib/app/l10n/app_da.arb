@@ -791,5 +791,7 @@
   "onboardStaffIntro": "Brug den arbejdsmail, arrangørerne har registreret til dig. Vi sender en 6-cifret kode.",
   "forcedUpdateTitle": "Opdatér appen",
   "forcedUpdateBody": "Denne version er for gammel til at tale med summit-serverne. Installér den nyeste opdatering for at fortsætte.",
-  "forcedUpdateCta": "Åbn butikken"
+  "forcedUpdateCta": "Åbn butikken",
+  "devOffline": "Offline (mock)",
+  "devOfflineSub": "Intet netværk: skærmene læser fra cachen, og ændringer venter i udbakken."
 }

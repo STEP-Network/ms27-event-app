@@ -610,5 +610,261 @@
         "type": "int"
       }
     }
-  }
+  },
+  "meetSearchPlaceholder": "Search name or company",
+  "meetSearchLabel": "Search attendees",
+  "hiddenWarning": "You're hidden. Others can't find you or request meetings.",
+  "suggestedForYou": "Suggested for you",
+  "savedContacts": "{count} saved contacts",
+  "@savedContacts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "speaker": "Speaker",
+  "request": "Request",
+  "wantsToMeet": "Wants to meet",
+  "requested": "Requested",
+  "met": "Met",
+  "meetNoMatch": "No one matches \"{query}\".",
+  "@meetNoMatch": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "meetEmpty": "The attendee list arrives once you're online.",
+  "requestAMeeting": "Request a meeting",
+  "meetingConfirmed": "Meeting confirmed",
+  "message": "Message",
+  "cancelMeeting": "Cancel meeting",
+  "wantsToMeetNamed": "{firstName} wants to meet",
+  "@wantsToMeetNamed": {
+    "placeholders": {
+      "firstName": {
+        "type": "String"
+      }
+    }
+  },
+  "accept": "Accept",
+  "otherTime": "Other time",
+  "decline": "Decline",
+  "requestSent": "Request sent",
+  "requestSentBody": "{time}, {place}. Waiting for {firstName} to reply.",
+  "@requestSentBody": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      },
+      "firstName": {
+        "type": "String"
+      }
+    }
+  },
+  "inPeopleIMetSince": "In People I met since {at}",
+  "@inPeopleIMetSince": {
+    "placeholders": {
+      "at": {
+        "type": "String"
+      }
+    }
+  },
+  "saveToPeopleIMet": "Save to People I met",
+  "toastSavedToPeopleIMet": "Saved to People I met",
+  "toastSavedNamed": "Saved {name} to People I met",
+  "@toastSavedNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "toastContactRemoved": "Removed from People I met",
+  "toastMeetingConfirmed": "Meeting confirmed. Added to My day",
+  "toastDeclined": "Declined",
+  "toastRequestSent": "Request sent to {firstName}",
+  "@toastRequestSent": {
+    "placeholders": {
+      "firstName": {
+        "type": "String"
+      }
+    }
+  },
+  "toastPairHasOpenMeeting": "You already have a meeting with {firstName}",
+  "@toastPairHasOpenMeeting": {
+    "placeholders": {
+      "firstName": {
+        "type": "String"
+      }
+    }
+  },
+  "toastTableUnavailable": "No table left there at that time. Pick another place or time.",
+  "toastSlotUnavailable": "That time is no longer available.",
+  "toastRequestFailed": "The request could not be sent",
+  "toastChatNotAllowed": "Chat opens once the meeting is accepted",
+  "pickATime": "Pick a time",
+  "slotYouBusy": "{time}, you are busy",
+  "@slotYouBusy": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "slotThemBusy": "{time}, they are busy",
+  "@slotThemBusy": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "slotBothFree": "{time}, you are both free",
+  "@slotBothFree": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "customTimeLabel": "Type a time between {from} and {to}",
+  "@customTimeLabel": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "slotsHint": "Times when you're both free. Struck-out times clash with your day or {firstName}'s.",
+  "@slotsHint": {
+    "placeholders": {
+      "firstName": {
+        "type": "String"
+      }
+    }
+  },
+  "warnOutsideWindow": "Pick a time between {from} and {to}.",
+  "@warnOutsideWindow": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "warnOffStep": "Times go in {step}-minute steps.",
+  "@warnOffStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "warnOverlapsDay": "Overlaps \"{title}\" ({start}–{end}) in your day. You can still send it.",
+  "@warnOverlapsDay": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "warnTheyLookBusy": "{firstName} looks busy then. You can still send it.",
+  "@warnTheyLookBusy": {
+    "placeholders": {
+      "firstName": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseATimeFirst": "Choose a time first.",
+  "where": "Where",
+  "tablesFree": "{count} tables free",
+  "@tablesFree": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fullLabel": "full",
+  "tablesHeldNote": "Tables are held for 30 minutes once the meeting is accepted.",
+  "noteLabel": "Note",
+  "optional": "optional",
+  "notePlaceholder": "What would you like to talk about?",
+  "sendRequest": "Send request",
+  "noMeeting": "No meeting",
+  "chatEmpty": "Say hi, or let {firstName} know where you are.",
+  "@chatEmpty": {
+    "placeholders": {
+      "firstName": {
+        "type": "String"
+      }
+    }
+  },
+  "send": "Send",
+  "exchangeContacts": "Exchange contacts",
+  "exchangeContactsSub": "Scan their code, or let them scan yours",
+  "scanTab": "Scan",
+  "myCodeTab": "My code",
+  "pointAtContactCode": "Point at a contact code",
+  "simulateScanLabel": "Prototype: tap to simulate a scan",
+  "metEveryoneSample": "You have met everyone in the sample list.",
+  "myCodeShares": "{company}. Shares your name, title, company and email.",
+  "@myCodeShares": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "myCodeSharesNoCompany": "Shares your name, title, company and email.",
+  "myCodePending": "Your code arrives once you're online.",
+  "scanUnknownCode": "That code doesn't belong to an attendee",
+  "scanOwnCode": "That's your own code",
+  "scanFailed": "Could not save the contact. Try again.",
+  "scanNotAContactCode": "That's not a contact code",
+  "noOneYet": "No one yet",
+  "noOneYetBody": "Scan someone's contact code to save them here. Faster than swapping cards.",
+  "exportAllToContacts": "Export all to contacts",
+  "metAt": "Met at {time}",
+  "@metAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "metAtTheSummit": "Met at the summit",
+  "theSummit": "the summit",
+  "meetButton": "Meet",
+  "vcardTitle": "Media Summit '27 contacts",
+  "vcardEmpty": "No contacts to export yet",
+  "sponsoredBy": "Sponsored by {name}",
+  "@sponsoredBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "yesterday": "Yesterday",
+  "justNow": "now",
+  "personNotFound": "This profile is hidden or no longer available."
 }

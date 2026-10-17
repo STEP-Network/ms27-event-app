@@ -102,4 +102,11 @@ class ActiveChat extends _$ActiveChat {
   String? build() => null;
 
   void set(String? meetingId) => state = meetingId;
+
+  /// Clears [meetingId] if it is still the active one; safe after the
+  /// container is gone (the chat screen calls it from `dispose`).
+  void clear(String meetingId) {
+    if (!ref.mounted || state != meetingId) return;
+    state = null;
+  }
 }

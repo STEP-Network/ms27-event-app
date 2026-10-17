@@ -6,11 +6,14 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../core/deeplinks/payload_router.dart';
 import '../features/agenda/presentation/my_day_screen.dart';
 import '../features/auth/data/auth_repository_impl.dart';
+import '../features/contacts/presentation/people_i_met_screen.dart';
 import '../features/dev/gallery_screen.dart';
 import '../features/inbox/presentation/inbox_screen.dart';
 import '../features/info/presentation/practical_info_screen.dart';
 import '../features/kit/presentation/kit_screen.dart';
+import '../features/meet/presentation/chat_screen.dart';
 import '../features/meet/presentation/meet_screen.dart';
+import '../features/meet/presentation/person_screen.dart';
 import '../features/more/presentation/more_screen.dart';
 import '../features/more/presentation/placeholder_screen.dart';
 import '../features/more/presentation/settings_screen.dart';
@@ -120,8 +123,8 @@ GoRouter router(Ref ref) {
                 builder: (_, _) => const MeetScreen(),
                 routes: [
                   _personRoute(),
-                  GoRoute(path: 'chat/:id', builder: (_, s) => PlaceholderScreen(kind: PlaceholderKind.chat, id: s.pathParameters['id'])),
-                  _simple('met', PlaceholderKind.met),
+                  GoRoute(path: 'chat/:id', builder: (_, s) => ChatScreen(id: s.pathParameters['id']!)),
+                  _metRoute(),
                 ],
               ),
             ],
@@ -138,8 +141,8 @@ GoRouter router(Ref ref) {
                   _infoRoute(),
                   GoRoute(path: 'profile', builder: (_, _) => const ProfileScreen()),
                   GoRoute(path: 'kit', builder: (_, _) => const KitScreen()),
-                  _simple('leads', PlaceholderKind.leads),
-                  _simple('met', PlaceholderKind.met),
+                  GoRoute(path: 'leads', builder: (_, _) => const PlaceholderScreen(kind: PlaceholderKind.leads)),
+                  _metRoute(),
                   GoRoute(path: 'settings', builder: (_, _) => const SettingsScreen()),
                 ],
               ),
@@ -155,13 +158,12 @@ List<GoRoute> _sessionRoutes() => [
   GoRoute(path: 'session/:id', builder: (_, s) => SessionScreen(id: s.pathParameters['id']!)),
 ];
 
-GoRoute _personRoute() =>
-    GoRoute(path: 'person/:id', builder: (_, s) => PlaceholderScreen(kind: PlaceholderKind.person, id: s.pathParameters['id']));
+GoRoute _personRoute() => GoRoute(path: 'person/:id', builder: (_, s) => PersonScreen(id: s.pathParameters['id']!));
+
+GoRoute _metRoute() => GoRoute(path: 'met', builder: (_, _) => const PeopleIMetScreen());
 
 GoRoute _mapRoute() => GoRoute(path: 'map', builder: (_, s) => VenueMapScreen(loc: s.uri.queryParameters['loc']));
 
 GoRoute _infoRoute() => GoRoute(path: 'info', builder: (_, _) => const PracticalInfoScreen());
 
 GoRoute _inboxRoute() => GoRoute(path: 'inbox', builder: (_, _) => const InboxScreen());
-
-GoRoute _simple(String path, PlaceholderKind kind) => GoRoute(path: path, builder: (_, _) => PlaceholderScreen(kind: kind));

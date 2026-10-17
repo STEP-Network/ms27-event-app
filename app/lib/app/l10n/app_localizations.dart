@@ -1849,6 +1849,516 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You rated {count} sessions. One last question'**
   String rateSummitOneMore(int count);
+
+  /// No description provided for @meetSearchPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Search name or company'**
+  String get meetSearchPlaceholder;
+
+  /// No description provided for @meetSearchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search attendees'**
+  String get meetSearchLabel;
+
+  /// No description provided for @hiddenWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re hidden. Others can\'t find you or request meetings.'**
+  String get hiddenWarning;
+
+  /// No description provided for @suggestedForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested for you'**
+  String get suggestedForYou;
+
+  /// No description provided for @savedContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} saved contacts'**
+  String savedContacts(int count);
+
+  /// No description provided for @speaker.
+  ///
+  /// In en, this message translates to:
+  /// **'Speaker'**
+  String get speaker;
+
+  /// No description provided for @request.
+  ///
+  /// In en, this message translates to:
+  /// **'Request'**
+  String get request;
+
+  /// No description provided for @wantsToMeet.
+  ///
+  /// In en, this message translates to:
+  /// **'Wants to meet'**
+  String get wantsToMeet;
+
+  /// No description provided for @requested.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested'**
+  String get requested;
+
+  /// No description provided for @met.
+  ///
+  /// In en, this message translates to:
+  /// **'Met'**
+  String get met;
+
+  /// No description provided for @meetNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No one matches \"{query}\".'**
+  String meetNoMatch(String query);
+
+  /// No description provided for @meetEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'The attendee list arrives once you\'re online.'**
+  String get meetEmpty;
+
+  /// No description provided for @requestAMeeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Request a meeting'**
+  String get requestAMeeting;
+
+  /// No description provided for @meetingConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting confirmed'**
+  String get meetingConfirmed;
+
+  /// No description provided for @message.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get message;
+
+  /// No description provided for @cancelMeeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel meeting'**
+  String get cancelMeeting;
+
+  /// No description provided for @wantsToMeetNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'{firstName} wants to meet'**
+  String wantsToMeetNamed(String firstName);
+
+  /// No description provided for @accept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get accept;
+
+  /// No description provided for @otherTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Other time'**
+  String get otherTime;
+
+  /// No description provided for @decline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get decline;
+
+  /// No description provided for @requestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent'**
+  String get requestSent;
+
+  /// No description provided for @requestSentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{time}, {place}. Waiting for {firstName} to reply.'**
+  String requestSentBody(String time, String place, String firstName);
+
+  /// No description provided for @inPeopleIMetSince.
+  ///
+  /// In en, this message translates to:
+  /// **'In People I met since {at}'**
+  String inPeopleIMetSince(String at);
+
+  /// No description provided for @saveToPeopleIMet.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to People I met'**
+  String get saveToPeopleIMet;
+
+  /// No description provided for @toastSavedToPeopleIMet.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to People I met'**
+  String get toastSavedToPeopleIMet;
+
+  /// No description provided for @toastSavedNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {name} to People I met'**
+  String toastSavedNamed(String name);
+
+  /// No description provided for @toastContactRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from People I met'**
+  String get toastContactRemoved;
+
+  /// No description provided for @toastMeetingConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting confirmed. Added to My day'**
+  String get toastMeetingConfirmed;
+
+  /// No description provided for @toastDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get toastDeclined;
+
+  /// No description provided for @toastRequestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent to {firstName}'**
+  String toastRequestSent(String firstName);
+
+  /// No description provided for @toastPairHasOpenMeeting.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have a meeting with {firstName}'**
+  String toastPairHasOpenMeeting(String firstName);
+
+  /// No description provided for @toastTableUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No table left there at that time. Pick another place or time.'**
+  String get toastTableUnavailable;
+
+  /// No description provided for @toastSlotUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'That time is no longer available.'**
+  String get toastSlotUnavailable;
+
+  /// No description provided for @toastRequestFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The request could not be sent'**
+  String get toastRequestFailed;
+
+  /// No description provided for @toastChatNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat opens once the meeting is accepted'**
+  String get toastChatNotAllowed;
+
+  /// No description provided for @pickATime.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a time'**
+  String get pickATime;
+
+  /// No description provided for @lunchSlotSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'lunch'**
+  String get lunchSlotSuffix;
+
+  /// No description provided for @slotYouBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'{time}, you are busy'**
+  String slotYouBusy(String time);
+
+  /// No description provided for @slotThemBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'{time}, they are busy'**
+  String slotThemBusy(String time);
+
+  /// No description provided for @slotBothFree.
+  ///
+  /// In en, this message translates to:
+  /// **'{time}, you are both free'**
+  String slotBothFree(String time);
+
+  /// No description provided for @customTimeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a time between {from} and {to}'**
+  String customTimeLabel(String from, String to);
+
+  /// No description provided for @slotsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Times when you\'re both free. Struck-out times clash with your day or {firstName}\'s.'**
+  String slotsHint(String firstName);
+
+  /// No description provided for @warnOutsideWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a time between {from} and {to}.'**
+  String warnOutsideWindow(String from, String to);
+
+  /// No description provided for @warnOffStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Times go in {step}-minute steps.'**
+  String warnOffStep(int step);
+
+  /// No description provided for @warnOverlapsDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Overlaps \"{title}\" ({start}–{end}) in your day. You can still send it.'**
+  String warnOverlapsDay(String title, String start, String end);
+
+  /// No description provided for @warnTheyLookBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'{firstName} looks busy then. You can still send it.'**
+  String warnTheyLookBusy(String firstName);
+
+  /// No description provided for @chooseATimeFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time first.'**
+  String get chooseATimeFirst;
+
+  /// No description provided for @where.
+  ///
+  /// In en, this message translates to:
+  /// **'Where'**
+  String get where;
+
+  /// No description provided for @tablesFree.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} tables free'**
+  String tablesFree(int count);
+
+  /// No description provided for @fullLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'full'**
+  String get fullLabel;
+
+  /// No description provided for @tablesHeldNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Tables are held for 30 minutes once the meeting is accepted.'**
+  String get tablesHeldNote;
+
+  /// No description provided for @noteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get noteLabel;
+
+  /// No description provided for @optional.
+  ///
+  /// In en, this message translates to:
+  /// **'optional'**
+  String get optional;
+
+  /// No description provided for @notePlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you like to talk about?'**
+  String get notePlaceholder;
+
+  /// No description provided for @sendRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get sendRequest;
+
+  /// No description provided for @noMeeting.
+  ///
+  /// In en, this message translates to:
+  /// **'No meeting'**
+  String get noMeeting;
+
+  /// No description provided for @chatEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Say hi, or let {firstName} know where you are.'**
+  String chatEmpty(String firstName);
+
+  /// No description provided for @send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get send;
+
+  /// No description provided for @exchangeContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange contacts'**
+  String get exchangeContacts;
+
+  /// No description provided for @exchangeContactsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan their code, or let them scan yours'**
+  String get exchangeContactsSub;
+
+  /// No description provided for @scanTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan'**
+  String get scanTab;
+
+  /// No description provided for @myCodeTab.
+  ///
+  /// In en, this message translates to:
+  /// **'My code'**
+  String get myCodeTab;
+
+  /// No description provided for @pointAtContactCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Point at a contact code'**
+  String get pointAtContactCode;
+
+  /// No description provided for @simulateScanLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Prototype: tap to simulate a scan'**
+  String get simulateScanLabel;
+
+  /// No description provided for @metEveryoneSample.
+  ///
+  /// In en, this message translates to:
+  /// **'You have met everyone in the sample list.'**
+  String get metEveryoneSample;
+
+  /// No description provided for @myCodeShares.
+  ///
+  /// In en, this message translates to:
+  /// **'{company}. Shares your name, title, company and email.'**
+  String myCodeShares(String company);
+
+  /// No description provided for @myCodeSharesNoCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Shares your name, title, company and email.'**
+  String get myCodeSharesNoCompany;
+
+  /// No description provided for @myCodePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Your code arrives once you\'re online.'**
+  String get myCodePending;
+
+  /// No description provided for @scanUnknownCode.
+  ///
+  /// In en, this message translates to:
+  /// **'That code doesn\'t belong to an attendee'**
+  String get scanUnknownCode;
+
+  /// No description provided for @scanOwnCode.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s your own code'**
+  String get scanOwnCode;
+
+  /// No description provided for @scanFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the contact. Try again.'**
+  String get scanFailed;
+
+  /// No description provided for @scanNotAContactCode.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s not a contact code'**
+  String get scanNotAContactCode;
+
+  /// No description provided for @noOneYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No one yet'**
+  String get noOneYet;
+
+  /// No description provided for @noOneYetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan someone\'s contact code to save them here. Faster than swapping cards.'**
+  String get noOneYetBody;
+
+  /// No description provided for @exportAllToContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Export all to contacts'**
+  String get exportAllToContacts;
+
+  /// No description provided for @metAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Met at {time}'**
+  String metAt(String time);
+
+  /// No description provided for @metAtTheSummit.
+  ///
+  /// In en, this message translates to:
+  /// **'Met at the summit'**
+  String get metAtTheSummit;
+
+  /// No description provided for @theSummit.
+  ///
+  /// In en, this message translates to:
+  /// **'the summit'**
+  String get theSummit;
+
+  /// No description provided for @meetButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet'**
+  String get meetButton;
+
+  /// No description provided for @vcardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Media Summit \'27 contacts'**
+  String get vcardTitle;
+
+  /// No description provided for @vcardEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No contacts to export yet'**
+  String get vcardEmpty;
+
+  /// No description provided for @sponsoredBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sponsored by {name}'**
+  String sponsoredBy(String name);
+
+  /// No description provided for @yesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get yesterday;
+
+  /// No description provided for @justNow.
+  ///
+  /// In en, this message translates to:
+  /// **'now'**
+  String get justNow;
+
+  /// No description provided for @personNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This profile is hidden or no longer available.'**
+  String get personNotFound;
 }
 
 class _AppLocalizationsDelegate

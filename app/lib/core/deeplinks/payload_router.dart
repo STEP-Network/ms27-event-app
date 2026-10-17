@@ -4,9 +4,13 @@
 ///
 /// - `ms27://program/session/<id>` → `/program/session/<id>`
 /// - `ms27://meet/person/<id>` → `/meet/person/<id>`
+/// - `ms27://meet/chat/<id>` → `/meet/chat/<id>` (person or meeting id)
+/// - `ms27://meet/met` → `/meet/met`
 /// - `ms27://more/map?loc=<loc>` → `/more/map?loc=<loc>`
-/// - `ms27://more/inbox` → `/more/inbox`
+/// - `ms27://more/inbox` / `more/settings` / `more/met`
 /// - `ms27://<tab>` → `/<tab>` for the five tab roots
+///
+/// Contact QR codes (`ms27://c/<code>`) are not routes: [contactCode] reads them.
 abstract final class PayloadRouter {
   static const scheme = 'ms27';
 
@@ -30,8 +34,10 @@ abstract final class PayloadRouter {
     switch (segments.length) {
       case 1:
         return '/$tab';
-      case 2 when tab == 'more' && segments[1] == 'inbox':
-        return '/more/inbox';
+      case 2 when tab == 'more' && (segments[1] == 'inbox' || segments[1] == 'settings' || segments[1] == 'met'):
+        return '/more/${segments[1]}';
+      case 2 when tab == 'meet' && segments[1] == 'met':
+        return '/meet/met';
       case 2 when tab == 'more' && segments[1] == 'map':
         final loc = uri.queryParameters['loc'];
         if (loc == null || loc.isEmpty) return '/more/map';
@@ -40,9 +46,28 @@ abstract final class PayloadRouter {
         return '/$tab/session/${segments[2]}';
       case 3 when (tab == 'meet' || tab == 'day') && segments[1] == 'person' && _id.hasMatch(segments[2]):
         return '/$tab/person/${segments[2]}';
+      case 3 when tab == 'meet' && segments[1] == 'chat' && _id.hasMatch(segments[2]):
+        return '/meet/chat/${segments[2]}';
     }
     return null;
   }
+
+  static final _contactCode = RegExp(r'^[A-Za-z2-7]{6,32}$');
+
+  /// The contact code inside a scanned value: `ms27://c/<code>` or the bare
+  /// code (A–Z, 2–7; 6–32 chars). Null for anything else (a ticket QR, a URL).
+  static String? contactCode(String raw) {
+    var v = raw.trim();
+    final uri = Uri.tryParse(v);
+    if (uri != null && uri.scheme == scheme) {
+      final seg = [if (uri.host.isNotEmpty) uri.host, ...uri.pathSegments].where((s) => s.isNotEmpty).toList();
+      if (seg.length != 2 || seg.first != 'c') return null;
+      v = seg[1];
+    }
+    return _contactCode.hasMatch(v) ? v.toUpperCase() : null;
+  }
+
+  static String contactLink(String code) => '$scheme://c/$code';
 
   /// `ms27://more/map?loc=<loc>` for a session location (reminder payloads).
   static String mapLink(String loc) => '$scheme://more/map?loc=${Uri.encodeQueryComponent(loc)}';

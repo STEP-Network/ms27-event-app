@@ -4,9 +4,9 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/ms_colors.dart';
 import '../../../core/widgets/widgets.dart';
 
-/// Screens that arrive in phases 3–4. Each has the right title and a back header so
-/// navigation and the strip rule can be exercised now.
-enum PlaceholderKind { inbox, leads, met, person, chat }
+/// Screens that arrive in phase 4 (exhibitor leads). Right title and back
+/// header so navigation and the strip rule can be exercised now.
+enum PlaceholderKind { leads }
 
 class PlaceholderScreen extends StatelessWidget {
   const PlaceholderScreen({super.key, required this.kind, this.id});
@@ -15,11 +15,7 @@ class PlaceholderScreen extends StatelessWidget {
   final String? id;
 
   String _title(AppLocalizations l10n) => switch (kind) {
-    PlaceholderKind.inbox => l10n.inbox,
     PlaceholderKind.leads => 'Leads',
-    PlaceholderKind.met => l10n.peopleIMet,
-    PlaceholderKind.person => id ?? '',
-    PlaceholderKind.chat => id ?? '',
   };
 
   @override
@@ -60,10 +56,6 @@ class PlaceholderScreen extends StatelessWidget {
   }
 
   String get _icon => switch (kind) {
-    PlaceholderKind.inbox => 'inbox',
     PlaceholderKind.leads => 'scan',
-    PlaceholderKind.met => 'meet',
-    PlaceholderKind.person => 'meet',
-    PlaceholderKind.chat => 'chat',
   };
 }

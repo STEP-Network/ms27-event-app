@@ -141,6 +141,7 @@ class MockServer {
       groups: LabelledId.listFromPrototypeMap(await read('groups')),
       workTypes: LabelledId.listFromPrototypeMap(await read('work')),
       ratingTags: (await read<List<Object?>>('rtags')).cast<String>(),
+      quickReplies: (await read<List<Object?>>('quick_replies')).cast<String>(),
       meetingSlots: [for (final s in await read<List<Object?>>('slots')) _mins(s! as String)],
       locations: [for (final (i, j) in (await read<List<Object?>>('locs')).indexed) MeetingLocation.fromPrototypeJson(j! as Map<String, Object?>, id: 'loc-${i + 1}')],
       clocks: [for (final j in await read<List<Object?>>('clocks')) ClockPreset.fromPrototypeJson(j! as List<Object?>)],

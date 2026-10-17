@@ -15,10 +15,15 @@ import 'package:ms27_app/core/widgets/ms_overlays.dart';
 import 'package:ms27_app/features/agenda/data/cached_agenda_repository.dart';
 import 'package:ms27_app/features/agenda/domain/agenda_repository.dart';
 import 'package:ms27_app/features/contacts/data/cached_contact_repository.dart';
+import 'package:ms27_app/features/contacts/domain/contact_repository.dart';
 import 'package:ms27_app/features/content/data/cached_content_repository.dart';
 import 'package:ms27_app/features/inbox/data/cached_inbox_repository.dart';
+import 'package:ms27_app/features/inbox/domain/inbox_repository.dart';
 import 'package:ms27_app/features/meet/data/cached_directory_repository.dart';
 import 'package:ms27_app/features/meet/data/cached_meeting_repository.dart';
+import 'package:ms27_app/features/meet/data/chat_repository_impl.dart';
+import 'package:ms27_app/features/meet/domain/chat_repository.dart';
+import 'package:ms27_app/features/meet/domain/meeting_repository.dart';
 import 'package:ms27_app/features/profile/data/cached_profile_repository.dart';
 import 'package:ms27_app/features/program/data/cached_program_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart' show Override;
@@ -61,9 +66,31 @@ Session makeSession(
 
 const testLists = EventLists(
   tracks: [LabelledId(id: 'pm', label: 'Performance & Monetization'), LabelledId(id: 'dt', label: 'Data, Tech & Measurement')],
-  interests: [LabelledId(id: 'data', label: 'Data & measurement'), LabelledId(id: 'prog', label: 'Programmatic')],
+  interests: [LabelledId(id: 'data', label: 'Data & measurement'), LabelledId(id: 'prog', label: 'Programmatic'), LabelledId(id: 'retail', label: 'Retail media')],
   workTypes: [LabelledId(id: 'adv', label: 'Advertiser')],
+  groups: [LabelledId(id: 'all', label: 'Everyone'), LabelledId(id: 'adv', label: 'Advertisers'), LabelledId(id: 'agency', label: 'Agencies'), LabelledId(id: 'speaker', label: 'Speakers')],
+  quickReplies: ['On my way', 'Running 5 min late', "I'm at the table"],
+  meetingSlots: [645, 675, 750, 840, 900, 975],
+  locations: [
+    MeetingLocation(id: 'loc-1', name: 'Meeting lounge A, expo floor', tables: 12),
+    MeetingLocation(id: 'loc-2', name: 'Meeting lounge B, expo floor', tables: 8),
+    MeetingLocation(id: 'loc-3', name: 'Coffee bar by the Main Stage', tables: 6),
+  ],
 );
+
+/// The prototype's people the social tests use.
+const testPeople = [
+  Person(id: 'p1', name: 'Mette Holm', role: 'Head of Media, Carat', group: 'agency', colorHex: '#1E5AC8', interests: ['prog', 'data'], busyMinutes: [840], title: 'Head of Media', company: 'Carat'),
+  Person(id: 'p2', name: 'Jonas Sørensen', role: 'CMO, Nordic Retail Group', group: 'adv', colorHex: '#A069B4', interests: ['retail', 'eff'], busyMinutes: [645, 900]),
+  Person(id: 'p3', name: 'Daniel Knapp', role: 'Chief Economist, IAB Europe', group: 'speaker', colorHex: '#3E7F72', interests: ['pub'], busyMinutes: [675]),
+  Person(id: 'p4', name: 'Line Andersen', role: 'Programmatic Lead, Mindshare', group: 'agency', colorHex: '#6C4796', interests: ['prog', 'ai'], busyMinutes: [675, 975]),
+  Person(id: 'p9', name: 'Camilla Friis', role: 'Head of Digital, Matas', group: 'adv', colorHex: '#3E7F72', interests: ['retail', 'data'], busyMinutes: [975]),
+];
+
+const testEventConfig = <String, Object?>{
+  'meetingHours': {'from': '08:00', 'to': '18:30', 'stepMin': 5},
+  'suggestedSlots': ['10:45', '11:15', '12:30', '14:00', '15:00', '16:15'],
+};
 
 /// Riverpod overrides that make a screen fully testable without Drift or the mock
 /// server. [agendaRepo] receives the writes (mock it with mocktail).
@@ -74,6 +101,16 @@ List<Override> screenOverrides({
   Profile profile = const Profile(name: 'Ulrik Kristensen', onboarded: true),
   String now = '09:28',
   CachedAgendaRepository? agendaRepo,
+  List<Person> people = const [],
+  List<Meeting> meetings = const [],
+  List<Contact> contacts = const [],
+  List<InboxItem> inbox = const [],
+  List<Recommendation> recommendations = const [],
+  Map<String, List<ChatMessage>> chats = const {},
+  MeetingRepository? meetingRepo,
+  ChatRepository? chatRepo,
+  ContactRepository? contactRepo,
+  InboxRepository? inboxRepo,
 }) {
   ensureTimeZones();
   final clock = OverridableEventClock(defaultMinutes: mins(now));
@@ -82,10 +119,21 @@ List<Override> screenOverrides({
     eventListsProvider.overrideWith((_) => Stream.value(testLists)),
     agendaItemsProvider.overrideWith((_) => Stream.value(agenda)),
     availabilityProvider.overrideWith((_) => Stream.value(availability)),
-    peopleProvider.overrideWith((_) => Stream.value(const <Person>[])),
-    meetingsProvider.overrideWith((_) => Stream.value(const <Meeting>[])),
-    contactsProvider.overrideWith((_) => Stream.value(const <Contact>[])),
-    inboxUnreadProvider.overrideWith((_) => Stream.value(0)),
+    peopleProvider.overrideWith((_) => Stream.value(people)),
+    meetingsProvider.overrideWith((_) => Stream.value(meetings)),
+    contactsProvider.overrideWith((_) => Stream.value(contacts)),
+    inboxItemsProvider.overrideWith((_) => Stream.value(inbox)),
+    inboxUnreadProvider.overrideWith((_) => Stream.value(inbox.where((i) => !i.read).length)),
+    serverRecommendationsProvider.overrideWith((_) => Stream.value(recommendations)),
+    meetingLocationsProvider.overrideWith((_) => Stream.value(const <MeetingLocation>[])),
+    eventConfigDocProvider.overrideWith((_) => Stream.value(testEventConfig)),
+    meetingFailuresProvider.overrideWith((_) => const Stream<MeetingFailure>.empty()),
+    chatPollerProvider.overrideWith((ref, id, {every = const Duration(seconds: 5)}) => const Stream<void>.empty()),
+    chatMessagesProvider.overrideWith((ref, id) => Stream.value(chats[id] ?? const <ChatMessage>[])),
+    if (meetingRepo != null) meetingRepositoryProvider.overrideWithValue(meetingRepo),
+    if (chatRepo != null) chatRepositoryProvider.overrideWithValue(chatRepo),
+    if (contactRepo != null) contactRepositoryProvider.overrideWithValue(contactRepo),
+    if (inboxRepo != null) inboxRepositoryProvider.overrideWithValue(inboxRepo),
     profileProvider.overrideWith((_) => Stream.value(profile)),
     uiLanguageCodeProvider.overrideWithValue('en'),
     eventClockProvider.overrideWithValue(clock),

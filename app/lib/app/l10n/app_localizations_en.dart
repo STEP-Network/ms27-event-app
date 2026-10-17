@@ -1013,4 +1013,308 @@ class AppLocalizationsEn extends AppLocalizations {
   String rateSummitOneMore(int count) {
     return 'You rated $count sessions. One last question';
   }
+
+  @override
+  String get meetSearchPlaceholder => 'Search name or company';
+
+  @override
+  String get meetSearchLabel => 'Search attendees';
+
+  @override
+  String get hiddenWarning =>
+      'You\'re hidden. Others can\'t find you or request meetings.';
+
+  @override
+  String get suggestedForYou => 'Suggested for you';
+
+  @override
+  String savedContacts(int count) {
+    return '$count saved contacts';
+  }
+
+  @override
+  String get speaker => 'Speaker';
+
+  @override
+  String get request => 'Request';
+
+  @override
+  String get wantsToMeet => 'Wants to meet';
+
+  @override
+  String get requested => 'Requested';
+
+  @override
+  String get met => 'Met';
+
+  @override
+  String meetNoMatch(String query) {
+    return 'No one matches \"$query\".';
+  }
+
+  @override
+  String get meetEmpty => 'The attendee list arrives once you\'re online.';
+
+  @override
+  String get requestAMeeting => 'Request a meeting';
+
+  @override
+  String get meetingConfirmed => 'Meeting confirmed';
+
+  @override
+  String get message => 'Message';
+
+  @override
+  String get cancelMeeting => 'Cancel meeting';
+
+  @override
+  String wantsToMeetNamed(String firstName) {
+    return '$firstName wants to meet';
+  }
+
+  @override
+  String get accept => 'Accept';
+
+  @override
+  String get otherTime => 'Other time';
+
+  @override
+  String get decline => 'Decline';
+
+  @override
+  String get requestSent => 'Request sent';
+
+  @override
+  String requestSentBody(String time, String place, String firstName) {
+    return '$time, $place. Waiting for $firstName to reply.';
+  }
+
+  @override
+  String inPeopleIMetSince(String at) {
+    return 'In People I met since $at';
+  }
+
+  @override
+  String get saveToPeopleIMet => 'Save to People I met';
+
+  @override
+  String get toastSavedToPeopleIMet => 'Saved to People I met';
+
+  @override
+  String toastSavedNamed(String name) {
+    return 'Saved $name to People I met';
+  }
+
+  @override
+  String get toastContactRemoved => 'Removed from People I met';
+
+  @override
+  String get toastMeetingConfirmed => 'Meeting confirmed. Added to My day';
+
+  @override
+  String get toastDeclined => 'Declined';
+
+  @override
+  String toastRequestSent(String firstName) {
+    return 'Request sent to $firstName';
+  }
+
+  @override
+  String toastPairHasOpenMeeting(String firstName) {
+    return 'You already have a meeting with $firstName';
+  }
+
+  @override
+  String get toastTableUnavailable =>
+      'No table left there at that time. Pick another place or time.';
+
+  @override
+  String get toastSlotUnavailable => 'That time is no longer available.';
+
+  @override
+  String get toastRequestFailed => 'The request could not be sent';
+
+  @override
+  String get toastChatNotAllowed => 'Chat opens once the meeting is accepted';
+
+  @override
+  String get pickATime => 'Pick a time';
+
+  @override
+  String get lunchSlotSuffix => 'lunch';
+
+  @override
+  String slotYouBusy(String time) {
+    return '$time, you are busy';
+  }
+
+  @override
+  String slotThemBusy(String time) {
+    return '$time, they are busy';
+  }
+
+  @override
+  String slotBothFree(String time) {
+    return '$time, you are both free';
+  }
+
+  @override
+  String customTimeLabel(String from, String to) {
+    return 'Type a time between $from and $to';
+  }
+
+  @override
+  String slotsHint(String firstName) {
+    return 'Times when you\'re both free. Struck-out times clash with your day or $firstName\'s.';
+  }
+
+  @override
+  String warnOutsideWindow(String from, String to) {
+    return 'Pick a time between $from and $to.';
+  }
+
+  @override
+  String warnOffStep(int step) {
+    return 'Times go in $step-minute steps.';
+  }
+
+  @override
+  String warnOverlapsDay(String title, String start, String end) {
+    return 'Overlaps \"$title\" ($start–$end) in your day. You can still send it.';
+  }
+
+  @override
+  String warnTheyLookBusy(String firstName) {
+    return '$firstName looks busy then. You can still send it.';
+  }
+
+  @override
+  String get chooseATimeFirst => 'Choose a time first.';
+
+  @override
+  String get where => 'Where';
+
+  @override
+  String tablesFree(int count) {
+    return '$count tables free';
+  }
+
+  @override
+  String get fullLabel => 'full';
+
+  @override
+  String get tablesHeldNote =>
+      'Tables are held for 30 minutes once the meeting is accepted.';
+
+  @override
+  String get noteLabel => 'Note';
+
+  @override
+  String get optional => 'optional';
+
+  @override
+  String get notePlaceholder => 'What would you like to talk about?';
+
+  @override
+  String get sendRequest => 'Send request';
+
+  @override
+  String get noMeeting => 'No meeting';
+
+  @override
+  String chatEmpty(String firstName) {
+    return 'Say hi, or let $firstName know where you are.';
+  }
+
+  @override
+  String get send => 'Send';
+
+  @override
+  String get exchangeContacts => 'Exchange contacts';
+
+  @override
+  String get exchangeContactsSub => 'Scan their code, or let them scan yours';
+
+  @override
+  String get scanTab => 'Scan';
+
+  @override
+  String get myCodeTab => 'My code';
+
+  @override
+  String get pointAtContactCode => 'Point at a contact code';
+
+  @override
+  String get simulateScanLabel => 'Prototype: tap to simulate a scan';
+
+  @override
+  String get metEveryoneSample => 'You have met everyone in the sample list.';
+
+  @override
+  String myCodeShares(String company) {
+    return '$company. Shares your name, title, company and email.';
+  }
+
+  @override
+  String get myCodeSharesNoCompany =>
+      'Shares your name, title, company and email.';
+
+  @override
+  String get myCodePending => 'Your code arrives once you\'re online.';
+
+  @override
+  String get scanUnknownCode => 'That code doesn\'t belong to an attendee';
+
+  @override
+  String get scanOwnCode => 'That\'s your own code';
+
+  @override
+  String get scanFailed => 'Could not save the contact. Try again.';
+
+  @override
+  String get scanNotAContactCode => 'That\'s not a contact code';
+
+  @override
+  String get noOneYet => 'No one yet';
+
+  @override
+  String get noOneYetBody =>
+      'Scan someone\'s contact code to save them here. Faster than swapping cards.';
+
+  @override
+  String get exportAllToContacts => 'Export all to contacts';
+
+  @override
+  String metAt(String time) {
+    return 'Met at $time';
+  }
+
+  @override
+  String get metAtTheSummit => 'Met at the summit';
+
+  @override
+  String get theSummit => 'the summit';
+
+  @override
+  String get meetButton => 'Meet';
+
+  @override
+  String get vcardTitle => 'Media Summit \'27 contacts';
+
+  @override
+  String get vcardEmpty => 'No contacts to export yet';
+
+  @override
+  String sponsoredBy(String name) {
+    return 'Sponsored by $name';
+  }
+
+  @override
+  String get yesterday => 'Yesterday';
+
+  @override
+  String get justNow => 'now';
+
+  @override
+  String get personNotFound => 'This profile is hidden or no longer available.';
 }

@@ -10,6 +10,21 @@ void main() {
     expect(PayloadRouter.resolveLink('ms27://more/inbox'), '/more/inbox');
     expect(PayloadRouter.resolveLink('ms27://ticket'), '/ticket');
     expect(PayloadRouter.resolveLink('ms27:///day/session/8f1c-uuid'), '/day/session/8f1c-uuid');
+    expect(PayloadRouter.resolveLink('ms27://meet/chat/p4'), '/meet/chat/p4');
+    expect(PayloadRouter.resolveLink('ms27://more/settings'), '/more/settings');
+    expect(PayloadRouter.resolveLink('ms27://more/met'), '/more/met');
+    expect(PayloadRouter.resolveLink('ms27://meet/met'), '/meet/met');
+  });
+
+  test('reads contact codes from the QR link or the bare code, nothing else', () {
+    expect(PayloadRouter.contactCode('ms27://c/ABCDEFGHJK'), 'ABCDEFGHJK');
+    expect(PayloadRouter.contactCode(' codeab '), 'CODEAB');
+    expect(PayloadRouter.contactCode('MS27|04817|MOCKMOCKMOCKMOCK'), isNull);
+    expect(PayloadRouter.contactCode('ms27://meet/person/p2'), isNull);
+    expect(PayloadRouter.contactCode('ABC'), isNull);
+    expect(PayloadRouter.contactCode('ABCDE1'), isNull);
+    expect(PayloadRouter.contactLink('CODEAB'), 'ms27://c/CODEAB');
+    expect(PayloadRouter.resolveLink('ms27://c/CODEAB'), isNull);
   });
 
   test('rejects other schemes, unknown shapes and unsafe ids', () {

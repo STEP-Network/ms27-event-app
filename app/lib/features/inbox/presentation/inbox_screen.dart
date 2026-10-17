@@ -3,17 +3,59 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/l10n/locale_setting.dart';
 import '../../../app/router.dart';
 import '../../../app/theme/ms_colors.dart';
 import '../../../app/theme/ms_text.dart';
-import '../../../app/theme/ms_theme.dart';
+import '../../../core/clock/clock_providers.dart';
 import '../../../core/deeplinks/payload_router.dart';
 import '../../../core/models/models.dart';
 import '../../../core/widgets/widgets.dart';
+import '../../meet/data/cached_directory_repository.dart';
+import '../../meet/data/cached_meeting_repository.dart';
+import '../../meet/presentation/meeting_actions.dart';
 import '../data/cached_inbox_repository.dart';
+import 'inbox_row.dart';
 
-/// vInbox, simple list for now: reminders, seat updates and organiser notes,
-/// unread dot, tap marks read and follows the row's deep link.
+/// Where an inbox tap goes (prototype `note`): a session link, the chat, the
+/// person, the rate sheet, settings for lead notes, or nowhere. Pure, so the
+/// routing is unit-tested; [branch] is the tab the inbox was opened from.
+sealed class InboxTarget {
+  const InboxTarget();
+}
+
+class InboxGo extends InboxTarget {
+  const InboxGo(this.location);
+  final String location;
+}
+
+class InboxPush extends InboxTarget {
+  const InboxPush(this.location);
+  final String location;
+}
+
+class InboxRate extends InboxTarget {
+  const InboxRate(this.sessionId);
+  final String? sessionId;
+}
+
+class InboxStay extends InboxTarget {
+  const InboxStay();
+}
+
+InboxTarget inboxTargetFor(InboxItem item, {required String branch}) {
+  if (item.kind == InboxKind.rate) return InboxRate(item.sessionId);
+  if (item.kind == InboxKind.lead) return const InboxGo(Routes.settings);
+  if (item.sessionId != null) return InboxPush(Routes.session(item.sessionId!, branch: branch));
+  if (item.kind == InboxKind.chat && item.personId != null) return InboxGo(Routes.chat(item.personId!));
+  if (item.personId != null) return InboxGo(Routes.person(item.personId!));
+  final link = item.deepLink == null ? null : PayloadRouter.resolveLink(item.deepLink!);
+  if (link != null && link != Routes.inbox && !link.endsWith('/inbox')) return InboxGo(link);
+  return const InboxStay();
+}
+
+/// vInbox: kind icons/colours, sponsored eyebrow, unread dot, Mark all read,
+/// tap routing, inline Accept / Other time for pending incoming requests.
 class InboxScreen extends ConsumerWidget {
   const InboxScreen({super.key});
 
@@ -22,8 +64,30 @@ class InboxScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final c = context.ms;
     final items = ref.watch(inboxItemsProvider).value ?? const <InboxItem>[];
+    final people = ref.watch(peopleByIdProvider);
+    final meetings = ref.watch(meetingByPersonProvider);
     final repo = ref.read(inboxRepositoryProvider);
-    final bottom = context.scrollBottomInset;
+    final now = ref.watch(nowProvider).value ?? DateTime.now();
+    final locale = ref.watch(uiLanguageCodeProvider);
+    final actions = MeetingActions(ref, l10n);
+
+    void open(InboxItem item) {
+      repo.markRead(item.id);
+      if (item.pushId != null) repo.pushOpened(item.pushId!);
+      final first = GoRouterState.of(context).uri.pathSegments.firstOrNull;
+      final branch = first == null || first.isEmpty ? Routes.more : '/$first';
+      switch (inboxTargetFor(item, branch: branch)) {
+        case InboxGo(:final location):
+          context.go(location);
+        case InboxPush(:final location):
+          context.push(location);
+        case InboxRate():
+          ref.read(toastControllerProvider.notifier).show(l10n.rateStub);
+        case InboxStay():
+          break;
+      }
+    }
+
     return Scaffold(
       body: SafeArea(
         bottom: false,
@@ -32,7 +96,7 @@ class InboxScreen extends ConsumerWidget {
             BackHeader(
               title: l10n.inbox,
               trailing: items.any((i) => !i.read)
-                  ? MsButton.small(label: l10n.markAllRead, variant: MsButtonVariant.ghost, onPressed: repo.markAllRead)
+                  ? TextButton(onPressed: repo.markAllRead, child: Text(l10n.markAllRead, style: MsText.style(size: 13, weight: 700, color: c.accent)))
                   : null,
             ),
             Expanded(
@@ -50,69 +114,25 @@ class InboxScreen extends ConsumerWidget {
                       ),
                     )
                   : ListView.builder(
-                      padding: EdgeInsets.fromLTRB(20, 0, 20, bottom),
+                      padding: EdgeInsets.fromLTRB(20, 0, 20, context.scrollBottomInset),
                       itemCount: items.length,
-                      itemBuilder: (_, i) => _Row(item: items[i], onTap: () => _open(context, repo, items[i])),
+                      itemBuilder: (_, i) {
+                        final item = items[i];
+                        final person = item.personId == null ? null : people[item.personId];
+                        final m = item.personId == null ? null : meetings[item.personId];
+                        final pending = item.kind.isMeeting && m != null && m.isIncomingRequest ? m : null;
+                        return InboxRow(
+                          item: item,
+                          timeLabel: inboxTimeLabel(item, now, l10n, locale),
+                          person: person,
+                          pendingRequest: pending,
+                          onTap: () => open(item),
+                          onAccept: pending == null ? null : () => actions.accept(pending),
+                          onOtherTime: pending == null || person == null ? null : () => actions.request(context, person, existing: pending),
+                        );
+                      },
                     ),
             ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  void _open(BuildContext context, dynamic repo, InboxItem item) {
-    repo.markRead(item.id);
-    final link = item.deepLink == null ? null : PayloadRouter.resolveLink(item.deepLink!);
-    if (link != null) {
-      context.go(link);
-    } else if (item.sessionId != null) {
-      context.push(Routes.session(item.sessionId!, branch: '/${GoRouterState.of(context).uri.pathSegments.first}'));
-    }
-  }
-}
-
-class _Row extends StatelessWidget {
-  const _Row({required this.item, required this.onTap});
-  final InboxItem item;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.ms;
-    final icon = switch (item.kind) {
-      InboxKind.reminder => 'day',
-      InboxKind.seat => 'ticket',
-      InboxKind.request || InboxKind.accepted => 'meet',
-      InboxKind.rate => 'star',
-      InboxKind.chat => 'chat',
-      InboxKind.critical => 'alert',
-      _ => 'inbox',
-    };
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: MsCard(
-        radius: MsRadius.tile,
-        padding: const EdgeInsets.all(14),
-        onTap: onTap,
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            MsAvatar(color: c.surf2, child: MsIcon(icon, color: c.tx)),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(item.title, style: MsText.bold15.copyWith(color: c.tx)),
-                  Text(item.body, style: MsText.small.copyWith(color: c.mut)),
-                  const SizedBox(height: 2),
-                  Text(item.atLabel, style: MsText.small.copyWith(color: c.dim)),
-                ],
-              ),
-            ),
-            if (!item.read)
-              Container(width: 10, height: 10, margin: const EdgeInsets.only(top: 6), decoration: const BoxDecoration(color: MsBrand.cyan, shape: BoxShape.circle)),
           ],
         ),
       ),

@@ -1015,4 +1015,309 @@ class AppLocalizationsDa extends AppLocalizations {
   String rateSummitOneMore(int count) {
     return 'Du har bedømt $count sessioner. Et sidste spørgsmål';
   }
+
+  @override
+  String get meetSearchPlaceholder => 'Søg på navn eller firma';
+
+  @override
+  String get meetSearchLabel => 'Søg blandt deltagere';
+
+  @override
+  String get hiddenWarning =>
+      'Du er skjult. Andre kan ikke finde dig eller bede om møder.';
+
+  @override
+  String get suggestedForYou => 'Foreslået til dig';
+
+  @override
+  String savedContacts(int count) {
+    return '$count gemte kontakter';
+  }
+
+  @override
+  String get speaker => 'Taler';
+
+  @override
+  String get request => 'Anmod';
+
+  @override
+  String get wantsToMeet => 'Vil mødes';
+
+  @override
+  String get requested => 'Anmodet';
+
+  @override
+  String get met => 'Mødt';
+
+  @override
+  String meetNoMatch(String query) {
+    return 'Ingen matcher \"$query\".';
+  }
+
+  @override
+  String get meetEmpty => 'Deltagerlisten kommer, når du er online.';
+
+  @override
+  String get requestAMeeting => 'Anmod om et møde';
+
+  @override
+  String get meetingConfirmed => 'Møde bekræftet';
+
+  @override
+  String get message => 'Besked';
+
+  @override
+  String get cancelMeeting => 'Aflys møde';
+
+  @override
+  String wantsToMeetNamed(String firstName) {
+    return '$firstName vil mødes';
+  }
+
+  @override
+  String get accept => 'Acceptér';
+
+  @override
+  String get otherTime => 'Andet tidspunkt';
+
+  @override
+  String get decline => 'Afvis';
+
+  @override
+  String get requestSent => 'Anmodning sendt';
+
+  @override
+  String requestSentBody(String time, String place, String firstName) {
+    return '$time, $place. Venter på svar fra $firstName.';
+  }
+
+  @override
+  String inPeopleIMetSince(String at) {
+    return 'I Folk jeg mødte siden $at';
+  }
+
+  @override
+  String get saveToPeopleIMet => 'Gem i Folk jeg mødte';
+
+  @override
+  String get toastSavedToPeopleIMet => 'Gemt i Folk jeg mødte';
+
+  @override
+  String toastSavedNamed(String name) {
+    return 'Gemte $name i Folk jeg mødte';
+  }
+
+  @override
+  String get toastContactRemoved => 'Fjernet fra Folk jeg mødte';
+
+  @override
+  String get toastMeetingConfirmed => 'Møde bekræftet. Tilføjet til Min dag';
+
+  @override
+  String get toastDeclined => 'Afvist';
+
+  @override
+  String toastRequestSent(String firstName) {
+    return 'Anmodning sendt til $firstName';
+  }
+
+  @override
+  String toastPairHasOpenMeeting(String firstName) {
+    return 'Du har allerede et møde med $firstName';
+  }
+
+  @override
+  String get toastTableUnavailable =>
+      'Ingen ledige borde der på det tidspunkt. Vælg et andet sted eller tidspunkt.';
+
+  @override
+  String get toastSlotUnavailable => 'Det tidspunkt er ikke længere ledigt.';
+
+  @override
+  String get toastRequestFailed => 'Anmodningen kunne ikke sendes';
+
+  @override
+  String get toastChatNotAllowed => 'Chatten åbner, når mødet er accepteret';
+
+  @override
+  String get pickATime => 'Vælg et tidspunkt';
+
+  @override
+  String get lunchSlotSuffix => 'frokost';
+
+  @override
+  String slotYouBusy(String time) {
+    return '$time, du er optaget';
+  }
+
+  @override
+  String slotThemBusy(String time) {
+    return '$time, de er optaget';
+  }
+
+  @override
+  String slotBothFree(String time) {
+    return '$time, I er begge ledige';
+  }
+
+  @override
+  String customTimeLabel(String from, String to) {
+    return 'Indtast et tidspunkt mellem $from og $to';
+  }
+
+  @override
+  String slotsHint(String firstName) {
+    return 'Tidspunkter hvor I begge er ledige. Overstregede tider kolliderer med din dag eller ${firstName}s.';
+  }
+
+  @override
+  String warnOutsideWindow(String from, String to) {
+    return 'Vælg et tidspunkt mellem $from og $to.';
+  }
+
+  @override
+  String warnOffStep(int step) {
+    return 'Tider går i trin af $step minutter.';
+  }
+
+  @override
+  String warnOverlapsDay(String title, String start, String end) {
+    return 'Overlapper \"$title\" ($start–$end) i din dag. Du kan stadig sende den.';
+  }
+
+  @override
+  String warnTheyLookBusy(String firstName) {
+    return '$firstName ser optaget ud der. Du kan stadig sende den.';
+  }
+
+  @override
+  String get chooseATimeFirst => 'Vælg et tidspunkt først.';
+
+  @override
+  String get where => 'Hvor';
+
+  @override
+  String tablesFree(int count) {
+    return '$count ledige borde';
+  }
+
+  @override
+  String get fullLabel => 'fuldt';
+
+  @override
+  String get tablesHeldNote =>
+      'Borde holdes i 30 minutter, når mødet er accepteret.';
+
+  @override
+  String get noteLabel => 'Note';
+
+  @override
+  String get optional => 'valgfri';
+
+  @override
+  String get notePlaceholder => 'Hvad vil du gerne tale om?';
+
+  @override
+  String get sendRequest => 'Send anmodning';
+
+  @override
+  String get noMeeting => 'Intet møde';
+
+  @override
+  String chatEmpty(String firstName) {
+    return 'Sig hej, eller lad $firstName vide, hvor du er.';
+  }
+
+  @override
+  String get send => 'Send';
+
+  @override
+  String get exchangeContacts => 'Udveksl kontakter';
+
+  @override
+  String get exchangeContactsSub => 'Scan deres kode, eller lad dem scanne din';
+
+  @override
+  String get scanTab => 'Scan';
+
+  @override
+  String get myCodeTab => 'Min kode';
+
+  @override
+  String get pointAtContactCode => 'Peg på en kontaktkode';
+
+  @override
+  String get simulateScanLabel => 'Prototype: tryk for at simulere en scanning';
+
+  @override
+  String get metEveryoneSample => 'Du har mødt alle på prøvelisten.';
+
+  @override
+  String myCodeShares(String company) {
+    return '$company. Deler dit navn, din titel, dit firma og din e-mail.';
+  }
+
+  @override
+  String get myCodeSharesNoCompany =>
+      'Deler dit navn, din titel, dit firma og din e-mail.';
+
+  @override
+  String get myCodePending => 'Din kode kommer, når du er online.';
+
+  @override
+  String get scanUnknownCode => 'Den kode tilhører ikke en deltager';
+
+  @override
+  String get scanOwnCode => 'Det er din egen kode';
+
+  @override
+  String get scanFailed => 'Kontakten kunne ikke gemmes. Prøv igen.';
+
+  @override
+  String get scanNotAContactCode => 'Det er ikke en kontaktkode';
+
+  @override
+  String get noOneYet => 'Ingen endnu';
+
+  @override
+  String get noOneYetBody =>
+      'Scan nogens kontaktkode for at gemme dem her. Hurtigere end at bytte visitkort.';
+
+  @override
+  String get exportAllToContacts => 'Eksportér alle til kontakter';
+
+  @override
+  String metAt(String time) {
+    return 'Mødt kl. $time';
+  }
+
+  @override
+  String get metAtTheSummit => 'Mødt på summit';
+
+  @override
+  String get theSummit => 'summit';
+
+  @override
+  String get meetButton => 'Mød';
+
+  @override
+  String get vcardTitle => 'Media Summit \'27 kontakter';
+
+  @override
+  String get vcardEmpty => 'Ingen kontakter at eksportere endnu';
+
+  @override
+  String sponsoredBy(String name) {
+    return 'Sponsoreret af $name';
+  }
+
+  @override
+  String get yesterday => 'I går';
+
+  @override
+  String get justNow => 'nu';
+
+  @override
+  String get personNotFound =>
+      'Denne profil er skjult eller ikke længere tilgængelig.';
 }

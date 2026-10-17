@@ -31,7 +31,7 @@ class _PartnersScreenState extends ConsumerState<PartnersScreen> {
     final c = context.ms;
     final lang = ref.watch(uiLanguageCodeProvider);
     final catalog = ref.watch(partnerCatalogProvider).value ?? const PartnerCatalog();
-    final bottom = MediaQuery.paddingOf(context).bottom + 40;
+    final bottom = context.scrollBottomInset;
 
     final target = widget.openId == null ? null : catalog.byId(widget.openId!);
     if (target != null && !_opened) {

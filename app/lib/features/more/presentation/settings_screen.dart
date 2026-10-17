@@ -28,7 +28,7 @@ class SettingsScreen extends ConsumerWidget {
     final lists = ref.watch(eventListsProvider).value ?? const EventLists();
     final repo = ref.read(profileRepositoryProvider);
     final toast = ref.read(toastControllerProvider.notifier);
-    final bottom = MediaQuery.paddingOf(context).bottom + 40;
+    final bottom = context.scrollBottomInset;
 
     Widget h2(String text) => Padding(
       padding: const EdgeInsets.fromLTRB(0, 26, 0, 10),

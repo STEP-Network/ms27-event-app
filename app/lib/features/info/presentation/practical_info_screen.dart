@@ -32,7 +32,7 @@ class PracticalInfoScreen extends ConsumerWidget {
     final c = context.ms;
     final lang = ref.watch(uiLanguageCodeProvider);
     final info = ref.watch(practicalInfoProvider).value ?? const PracticalInfo();
-    final bottom = MediaQuery.paddingOf(context).bottom + 40;
+    final bottom = context.scrollBottomInset;
 
     return Scaffold(
       body: SafeArea(

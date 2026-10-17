@@ -127,7 +127,7 @@ class _TabButton extends StatelessWidget {
                 child: OverflowBox(
                   maxHeight: 96,
                   alignment: Alignment.bottomCenter,
-                  child: raised ? Transform.translate(offset: const Offset(0, -24), child: column) : column,
+                  child: raised ? Transform.translate(offset: const Offset(0, -kTabBarRaisedOverhang), child: column) : column,
                 ),
               ),
               if (badge > 0)

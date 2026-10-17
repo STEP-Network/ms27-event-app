@@ -23,7 +23,7 @@ class InboxScreen extends ConsumerWidget {
     final c = context.ms;
     final items = ref.watch(inboxItemsProvider).value ?? const <InboxItem>[];
     final repo = ref.read(inboxRepositoryProvider);
-    final bottom = MediaQuery.paddingOf(context).bottom + 40;
+    final bottom = context.scrollBottomInset;
     return Scaffold(
       body: SafeArea(
         bottom: false,

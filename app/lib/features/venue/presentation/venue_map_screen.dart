@@ -31,7 +31,7 @@ class _VenueMapScreenState extends ConsumerState<VenueMapScreen> {
     final lang = ref.watch(uiLanguageCodeProvider);
     final map = ref.watch(venueMapProvider).value ?? const VenueMap();
     final floor = map.floors.where((f) => f.id == _floorId).firstOrNull ?? map.floorFor(widget.loc);
-    final bottom = MediaQuery.paddingOf(context).bottom + 24;
+    final bottom = context.scrollBottomInset;
 
     return Scaffold(
       body: SafeArea(

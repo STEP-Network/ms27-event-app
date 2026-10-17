@@ -49,7 +49,7 @@ class SessionScreen extends ConsumerWidget {
       final f = next.value;
       if (f != null && f.sessionId == s.id) actions.showFailure(f);
     });
-    final bottom = MediaQuery.paddingOf(context).bottom + 40;
+    final bottom = context.scrollBottomInset;
 
     return Scaffold(
       body: Stack(

@@ -28,7 +28,7 @@ class ProfileScreen extends ConsumerWidget {
     final profile = ref.watch(profileProvider).value ?? const Profile();
     final busy = ref.watch(profilePhotoControllerProvider).isLoading;
     final repo = ref.read(profileRepositoryProvider);
-    final bottom = MediaQuery.paddingOf(context).bottom + 40;
+    final bottom = context.scrollBottomInset;
     final hasPhoto = profile.photoUrl != null;
 
     return Scaffold(

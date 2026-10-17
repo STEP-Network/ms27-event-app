@@ -78,7 +78,7 @@ class _TicketScreenState extends ConsumerState<TicketScreen> {
     final wallet = ref.watch(featureFlagProvider('wallet'));
     final ticketNo = session?.ticketNumber ?? '';
     final qrPayload = session?.qrPayload ?? '';
-    final bottom = MediaQuery.paddingOf(context).bottom + 30;
+    final bottom = context.scrollBottomInset;
 
     return Scaffold(
       body: Stack(

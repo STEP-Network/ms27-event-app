@@ -21,7 +21,7 @@ class KitScreen extends ConsumerWidget {
     final c = context.ms;
     final plan = ref.watch(kitPlanProvider);
     final aiEnabled = ref.watch(featureFlagProvider('kitAi'));
-    final bottom = MediaQuery.paddingOf(context).bottom + 40;
+    final bottom = context.scrollBottomInset;
 
     return Scaffold(
       body: SafeArea(

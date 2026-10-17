@@ -40,7 +40,7 @@ class MyDayScreen extends ConsumerWidget {
     final remind = ref.watch(profileProvider).value?.remindersOn ?? true;
     final next = items.where((a) => a.startMin >= nowMin).firstOrNull;
     final clashes = items.where((a) => a.clash && a.endMin > nowMin).length;
-    final bottom = MediaQuery.paddingOf(context).bottom + 40;
+    final bottom = context.scrollBottomInset;
 
     final hero = GradientHero(
       blobs: const [VecPlacement(size: 420, right: -170, top: -170)],

@@ -38,7 +38,7 @@ class MoreScreen extends ConsumerWidget {
         : rated > 0
             ? l10n.rateSummitOneMore(rated)
             : l10n.rateSummitSub;
-    final bottom = MediaQuery.paddingOf(context).bottom + 40;
+    final bottom = context.scrollBottomInset;
     String p(String sub) => '${Routes.more}/$sub';
 
     return Scaffold(

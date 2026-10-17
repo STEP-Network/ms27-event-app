@@ -6,6 +6,7 @@ export 'ms_card.dart';
 export 'ms_chip.dart';
 export 'ms_icon.dart';
 export 'ms_image.dart';
+export 'ms_insets.dart';
 export 'ms_live_badge.dart';
 export 'ms_overlays.dart';
 export 'ms_search_field.dart';

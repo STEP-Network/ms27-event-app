@@ -63,7 +63,7 @@ class _ProgramScreenState extends ConsumerState<ProgramScreen> {
       MsSegment(ProgramSegment.breakouts, l10n.filterBreakouts),
       MsSegment(ProgramSegment.masterclass, l10n.filterMasterclass),
     ];
-    final bottomInset = MediaQuery.paddingOf(context).bottom + 40;
+    final bottomInset = context.scrollBottomInset;
 
     return Scaffold(
       body: CustomScrollView(

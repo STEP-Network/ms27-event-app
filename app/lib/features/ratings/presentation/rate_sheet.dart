@@ -15,12 +15,18 @@ import '../domain/rating_rules.dart';
 /// `rateSheet(id)`: big stars with a label, the content's rating tags, feedback
 /// addressed to the speaker / panel / hosts, "Send anonymously" (default on),
 /// Send / Update. Validation: a star is required.
-Future<void> showRateSheet(BuildContext context, String sessionId) =>
-    showMsSheet<void>(context, builder: (_) => RateSheet(sessionId: sessionId));
+Future<void> showRateSheet(BuildContext context, String sessionId) => showMsSheet<void>(
+  context,
+  builder: (ctx) => RateSheet(sessionId: sessionId, initial: ProviderScope.containerOf(ctx).read(ratingBySessionProvider)[sessionId]),
+);
 
 class RateSheet extends ConsumerStatefulWidget {
-  const RateSheet({super.key, required this.sessionId});
+  const RateSheet({super.key, required this.sessionId, this.initial});
   final String sessionId;
+
+  /// The existing rating to edit (read by the opener so the sheet never
+  /// races the ratings stream).
+  final Rating? initial;
 
   @override
   ConsumerState<RateSheet> createState() => _RateSheetState();
@@ -37,7 +43,7 @@ class _RateSheetState extends ConsumerState<RateSheet> {
   @override
   void initState() {
     super.initState();
-    final existing = ref.read(ratingBySessionProvider)[widget.sessionId];
+    final existing = widget.initial ?? ref.read(ratingBySessionProvider)[widget.sessionId];
     _hadRating = existing != null;
     _stars = existing?.stars ?? 0;
     _tags = [...?existing?.tags];

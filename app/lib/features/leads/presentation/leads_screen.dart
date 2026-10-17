@@ -18,7 +18,10 @@ import 'lead_scan_page.dart';
 /// ticket → `POST /leads/scan` → result card; today's leads with search;
 /// export CSV through the share sheet (`GET /leads.csv`).
 class LeadsScreen extends ConsumerStatefulWidget {
-  const LeadsScreen({super.key});
+  const LeadsScreen({super.key, this.scanner = showTicketScanPage});
+
+  /// The camera page; tests inject a stub that returns a payload.
+  final TicketScanner scanner;
 
   @override
   ConsumerState<LeadsScreen> createState() => _LeadsScreenState();
@@ -42,7 +45,7 @@ class _LeadsScreenState extends ConsumerState<LeadsScreen> {
 
   Future<void> _scan() async {
     final l10n = AppLocalizations.of(context);
-    final qr = await showTicketScanPage(context, title: l10n.leadScanTitle, hint: l10n.leadScanHint);
+    final qr = await widget.scanner(context, title: l10n.leadScanTitle, hint: l10n.leadScanHint);
     if (qr == null || !mounted) return;
     await _submit(qr);
   }
@@ -142,7 +145,8 @@ class _LeadsScreenState extends ConsumerState<LeadsScreen> {
                     children: [
                       Text(l10n.leadsToday, style: MsText.h2.copyWith(color: c.tx)),
                       const SizedBox(width: 8),
-                      if (all.isNotEmpty) Text(l10n.leadsCount(all.length, consented), style: MsText.style(size: 12.5, weight: 600, color: c.dim)),
+                      if (all.isNotEmpty)
+                        Flexible(child: Text(l10n.leadsCount(all.length, consented), overflow: TextOverflow.ellipsis, style: MsText.style(size: 12.5, weight: 600, color: c.dim))),
                     ],
                   ),
                   const SizedBox(height: 10),

@@ -20,7 +20,10 @@ import '../data/checkin_repository.dart';
 /// company, ticket type, photo; "Already checked in at …" in the warn colour),
 /// haptics, manual ticket-id entry, offline queue through the outbox.
 class CheckinScreen extends ConsumerStatefulWidget {
-  const CheckinScreen({super.key});
+  const CheckinScreen({super.key, this.scanner = showTicketScanPage});
+
+  /// The camera page; tests inject a stub that returns a payload.
+  final TicketScanner scanner;
 
   @override
   ConsumerState<CheckinScreen> createState() => _CheckinScreenState();
@@ -34,7 +37,7 @@ class _CheckinScreenState extends ConsumerState<CheckinScreen> {
 
   Future<void> _scan() async {
     final l10n = AppLocalizations.of(context);
-    final qr = await showTicketScanPage(context, title: l10n.checkinScanTitle, hint: l10n.checkinScanHint);
+    final qr = await widget.scanner(context, title: l10n.checkinScanTitle, hint: l10n.checkinScanHint);
     if (qr == null || !mounted) return;
     await _submit(qrPayload: qr);
   }

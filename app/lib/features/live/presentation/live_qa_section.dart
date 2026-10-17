@@ -101,7 +101,7 @@ class _LiveQaSectionState extends ConsumerState<LiveQaSection> {
             children: [
               Text(l10n.qaTitle, style: MsText.h2.copyWith(color: c.tx)),
               const SizedBox(width: 8),
-              Text(l10n.qaQuestionCount(questions.length), style: MsText.style(size: 12.5, weight: 600, color: c.dim)),
+              Flexible(child: Text(l10n.qaQuestionCount(questions.length), overflow: TextOverflow.ellipsis, style: MsText.style(size: 12.5, weight: 600, color: c.dim))),
             ],
           ),
           const SizedBox(height: 10),

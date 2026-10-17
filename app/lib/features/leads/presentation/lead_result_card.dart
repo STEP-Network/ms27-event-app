@@ -35,14 +35,23 @@ class LeadResultCard extends StatefulWidget {
 
 class _LeadResultCardState extends State<LeadResultCard> {
   late final TextEditingController _note = TextEditingController(text: widget.lead.note ?? '');
+  late String _savedNote = widget.lead.note ?? '';
   final _focus = FocusNode();
 
   @override
   void initState() {
     super.initState();
     _focus.addListener(() {
-      if (!_focus.hasFocus && _note.text.trim() != (widget.lead.note ?? '')) widget.onNote(_note.text.trim());
+      if (!_focus.hasFocus) _saveNote();
     });
+  }
+
+  /// Saves once per change (blur and the keyboard's Done both land here).
+  void _saveNote() {
+    final v = _note.text.trim();
+    if (v == _savedNote) return;
+    _savedNote = v;
+    widget.onNote(v);
   }
 
   @override
@@ -106,7 +115,7 @@ class _LeadResultCardState extends State<LeadResultCard> {
             maxLines: 3,
             maxLength: 1000,
             textInputAction: TextInputAction.done,
-            onSubmitted: (v) => widget.onNote(v.trim()),
+            onSubmitted: (_) => _saveNote(),
             style: MsText.body.copyWith(color: c.tx),
             decoration: InputDecoration(
               counterText: '',

@@ -11,6 +11,9 @@ import '../../../core/models/models.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../meet/data/cached_directory_repository.dart';
 
+/// Opens a scanner and resolves with the raw payload (null when dismissed).
+typedef TicketScanner = Future<String?> Function(BuildContext context, {required String title, required String hint});
+
 /// Full-screen camera for an attendee's check-in QR (`MS27|<id>|<mac>`). Pops
 /// with the raw payload — it is sent to the server verbatim, never parsed into
 /// navigation. Dev/mock builds add the prototype's "tap to simulate" list.

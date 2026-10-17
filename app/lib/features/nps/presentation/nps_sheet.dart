@@ -11,10 +11,14 @@ import '../data/nps_repository.dart';
 
 /// `npsSheet`: "How likely are you to recommend…" 0–10 radio grid with the
 /// Not likely / Very likely ends, a free-text field, Send. `PUT /me/nps`.
-Future<void> showNpsSheet(BuildContext context) => showMsSheet<void>(context, builder: (_) => const NpsSheet());
+Future<void> showNpsSheet(BuildContext context) =>
+    showMsSheet<void>(context, builder: (ctx) => NpsSheet(initial: ProviderScope.containerOf(ctx).read(npsAnswerProvider).value));
 
 class NpsSheet extends ConsumerStatefulWidget {
-  const NpsSheet({super.key});
+  const NpsSheet({super.key, this.initial});
+
+  /// The existing answer (read by the opener so the sheet never races the stream).
+  final NpsAnswer? initial;
 
   @override
   ConsumerState<NpsSheet> createState() => _NpsSheetState();
@@ -28,7 +32,7 @@ class _NpsSheetState extends ConsumerState<NpsSheet> {
   @override
   void initState() {
     super.initState();
-    final existing = ref.read(npsAnswerProvider).value;
+    final existing = widget.initial ?? ref.read(npsAnswerProvider).value;
     _score = existing?.score;
     _text = TextEditingController(text: existing?.comment ?? '');
   }

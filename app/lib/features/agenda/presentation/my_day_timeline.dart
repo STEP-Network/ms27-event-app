@@ -7,7 +7,6 @@ import '../../../app/router.dart';
 import '../../../app/theme/ms_colors.dart';
 import '../../../app/theme/ms_text.dart';
 import '../../../core/logic/day_items.dart';
-import '../../../core/logic/time.dart';
 import '../../../core/models/models.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../content/data/cached_content_repository.dart';
@@ -23,13 +22,13 @@ class DayTimeline extends ConsumerWidget {
   const DayTimeline({
     super.key,
     required this.items,
-    required this.nowMin,
+    required this.now,
     required this.nowLabel,
     required this.afterEvent,
   });
 
   final List<DayItem> items;
-  final int nowMin;
+  final DateTime now;
   final String nowLabel;
   final bool afterEvent;
 
@@ -50,11 +49,11 @@ class DayTimeline extends ConsumerWidget {
     final children = <Widget>[];
     var nowDone = false;
     for (final a in items) {
-      if (!nowDone && a.startMin >= nowMin && !afterEvent) {
+      if (!nowDone && !a.startsAt.isBefore(now) && !afterEvent) {
         children.add(_NowLine(label: l10n.nowLabel(nowLabel)));
         nowDone = true;
       }
-      final past = a.endMin <= nowMin;
+      final past = !a.endsAt.isAfter(now);
       final clash = a.clash && !past;
       final rateable = a.kind != DayItemKind.meeting && ref.watch(canRateProvider(a.id));
       children.add(
@@ -169,7 +168,7 @@ class _TimelineItem extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.only(top: 12),
                 child: Text(
-                  hhmm(item.startMin),
+                  item.startLabel,
                   style: MsText.kicker.copyWith(color: clash ? c.warn : c.tx),
                 ),
               ),
@@ -210,10 +209,7 @@ class _TimelineItem extends StatelessWidget {
                                 const SizedBox(height: 2),
                                 Text.rich(
                                   TextSpan(
-                                    text: rangeLabel(
-                                      item.startMin,
-                                      item.endMin,
-                                    ),
+                                    text: item.timeRange,
                                     children: [
                                       if (clash)
                                         TextSpan(

@@ -17,12 +17,11 @@ FeedbackRecipient feedbackRecipientOf(Session s) {
 bool canRateSession(
   Session s, {
   required bool mine,
-  required int nowMin,
-  DateTime? now,
+  required DateTime now,
   DateTime? windowClosesAt,
 }) {
-  if (s.isBreak || !mine || !isPast(s, nowMin)) return false;
-  if (windowClosesAt != null && now != null && now.isAfter(windowClosesAt)) return false;
+  if (s.isBreak || !mine || !isPast(s, now)) return false;
+  if (windowClosesAt != null && now.isAfter(windowClosesAt)) return false;
   return true;
 }
 
@@ -31,13 +30,12 @@ List<Session> rateableSessions(
   List<Session> sessions, {
   required Set<String> mine,
   required Set<String> rated,
-  required int nowMin,
-  DateTime? now,
+  required DateTime now,
   DateTime? windowClosesAt,
 }) => [
   for (final s in sessions)
-    if (!rated.contains(s.id) && canRateSession(s, mine: mine.contains(s.id), nowMin: nowMin, now: now, windowClosesAt: windowClosesAt)) s,
-]..sort((a, b) => b.endMin.compareTo(a.endMin));
+    if (!rated.contains(s.id) && canRateSession(s, mine: mine.contains(s.id), now: now, windowClosesAt: windowClosesAt)) s,
+]..sort((a, b) => b.endsAt.compareTo(a.endsAt));
 
 /// `ratingWindowClosesAt` from the event config document, if published.
 DateTime? ratingWindowOf(Map<String, Object?>? eventConfig) => DateTime.tryParse((eventConfig?['ratingWindowClosesAt'] as String?) ?? '');

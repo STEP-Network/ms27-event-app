@@ -3,11 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/l10n/app_localizations.dart';
+import '../../../app/l10n/locale_setting.dart';
 import '../../../app/router.dart';
 import '../../../app/theme/ms_colors.dart';
 import '../../../app/theme/ms_text.dart';
 import '../../../core/clock/clock_providers.dart';
-import '../../../core/logic/time.dart';
+import '../../../core/clock/event_date.dart';
+import '../../../core/logic/event_format.dart';
 import '../../../core/models/models.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../agenda/data/cached_agenda_repository.dart';
@@ -51,6 +53,7 @@ class _ProgramScreenState extends ConsumerState<ProgramScreen> {
     final unread = ref.watch(inboxUnreadProvider).value ?? 0;
     final nowLabel = ref.watch(nowLabelProvider);
     final afterEvent = ref.watch(isAfterEventProvider);
+    final locale = ref.watch(uiLanguageCodeProvider);
     ref.listen(agendaFailuresProvider, (_, next) {
       final f = next.value;
       if (f != null) AgendaActions(ref, l10n).showFailure(f);
@@ -123,7 +126,11 @@ class _ProgramScreenState extends ConsumerState<ProgramScreen> {
           for (final (start, sessions) in groups)
             SliverMainAxisGroup(
               slivers: [
-                SliverPersistentHeader(pinned: true, delegate: _TimeHeader(hhmm(start), c)),
+                SliverPersistentHeader(
+                  pinned: true,
+                  // Sessions on another day carry their date in the header.
+                  delegate: _TimeHeader(EventFormat.hhmm(start), c, date: EventDate.isOnEventDay(start) ? null : EventFormat.weekdayDayMonth(start, locale)),
+                ),
                 SliverPadding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   sliver: SliverList.builder(
@@ -150,10 +157,13 @@ class _ProgramScreenState extends ConsumerState<ProgramScreen> {
 }
 
 class _TimeHeader extends SliverPersistentHeaderDelegate {
-  _TimeHeader(this.label, this.colors);
+  _TimeHeader(this.label, this.colors, {this.date});
 
   final String label;
   final MsColors colors;
+
+  /// "Fri 29 Jan" when the group is not on the event day.
+  final String? date;
 
   @override
   double get minExtent => 40;
@@ -165,11 +175,19 @@ class _TimeHeader extends SliverPersistentHeaderDelegate {
     color: colors.app,
     padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
     alignment: Alignment.centerLeft,
-    child: Text(label, style: MsText.kicker.copyWith(color: colors.tx)),
+    child: Text.rich(
+      TextSpan(
+        text: label,
+        children: [
+          if (date != null) TextSpan(text: '  ·  $date', style: MsText.kicker.copyWith(color: colors.dim)),
+        ],
+      ),
+      style: MsText.kicker.copyWith(color: colors.tx),
+    ),
   );
 
   @override
-  bool shouldRebuild(_TimeHeader old) => old.label != label || old.colors != colors;
+  bool shouldRebuild(_TimeHeader old) => old.label != label || old.date != date || old.colors != colors;
 }
 
 class _NextUpHero extends ConsumerWidget {
@@ -181,7 +199,7 @@ class _NextUpHero extends ConsumerWidget {
     if (next == null) return const SizedBox.shrink();
     final l10n = AppLocalizations.of(context);
     final lists = ref.watch(eventListsProvider).value ?? const EventLists();
-    final nowMin = ref.watch(nowMinutesProvider);
+    final now = ref.watch(eventNowProvider);
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
       child: Semantics(
@@ -193,7 +211,7 @@ class _NextUpHero extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(l10n.nextInYourDay(next.startMin - nowMin), style: MsText.style(size: 13, weight: 400, color: const Color(0xE0FFFFFF))),
+                Text(l10n.nextInYourDay(next.startsAt.difference(now).inMinutes), style: MsText.style(size: 13, weight: 400, color: const Color(0xE0FFFFFF))),
                 const SizedBox(height: 6),
                 Text(next.title, style: MsText.style(size: 20, weight: 800, height: 1.25, color: Colors.white)),
                 const SizedBox(height: 4),

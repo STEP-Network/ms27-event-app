@@ -117,7 +117,7 @@ final class OverlapsForSessionProvider
 }
 
 String _$overlapsForSessionHash() =>
-    r'44e4372ec9d612560ea78a3aa8edcdb59eebce6e';
+    r'471cff296f22036c93c13b4edcde28e5187c35ae';
 
 /// Day items overlapping [sessionId]'s slot, excluding itself.
 
@@ -180,7 +180,7 @@ final class NextUpSessionProvider
   }
 }
 
-String _$nextUpSessionHash() => r'1f0b4dc7f5465faa56c7637d9799d76edc10dfb5';
+String _$nextUpSessionHash() => r'44ea0effb8bcd7cb5fe9f84fa3161ae6511a64c8';
 
 @ProviderFor(liveSessions)
 final liveSessionsProvider = LiveSessionsProvider._();
@@ -221,4 +221,4 @@ final class LiveSessionsProvider
   }
 }
 
-String _$liveSessionsHash() => r'72fe504c83eec751afec6ce960bd4028748de465';
+String _$liveSessionsHash() => r'e2a91102cc385d5cda68f707c86c4acb337a70bf';

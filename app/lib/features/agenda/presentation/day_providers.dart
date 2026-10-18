@@ -27,19 +27,19 @@ List<DayItem> dayItems(Ref ref) => buildDayItems(
 List<DayItem> overlapsForSession(Ref ref, String sessionId) {
   final session = ref.watch(sessionByIdProvider(sessionId));
   if (session == null) return const [];
-  return dayOverlaps(ref.watch(dayItemsProvider), session.startMin, session.endMin, exceptId: sessionId);
+  return dayOverlaps(ref.watch(dayItemsProvider), session.startsAt, session.endsAt, exceptId: sessionId);
 }
 
 @riverpod
 Session? nextUpSession(Ref ref) => nextUp(
   ref.watch(sessionsProvider).value ?? const [],
   ref.watch(mineSessionIdsProvider),
-  ref.watch(nowMinutesProvider),
+  ref.watch(eventNowProvider),
 );
 
 @riverpod
 List<Session> liveSessions(Ref ref) => liveNow(
   ref.watch(sessionsProvider).value ?? const [],
   ref.watch(mineSessionIdsProvider),
-  ref.watch(nowMinutesProvider),
+  ref.watch(eventNowProvider),
 );

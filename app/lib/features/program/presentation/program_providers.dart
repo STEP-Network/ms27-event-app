@@ -68,12 +68,12 @@ bool _matchesSegment(Session s, ProgramSegment seg, Set<String> interests) => sw
   ProgramSegment.masterclass => s.kind == SessionKind.masterclass,
 };
 
-/// Sessions grouped by start time, in programme order.
+/// Sessions grouped by start instant, in programme order.
 @riverpod
-List<(int, List<Session>)> sessionsByStart(Ref ref) {
-  final groups = <int, List<Session>>{};
+List<(DateTime, List<Session>)> sessionsByStart(Ref ref) {
+  final groups = <int, (DateTime, List<Session>)>{};
   for (final s in ref.watch(filteredSessionsProvider)) {
-    groups.putIfAbsent(s.startMin, () => []).add(s);
+    groups.putIfAbsent(s.startsAt.millisecondsSinceEpoch, () => (s.startsAt, <Session>[])).$2.add(s);
   }
-  return [for (final e in groups.entries) (e.key, e.value)];
+  return groups.values.toList();
 }

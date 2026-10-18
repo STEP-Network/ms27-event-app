@@ -4,7 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../app/env.dart';
-import '../logic/time.dart';
+import '../logic/event_format.dart';
 import 'event_clock.dart';
 import 'event_date.dart';
 
@@ -37,22 +37,23 @@ Stream<DateTime> now(Ref ref) {
   return ctl.stream;
 }
 
-/// Minutes of the event day for the current time (prototype `nowM()`).
+/// The current instant as a plain value (the stream's latest tick, else the
+/// clock itself), for live / past / next-up state.
 @riverpod
-int nowMinutes(Ref ref) {
+DateTime eventNow(Ref ref) {
   final now = ref.watch(nowProvider).value;
-  final clock = ref.watch(eventClockProvider);
-  return EventDate.minutesOfDay(now ?? clock.now());
+  return now ?? ref.watch(eventClockProvider).now();
 }
 
-/// `"09:28"` for the current event time, or `"24:00"` once the day is over.
+/// `"09:28"` on the event clock, or `"24:00"` once the event day is over.
 @riverpod
 String nowLabel(Ref ref) {
-  final m = ref.watch(nowMinutesProvider);
-  if (m >= minutesPerDay) return '24:00';
-  if (m < 0) return '00:00';
-  return hhmm(m);
+  final now = ref.watch(eventNowProvider);
+  if (!now.isBefore(EventDate.endOfDay)) return '24:00';
+  return EventFormat.hhmm(now);
 }
 
+/// True from midnight after the event day (post-event states: NPS prompt,
+/// recordings, "after the event" copy).
 @riverpod
-bool isAfterEvent(Ref ref) => ref.watch(nowMinutesProvider) >= minutesPerDay;
+bool isAfterEvent(Ref ref) => !ref.watch(eventNowProvider).isBefore(EventDate.endOfDay);

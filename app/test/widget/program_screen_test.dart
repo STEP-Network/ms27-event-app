@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ms27_app/core/clock/event_date.dart';
 import 'package:ms27_app/core/models/models.dart';
 import 'package:ms27_app/core/widgets/ms_chip.dart';
 import 'package:ms27_app/features/program/presentation/program_providers.dart';
@@ -109,6 +110,14 @@ void main() {
     // Live badge in the live row plus the boxed rows for b1 and b2.
     expect(find.text('Live'), findsNWidgets(3));
     expect(find.textContaining('until 11:00'), findsOneWidget);
+  });
+
+  testWidgets('a session on another day is grouped under a header that carries its date', (tester) async {
+    final nextDay = makeSession('x1', '09:00', '09:30', title: 'Post-summit workshop', day: EventDate.endOfDay);
+    await pumpScreen(tester, const ProgramScreen(), overrides: screenOverrides(sessions: [...sessions, nextDay]));
+    expect(find.text('09:00'), findsOneWidget, reason: 'the event-day 09:00 group has no date');
+    expect(find.textContaining('Fri 29 Jan'), findsOneWidget);
+    expect(find.text('Post-summit workshop'), findsOneWidget);
   });
 
   test('ProgramFilter clears the track when leaving Breakouts', () {

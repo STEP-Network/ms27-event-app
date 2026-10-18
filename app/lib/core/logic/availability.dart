@@ -1,3 +1,4 @@
+import '../clock/event_date.dart';
 import '../data/social_apis.dart';
 import '../models/models.dart';
 import 'clash.dart';
@@ -8,7 +9,8 @@ enum SlotState { free, busyForMe, busyForThem }
 
 /// Who is busy at [startMin] for a [durationMin] meeting: my day first (sessions
 /// + accepted meetings, excluding the meeting being re-proposed), then their
-/// busy starts (each a 30-minute block).
+/// busy starts (each a 30-minute block). Slots are minutes of the event day
+/// (the meeting window is defined that way); My day items are absolute.
 SlotState slotStateFor({
   required int startMin,
   required List<DayItem> dayItems,
@@ -17,8 +19,8 @@ SlotState slotStateFor({
   int durationMin = meetingDurationMinutes,
 }) {
   final end = startMin + durationMin;
-  if (dayOverlaps(dayItems, startMin, end, exceptId: exceptId).isNotEmpty) return SlotState.busyForMe;
-  if (theirBusy.any((b) => overlaps(startMin, end, b, b + meetingDurationMinutes))) return SlotState.busyForThem;
+  if (dayOverlaps(dayItems, EventDate.at(startMin), EventDate.at(end), exceptId: exceptId).isNotEmpty) return SlotState.busyForMe;
+  if (theirBusy.any((b) => overlapsMinutes(startMin, end, b, b + meetingDurationMinutes))) return SlotState.busyForThem;
   return SlotState.free;
 }
 
@@ -73,7 +75,7 @@ CustomTimeCheck checkCustomTime({
   if (startMin < fromMin || startMin > toMin) return const CustomTimeCheck(error: CustomTimeIssue.outsideWindow);
   if (stepMin > 0 && (startMin - fromMin) % stepMin != 0) return const CustomTimeCheck(error: CustomTimeIssue.offStep);
   final end = startMin + durationMin;
-  final hits = dayOverlaps(dayItems, startMin, end, exceptId: exceptId);
+  final hits = dayOverlaps(dayItems, EventDate.at(startMin), EventDate.at(end), exceptId: exceptId);
   if (hits.isNotEmpty) return CustomTimeCheck(warning: CustomTimeIssue.overlapsMyDay, hit: hits.first);
   if (theirBusy.any((b) => startMin < b + meetingDurationMinutes && b < end)) return const CustomTimeCheck(warning: CustomTimeIssue.theyLookBusy);
   return const CustomTimeCheck();

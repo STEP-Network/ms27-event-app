@@ -1,12 +1,16 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ms27_app/core/clock/event_date.dart';
 import 'package:ms27_app/core/logic/day_items.dart';
 import 'package:ms27_app/core/logic/time.dart';
 import 'package:ms27_app/core/models/models.dart';
 
+import '../support/pump_app.dart';
+
 Session s(String id, String t, String e, {SessionKind kind = SessionKind.main, String? room}) =>
-    Session(id: id, kind: kind, title: id, who: 'x', startMin: mins(t), endMin: mins(e), loc: 'main', room: room);
+    makeSession(id, t, e, kind: kind, who: 'x', room: room);
 
 void main() {
+  setUpAll(ensureTimeZones);
   final sessions = [
     s('m1', '09:00', '09:20'),
     s('m3', '09:40', '10:10'),
@@ -43,8 +47,9 @@ void main() {
     final items = build(meetings: [accepted]);
     final mt = items.singleWhere((i) => i.kind == DayItemKind.meeting);
     expect(mt.id, 'mt-p2');
-    expect(mt.startMin, mins('12:30'));
-    expect(mt.endMin, mins('13:00'));
+    expect(mt.startsAt, EventDate.at(mins('12:30')));
+    expect(mt.endsAt, EventDate.at(mins('13:00')));
+    expect(mt.timeRange, '12:30–13:00');
     expect(mt.title, 'Jonas Sørensen, Nordic Retail Group');
     expect(mt.subtitle, 'Meeting, Coffee bar by the Main Stage');
     expect(mt.clash, isFalse);
@@ -57,10 +62,26 @@ void main() {
     expect(items.first.subtitle, 'main');
   });
 
+  test('items on another day sort after the event day and never clash with it', () {
+    final tomorrow = EventDate.endOfDay;
+    final late = makeSession('x1', '09:00', '09:20', day: tomorrow);
+    final items = buildDayItems(
+      sessions: [...sessions, late],
+      mineSessionIds: {'m1', 'x1'},
+      meetings: const [],
+      people: people,
+      subtitleFor: (_) => '',
+      meetingSubtitle: (_) => '',
+    );
+    expect(items.map((i) => i.id), ['m1', 'x1']);
+    expect(items.every((i) => !i.clash), isTrue);
+    expect(items.last.startLabel, '09:00');
+  });
+
   test('dayOverlaps excludes the session itself', () {
     final items = build();
-    final hits = dayOverlaps(items, mins('13:30'), mins('14:00'), exceptId: 'b5');
+    final hits = dayOverlaps(items, EventDate.at(mins('13:30')), EventDate.at(mins('14:00')), exceptId: 'b5');
     expect(hits.map((i) => i.id), ['m6']);
-    expect(dayOverlaps(items, mins('09:20'), mins('09:40')), isEmpty);
+    expect(dayOverlaps(items, EventDate.at(mins('09:20')), EventDate.at(mins('09:40'))), isEmpty);
   });
 }

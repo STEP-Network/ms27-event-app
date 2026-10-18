@@ -36,9 +36,9 @@ class SessionRow extends ConsumerWidget {
     final c = context.ms;
     final l10n = AppLocalizations.of(context);
     final lists = ref.watch(eventListsProvider).value ?? const EventLists();
-    final nowMin = ref.watch(nowMinutesProvider);
-    final live = isLive(s, nowMin);
-    final past = isPast(s, nowMin);
+    final now = ref.watch(eventNowProvider);
+    final live = isLive(s, now);
+    final past = isPast(s, now);
     final agenda = ref.watch(agendaBySessionProvider)[s.id];
     final mine = agenda?.isMine ?? false;
     final waiting = agenda?.kind == AgendaKind.waitlisted;

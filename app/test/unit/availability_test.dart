@@ -1,14 +1,20 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ms27_app/core/clock/event_date.dart';
 import 'package:ms27_app/core/data/apis.dart';
 import 'package:ms27_app/core/logic/availability.dart';
 import 'package:ms27_app/core/logic/day_items.dart';
 import 'package:ms27_app/core/logic/time.dart';
 import 'package:ms27_app/core/models/models.dart';
 
-DayItem item(String id, String t, String e, {DayItemKind kind = DayItemKind.main}) =>
-    DayItem(id: id, kind: kind, startMin: mins(t), endMin: mins(e), title: id, subtitle: '');
+import '../support/pump_app.dart';
+
+DayItem item(String id, String t, String e, {DayItemKind kind = DayItemKind.main}) {
+  ensureTimeZones();
+  return DayItem(id: id, kind: kind, startsAt: EventDate.at(mins(t)), endsAt: EventDate.at(mins(e)), title: id, subtitle: '');
+}
 
 void main() {
+  setUpAll(ensureTimeZones);
   final day = [item('m3', '09:40', '10:10'), item('mc6', '15:15', '16:15', kind: DayItemKind.masterclass), item('mt-p9', '11:15', '11:45', kind: DayItemKind.meeting)];
   final suggested = ['10:45', '11:15', '12:30', '14:00', '15:00', '16:15'].map(mins).toList();
 

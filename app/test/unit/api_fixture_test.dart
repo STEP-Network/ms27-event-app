@@ -45,7 +45,7 @@ void main() {
       expect(sessions, hasLength(24));
       expect(stages, hasLength(7));
       expect(speakers, isEmpty);
-      expect(sessions.every((s) => s.title.isNotEmpty && s.endMin > s.startMin), isTrue);
+      expect(sessions.every((s) => s.title.isNotEmpty && s.endsAt.isAfter(s.startsAt)), isTrue);
     });
 
     test('ISO UTC instants become Copenhagen minutes of the event day', () {

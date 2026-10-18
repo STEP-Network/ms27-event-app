@@ -4,9 +4,9 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart' show ProviderListenable;
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:timezone/data/latest_all.dart' as tzdata;
 
 import '../core/analytics/analytics_sink.dart';
+import '../core/clock/timezones.dart';
 import '../core/data/api_providers.dart';
 import '../core/models/models.dart';
 import '../core/notifications/reminder_scheduler.dart';
@@ -24,7 +24,7 @@ import 'env.dart';
 /// app runs in.
 Future<ProviderContainer> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
-  tzdata.initializeTimeZones();
+  ensureTimeZonesLoaded();
 
   final prefs = await SharedPreferences.getInstance();
   final container = ProviderContainer(

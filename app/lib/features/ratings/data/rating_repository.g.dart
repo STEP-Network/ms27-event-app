@@ -242,7 +242,7 @@ final class CanRateProvider extends $FunctionalProvider<bool, bool, bool>
   }
 }
 
-String _$canRateHash() => r'40159242a8c02dfbe86bfda626887e4b38536304';
+String _$canRateHash() => r'88b9b57b9c1de11186497d37696e320f5662a109';
 
 /// Prototype `canRate(s)` for one session.
 
@@ -310,4 +310,4 @@ final class SessionsToRateProvider
   }
 }
 
-String _$sessionsToRateHash() => r'c6a3bdf813468e41dc156793c2618e3021f93105';
+String _$sessionsToRateHash() => r'8ae1dc8cb9dd3c8166cf5a3bc78f53c3be9cecba';

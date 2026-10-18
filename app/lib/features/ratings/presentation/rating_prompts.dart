@@ -25,18 +25,20 @@ part 'rating_prompts.g.dart';
 /// covers the dev clock and a phone that missed the push.
 class RatingPromptService {
   RatingPromptService(this.ref, {this.delay = const Duration(milliseconds: 1200)}) {
-    ref.listen<int>(nowMinutesProvider, (_, m) {
-      if (_lastMinutes != null && m != _lastMinutes && (m - _lastMinutes!).abs() >= 5) {
+    ref.listen<DateTime>(eventNowProvider, (_, now) {
+      // A jump of five minutes or more (clock chip, resume) re-evaluates; the
+      // 30-second ticks do not.
+      if (_last != null && now.difference(_last!).abs() >= const Duration(minutes: 5)) {
         Future<void>.delayed(delay, prompt);
       }
-      _lastMinutes = m;
+      _last = now;
     }, fireImmediately: true);
   }
 
   final Ref ref;
   final Duration delay;
   final Set<String> _asked = {};
-  int? _lastMinutes;
+  DateTime? _last;
 
   Future<void> prompt() async {
     if (ref.read(notificationPrefsProvider).value?['ratingPrompts'] == false) return;

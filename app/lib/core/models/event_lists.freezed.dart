@@ -767,8 +767,8 @@ return $default(_that.minutes,_that.label);case _:
 /// @nodoc
 @JsonSerializable()
 
-class _ClockPreset implements ClockPreset {
-  const _ClockPreset({required this.minutes, required this.label});
+class _ClockPreset extends ClockPreset {
+  const _ClockPreset({required this.minutes, required this.label}): super._();
   factory _ClockPreset.fromJson(Map<String, dynamic> json) => _$ClockPresetFromJson(json);
 
 @override final  int minutes;

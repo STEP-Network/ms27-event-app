@@ -17,8 +17,8 @@ import '../clock/clock_providers.dart';
 import '../clock/event_date.dart';
 import '../db/app_database.dart';
 import '../deeplinks/payload_router.dart';
+import '../logic/event_format.dart';
 import '../logic/reminders.dart';
-import '../logic/time.dart';
 import '../models/models.dart';
 import '../widgets/ms_overlays.dart';
 
@@ -111,7 +111,7 @@ class ReminderScheduler {
       enabled: enabled,
       lead: _lead,
       title: (i) => _l10n.reminderTitle(leadMin, i.title),
-      body: (i) => i.subtitle.isNotEmpty ? i.subtitle : rangeLabel(i.startMin, i.endMin),
+      body: (i) => i.subtitle.isNotEmpty ? i.subtitle : i.timeRange,
       payload: (i) => PayloadRouter.mapLink(i.subtitle.isNotEmpty ? i.subtitle : i.title),
     );
   }
@@ -172,7 +172,7 @@ class ReminderScheduler {
       kind: InboxKind.reminder,
       title: p.title,
       body: p.body,
-      atLabel: hhmm(EventDate.minutesOfDay(now).clamp(0, minutesPerDay)),
+      atLabel: EventFormat.hhmm(now),
       createdAt: now,
       deepLink: p.payload,
     );

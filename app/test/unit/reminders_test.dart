@@ -6,8 +6,10 @@ import 'package:ms27_app/core/logic/time.dart';
 
 import '../support/pump_app.dart';
 
-DayItem item(String id, String start, {String title = ''}) =>
-    DayItem(id: id, kind: DayItemKind.main, startMin: mins(start), endMin: mins(start) + 30, title: title.isEmpty ? id : title, subtitle: 'Main Stage');
+DayItem item(String id, String start, {String title = ''}) {
+  ensureTimeZones();
+  return DayItem(id: id, kind: DayItemKind.main, startsAt: EventDate.at(mins(start)), endsAt: EventDate.at(mins(start) + 30), title: title.isEmpty ? id : title, subtitle: 'Main Stage');
+}
 
 void main() {
   setUpAll(ensureTimeZones);

@@ -94,8 +94,7 @@ bool canRate(Ref ref, String sessionId) {
   return canRateSession(
     s,
     mine: ref.watch(mineSessionIdsProvider).contains(sessionId),
-    nowMin: ref.watch(nowMinutesProvider),
-    now: ref.watch(nowProvider).value,
+    now: ref.watch(eventNowProvider),
     windowClosesAt: ratingWindowOf(ref.watch(eventConfigDocProvider).value),
   );
 }
@@ -108,8 +107,7 @@ List<Session> sessionsToRate(Ref ref) {
     ref.watch(sessionsProvider).value ?? const <Session>[],
     mine: ref.watch(mineSessionIdsProvider),
     rated: ref.watch(ratingBySessionProvider).keys.toSet(),
-    nowMin: ref.watch(nowMinutesProvider),
-    now: ref.watch(nowProvider).value,
+    now: ref.watch(eventNowProvider),
     windowClosesAt: ratingWindowOf(ref.watch(eventConfigDocProvider).value),
   );
 }

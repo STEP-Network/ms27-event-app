@@ -93,61 +93,65 @@ final class NowProvider
 
 String _$nowHash() => r'693413b541d9ef5b945dc445a7ac84ec407d147b';
 
-/// Minutes of the event day for the current time (prototype `nowM()`).
+/// The current instant as a plain value (the stream's latest tick, else the
+/// clock itself), for live / past / next-up state.
 
-@ProviderFor(nowMinutes)
-final nowMinutesProvider = NowMinutesProvider._();
+@ProviderFor(eventNow)
+final eventNowProvider = EventNowProvider._();
 
-/// Minutes of the event day for the current time (prototype `nowM()`).
+/// The current instant as a plain value (the stream's latest tick, else the
+/// clock itself), for live / past / next-up state.
 
-final class NowMinutesProvider extends $FunctionalProvider<int, int, int>
-    with $Provider<int> {
-  /// Minutes of the event day for the current time (prototype `nowM()`).
-  NowMinutesProvider._()
+final class EventNowProvider
+    extends $FunctionalProvider<DateTime, DateTime, DateTime>
+    with $Provider<DateTime> {
+  /// The current instant as a plain value (the stream's latest tick, else the
+  /// clock itself), for live / past / next-up state.
+  EventNowProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'nowMinutesProvider',
+        name: r'eventNowProvider',
         isAutoDispose: true,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$nowMinutesHash();
+  String debugGetCreateSourceHash() => _$eventNowHash();
 
   @$internal
   @override
-  $ProviderElement<int> $createElement($ProviderPointer pointer) =>
+  $ProviderElement<DateTime> $createElement($ProviderPointer pointer) =>
       $ProviderElement(pointer);
 
   @override
-  int create(Ref ref) {
-    return nowMinutes(ref);
+  DateTime create(Ref ref) {
+    return eventNow(ref);
   }
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(int value) {
+  Override overrideWithValue(DateTime value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<int>(value),
+      providerOverride: $SyncValueProvider<DateTime>(value),
     );
   }
 }
 
-String _$nowMinutesHash() => r'89900873fb6256f6b4c4ee4d8769a801cedb4b35';
+String _$eventNowHash() => r'c430eb02002bcadf734c4b846f8f78d93a70c166';
 
-/// `"09:28"` for the current event time, or `"24:00"` once the day is over.
+/// `"09:28"` on the event clock, or `"24:00"` once the event day is over.
 
 @ProviderFor(nowLabel)
 final nowLabelProvider = NowLabelProvider._();
 
-/// `"09:28"` for the current event time, or `"24:00"` once the day is over.
+/// `"09:28"` on the event clock, or `"24:00"` once the event day is over.
 
 final class NowLabelProvider extends $FunctionalProvider<String, String, String>
     with $Provider<String> {
-  /// `"09:28"` for the current event time, or `"24:00"` once the day is over.
+  /// `"09:28"` on the event clock, or `"24:00"` once the event day is over.
   NowLabelProvider._()
     : super(
         from: null,
@@ -181,13 +185,21 @@ final class NowLabelProvider extends $FunctionalProvider<String, String, String>
   }
 }
 
-String _$nowLabelHash() => r'aba776d20f54d3628c2d7252cdd6d45e918bb832';
+String _$nowLabelHash() => r'ee0bb5da3704ec811798f5805cd8f83c27663961';
+
+/// True from midnight after the event day (post-event states: NPS prompt,
+/// recordings, "after the event" copy).
 
 @ProviderFor(isAfterEvent)
 final isAfterEventProvider = IsAfterEventProvider._();
 
+/// True from midnight after the event day (post-event states: NPS prompt,
+/// recordings, "after the event" copy).
+
 final class IsAfterEventProvider extends $FunctionalProvider<bool, bool, bool>
     with $Provider<bool> {
+  /// True from midnight after the event day (post-event states: NPS prompt,
+  /// recordings, "after the event" copy).
   IsAfterEventProvider._()
     : super(
         from: null,
@@ -221,4 +233,4 @@ final class IsAfterEventProvider extends $FunctionalProvider<bool, bool, bool>
   }
 }
 
-String _$isAfterEventHash() => r'8e63ce25bb29ae3d11a9e76dbcf2a378bdfbe788';
+String _$isAfterEventHash() => r'435b51f28c7d8940f4d7f3a1444e519592256b89';

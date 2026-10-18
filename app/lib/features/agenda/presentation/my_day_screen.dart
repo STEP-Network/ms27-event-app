@@ -10,10 +10,8 @@ import '../../../app/router.dart';
 import '../../../app/theme/ms_colors.dart';
 import '../../../app/theme/ms_text.dart';
 import '../../../core/clock/clock_providers.dart';
-import '../../../core/clock/event_date.dart';
 import '../../../core/logic/day_items.dart';
 import '../../../core/logic/ics.dart';
-import '../../../core/logic/time.dart';
 import '../../../core/models/models.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../content/data/cached_content_repository.dart';
@@ -35,13 +33,13 @@ class MyDayScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final c = context.ms;
     final items = ref.watch(dayItemsProvider);
-    final nowMin = ref.watch(nowMinutesProvider);
+    final now = ref.watch(eventNowProvider);
     final nowLabel = ref.watch(nowLabelProvider);
     final afterEvent = ref.watch(isAfterEventProvider);
     final remind = ref.watch(profileProvider).value?.remindersOn ?? true;
-    final next = items.where((a) => a.startMin >= nowMin).firstOrNull;
+    final next = items.where((a) => !a.startsAt.isBefore(now)).firstOrNull;
     final toRate = ref.watch(sessionsToRateProvider).length;
-    final clashes = items.where((a) => a.clash && a.endMin > nowMin).length;
+    final clashes = items.where((a) => a.clash && a.endsAt.isAfter(now)).length;
     final bottom = context.scrollBottomInset;
 
     final hero = GradientHero(
@@ -73,7 +71,7 @@ class MyDayScreen extends ConsumerWidget {
                               ? ''
                               : l10n.myDayNext(
                                   next.title,
-                                  hhmm(next.startMin),
+                                  next.startLabel,
                                 )),
                       style: MsText.style(
                         size: 13.5,
@@ -200,7 +198,7 @@ class MyDayScreen extends ConsumerWidget {
                 ),
               DayTimeline(
                 items: items,
-                nowMin: nowMin,
+                now: now,
                 nowLabel: nowLabel,
                 afterEvent: afterEvent,
               ),
@@ -231,8 +229,8 @@ Future<void> _shareIcs(BuildContext context, WidgetRef ref, List<DayItem> items)
       for (final a in items)
         IcsEvent(
           uid: 'ms27-${a.id}@mediasummit.io',
-          start: EventDate.at(a.startMin),
-          end: EventDate.at(a.endMin),
+          start: a.startsAt,
+          end: a.endsAt,
           summary: a.title,
           location: a.kind == DayItemKind.meeting
               ? (meetings[a.personId]?.location ?? '')

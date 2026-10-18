@@ -25,8 +25,8 @@ _Session _$SessionFromJson(Map<String, dynamic> json) => _Session(
   kind: $enumDecode(_$SessionKindEnumMap, json['kind']),
   title: json['title'] as String,
   who: json['who'] as String,
-  startMin: (json['startMin'] as num).toInt(),
-  endMin: (json['endMin'] as num).toInt(),
+  startsAt: DateTime.parse(json['startsAt'] as String),
+  endsAt: DateTime.parse(json['endsAt'] as String),
   loc: json['loc'] as String,
   interests:
       (json['interests'] as List<dynamic>?)?.map((e) => e as String).toList() ??
@@ -56,8 +56,8 @@ Map<String, dynamic> _$SessionToJson(_Session instance) => <String, dynamic>{
   'kind': _$SessionKindEnumMap[instance.kind]!,
   'title': instance.title,
   'who': instance.who,
-  'startMin': instance.startMin,
-  'endMin': instance.endMin,
+  'startsAt': instance.startsAt.toIso8601String(),
+  'endsAt': instance.endsAt.toIso8601String(),
   'loc': instance.loc,
   'interests': instance.interests,
   'description': instance.description,

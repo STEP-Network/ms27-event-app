@@ -36,8 +36,11 @@ void main() {
     test('maps a breakout: Copenhagen minutes, track from the stage slug, speaker line', () {
       final s = Session.fromApiJson(apiSession(), stages: {'st-dt': stage}, speakers: {'sp-1': speaker}, version: 3);
       expect(s.kind, SessionKind.breakout);
-      expect(s.startMin, 10 * 60 + 30); // 09:30Z = 10:30 CET
-      expect(s.endMin, 11 * 60);
+      expect(s.startsAt, DateTime.utc(2027, 1, 28, 9, 30));
+      expect(s.startsAt.isUtc, isTrue);
+      expect(s.endsAt, DateTime.utc(2027, 1, 28, 10));
+      expect(s.timeRange, '10:30–11:00'); // 09:30Z = 10:30 CET
+      expect(s.isOnEventDay, isTrue);
       expect(s.track, 'dt');
       expect(s.title, 'Measurement that survives the cookie');
       expect(s.who, 'Karen Nelson-Field, Amplified Intelligence');

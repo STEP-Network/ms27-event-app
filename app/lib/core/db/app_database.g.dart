@@ -45,24 +45,24 @@ class $SessionsTable extends Sessions
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _startMinMeta = const VerificationMeta(
-    'startMin',
+  static const VerificationMeta _startsAtMeta = const VerificationMeta(
+    'startsAt',
   );
   @override
-  late final GeneratedColumn<int> startMin = GeneratedColumn<int>(
-    'start_min',
+  late final GeneratedColumn<DateTime> startsAt = GeneratedColumn<DateTime>(
+    'starts_at',
     aliasedName,
     false,
-    type: DriftSqlType.int,
+    type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _endMinMeta = const VerificationMeta('endMin');
+  static const VerificationMeta _endsAtMeta = const VerificationMeta('endsAt');
   @override
-  late final GeneratedColumn<int> endMin = GeneratedColumn<int>(
-    'end_min',
+  late final GeneratedColumn<DateTime> endsAt = GeneratedColumn<DateTime>(
+    'ends_at',
     aliasedName,
     false,
-    type: DriftSqlType.int,
+    type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
   static const VerificationMeta _locMeta = const VerificationMeta('loc');
@@ -226,8 +226,8 @@ class $SessionsTable extends Sessions
     kind,
     title,
     who,
-    startMin,
-    endMin,
+    startsAt,
+    endsAt,
     loc,
     interestsJson,
     description,
@@ -284,21 +284,21 @@ class $SessionsTable extends Sessions
     } else if (isInserting) {
       context.missing(_whoMeta);
     }
-    if (data.containsKey('start_min')) {
+    if (data.containsKey('starts_at')) {
       context.handle(
-        _startMinMeta,
-        startMin.isAcceptableOrUnknown(data['start_min']!, _startMinMeta),
+        _startsAtMeta,
+        startsAt.isAcceptableOrUnknown(data['starts_at']!, _startsAtMeta),
       );
     } else if (isInserting) {
-      context.missing(_startMinMeta);
+      context.missing(_startsAtMeta);
     }
-    if (data.containsKey('end_min')) {
+    if (data.containsKey('ends_at')) {
       context.handle(
-        _endMinMeta,
-        endMin.isAcceptableOrUnknown(data['end_min']!, _endMinMeta),
+        _endsAtMeta,
+        endsAt.isAcceptableOrUnknown(data['ends_at']!, _endsAtMeta),
       );
     } else if (isInserting) {
-      context.missing(_endMinMeta);
+      context.missing(_endsAtMeta);
     }
     if (data.containsKey('loc')) {
       context.handle(
@@ -423,13 +423,13 @@ class $SessionsTable extends Sessions
         DriftSqlType.string,
         data['${effectivePrefix}who'],
       )!,
-      startMin: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}start_min'],
+      startsAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}starts_at'],
       )!,
-      endMin: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}end_min'],
+      endsAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}ends_at'],
       )!,
       loc: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
@@ -501,8 +501,8 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
   final String kind;
   final String title;
   final String who;
-  final int startMin;
-  final int endMin;
+  final DateTime startsAt;
+  final DateTime endsAt;
   final String loc;
   final String interestsJson;
   final String description;
@@ -522,8 +522,8 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
     required this.kind,
     required this.title,
     required this.who,
-    required this.startMin,
-    required this.endMin,
+    required this.startsAt,
+    required this.endsAt,
     required this.loc,
     required this.interestsJson,
     required this.description,
@@ -546,8 +546,8 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
     map['kind'] = Variable<String>(kind);
     map['title'] = Variable<String>(title);
     map['who'] = Variable<String>(who);
-    map['start_min'] = Variable<int>(startMin);
-    map['end_min'] = Variable<int>(endMin);
+    map['starts_at'] = Variable<DateTime>(startsAt);
+    map['ends_at'] = Variable<DateTime>(endsAt);
     map['loc'] = Variable<String>(loc);
     map['interests_json'] = Variable<String>(interestsJson);
     map['description'] = Variable<String>(description);
@@ -589,8 +589,8 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
       kind: Value(kind),
       title: Value(title),
       who: Value(who),
-      startMin: Value(startMin),
-      endMin: Value(endMin),
+      startsAt: Value(startsAt),
+      endsAt: Value(endsAt),
       loc: Value(loc),
       interestsJson: Value(interestsJson),
       description: Value(description),
@@ -634,8 +634,8 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
       kind: serializer.fromJson<String>(json['kind']),
       title: serializer.fromJson<String>(json['title']),
       who: serializer.fromJson<String>(json['who']),
-      startMin: serializer.fromJson<int>(json['startMin']),
-      endMin: serializer.fromJson<int>(json['endMin']),
+      startsAt: serializer.fromJson<DateTime>(json['startsAt']),
+      endsAt: serializer.fromJson<DateTime>(json['endsAt']),
       loc: serializer.fromJson<String>(json['loc']),
       interestsJson: serializer.fromJson<String>(json['interestsJson']),
       description: serializer.fromJson<String>(json['description']),
@@ -662,8 +662,8 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
       'kind': serializer.toJson<String>(kind),
       'title': serializer.toJson<String>(title),
       'who': serializer.toJson<String>(who),
-      'startMin': serializer.toJson<int>(startMin),
-      'endMin': serializer.toJson<int>(endMin),
+      'startsAt': serializer.toJson<DateTime>(startsAt),
+      'endsAt': serializer.toJson<DateTime>(endsAt),
       'loc': serializer.toJson<String>(loc),
       'interestsJson': serializer.toJson<String>(interestsJson),
       'description': serializer.toJson<String>(description),
@@ -686,8 +686,8 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
     String? kind,
     String? title,
     String? who,
-    int? startMin,
-    int? endMin,
+    DateTime? startsAt,
+    DateTime? endsAt,
     String? loc,
     String? interestsJson,
     String? description,
@@ -707,8 +707,8 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
     kind: kind ?? this.kind,
     title: title ?? this.title,
     who: who ?? this.who,
-    startMin: startMin ?? this.startMin,
-    endMin: endMin ?? this.endMin,
+    startsAt: startsAt ?? this.startsAt,
+    endsAt: endsAt ?? this.endsAt,
     loc: loc ?? this.loc,
     interestsJson: interestsJson ?? this.interestsJson,
     description: description ?? this.description,
@@ -732,8 +732,8 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
       kind: data.kind.present ? data.kind.value : this.kind,
       title: data.title.present ? data.title.value : this.title,
       who: data.who.present ? data.who.value : this.who,
-      startMin: data.startMin.present ? data.startMin.value : this.startMin,
-      endMin: data.endMin.present ? data.endMin.value : this.endMin,
+      startsAt: data.startsAt.present ? data.startsAt.value : this.startsAt,
+      endsAt: data.endsAt.present ? data.endsAt.value : this.endsAt,
       loc: data.loc.present ? data.loc.value : this.loc,
       interestsJson: data.interestsJson.present
           ? data.interestsJson.value
@@ -768,8 +768,8 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
           ..write('kind: $kind, ')
           ..write('title: $title, ')
           ..write('who: $who, ')
-          ..write('startMin: $startMin, ')
-          ..write('endMin: $endMin, ')
+          ..write('startsAt: $startsAt, ')
+          ..write('endsAt: $endsAt, ')
           ..write('loc: $loc, ')
           ..write('interestsJson: $interestsJson, ')
           ..write('description: $description, ')
@@ -794,8 +794,8 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
     kind,
     title,
     who,
-    startMin,
-    endMin,
+    startsAt,
+    endsAt,
     loc,
     interestsJson,
     description,
@@ -819,8 +819,8 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
           other.kind == this.kind &&
           other.title == this.title &&
           other.who == this.who &&
-          other.startMin == this.startMin &&
-          other.endMin == this.endMin &&
+          other.startsAt == this.startsAt &&
+          other.endsAt == this.endsAt &&
           other.loc == this.loc &&
           other.interestsJson == this.interestsJson &&
           other.description == this.description &&
@@ -842,8 +842,8 @@ class SessionsCompanion extends UpdateCompanion<SessionRow> {
   final Value<String> kind;
   final Value<String> title;
   final Value<String> who;
-  final Value<int> startMin;
-  final Value<int> endMin;
+  final Value<DateTime> startsAt;
+  final Value<DateTime> endsAt;
   final Value<String> loc;
   final Value<String> interestsJson;
   final Value<String> description;
@@ -864,8 +864,8 @@ class SessionsCompanion extends UpdateCompanion<SessionRow> {
     this.kind = const Value.absent(),
     this.title = const Value.absent(),
     this.who = const Value.absent(),
-    this.startMin = const Value.absent(),
-    this.endMin = const Value.absent(),
+    this.startsAt = const Value.absent(),
+    this.endsAt = const Value.absent(),
     this.loc = const Value.absent(),
     this.interestsJson = const Value.absent(),
     this.description = const Value.absent(),
@@ -887,8 +887,8 @@ class SessionsCompanion extends UpdateCompanion<SessionRow> {
     required String kind,
     required String title,
     required String who,
-    required int startMin,
-    required int endMin,
+    required DateTime startsAt,
+    required DateTime endsAt,
     required String loc,
     this.interestsJson = const Value.absent(),
     this.description = const Value.absent(),
@@ -908,16 +908,16 @@ class SessionsCompanion extends UpdateCompanion<SessionRow> {
        kind = Value(kind),
        title = Value(title),
        who = Value(who),
-       startMin = Value(startMin),
-       endMin = Value(endMin),
+       startsAt = Value(startsAt),
+       endsAt = Value(endsAt),
        loc = Value(loc);
   static Insertable<SessionRow> custom({
     Expression<String>? id,
     Expression<String>? kind,
     Expression<String>? title,
     Expression<String>? who,
-    Expression<int>? startMin,
-    Expression<int>? endMin,
+    Expression<DateTime>? startsAt,
+    Expression<DateTime>? endsAt,
     Expression<String>? loc,
     Expression<String>? interestsJson,
     Expression<String>? description,
@@ -939,8 +939,8 @@ class SessionsCompanion extends UpdateCompanion<SessionRow> {
       if (kind != null) 'kind': kind,
       if (title != null) 'title': title,
       if (who != null) 'who': who,
-      if (startMin != null) 'start_min': startMin,
-      if (endMin != null) 'end_min': endMin,
+      if (startsAt != null) 'starts_at': startsAt,
+      if (endsAt != null) 'ends_at': endsAt,
       if (loc != null) 'loc': loc,
       if (interestsJson != null) 'interests_json': interestsJson,
       if (description != null) 'description': description,
@@ -965,8 +965,8 @@ class SessionsCompanion extends UpdateCompanion<SessionRow> {
     Value<String>? kind,
     Value<String>? title,
     Value<String>? who,
-    Value<int>? startMin,
-    Value<int>? endMin,
+    Value<DateTime>? startsAt,
+    Value<DateTime>? endsAt,
     Value<String>? loc,
     Value<String>? interestsJson,
     Value<String>? description,
@@ -988,8 +988,8 @@ class SessionsCompanion extends UpdateCompanion<SessionRow> {
       kind: kind ?? this.kind,
       title: title ?? this.title,
       who: who ?? this.who,
-      startMin: startMin ?? this.startMin,
-      endMin: endMin ?? this.endMin,
+      startsAt: startsAt ?? this.startsAt,
+      endsAt: endsAt ?? this.endsAt,
       loc: loc ?? this.loc,
       interestsJson: interestsJson ?? this.interestsJson,
       description: description ?? this.description,
@@ -1023,11 +1023,11 @@ class SessionsCompanion extends UpdateCompanion<SessionRow> {
     if (who.present) {
       map['who'] = Variable<String>(who.value);
     }
-    if (startMin.present) {
-      map['start_min'] = Variable<int>(startMin.value);
+    if (startsAt.present) {
+      map['starts_at'] = Variable<DateTime>(startsAt.value);
     }
-    if (endMin.present) {
-      map['end_min'] = Variable<int>(endMin.value);
+    if (endsAt.present) {
+      map['ends_at'] = Variable<DateTime>(endsAt.value);
     }
     if (loc.present) {
       map['loc'] = Variable<String>(loc.value);
@@ -1086,8 +1086,8 @@ class SessionsCompanion extends UpdateCompanion<SessionRow> {
           ..write('kind: $kind, ')
           ..write('title: $title, ')
           ..write('who: $who, ')
-          ..write('startMin: $startMin, ')
-          ..write('endMin: $endMin, ')
+          ..write('startsAt: $startsAt, ')
+          ..write('endsAt: $endsAt, ')
           ..write('loc: $loc, ')
           ..write('interestsJson: $interestsJson, ')
           ..write('description: $description, ')
@@ -9214,8 +9214,8 @@ typedef $$SessionsTableCreateCompanionBuilder = SessionsCompanion Function({
   required String kind,
   required String title,
   required String who,
-  required int startMin,
-  required int endMin,
+  required DateTime startsAt,
+  required DateTime endsAt,
   required String loc,
   Value<String> interestsJson,
   Value<String> description,
@@ -9237,8 +9237,8 @@ typedef $$SessionsTableUpdateCompanionBuilder = SessionsCompanion Function({
   Value<String> kind,
   Value<String> title,
   Value<String> who,
-  Value<int> startMin,
-  Value<int> endMin,
+  Value<DateTime> startsAt,
+  Value<DateTime> endsAt,
   Value<String> loc,
   Value<String> interestsJson,
   Value<String> description,
@@ -9285,13 +9285,13 @@ class $$SessionsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<int> get startMin => $composableBuilder(
-    column: $table.startMin,
+  ColumnFilters<DateTime> get startsAt => $composableBuilder(
+    column: $table.startsAt,
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<int> get endMin => $composableBuilder(
-    column: $table.endMin,
+  ColumnFilters<DateTime> get endsAt => $composableBuilder(
+    column: $table.endsAt,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -9395,13 +9395,13 @@ class $$SessionsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<int> get startMin => $composableBuilder(
-    column: $table.startMin,
+  ColumnOrderings<DateTime> get startsAt => $composableBuilder(
+    column: $table.startsAt,
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<int> get endMin => $composableBuilder(
-    column: $table.endMin,
+  ColumnOrderings<DateTime> get endsAt => $composableBuilder(
+    column: $table.endsAt,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -9497,11 +9497,11 @@ class $$SessionsTableAnnotationComposer
   GeneratedColumn<String> get who =>
       $composableBuilder(column: $table.who, builder: (column) => column);
 
-  GeneratedColumn<int> get startMin =>
-      $composableBuilder(column: $table.startMin, builder: (column) => column);
+  GeneratedColumn<DateTime> get startsAt =>
+      $composableBuilder(column: $table.startsAt, builder: (column) => column);
 
-  GeneratedColumn<int> get endMin =>
-      $composableBuilder(column: $table.endMin, builder: (column) => column);
+  GeneratedColumn<DateTime> get endsAt =>
+      $composableBuilder(column: $table.endsAt, builder: (column) => column);
 
   GeneratedColumn<String> get loc =>
       $composableBuilder(column: $table.loc, builder: (column) => column);
@@ -9591,8 +9591,8 @@ class $$SessionsTableTableManager
                 Value<String> kind = const Value.absent(),
                 Value<String> title = const Value.absent(),
                 Value<String> who = const Value.absent(),
-                Value<int> startMin = const Value.absent(),
-                Value<int> endMin = const Value.absent(),
+                Value<DateTime> startsAt = const Value.absent(),
+                Value<DateTime> endsAt = const Value.absent(),
                 Value<String> loc = const Value.absent(),
                 Value<String> interestsJson = const Value.absent(),
                 Value<String> description = const Value.absent(),
@@ -9613,8 +9613,8 @@ class $$SessionsTableTableManager
                 kind: kind,
                 title: title,
                 who: who,
-                startMin: startMin,
-                endMin: endMin,
+                startsAt: startsAt,
+                endsAt: endsAt,
                 loc: loc,
                 interestsJson: interestsJson,
                 description: description,
@@ -9637,8 +9637,8 @@ class $$SessionsTableTableManager
                 required String kind,
                 required String title,
                 required String who,
-                required int startMin,
-                required int endMin,
+                required DateTime startsAt,
+                required DateTime endsAt,
                 required String loc,
                 Value<String> interestsJson = const Value.absent(),
                 Value<String> description = const Value.absent(),
@@ -9659,8 +9659,8 @@ class $$SessionsTableTableManager
                 kind: kind,
                 title: title,
                 who: who,
-                startMin: startMin,
-                endMin: endMin,
+                startsAt: startsAt,
+                endsAt: endsAt,
                 loc: loc,
                 interestsJson: interestsJson,
                 description: description,

@@ -117,22 +117,22 @@ final class FilteredSessionsProvider
 
 String _$filteredSessionsHash() => r'2452403c6081caa54b926e85d3aa18c39bc1697c';
 
-/// Sessions grouped by start time, in programme order.
+/// Sessions grouped by start instant, in programme order.
 
 @ProviderFor(sessionsByStart)
 final sessionsByStartProvider = SessionsByStartProvider._();
 
-/// Sessions grouped by start time, in programme order.
+/// Sessions grouped by start instant, in programme order.
 
 final class SessionsByStartProvider
     extends
         $FunctionalProvider<
-          List<(int, List<Session>)>,
-          List<(int, List<Session>)>,
-          List<(int, List<Session>)>
+          List<(DateTime, List<Session>)>,
+          List<(DateTime, List<Session>)>,
+          List<(DateTime, List<Session>)>
         >
-    with $Provider<List<(int, List<Session>)>> {
-  /// Sessions grouped by start time, in programme order.
+    with $Provider<List<(DateTime, List<Session>)>> {
+  /// Sessions grouped by start instant, in programme order.
   SessionsByStartProvider._()
     : super(
         from: null,
@@ -149,22 +149,24 @@ final class SessionsByStartProvider
 
   @$internal
   @override
-  $ProviderElement<List<(int, List<Session>)>> $createElement(
+  $ProviderElement<List<(DateTime, List<Session>)>> $createElement(
     $ProviderPointer pointer,
   ) => $ProviderElement(pointer);
 
   @override
-  List<(int, List<Session>)> create(Ref ref) {
+  List<(DateTime, List<Session>)> create(Ref ref) {
     return sessionsByStart(ref);
   }
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(List<(int, List<Session>)> value) {
+  Override overrideWithValue(List<(DateTime, List<Session>)> value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<List<(int, List<Session>)>>(value),
+      providerOverride: $SyncValueProvider<List<(DateTime, List<Session>)>>(
+        value,
+      ),
     );
   }
 }
 
-String _$sessionsByStartHash() => r'519f305ae96cc84b87b7aa47e1a77a70a9017d2c';
+String _$sessionsByStartHash() => r'1a368ae16cc41ed8260cedd357a27914defabff6';

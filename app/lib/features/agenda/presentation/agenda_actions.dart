@@ -23,7 +23,7 @@ class AgendaActions {
   ToastController get _toast => _ref.read(toastControllerProvider.notifier);
   CachedAgendaRepository get _repo => _ref.read(cachedAgendaRepositoryProvider);
 
-  List<DayItem> _overlaps(Session s) => dayOverlaps(_ref.read(dayItemsProvider), s.startMin, s.endMin, exceptId: s.id);
+  List<DayItem> _overlaps(Session s) => dayOverlaps(_ref.read(dayItemsProvider), s.startsAt, s.endsAt, exceptId: s.id);
 
   /// Add/remove toggle for Main Stage and breakout sessions.
   Future<void> toggle(Session s) async {

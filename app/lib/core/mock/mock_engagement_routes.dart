@@ -18,7 +18,7 @@ extension MockEngagementRoutes on MockServer {
         if (stars < 1 || stars > 5) return MockServer._error(400, ApiErrorCodes.validationFailed, 'stars must be 1–5');
         final kind = agenda[s.id];
         if (kind == null || kind == AgendaKind.waitlisted) return MockServer._error(403, ApiErrorCodes.notInAgenda, 'Only sessions in your day can be rated');
-        if (s.endMin > clockMinutes() || _ratingWindowClosed()) return MockServer._error(409, ApiErrorCodes.ratingWindowClosed, 'Ratings are closed for this session');
+        if (s.endsAt.isAfter(clockNow()) || _ratingWindowClosed()) return MockServer._error(409, ApiErrorCodes.ratingWindowClosed, 'Ratings are closed for this session');
         final now = DateTime.now().toUtc().toIso8601String();
         final row = {
           'sessionId': s.id,
@@ -162,13 +162,13 @@ extension MockEngagementRoutes on MockServer {
   Session? _session(String id) => sessions.where((x) => x.id == id).firstOrNull;
 
   bool _isLive(Session s) {
-    final now = clockMinutes();
-    return s.startMin <= now && now < s.endMin;
+    final now = clockNow();
+    return !s.startsAt.isAfter(now) && now.isBefore(s.endsAt);
   }
 
   bool _ratingWindowClosed() {
     final closes = DateTime.tryParse((docs['event_config']?['ratingWindowClosesAt'] as String?) ?? '');
-    return closes != null && EventDate.at(clockMinutes()).isAfter(closes);
+    return closes != null && clockNow().isAfter(closes);
   }
 
   int _bump(String sessionId) => liveVersion[sessionId] = (liveVersion[sessionId] ?? 0) + 1;

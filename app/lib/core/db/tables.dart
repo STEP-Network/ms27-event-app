@@ -1,14 +1,15 @@
 import 'package:drift/drift.dart';
 
-/// Programme sessions (`GET /program`). Times are minutes of the event day.
+/// Programme sessions (`GET /program`). Times are absolute instants (stored as
+/// unix seconds by Drift, read back as UTC).
 @DataClassName('SessionRow')
 class Sessions extends Table {
   TextColumn get id => text()();
   TextColumn get kind => text()();
   TextColumn get title => text()();
   TextColumn get who => text()();
-  IntColumn get startMin => integer()();
-  IntColumn get endMin => integer()();
+  DateTimeColumn get startsAt => dateTime()();
+  DateTimeColumn get endsAt => dateTime()();
   TextColumn get loc => text()();
   TextColumn get interestsJson => text().withDefault(const Constant('[]'))();
   TextColumn get description => text().withDefault(const Constant(''))();

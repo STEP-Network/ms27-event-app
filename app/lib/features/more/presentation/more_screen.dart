@@ -218,7 +218,7 @@ class _DevControls extends ConsumerWidget {
     final c = context.ms;
     final clock = ref.watch(eventClockProvider);
     final lists = ref.watch(eventListsProvider).value ?? const EventLists();
-    final nowMin = ref.watch(nowMinutesProvider);
+    final now = ref.watch(eventNowProvider);
     return Padding(
       padding: const EdgeInsets.only(top: 26),
       child: Column(
@@ -239,10 +239,10 @@ class _DevControls extends ConsumerWidget {
                     for (final preset in lists.clocks)
                       MsChip(
                         label: preset.label,
-                        selected: nowMin == preset.minutes,
+                        selected: now.isAtSameMomentAs(preset.at),
                         onTap: clock is OverridableEventClock
                             ? () {
-                                clock.setMinutesOfDay(preset.minutes);
+                                clock.setOverride(preset.at);
                                 ref.read(toastControllerProvider.notifier).show(l10n.clockSetTo(preset.label));
                               }
                             : null,

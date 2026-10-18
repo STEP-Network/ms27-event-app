@@ -47,7 +47,7 @@ final class ThemeModeSettingProvider
   }
 }
 
-String _$themeModeSettingHash() => r'3a2a27c94f7358b2e2025f2d522122f2f9dd3f5f';
+String _$themeModeSettingHash() => r'a4867f2cf3b600389475daa22939740bc9bc392d';
 
 /// Three-state appearance setting, persisted in shared_preferences. Default light,
 /// like the prototype.

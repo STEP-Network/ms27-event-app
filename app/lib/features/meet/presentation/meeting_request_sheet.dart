@@ -144,8 +144,10 @@ class _MeetingRequestSheetState extends ConsumerState<MeetingRequestSheet> {
   }
 
   /// "12:30 lunch": the break (info session) the slot falls into, from content.
-  static String? _suffix(int start, List<Session> sessions) =>
-      sessions.where((s) => s.kind == SessionKind.info && s.startMin <= start && start < s.endMin).map((s) => s.title.toLowerCase()).firstOrNull;
+  static String? _suffix(int start, List<Session> sessions) {
+    final at = EventDate.at(start);
+    return sessions.where((s) => s.kind == SessionKind.info && !s.startsAt.isAfter(at) && at.isBefore(s.endsAt)).map((s) => s.title.toLowerCase()).firstOrNull;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -164,7 +166,7 @@ class _MeetingRequestSheetState extends ConsumerState<MeetingRequestSheet> {
             ? switch (_check.error ?? _check.warning) {
                 CustomTimeIssue.outsideWindow => l10n.warnOutsideWindow(hhmm(w.from), hhmm(w.to)),
                 CustomTimeIssue.offStep => l10n.warnOffStep(w.step),
-                CustomTimeIssue.overlapsMyDay => l10n.warnOverlapsDay(_check.hit!.title, hhmm(_check.hit!.startMin), hhmm(_check.hit!.endMin)),
+                CustomTimeIssue.overlapsMyDay => l10n.warnOverlapsDay(_check.hit!.title, _check.hit!.startLabel, _check.hit!.endLabel),
                 CustomTimeIssue.theyLookBusy => l10n.warnTheyLookBusy(p.firstName),
                 null => null,
               }

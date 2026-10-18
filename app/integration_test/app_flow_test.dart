@@ -246,7 +246,7 @@ void main() {
 
     // Live poll + Q&A: m3 (09:40–10:10) is live at 09:50 (the 09:28 chip is
     // "next up", not live, so the test moves the clock inside the slot).
-    clock.setMinutesOfDay(mins('09:50'));
+    clock.setEventDayTime(mins('09:50'));
     router.go(Routes.program);
     await _settle(tester, 5);
     unawaited(router.push(Routes.session('m3')));
@@ -270,7 +270,7 @@ void main() {
     // day, then the Program rate card → sheet → 5 stars → Send.
     router.go(Routes.program);
     await _settle(tester, 5);
-    clock.setMinutesOfDay(mins('24:00'));
+    clock.setEventDayTime(mins('24:00'));
     await _settle(tester, 18);
     await _shot(binding, 'app-rate-prompt');
     await _waitFor(tester, find.byType(RateCard));

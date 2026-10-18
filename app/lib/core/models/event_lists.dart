@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../clock/event_date.dart';
 import '../logic/time.dart';
 
 part 'event_lists.freezed.dart';
@@ -78,10 +79,17 @@ abstract class MeetingLocation with _$MeetingLocation {
   String get shortLabel => shortName ?? name.split(',').first;
 }
 
-/// Dev clock preset (prototype `CLOCKS`): minutes of day + label.
+/// Dev clock preset (prototype `CLOCKS`): `HH:MM` on the event day + label.
+/// Stored as minutes (the cached lists document keeps that shape); [at] is the
+/// instant the chip pins the clock to (`24:00` = midnight after the event).
 @freezed
 abstract class ClockPreset with _$ClockPreset {
+  const ClockPreset._();
+
   const factory ClockPreset({required int minutes, required String label}) = _ClockPreset;
+
+  /// 2027-01-28 `HH:MM` Europe/Copenhagen as an instant.
+  DateTime get at => EventDate.at(minutes).toUtc();
 
   factory ClockPreset.fromJson(Map<String, Object?> json) => _$ClockPresetFromJson(json);
 

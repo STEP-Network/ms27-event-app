@@ -56,13 +56,18 @@ Session makeSession(
   String? room,
   int? capacity,
   int? base,
-}) => Session(
+  /// Midnight (event zone) of the day the `HH:MM` strings refer to.
+  DateTime? day,
+}) {
+  ensureTimeZones();
+  final anchor = day == null ? EventDate.midnight : EventDate.dayOf(day);
+  return Session(
   id: id,
   kind: kind,
   title: title.isEmpty ? id : title,
   who: who,
-  startMin: mins(t),
-  endMin: mins(e),
+  startsAt: EventDate.onDay(anchor, t),
+  endsAt: EventDate.onDay(anchor, e),
   loc: 'main',
   interests: interests,
   track: track,
@@ -70,6 +75,7 @@ Session makeSession(
   capacity: capacity,
   baseBooked: base,
 );
+}
 
 const testLists = EventLists(
   tracks: [LabelledId(id: 'pm', label: 'Performance & Monetization'), LabelledId(id: 'dt', label: 'Data, Tech & Measurement')],
@@ -136,7 +142,7 @@ List<Override> screenOverrides({
   NotificationPrefsRepository? prefsRepo,
 }) {
   ensureTimeZones();
-  final clock = OverridableEventClock(defaultMinutes: mins(now));
+  final clock = OverridableEventClock(initial: EventDate.at(mins(now)));
   return [
     sessionsProvider.overrideWith((_) => Stream.value(sessions)),
     eventListsProvider.overrideWith((_) => Stream.value(testLists)),

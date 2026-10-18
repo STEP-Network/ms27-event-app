@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ms27_app/core/clock/event_date.dart';
 import 'package:ms27_app/core/logic/time.dart';
 import 'package:ms27_app/core/mock/mock_engagement_apis.dart';
 import 'package:ms27_app/core/mock/mock_server.dart';
@@ -14,7 +15,7 @@ void main() {
 
   setUpAll(tzdata.initializeTimeZones);
   setUp(() async {
-    server = testServer()..clockMinutes = () => mins('09:28');
+    server = testServer()..clockNow = () => EventDate.at(mins('09:28'));
     await server.handle('POST', '/auth/bind-qr', {'qr': '12345678'});
   });
 
@@ -34,7 +35,7 @@ void main() {
       expect(again.body['createdAt'], ok.body['createdAt']);
       final list = await server.handle('GET', '/me/ratings', null);
       expect((list.body['ratings']! as List).single['stars'], 5);
-      server.clockMinutes = () => mins('24:00') + 10 * 24 * 60;
+      server.clockNow = () => EventDate.at(mins('24:00') + 10 * 24 * 60);
       final closed = await server.handle('PUT', '/sessions/m1/rating', {'stars': 3});
       expect(code(closed), 'rating_window_closed');
     });
@@ -42,7 +43,7 @@ void main() {
 
   group('live', () {
     test('questions + poll, votes, no self-vote, rate limit, length', () async {
-      server.clockMinutes = () => mins('09:50');
+      server.clockNow = () => EventDate.at(mins('09:50'));
       final live = await server.handle('GET', '/sessions/m3/live', null);
       expect(live.body['isLive'], isTrue);
       final qs = live.body['questions']! as List;
@@ -78,7 +79,7 @@ void main() {
       final twice = await server.handle('POST', '/polls/${poll['id']}/vote', {'optionId': 'o2'});
       expect(code(twice), 'already_voted');
 
-      server.clockMinutes = () => mins('13:50');
+      server.clockNow = () => EventDate.at(mins('13:50'));
       final closedPoll = await server.handle('POST', '/polls/${poll['id']}/vote', {'optionId': 'o1'});
       expect(code(closedPoll), 'conflict');
       final closedQa = await server.handle('POST', '/sessions/m1/questions', {'body': 'Late?'});
@@ -86,7 +87,7 @@ void main() {
     });
 
     test('mock ETag answers 304 until something changes', () async {
-      server.clockMinutes = () => mins('09:50');
+      server.clockNow = () => EventDate.at(mins('09:50'));
       final api = MockQaApi(server);
       final first = await api.fetchLive('m3');
       expect(first.modified, isTrue);

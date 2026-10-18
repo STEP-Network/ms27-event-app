@@ -1,16 +1,18 @@
 import '../models/models.dart';
 import 'clash.dart';
+import 'event_format.dart';
 
 /// Kind of entry in My day: a session kind or a confirmed meeting.
 enum DayItemKind { main, breakout, masterclass, info, meeting }
 
-/// One row of the My day timeline (prototype `dayItems()`).
+/// One row of the My day timeline (prototype `dayItems()`). Times are absolute
+/// instants; labels are rendered on the event clock.
 class DayItem implements Timed {
   const DayItem({
     required this.id,
     required this.kind,
-    required this.startMin,
-    required this.endMin,
+    required this.startsAt,
+    required this.endsAt,
     required this.title,
     required this.subtitle,
     this.sessionId,
@@ -21,20 +23,24 @@ class DayItem implements Timed {
   final String id;
   final DayItemKind kind;
   @override
-  final int startMin;
+  final DateTime startsAt;
   @override
-  final int endMin;
+  final DateTime endsAt;
   final String title;
   final String subtitle;
   final String? sessionId;
   final String? personId;
   final bool clash;
 
+  String get startLabel => EventFormat.hhmm(startsAt);
+  String get endLabel => EventFormat.hhmm(endsAt);
+  String get timeRange => EventFormat.range(startsAt, endsAt);
+
   DayItem withClash(bool value) => DayItem(
     id: id,
     kind: kind,
-    startMin: startMin,
-    endMin: endMin,
+    startsAt: startsAt,
+    endsAt: endsAt,
     title: title,
     subtitle: subtitle,
     sessionId: sessionId,
@@ -67,8 +73,8 @@ List<DayItem> buildDayItems({
             SessionKind.masterclass => DayItemKind.masterclass,
             SessionKind.info => DayItemKind.info,
           },
-          startMin: s.startMin,
-          endMin: s.endMin,
+          startsAt: s.startsAt,
+          endsAt: s.endsAt,
           title: s.title,
           subtitle: subtitleFor(s),
         ),
@@ -78,18 +84,18 @@ List<DayItem> buildDayItems({
           id: 'mt-${m.personId}',
           personId: m.personId,
           kind: DayItemKind.meeting,
-          startMin: m.startMin,
-          endMin: m.startMin + meetingLengthMinutes,
+          startsAt: m.startsAt,
+          endsAt: m.startsAt.add(const Duration(minutes: meetingLengthMinutes)),
           title: '${people[m.personId]!.name}, ${people[m.personId]!.companyLabel}',
           subtitle: meetingSubtitle(m),
         ),
-  ]..sort((a, b) => a.startMin.compareTo(b.startMin));
+  ]..sort((a, b) => a.startsAt.compareTo(b.startsAt));
   return [
     for (final a in items)
-      a.withClash(items.any((b) => !identical(a, b) && overlaps(a.startMin, a.endMin, b.startMin, b.endMin))),
+      a.withClash(items.any((b) => !identical(a, b) && overlaps(a.startsAt, a.endsAt, b.startsAt, b.endsAt))),
   ];
 }
 
 /// Day items overlapping a time range, excluding [exceptId] (prototype `overlaps`).
-List<DayItem> dayOverlaps(List<DayItem> items, int startMin, int endMin, {String? exceptId}) =>
-    overlapping(items, startMin, endMin, exceptId: exceptId, idOf: (i) => i.id);
+List<DayItem> dayOverlaps(List<DayItem> items, DateTime start, DateTime end, {String? exceptId}) =>
+    overlapping(items, start, end, exceptId: exceptId, idOf: (i) => i.id);

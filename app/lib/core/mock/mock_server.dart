@@ -9,6 +9,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../app/env.dart';
 import '../clock/clock_providers.dart';
 import '../clock/event_date.dart';
+import '../clock/timezones.dart';
 import '../data/api_exception.dart';
 import '../logic/clash.dart';
 import '../logic/recommendations.dart';
@@ -133,9 +134,12 @@ class MockServer {
   final Map<String, int> bookedByOthers = {};
   final Map<String, int> waitlistCounts = {};
 
-  /// Minutes of the event day as the app sees them (the dev clock), so live
-  /// state, rating windows and Q&A gates follow the prototype's clock chips.
-  int Function() clockMinutes = () => 9 * 60 + 28;
+  /// "Now" as the app sees it (the dev clock), so live state, rating windows
+  /// and Q&A gates follow the prototype's clock chips.
+  DateTime Function() clockNow = () => EventDate.at(9 * 60 + 28);
+
+  /// Minutes of the event day for [clockNow] (meeting-window arithmetic).
+  int clockMinutes() => EventDate.minutesOfDay(clockNow());
 
   /// Phase-4 personal state: ratings, Q&A votes, poll votes, NPS, leads,
   /// check-ins, "shared with", and the role of the bound account.
@@ -183,9 +187,15 @@ class MockServer {
 
   Future<void> ensureLoaded() async {
     if (_loaded) return;
+    ensureTimeZonesLoaded();
     Future<T> read<T>(String name) async => jsonDecode(await _bundle.loadString('assets/mock/$name.json')) as T;
 
-    sessions = [for (final j in await read<List<Object?>>('s')) Session.fromPrototypeJson(j! as Map<String, Object?>)];
+    for (final key in const ['feature_flags', 'event_config', 'venue_map', 'practical_info']) {
+      docs[key] = await read<Map<String, Object?>>(key);
+    }
+    // Fixture times are `HH:MM` on event_config.eventDate (Europe/Copenhagen).
+    final eventDay = EventDate.dayFromIso(docs['event_config']?['eventDate'] as String?);
+    sessions = [for (final j in await read<List<Object?>>('s')) Session.fromPrototypeJson(j! as Map<String, Object?>, day: eventDay)];
     people = [for (final j in await read<List<Object?>>('p')) Person.fromPrototypeJson(j! as Map<String, Object?>)];
     lists = EventLists(
       tracks: LabelledId.listFromPrototypeMap(await read('tracks')),
@@ -205,9 +215,6 @@ class MockServer {
       grads: await read<List<Object?>>('grads'),
       acc: await read<List<Object?>>('acc'),
     );
-    for (final key in const ['feature_flags', 'event_config', 'venue_map', 'practical_info']) {
-      docs[key] = await read<Map<String, Object?>>(key);
-    }
     for (final s in sessions) {
       if (s.isMasterclass) {
         bookedByOthers[s.id] = s.baseBooked ?? 0;
@@ -410,7 +417,7 @@ class MockMeeting {
 
 @Riverpod(keepAlive: true)
 MockServer mockServer(Ref ref) {
-  final server = MockServer()..clockMinutes = () => ref.read(eventClockProvider).nowMinutesOfDay;
+  final server = MockServer()..clockNow = () => ref.read(eventClockProvider).now();
   ref.onDispose(server.dispose);
   return server;
 }

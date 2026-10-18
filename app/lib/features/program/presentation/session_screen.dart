@@ -10,7 +10,6 @@ import '../../../core/clock/clock_providers.dart';
 import '../../../core/logic/day_items.dart';
 import '../../../core/logic/next_up.dart';
 import '../../../core/logic/seats.dart';
-import '../../../core/logic/time.dart';
 import '../../../core/models/models.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../agenda/data/cached_agenda_repository.dart';
@@ -46,9 +45,9 @@ class SessionScreen extends ConsumerWidget {
     }
     final s = session;
     final lists = ref.watch(eventListsProvider).value ?? const EventLists();
-    final nowMin = ref.watch(nowMinutesProvider);
-    final live = isLive(s, nowMin);
-    final past = isPast(s, nowMin);
+    final now = ref.watch(eventNowProvider);
+    final live = isLive(s, now);
+    final past = isPast(s, now);
     final agenda = ref.watch(agendaBySessionProvider)[s.id];
     final mine = agenda?.isMine ?? false;
     final overlaps = past
@@ -174,8 +173,8 @@ class SessionScreen extends ConsumerWidget {
                                         ? l10n.sessionOverlaps
                                         : l10n.sessionWouldOverlap,
                                     overlaps.first.title,
-                                    hhmm(overlaps.first.startMin),
-                                    hhmm(overlaps.first.endMin),
+                                    overlaps.first.startLabel,
+                                    overlaps.first.endLabel,
                                     overlaps.length > 1
                                         ? l10n.andNMore(overlaps.length - 1)
                                         : '',

@@ -15,31 +15,32 @@ void main() {
   final tba = makeSession('m8', '16:30', '17:00');
   final all = [m1, m3, brk, panel, tba];
   final closes = DateTime.parse('2027-02-04T23:59:00+01:00');
+  DateTime at(String hhmm) => EventDate.at(mins(hhmm));
 
   test('canRate: in agenda + ended + not a break', () {
-    expect(canRateSession(m1, mine: true, nowMin: mins('09:28')), isTrue);
-    expect(canRateSession(m1, mine: false, nowMin: mins('09:28')), isFalse);
-    expect(canRateSession(m3, mine: true, nowMin: mins('09:28')), isFalse, reason: 'not ended');
-    expect(canRateSession(m3, mine: true, nowMin: mins('10:10')), isTrue, reason: 'ends exactly now');
-    expect(canRateSession(brk, mine: true, nowMin: mins('24:00')), isFalse, reason: 'breaks are never rated');
+    expect(canRateSession(m1, mine: true, now: at('09:28')), isTrue);
+    expect(canRateSession(m1, mine: false, now: at('09:28')), isFalse);
+    expect(canRateSession(m3, mine: true, now: at('09:28')), isFalse, reason: 'not ended');
+    expect(canRateSession(m3, mine: true, now: at('10:10')), isTrue, reason: 'ends exactly now');
+    expect(canRateSession(brk, mine: true, now: at('24:00')), isFalse, reason: 'breaks are never rated');
   });
 
   test('canRate respects event_config.ratingWindowClosesAt', () {
-    final before = EventDate.at(mins('24:00'));
+    final before = at('24:00');
     final after = DateTime.parse('2027-02-05T08:00:00+01:00');
-    expect(canRateSession(m1, mine: true, nowMin: mins('24:00'), now: before, windowClosesAt: closes), isTrue);
-    expect(canRateSession(m1, mine: true, nowMin: mins('24:00'), now: after, windowClosesAt: closes), isFalse);
-    expect(canRateSession(m1, mine: true, nowMin: mins('24:00'), now: after), isTrue, reason: 'no window published → open');
+    expect(canRateSession(m1, mine: true, now: before, windowClosesAt: closes), isTrue);
+    expect(canRateSession(m1, mine: true, now: after, windowClosesAt: closes), isFalse);
+    expect(canRateSession(m1, mine: true, now: after), isTrue, reason: 'no window published → open');
     expect(ratingWindowOf(const {'ratingWindowClosesAt': '2027-02-04T23:59:00+01:00'}), closes);
     expect(ratingWindowOf(const {}), isNull);
   });
 
   test('toRate: unrated rateable sessions, latest first, breaks excluded', () {
     final mine = {'m1', 'm3', 'l1', 'm6', 'm8'};
-    expect(rateableSessions(all, mine: mine, rated: const {}, nowMin: mins('09:28')).map((s) => s.id), ['m1']);
-    expect(rateableSessions(all, mine: mine, rated: const {}, nowMin: mins('13:50')).map((s) => s.id), ['m3', 'm1']);
-    expect(rateableSessions(all, mine: mine, rated: const {'m3'}, nowMin: mins('24:00')).map((s) => s.id), ['m8', 'm6', 'm1']);
-    expect(rateableSessions(all, mine: const {}, rated: const {}, nowMin: mins('24:00')), isEmpty);
+    expect(rateableSessions(all, mine: mine, rated: const {}, now: at('09:28')).map((s) => s.id), ['m1']);
+    expect(rateableSessions(all, mine: mine, rated: const {}, now: at('13:50')).map((s) => s.id), ['m3', 'm1']);
+    expect(rateableSessions(all, mine: mine, rated: const {'m3'}, now: at('24:00')).map((s) => s.id), ['m8', 'm6', 'm1']);
+    expect(rateableSessions(all, mine: const {}, rated: const {}, now: at('24:00')), isEmpty);
   });
 
   test('feedback recipient from the who line', () {

@@ -1,8 +1,9 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:timezone/timezone.dart' as tz;
 
 import '../clock/event_date.dart';
 import '../logic/clash.dart';
-import '../logic/time.dart';
+import '../logic/event_format.dart';
 import 'event_lists.dart';
 import 'program_meta.dart';
 
@@ -46,6 +47,9 @@ abstract class Poll with _$Poll {
   );
 }
 
+/// A programme session. [startsAt] / [endsAt] are absolute instants (UTC, as
+/// the API sends them); every label is rendered on the event clock
+/// (Europe/Copenhagen) through [EventFormat], whatever the phone's zone.
 @freezed
 abstract class Session with _$Session implements Timed {
   const Session._();
@@ -55,8 +59,8 @@ abstract class Session with _$Session implements Timed {
     required SessionKind kind,
     required String title,
     required String who,
-    required int startMin,
-    required int endMin,
+    required DateTime startsAt,
+    required DateTime endsAt,
     required String loc,
     @Default(<String>[]) List<String> interests,
     @Default('') String description,
@@ -76,22 +80,27 @@ abstract class Session with _$Session implements Timed {
   factory Session.fromJson(Map<String, Object?> json) => _$SessionFromJson(json);
 
   /// Prototype shape: `{id,t,e,k,title,who,loc,int,desc,tr?,room?,cap?,base?,poll?}`.
-  factory Session.fromPrototypeJson(Map<String, Object?> j) => Session(
-    id: j['id']! as String,
-    kind: SessionKind.fromPrototype(j['k']! as String),
-    title: j['title']! as String,
-    who: j['who']! as String,
-    startMin: mins(j['t']! as String),
-    endMin: mins(j['e']! as String),
-    loc: j['loc']! as String,
-    interests: ((j['int'] as List?) ?? const []).cast<String>(),
-    description: (j['desc'] as String?) ?? '',
-    track: j['tr'] as String?,
-    room: j['room'] as String?,
-    capacity: j['cap'] as int?,
-    baseBooked: j['base'] as int?,
-    poll: j['poll'] == null ? null : Poll.fromPrototypeJson(j['poll']! as Map<String, Object?>),
-  );
+  /// `t` / `e` are `HH:MM` on [day] (midnight in the event zone, normally
+  /// `event_config.eventDate`); `24:00` is the following midnight.
+  factory Session.fromPrototypeJson(Map<String, Object?> j, {tz.TZDateTime? day}) {
+    final anchor = day ?? EventDate.midnight;
+    return Session(
+      id: j['id']! as String,
+      kind: SessionKind.fromPrototype(j['k']! as String),
+      title: j['title']! as String,
+      who: j['who']! as String,
+      startsAt: EventDate.onDay(anchor, j['t']! as String),
+      endsAt: EventDate.onDay(anchor, j['e']! as String),
+      loc: j['loc']! as String,
+      interests: ((j['int'] as List?) ?? const []).cast<String>(),
+      description: (j['desc'] as String?) ?? '',
+      track: j['tr'] as String?,
+      room: j['room'] as String?,
+      capacity: j['cap'] as int?,
+      baseBooked: j['base'] as int?,
+      poll: j['poll'] == null ? null : Poll.fromPrototypeJson(j['poll']! as Map<String, Object?>),
+    );
+  }
 
   /// API `ProgramSession`: `{id, kind, stageId, roomId, title{en,da}, description,
   /// who, startsAt, endsAt, speakerIds, interests, capacity, bookedCount,
@@ -127,8 +136,8 @@ abstract class Session with _$Session implements Timed {
               : names.length == 1
                   ? [names.first.name, names.first.company].where((s) => s.isNotEmpty).join(', ')
                   : names.map((n) => n.name).join(', '),
-      startMin: EventDate.minutesOfDay(DateTime.parse(j['startsAt']! as String)),
-      endMin: EventDate.minutesOfDay(DateTime.parse(j['endsAt']! as String)),
+      startsAt: DateTime.parse(j['startsAt']! as String).toUtc(),
+      endsAt: DateTime.parse(j['endsAt']! as String).toUtc(),
       loc: mapLocation?.isNotEmpty == true ? mapLocation! : (stage?.slug ?? ''),
       interests: ((j['interests'] as List?) ?? const []).cast<String>(),
       description: localized(j['description'], locale),
@@ -145,12 +154,14 @@ abstract class Session with _$Session implements Timed {
     );
   }
 
-  DateTime get startsAt => EventDate.at(startMin);
-  DateTime get endsAt => EventDate.at(endMin);
+  /// `"09:40"` on the event clock.
+  String get startLabel => EventFormat.hhmm(startsAt);
+  String get endLabel => EventFormat.hhmm(endsAt);
+  String get timeRange => EventFormat.range(startsAt, endsAt);
 
-  String get startLabel => hhmm(startMin);
-  String get endLabel => hhmm(endMin);
-  String get timeRange => rangeLabel(startMin, endMin);
+  /// False for a session scheduled on another calendar day (event zone); the
+  /// programme shows the date in the group header then.
+  bool get isOnEventDay => EventDate.isOnEventDay(startsAt);
 
   bool get isMasterclass => kind == SessionKind.masterclass;
   bool get isBreak => kind == SessionKind.info;

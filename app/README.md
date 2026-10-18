@@ -27,7 +27,7 @@ All of these are ignored unless `FLAVOR=dev` **and** the build is not a release 
 | `TEXT_SCALE=1.3` / `2.0` | Forces `MediaQuery.textScaler` |
 | `REDUCE_MOTION=true` | Forces `MediaQuery.disableAnimations` (strip stops rotating, live badge stops pulsing) |
 | `MOCK_OFFLINE=true` | Boots the mock backend with no network; every call fails as a transport error |
-| `EVENT_CLOCK_OVERRIDE=true` | Enables the clock chips under More → Prototype controls |
+| `EVENT_CLOCK_OVERRIDE=true` | Enables the clock chips under More → Prototype controls. The dev clock is a full date-time override (`OverridableEventClock.setOverride`); the chips pin it to 2027-01-28 HH:MM Europe/Copenhagen, "After the event" to the midnight that follows |
 
 More → Prototype controls (dev builds, mock backend) also has an **Offline (mock)** toggle: on →
 reads come from Drift, writes queue in the outbox; off → the outbox drains in order and sync runs.
@@ -42,6 +42,28 @@ resume, reconnect and every 60 s, pulling only the collections whose version cha
 sit on an `<X>Api` seam with `Http<X>Api` (Dio) and `Mock<X>Api` implementations. Dates and times
 are rendered with `EventFormat` (Europe/Copenhagen, active locale, 24 h).
 
+### Time model
+
+`Session.startsAt` / `endsAt` are absolute instants (UTC `DateTime`, exactly what `GET /program`
+sends; Drift stores them as unix seconds and the DAO hands them back as UTC). Live / past / next-up,
+clash detection, My day items, reminders (start − lead) and the `.ics` export all compare instants,
+so the phone's zone is irrelevant and a session on another calendar day simply sorts after the
+event day; the programme groups it under its own sticky header with the date ("09:00 · Fri 29
+Jan"). Labels (`startLabel`, `timeRange`, time headers, kit `{sessWhere}`) are rendered on the event
+clock through `EventFormat.hhmm`. Only the meeting window stays in minutes of the event day — the
+API defines it that way (`event_config.meetingHours`) — and `Meeting` exposes `startsAt` /
+`endsAt` on top. The mock fixtures keep their `t` / `e` `HH:MM` strings; `MockServer` anchors them
+to `event_config.eventDate` at load (`Session.fromPrototypeJson(…, day:)`), so the mock drives run
+unchanged on 28 January 2027.
+
+### Transport resilience
+
+The Dio chain ends with `RetryInterceptor`: a `GET` that fails with a transport error or a 5xx is
+sent once more after a 250–750 ms jitter (one line in the debug log, path only). Nothing else is
+retried there — writes go through the outbox with `Idempotency-Key` and its own backoff, and
+non-outbox writes (auth, device registration) must surface their first failure. `test/unit/
+retry_interceptor_test.dart` covers it with the fake adapter.
+
 ## Checks
 
 ```sh
@@ -55,7 +77,9 @@ Notable tests: `test/unit/contrast_test.dart` (every `MsColors` text/background 
 both themes, WCAG relative luminance), `test/widget/semantics_audit_test.dart` (every tappable
 semantics node on the six main screens has a name; chips/segments expose selection),
 `test/widget/reduced_motion_test.dart`, `test/unit/event_format_test.dart` (en/da, CET/CEST),
-`test/unit/outbox_revert_test.dart` and the idempotency/offline cases in `mock_server_test.dart`.
+`test/unit/outbox_revert_test.dart` and the idempotency/offline cases in `mock_server_test.dart`,
+`test/unit/session_times_test.dart` (fixture anchoring, API instants, other-day headers, dev clock),
+`test/unit/retry_interceptor_test.dart`.
 
 ## Integration flows and screenshots
 

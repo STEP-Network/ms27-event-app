@@ -204,7 +204,7 @@ void main() {
     router.go(Routes.program);
     await _settle(tester, 5);
     final clock = container.read(eventClockProvider) as OverridableEventClock;
-    clock.setMinutesOfDay(mins('24:00'));
+    clock.setEventDayTime(mins('24:00'));
     await _settle(tester);
     await _waitFor(tester, find.byType(RateCard));
     await tester.tap(find.byType(RateCard));
@@ -262,7 +262,7 @@ void main() {
     await _waitUntil(tester, () async => !container.read(syncStatusProvider).offline);
 
     // Back to the live day: after 24:00 the capacity card is no longer shown.
-    clock.setMinutesOfDay(mins('09:28'));
+    clock.setEventDayTime(mins('09:28'));
     router.go(Routes.program);
     await _settle(tester, 10);
     // The chip widget stays in the tree and renders nothing once online.

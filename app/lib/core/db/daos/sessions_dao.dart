@@ -13,7 +13,7 @@ class SessionsDao extends DatabaseAccessor<AppDatabase> with _$SessionsDaoMixin 
   SessionsDao(super.db);
 
   Stream<List<Session>> watchAll() =>
-      (select(sessions)..orderBy([(t) => OrderingTerm.asc(t.startMin), (t) => OrderingTerm.asc(t.id)]))
+      (select(sessions)..orderBy([(t) => OrderingTerm.asc(t.startsAt), (t) => OrderingTerm.asc(t.id)]))
           .watch()
           .map((rows) => rows.map(_toModel).toList());
 
@@ -97,8 +97,8 @@ class SessionsDao extends DatabaseAccessor<AppDatabase> with _$SessionsDaoMixin 
     kind: SessionKind.values.firstWhere((k) => k.name == r.kind, orElse: () => SessionKind.info),
     title: r.title,
     who: r.who,
-    startMin: r.startMin,
-    endMin: r.endMin,
+    startsAt: r.startsAt.toUtc(),
+    endsAt: r.endsAt.toUtc(),
     loc: r.loc,
     interests: (jsonDecode(r.interestsJson) as List).cast<String>(),
     description: r.description,
@@ -120,8 +120,8 @@ class SessionsDao extends DatabaseAccessor<AppDatabase> with _$SessionsDaoMixin 
     kind: s.kind.name,
     title: s.title,
     who: s.who,
-    startMin: s.startMin,
-    endMin: s.endMin,
+    startsAt: s.startsAt,
+    endsAt: s.endsAt,
     loc: s.loc,
     interestsJson: Value(jsonEncode(s.interests)),
     description: Value(s.description),

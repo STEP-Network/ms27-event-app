@@ -1,4 +1,3 @@
-import '../clock/event_date.dart';
 import 'day_items.dart';
 
 /// One local notification to schedule: id is a stable hash of the day item id,
@@ -39,11 +38,11 @@ List<ReminderPlan> planReminders({
   if (!enabled) return const [];
   return [
     for (final item in items)
-      if (EventDate.at(item.startMin).subtract(lead).isAfter(now))
+      if (item.startsAt.subtract(lead).isAfter(now))
         ReminderPlan(
           id: reminderId(item.id),
           itemId: item.id,
-          at: EventDate.at(item.startMin).subtract(lead),
+          at: item.startsAt.subtract(lead),
           title: title(item),
           body: body(item),
           payload: payload(item),

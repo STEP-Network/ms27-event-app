@@ -58,7 +58,7 @@ extension _MockSocialRoutes on MockServer {
                 'startsAt': Meeting.startsAtIsoFor(s),
                 'endsAt': Meeting.startsAtIsoFor(s + meetingDurationMinutes),
                 'busyForMe': _busyForMe(s, exceptPerson: p.id),
-                'busyForThem': p.busyMinutes.any((b) => overlaps(s, s + meetingDurationMinutes, b, b + meetingDurationMinutes)),
+                'busyForThem': p.busyMinutes.any((b) => overlapsMinutes(s, s + meetingDurationMinutes, b, b + meetingDurationMinutes)),
               },
           ],
         });
@@ -251,9 +251,9 @@ extension _MockSocialRoutes on MockServer {
     for (final e in agenda.entries) {
       if (e.value == AgendaKind.waitlisted) continue;
       final s = sessions.where((x) => x.id == e.key).firstOrNull;
-      if (s != null && overlaps(start, end, s.startMin, s.endMin)) return true;
+      if (s != null && overlaps(EventDate.at(start), EventDate.at(end), s.startsAt, s.endsAt)) return true;
     }
-    return meetings.any((m) => m.status == MeetingStatus.accepted && m.otherOf(MockServer.mockAccountId) != exceptPerson && overlaps(start, end, m.startMin, m.startMin + meetingDurationMinutes));
+    return meetings.any((m) => m.status == MeetingStatus.accepted && m.otherOf(MockServer.mockAccountId) != exceptPerson && overlapsMinutes(start, end, m.startMin, m.startMin + meetingDurationMinutes));
   }
 
   MockMeeting? _mine(String id) => meetings.where((m) => m.id == id && m.involves(MockServer.mockAccountId)).firstOrNull;

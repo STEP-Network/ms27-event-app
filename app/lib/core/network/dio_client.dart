@@ -10,6 +10,7 @@ import '../data/api_exception.dart';
 import '../data/apis.dart';
 import '../storage/secure_storage.dart';
 import 'etag_interceptor.dart';
+import 'retry_interceptor.dart';
 import 'session_expiry.dart';
 
 part 'dio_client.g.dart';
@@ -36,7 +37,9 @@ class AuthInterceptor extends Interceptor {
 }
 
 /// Maps Dio errors to [ApiException] with the API's stable error codes and
-/// reports 401s (outside `/auth/*`) so the session can be torn down.
+/// reports 401s (outside `/auth/*`) so the session can be torn down. Hands the
+/// mapped error on with `next` (not `reject`) so interceptors after it, the
+/// retry, still run; with nothing left in the chain the error is thrown as is.
 class ErrorMappingInterceptor extends Interceptor {
   ErrorMappingInterceptor({this.onUnauthorized});
 
@@ -46,7 +49,7 @@ class ErrorMappingInterceptor extends Interceptor {
   void onError(DioException err, ErrorInterceptorHandler handler) {
     final res = err.response;
     if (res == null) {
-      handler.reject(err.copyWith(error: ApiException.network(err.message ?? 'network')));
+      handler.next(err.copyWith(error: ApiException.network(err.message ?? 'network')));
       return;
     }
     final data = res.data;
@@ -63,7 +66,7 @@ class ErrorMappingInterceptor extends Interceptor {
       debugPrint('api 401 on ${err.requestOptions.method} ${err.requestOptions.path} (${mapped.code})');
       onUnauthorized?.call(mapped.code);
     }
-    handler.reject(err.copyWith(error: mapped));
+    handler.next(err.copyWith(error: mapped));
   }
 }
 
@@ -98,6 +101,8 @@ Dio dio(Ref ref) {
     AuthInterceptor(ref.watch(secureStoreProvider), appVersionLabel()),
     EtagInterceptor(),
     ErrorMappingInterceptor(onUnauthorized: (code) => ref.read(sessionExpiryProvider.notifier).expire(code)),
+    // Last: a retried GET re-enters the whole chain above.
+    RetryInterceptor(dio),
   ]);
   return dio;
 }

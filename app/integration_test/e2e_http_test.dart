@@ -347,14 +347,14 @@ void main() {
     final seeded = sessions.where((s) => !s.title.startsWith(_fixturePrefix)).toList();
     expect(seeded.length, 24, reason: 'GET /program sessions');
     expect(sessions.any((s) => s.id == _endedSessionId), isTrue, reason: 'the ZZ-TEST-E2E session is published');
-    expect(seeded.every((s) => s.title.isNotEmpty && s.endMin > s.startMin), isTrue);
+    expect(seeded.every((s) => s.title.isNotEmpty && s.endsAt.isAfter(s.startsAt)), isTrue);
     await _settle(tester, 10);
     await _shot(binding, 'e2e-program');
 
     // ---- 4. Add a main-stage session ----
     // Only upcoming sessions can be added (the dev clock sits at 09:28 on event day).
-    final nowMin = container.read(nowMinutesProvider);
-    final talk = seeded.firstWhere((s) => s.kind == SessionKind.main && s.capacity == null && s.startMin > nowMin);
+    final now = container.read(eventNowProvider);
+    final talk = seeded.firstWhere((s) => s.kind == SessionKind.main && s.capacity == null && s.startsAt.isAfter(now));
     unawaited(router.push(Routes.session(talk.id)));
     await _waitFor(tester, find.byType(SessionScreen));
     await _waitFor(tester, find.widgetWithText(MsButton, l10n.addToMyDay));
@@ -368,7 +368,7 @@ void main() {
     await _settle(tester, 5);
 
     // ---- 5. Book a masterclass and watch the availability move ----
-    final masterclass = seeded.where((s) => s.isMasterclass && s.startMin > nowMin && (s.capacity ?? 0) - (s.baseBooked ?? 0) > 0).reduce((a, b) => (a.capacity! - a.baseBooked!) >= (b.capacity! - b.baseBooked!) ? a : b);
+    final masterclass = seeded.where((s) => s.isMasterclass && s.startsAt.isAfter(now) && (s.capacity ?? 0) - (s.baseBooked ?? 0) > 0).reduce((a, b) => (a.capacity! - a.baseBooked!) >= (b.capacity! - b.baseBooked!) ? a : b);
     final before = await me.json('GET', '/sessions/${masterclass.id}/availability');
     expect(before['myStatus'], isNull);
     unawaited(router.push(Routes.session(masterclass.id)));
@@ -524,7 +524,7 @@ void main() {
     await container.read(agendaRepositoryProvider).add(_endedSessionId);
     await _drained(tester, db, reason: 'PUT /me/agenda (ended session)');
     final clock = container.read(eventClockProvider) as OverridableEventClock;
-    clock.setMinutesOfDay(mins('24:00'));
+    clock.setEventDayTime(mins('24:00'));
     router.go(Routes.program);
     await _settle(tester, 5);
     unawaited(router.push(Routes.session(_endedSessionId)));

@@ -52,7 +52,7 @@ class AppDatabase extends _$AppDatabase {
   );
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -81,6 +81,14 @@ class AppDatabase extends _$AppDatabase {
         }
         await m.deleteTable('leads');
         await m.createTable(leads);
+      }
+      if (from < 6) {
+        // Sessions carry absolute startsAt / endsAt instead of minutes of the
+        // event day. The table is a cache of GET /program: rebuild it and drop
+        // the programme's sync cursor so the next sync pulls everything again.
+        await m.deleteTable('sessions');
+        await m.createTable(sessions);
+        await (delete(syncState)..where((t) => t.collection.equals('program'))).go();
       }
     },
     beforeOpen: (details) async {

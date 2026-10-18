@@ -106,6 +106,10 @@ abstract class Meeting with _$Meeting {
   String get timeLabel => hhmm(startMin);
   int get endMin => startMin + durationMin;
 
+  /// Absolute instants (the meeting window is defined on the event day).
+  DateTime get startsAt => EventDate.at(startMin);
+  DateTime get endsAt => EventDate.at(endMin);
+
   /// `startsAt` for request / propose bodies.
   String get startsAtIso => startsAtIsoFor(startMin);
 

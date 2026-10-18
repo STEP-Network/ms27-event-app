@@ -11,6 +11,7 @@ abstract class EventClock {
   /// Emits whenever consumers should re-evaluate time-dependent state.
   Stream<DateTime> ticks();
 
+  /// Minutes of the event day for [now] (the meeting window is defined that way).
   int get nowMinutesOfDay => EventDate.minutesOfDay(now());
 }
 
@@ -36,18 +37,22 @@ class RealEventClock implements EventClock {
   int get nowMinutesOfDay => EventDate.minutesOfDay(now());
 }
 
-/// Dev clock: starts on the event day at [defaultMinutes] and can be moved with the
-/// prototype's clock chips. Emits immediately on every change.
+/// Dev clock: a full date-time override. Starts at [initial] (default 09:28 on
+/// the event day) and can be moved to any instant; the prototype's clock chips
+/// set `2027-01-28 HH:MM` Europe/Copenhagen through [setEventDayTime]. Emits
+/// immediately on every change.
 class OverridableEventClock implements EventClock {
-  OverridableEventClock({int defaultMinutes = 9 * 60 + 28, this.tickEvery = const Duration(seconds: 30)})
-    : _override = EventDate.at(defaultMinutes);
+  OverridableEventClock({DateTime? initial, this.tickEvery = const Duration(seconds: 30)})
+    : _override = tz.TZDateTime.from(initial ?? EventDate.at(9 * 60 + 28), EventDate.location);
 
   final Duration tickEvery;
   tz.TZDateTime? _override;
   final _changes = StreamController<DateTime>.broadcast();
 
-  void setMinutesOfDay(int minutes) => setOverride(EventDate.at(minutes));
+  /// `HH:MM` on the event day (`24:00` = midnight after the event).
+  void setEventDayTime(int minutesOfDay) => setOverride(EventDate.at(minutesOfDay));
 
+  /// Pins the clock to [instant]; null returns to the wall clock.
   void setOverride(DateTime? instant) {
     _override = instant == null ? null : tz.TZDateTime.from(instant, EventDate.location);
     _changes.add(now());

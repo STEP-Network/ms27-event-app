@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -37,17 +39,26 @@ class CachedDirectoryRepository implements DirectoryRepository {
       cursor = page.nextCursor;
       if (cursor == null) break;
     }
-    await _db.socialDao.replaceDirectory(all);
+    await _db.socialDao.replaceDirectory(await _withoutMe(all));
   }
 
   @override
   Future<void> search({String query = '', String group = 'all'}) async {
     try {
       final page = await _api.fetchDirectory(q: query.trim().isEmpty ? null : query, group: group == 'all' ? null : group);
-      await _db.socialDao.upsertPeople(page.people);
+      await _db.socialDao.upsertPeople(await _withoutMe(page.people));
     } catch (e) {
       debugPrint('directory search failed, using cache: $e');
     }
+  }
+
+  /// The signed-in attendee never appears in her own list (the first drive
+  /// against the real API returned the caller's card; the server now leaves it
+  /// out too, this keeps older servers honest).
+  Future<List<Person>> _withoutMe(List<Person> people) async {
+    final raw = await _db.kvGet(sessionKvKey);
+    final me = raw == null ? null : (jsonDecode(raw) as Map)['accountId'] as String?;
+    return me == null ? people : [for (final p in people) if (p.id != me) p];
   }
 
   @override

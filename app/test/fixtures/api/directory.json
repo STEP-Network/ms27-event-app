@@ -1,0 +1,34 @@
+{
+  "people": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "displayName": "Jonas Sørensen",
+      "firstName": "Jonas",
+      "lastName": "Sørensen",
+      "title": "CMO",
+      "company": "Nordic Retail Group",
+      "photoUrl": null,
+      "workType": null,
+      "interests": [],
+      "isSpeaker": false,
+      "speakerId": null
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "displayName": "Mette Holm",
+      "firstName": "Mette",
+      "lastName": "Holm",
+      "title": "Head of Media",
+      "company": "Carat",
+      "photoUrl": null,
+      "workType": "adv",
+      "interests": [
+        "prog",
+        "retail"
+      ],
+      "isSpeaker": false,
+      "speakerId": null
+    }
+  ],
+  "nextCursor": null
+}

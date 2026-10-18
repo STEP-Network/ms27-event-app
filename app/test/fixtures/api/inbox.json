@@ -1,0 +1,56 @@
+{
+  "items": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "kind": "chat",
+      "title": "Second Person",
+      "body": "Hello from the second account",
+      "deepLink": "ms27://meet/chat/00000000-0000-4000-8000-000000000002",
+      "pushId": null,
+      "readAt": null,
+      "createdAt": "2026-10-18T11:23:51.532Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000003",
+      "kind": "meeting",
+      "title": "Meeting accepted",
+      "body": "Second Person · 10:45 · ZZ49d",
+      "deepLink": "ms27://meet/meeting/00000000-0000-4000-8000-000000000002",
+      "pushId": null,
+      "readAt": null,
+      "createdAt": "2026-10-18T11:23:43.265Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000004",
+      "kind": "seat",
+      "title": "Seat booked",
+      "body": "Creative that earns attention",
+      "deepLink": "ms27://program/session/00000000-0000-4000-8000-000000000005",
+      "pushId": null,
+      "readAt": null,
+      "createdAt": "2026-10-18T11:23:04.461Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000006",
+      "kind": "meeting",
+      "title": "Meeting accepted",
+      "body": "Second Person · 10:45 · ZZ6c4",
+      "deepLink": "ms27://meet/meeting/00000000-0000-4000-8000-000000000007",
+      "pushId": null,
+      "readAt": null,
+      "createdAt": "2026-10-18T10:29:29.576Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000008",
+      "kind": "seat",
+      "title": "Seat booked",
+      "body": "Creative that earns attention",
+      "deepLink": "ms27://program/session/00000000-0000-4000-8000-000000000005",
+      "pushId": null,
+      "readAt": null,
+      "createdAt": "2026-10-18T10:29:20.136Z"
+    }
+  ],
+  "unreadCount": 5,
+  "nextCursor": null
+}

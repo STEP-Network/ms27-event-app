@@ -1,3 +1,170 @@
-# ms27_app
+# Media Summit '27 attendee app
 
-A new Flutter project.
+Flutter app (iOS 16+, Android 7+ / API 24) for the Media Summit '27 attendees: programme, My day,
+offline QR ticket, meetings, chat, share kit, ratings, live Q&A, leads and door scan. The spec is
+`../KRAVSPEC.md`, the design source of truth `../prototype/ms27-app-prototype.html`. The API,
+database and admin screens live in the partner-portal repo (`~/Desktop/v0-media-summit`).
+
+## Run modes
+
+| Mode | Command | Backend |
+|---|---|---|
+| Mock (default, no server) | `flutter run --dart-define-from-file=env/dev.json` | In-memory `MockServer` seeded from `assets/mock/*.json`, scripted pushes, latency 250–600 ms |
+| Portal API locally | `flutter run --dart-define-from-file=env/dev.json --dart-define=BACKEND=http --dart-define=API_BASE_URL=http://localhost:3000/api/v1` | `pnpm dev` in the portal repo (Android emulator: use `http://10.0.2.2:3000/api/v1`) |
+| Production | `flutter build … --dart-define-from-file=env/prod.json` | `https://mediasummit.io/api/v1` |
+
+`env/*.json` hold only flavour, backend kind and public URLs. Anything secret goes in
+`env/*.local.json` (git-ignored) or on the server; nothing in this repo is a credential.
+
+### Dev-only `--dart-define` overrides
+
+All of these are ignored unless `FLAVOR=dev` **and** the build is not a release build
+(`Env.showDevTools`), so a mis-flagged store build cannot pick them up.
+
+| Define | Effect |
+|---|---|
+| `THEME=dark` / `light` | Forces the appearance (the persisted setting is ignored) |
+| `TEXT_SCALE=1.3` / `2.0` | Forces `MediaQuery.textScaler` |
+| `REDUCE_MOTION=true` | Forces `MediaQuery.disableAnimations` (strip stops rotating, live badge stops pulsing) |
+| `MOCK_OFFLINE=true` | Boots the mock backend with no network; every call fails as a transport error |
+| `EVENT_CLOCK_OVERRIDE=true` | Enables the clock chips under More → Prototype controls |
+
+More → Prototype controls (dev builds, mock backend) also has an **Offline (mock)** toggle: on →
+reads come from Drift, writes queue in the outbox; off → the outbox drains in order and sync runs.
+
+## Architecture in one paragraph
+
+Cache-first: screens read Drift streams; `SyncEngine` polls `GET /content/manifest` on start,
+resume, reconnect and every 60 s, pulling only the collections whose version changed (ETag /
+`updated_since`). Writes are optimistic: local row + `outbox` row (priority FIFO, `Idempotency-Key`
+= outbox id, exponential backoff capped at 10 min; transport errors never exhaust the attempts;
+`drainNow()` on reconnect). Terminal 4xx → revert + toast (e.g. 409 `session_full`). Repositories
+sit on an `<X>Api` seam with `Http<X>Api` (Dio) and `Mock<X>Api` implementations. Dates and times
+are rendered with `EventFormat` (Europe/Copenhagen, active locale, 24 h).
+
+## Checks
+
+```sh
+flutter analyze          # 0 issues expected (riverpod_lint runs inside the analyzer)
+flutter test             # unit + widget + golden (goldens on macOS only)
+dart run build_runner build --delete-conflicting-outputs   # after changing freezed/riverpod/drift code
+flutter gen-l10n         # after editing lib/app/l10n/app_{en,da}.arb (generated files are committed)
+```
+
+Notable tests: `test/unit/contrast_test.dart` (every `MsColors` text/background pair ≥ 4.5:1 in
+both themes, WCAG relative luminance), `test/widget/semantics_audit_test.dart` (every tappable
+semantics node on the six main screens has a name; chips/segments expose selection),
+`test/widget/reduced_motion_test.dart`, `test/unit/event_format_test.dart` (en/da, CET/CEST),
+`test/unit/outbox_revert_test.dart` and the idempotency/offline cases in `mock_server_test.dart`.
+
+## Integration flows and screenshots
+
+`tool/drive_shots.sh <device> <out-dir>` runs an integration flow and grabs a host-side screenshot
+each time the test prints `SHOT <name>` (`simctl` on iOS, `adb exec-out screencap` on Android).
+
+```sh
+# full happy path (bind → setup → programme → ticket → social → engagement → staff screens)
+tool/drive_shots.sh <ios-udid> /tmp/shots
+# the same on the Android emulator
+flutter emulators --launch webadview && tool/drive_shots.sh emulator-5554 /tmp/shots-android
+# dark theme / text scaling / reduced motion
+MS27_DRIVE_ARGS="--dart-define=THEME=dark" tool/drive_shots.sh <udid> /tmp/shots-dark
+MS27_DRIVE_TARGET=integration_test/a11y_shots_test.dart MS27_DRIVE_ARGS="--dart-define=TEXT_SCALE=2.0" tool/drive_shots.sh <udid> /tmp/shots-a11y
+# offline matrix: cached screens, queued writes, ordered idempotent replay, 409 revert
+MS27_DRIVE_TARGET=integration_test/offline_flow_test.dart tool/drive_shots.sh <udid> /tmp/shots-offline
+# frame times in profile mode (writes build/perf/program_flow.timeline_summary.json)
+flutter drive --profile --no-dds --driver=test_driver/perf_driver.dart --target=integration_test/perf_test.dart -d emulator-5554 --dart-define-from-file=env/dev.json
+```
+
+`flutter drive --driver=test_driver/integration_test.dart --target=integration_test/<file> -d <device> --dart-define-from-file=env/dev.json`
+is the underlying command; the script only adds the screenshot loop.
+
+## Release builds
+
+```sh
+# Android App Bundle (R8 minify + shrink; signed with the upload key when android/key.properties exists,
+# otherwise with the debug key and a warning so the command still works on any machine)
+flutter build appbundle --release --dart-define-from-file=env/prod.json
+# iOS archive without signing (CI smoke test); real archives go through Xcode / fastlane with the team's certificates
+flutter build ipa --no-codesign --dart-define-from-file=env/prod.json
+```
+
+Store artwork is generated, not hand-exported: `dart run tool/make_brand_assets.dart` writes the
+1024 px icon (150° summit gradient, white wordmark at 60 %), the adaptive-icon foreground and the
+splash logos under `assets/brand/`; then `dart run flutter_launcher_icons` and
+`dart run flutter_native_splash:create` (config in `pubspec.yaml`, background `#1E5AC8`).
+
+Version: `pubspec.yaml` `version: 1.0.0+1` feeds `CFBundleShortVersionString`/`CFBundleVersion`
+and `versionName`/`versionCode`. Bump the `+build` on every upload.
+
+### Android signing
+
+1. Create the upload keystore once (keep it out of the repo):
+   `keytool -genkey -v -keystore ~/keys/ms27-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload`
+2. Copy `android/key.properties.example` to `android/key.properties` (git-ignored) and fill it in.
+3. Enrol the app in Play App Signing; upload the first bundle.
+
+Other Android settings already in place: `allowBackup=false` + `data_extraction_rules.xml`
+(nothing is backed up or transferred), `network_security_config.xml` (HTTPS only; the debug source
+set permits cleartext to `localhost` / `10.0.2.2` for the local API), `proguard-rules.pro` (drift,
+sqlite3, ML Kit for `mobile_scanner`, local notifications), app name in `values/strings.xml`,
+notification channels and the `ms27://` deep-link filter in the manifest.
+
+### iOS settings already in place
+
+`Info.plist`: display name, `CFBundleLocalizations` en + da, camera / photo library / photo add
+usage strings (Danish in `da.lproj/InfoPlist.strings`), `ITSAppUsesNonExemptEncryption = NO`,
+`ms27` URL scheme, `FlutterDeepLinkingEnabled`, `UIBackgroundModes remote-notification`,
+portrait-only on iPhone. `PrivacyInfo.xcprivacy` declares no tracking, the collected data types
+(below) and the required-reason APIs (UserDefaults CA92.1, file timestamp C617.1). Deployment
+target iOS 16.
+
+## What needs an external account before the next step
+
+| Needs | Owner | Blocks |
+|---|---|---|
+| Firebase project under STEP's Google org, iOS + Android apps with the **final** bundle / application ids, APNs `.p8` key, `flutterfire configure` | user | Remote push (`FirebasePushTransport`, `firebase_messaging`), device registration against the API. Until then pushes only flow in-process (see `docs/push.md`). |
+| Apple Developer team: bundle id, Push capability, provisioning, App Store Connect record | user | Signed archives, TestFlight, Wallet pass later |
+| Google Play Console: app record, Play App Signing, upload keystore (`key.properties`) | user | Internal testing track, store listing |
+| Sentry DSN (or decision against it) | user | `sentry_flutter` is not added until a project exists |
+| Final `applicationId` / bundle identifier (today `dk.stepnetwork.ms27_app`) | user + Firebase | Must be fixed before the Firebase apps are created |
+
+## Store checklist
+
+- [ ] Final ids above; bump `version`.
+- [ ] Icons / splash regenerated after any brand change (`tool/make_brand_assets.dart`).
+- [ ] Screenshots: run the drive flows on an iPhone 6.7″ and a 6.1″ simulator and on a Pixel-class emulator (`tool/drive_shots.sh`), light and dark.
+- [ ] Review notes: demo account (any email + code `123456` against the mock; a seeded attendee against the portal), the staff logins for Leads and Door scan, and that the camera is only used for QR scanning.
+- [ ] Age rating: none of the sensitive categories; business event app.
+- [ ] Privacy policy URL on mediasummit.io.
+
+### App Store privacy labels (from `PrivacyInfo.xcprivacy`)
+
+| Data | Linked to user | Tracking | Purpose |
+|---|---|---|---|
+| Email address | yes | no | App functionality (ticket binding, sign-in code, contact exchange) |
+| Name | yes | no | App functionality (profile, attendee list, leads with consent) |
+| Photos or videos (profile photo, user content) | yes | no | App functionality |
+| Device ID (push token / device record) | yes | no | App functionality (push delivery, one active device per ticket) |
+| Product interaction (strip impressions/taps, screen counts, aggregated per minute) | no | no | Analytics, app functionality |
+
+No data is used for tracking; no third-party advertising SDKs; no data brokers.
+
+### Google Play Data safety (same facts)
+
+- Collects: email, name, photos (user-provided), device or other IDs, app interactions. Encrypted in
+  transit (HTTPS only). Users can request deletion in-app (Settings → Delete my account) and by
+  email. Data is not shared with third parties except exhibitors the attendee consented to at ticket
+  purchase (lead sharing, logged and visible under Settings → Shared with).
+- Not collected: location, contacts, financial info, health, messages outside the in-app meeting chat
+  (which is stored on the organiser's server), browsing history, installed apps.
+- Security practices: data encrypted in transit, deletion available, independent review no.
+
+## Accessibility and localisation
+
+Both themes meet WCAG AA (asserted by `contrast_test.dart`); sheets stay light by design, partner
+logos switch to the white variants in dark, the ticket QR stays ink-on-white. Text scaling is
+verified at 130 % and 200 % (`a11y_shots_test.dart`); the tab bar and partner strip clamp their own
+labels like the platform bars do. `MediaQuery.disableAnimations` stops the strip rotation and the
+live-badge pulse. English is the default UI language, Danish the second (`lib/app/l10n`); content
+arrives as `{en, da}` from the API.

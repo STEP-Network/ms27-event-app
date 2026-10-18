@@ -125,6 +125,7 @@ class MyDayScreen extends ConsumerWidget {
           padding: EdgeInsets.only(bottom: bottom),
           children: [
             hero,
+            const Padding(padding: EdgeInsets.only(top: 16), child: OfflineChip()),
             if (items.isEmpty)
               _Empty(l10n: l10n)
             else ...[

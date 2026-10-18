@@ -31,7 +31,8 @@ class BackHeader extends StatelessWidget implements PreferredSizeWidget {
             icon: const MsIcon('back'),
             label: l10n.back,
             onHero: onHero,
-            onPressed: () => context.canPop() ? context.pop() : context.go('/program'),
+            onPressed: () =>
+                context.canPop() ? context.pop() : context.go('/program'),
           ),
           Expanded(
             child: Text(
@@ -39,7 +40,11 @@ class BackHeader extends StatelessWidget implements PreferredSizeWidget {
               textAlign: TextAlign.center,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: MsText.style(size: 17, weight: 700, color: onHero ? Colors.white : c.tx),
+              style: MsText.style(
+                size: 17,
+                weight: 700,
+                color: onHero ? Colors.white : c.tx,
+              ),
             ),
           ),
           trailing ?? const SizedBox(width: 42),
@@ -57,16 +62,35 @@ class PageHeader extends StatelessWidget {
   final List<Widget> actions;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(20, 16, 20, 14),
-    child: Row(
-      children: [
-        Expanded(child: Text(title, style: Theme.of(context).textTheme.displaySmall)),
-        for (var i = 0; i < actions.length; i++) ...[
-          if (i > 0) const SizedBox(width: 8),
-          actions[i],
-        ],
-      ],
-    ),
-  );
+  Widget build(BuildContext context) {
+    final heading = Text(
+      title,
+      style: Theme.of(context).textTheme.displaySmall,
+    );
+    // Above ~130 % text scale the actions no longer fit beside the title
+    // without breaking it letter by letter: stack them under it instead.
+    final stacked =
+        actions.isNotEmpty && MediaQuery.textScalerOf(context).scale(10) > 13;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 14),
+      child: stacked
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                heading,
+                const SizedBox(height: 10),
+                Wrap(spacing: 8, runSpacing: 8, children: actions),
+              ],
+            )
+          : Row(
+              children: [
+                Expanded(child: heading),
+                for (var i = 0; i < actions.length; i++) ...[
+                  if (i > 0) const SizedBox(width: 8),
+                  actions[i],
+                ],
+              ],
+            ),
+    );
+  }
 }

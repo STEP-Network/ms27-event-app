@@ -107,7 +107,12 @@ class _TabButton extends StatelessWidget {
       children: [
         icon,
         const SizedBox(height: 4),
-        Text(tab.label, style: MsText.tab.copyWith(color: color)),
+        // Like the platform tab bars, labels scale to ~130 % and then ellipsise
+        // rather than wrapping ("Progra / m") or pushing the icon out of the bar.
+        MediaQuery.withClampedTextScaling(
+          maxScaleFactor: 1.3,
+          child: Text(tab.label, maxLines: 1, softWrap: false, overflow: TextOverflow.ellipsis, style: MsText.tab.copyWith(color: color)),
+        ),
       ],
     );
     return Semantics(

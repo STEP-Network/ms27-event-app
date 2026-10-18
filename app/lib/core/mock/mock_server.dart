@@ -120,6 +120,10 @@ class MockServer {
   /// write returns the stored response instead of acting twice.
   final Map<String, MockResponse> _idempotent = {};
 
+  /// Every write that reached a route (`POST /sessions/mc2/book`), in order; the
+  /// offline tests assert the outbox replays in sequence without duplicates.
+  final List<String> writeLog = [];
+
   /// Idempotency keys already accepted by `POST /analytics/batch`.
   final Set<String> analyticsKeys = {};
   int analyticsCounters = 0;
@@ -323,6 +327,7 @@ class MockServer {
       if (seen != null) return seen;
     }
     final res = await _dispatch(method, path, body);
+    if (method != 'GET') writeLog.add('$method ${Uri.parse(path).path}');
     if (idempotencyKey != null && method != 'GET' && res.status < 500) _idempotent[idempotencyKey] = res;
     return res;
   }

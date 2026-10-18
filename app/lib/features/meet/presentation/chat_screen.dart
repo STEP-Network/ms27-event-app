@@ -92,6 +92,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
 
     return Scaffold(
       body: SafeArea(
+        // Bottom stays open so the composer's own padding clears the tab bar.
+        bottom: false,
         child: Column(
           children: [
             BackHeader(title: person?.name ?? ''),

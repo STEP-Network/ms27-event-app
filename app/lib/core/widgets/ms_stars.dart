@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../app/l10n/app_localizations.dart';
 import '../../app/theme/ms_colors.dart';
 import 'ms_icon.dart';
 
@@ -13,9 +14,9 @@ class MsStars extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final gold = color ?? (context.ms.isDark ? MsBrand.gold : MsBrand.gold);
+    final gold = color ?? MsBrand.gold;
     return Semantics(
-      label: '$value of 5 stars',
+      label: AppLocalizations.of(context).starsOutOfFive(value),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [

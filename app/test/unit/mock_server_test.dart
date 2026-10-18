@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ms27_app/core/data/api_exception.dart';
 import 'package:ms27_app/core/mock/mock_server.dart';
 import 'package:ms27_app/core/models/models.dart';
 
@@ -18,6 +19,7 @@ class DiskBundle extends CachingAssetBundle {
 MockServer testServer() => MockServer(bundle: DiskBundle(), random: Random(1), minLatency: Duration.zero, maxLatency: const Duration(milliseconds: 1));
 
 void main() {
+  idempotencyAndOfflineTests();
   late MockServer server;
 
   setUp(() => server = testServer());
@@ -128,5 +130,37 @@ void main() {
 
   test('unknown routes are 404', () async {
     expect((await server.handle('GET', '/nope', null)).status, 404);
+  });
+}
+
+/// `Idempotency-Key` replay and the offline switch (plan C4 / spec §10).
+void idempotencyAndOfflineTests() {
+  test('a replayed write with the same Idempotency-Key acts once', () async {
+    final server = testServer();
+    await server.ensureLoaded();
+    server.session = const AuthSession(accountId: MockServer.mockAccountId, email: 'x@y.dk');
+    final before = server.bookedByOthers['mc2'];
+    final first = await server.handle('POST', '/sessions/mc2/book', null, idempotencyKey: 'row-1');
+    final again = await server.handle('POST', '/sessions/mc2/book', null, idempotencyKey: 'row-1');
+    expect(first.status, again.status);
+    expect(again.body, first.body);
+    expect(server.agenda['mc2'], AgendaKind.booked);
+    expect(server.bookedByOthers['mc2'], before);
+    expect(server.writeLog.where((w) => w == 'POST /sessions/mc2/book').length, 1);
+    // A different key is a new request and hits the route again (idempotent 2xx or a 409).
+    final other = await server.handle('POST', '/sessions/mc2/book', null, idempotencyKey: 'row-2');
+    expect(other.status, isNot(500));
+    expect(server.writeLog.where((w) => w == 'POST /sessions/mc2/book').length, 2);
+  });
+
+  test('offline: every call fails as a transport error, nothing is recorded', () async {
+    final server = testServer();
+    await server.ensureLoaded();
+    server.offline = true;
+    await expectLater(server.handle('GET', '/content/manifest', null), throwsA(isA<ApiException>().having((e) => e.isTransport, 'isTransport', isTrue)));
+    await expectLater(server.handle('POST', '/sessions/mc2/book', null, idempotencyKey: 'k'), throwsA(isA<ApiException>()));
+    expect(server.writeLog, isEmpty);
+    server.offline = false;
+    expect((await server.handle('GET', '/content/manifest', null)).status, 200);
   });
 }

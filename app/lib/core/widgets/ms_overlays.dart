@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../app/l10n/app_localizations.dart';
 import '../../app/theme/ms_colors.dart';
 import '../../app/theme/ms_text.dart';
 import 'gradient_hero.dart';
@@ -31,7 +32,8 @@ class ToastController extends _$ToastController {
     return null;
   }
 
-  void show(String message, {VoidCallback? onUndo, String undoLabel = 'Undo'}) {
+  /// [undoLabel] defaults to the localised "Undo" when [onUndo] is given.
+  void show(String message, {VoidCallback? onUndo, String? undoLabel}) {
     _timer?.cancel();
     state = MsToastState(id: ++_seq, message: message, onUndo: onUndo, undoLabel: onUndo == null ? null : undoLabel);
     unawaited(HapticFeedback.lightImpact());
@@ -164,13 +166,13 @@ class _Toast extends ConsumerWidget {
                 Flexible(
                   child: Text(t.message, style: MsText.style(size: 14, weight: 700, color: c.toastTx)),
                 ),
-                if (t.undoLabel != null)
+                if (t.onUndo != null)
                   Padding(
                     padding: const EdgeInsets.only(left: 12),
                     child: GestureDetector(
                       onTap: () => ref.read(toastControllerProvider.notifier).undo(),
                       child: Text(
-                        t.undoLabel!,
+                        t.undoLabel ?? AppLocalizations.of(context).undo,
                         style: MsText.style(size: 14, weight: 800, color: c.toastAcc),
                       ),
                     ),
@@ -224,7 +226,7 @@ class _Banner extends ConsumerWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(b.source, style: MsText.style(size: 12, weight: 500, color: const Color(0xFF555555))),
-                        Text('now', style: MsText.style(size: 12, weight: 500, color: const Color(0xFF555555))),
+                        Text(AppLocalizations.of(context).justNow, style: MsText.style(size: 12, weight: 500, color: const Color(0xFF555555))),
                       ],
                     ),
                     Text(b.title, style: MsText.style(size: 14, weight: 700, color: const Color(0xFF111111))),

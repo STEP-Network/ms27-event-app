@@ -41,6 +41,7 @@ class PracticalInfoScreen extends ConsumerWidget {
           padding: EdgeInsets.only(bottom: bottom),
           children: [
             BackHeader(title: l10n.practicalInfo),
+            const OfflineChip(),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Column(

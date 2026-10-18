@@ -197,26 +197,31 @@ class _SlideRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.ms;
+    // A 54 px logo band: the eyebrow scales to ~120 % and text marks shrink
+    // rather than overflowing at 200 %.
     return Semantics(
       button: true,
       label: slide.accessibilityLabel(lang),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(slide.label.pick(lang), style: MsText.style(size: 10.5, weight: 700, color: c.dim)),
-          const SizedBox(height: 3),
-          Row(
-            children: [
-              for (var i = 0; i < slide.items.length; i++) ...[
-                if (i > 0) const SizedBox(width: 16),
-                PartnerMark(item: slide.items[i]),
+      child: MediaQuery.withClampedTextScaling(
+        maxScaleFactor: 1.2,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(slide.label.pick(lang), maxLines: 1, overflow: TextOverflow.ellipsis, style: MsText.style(size: 10.5, weight: 700, color: c.dim)),
+            const SizedBox(height: 3),
+            Row(
+              children: [
+                for (var i = 0; i < slide.items.length; i++) ...[
+                  if (i > 0) const SizedBox(width: 16),
+                  Flexible(child: PartnerMark(item: slide.items[i])),
+                ],
+                const Spacer(),
+                MsIcon('next', size: 16, color: c.dim),
               ],
-              const Spacer(),
-              MsIcon('next', size: 16, color: c.dim),
-            ],
-          ),
-        ],
+            ),
+          ],
+        ),
       ),
     );
   }

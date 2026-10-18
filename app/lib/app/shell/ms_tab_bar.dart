@@ -43,15 +43,26 @@ class MsTabBar extends StatelessWidget {
       children: [
         Positioned.fill(
           child: ClipRect(
-            child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: c.tabBg,
-                  border: Border(top: BorderSide(color: c.line)),
-                ),
-              ),
-            ),
+            // The backdrop blur is the single most expensive raster op while a
+            // list scrolls under the bar (profile run on the Android emulator:
+            // p90 raster 32 ms). Android gets a near-opaque bar instead; iOS
+            // keeps the prototype's frosted glass.
+            child: Theme.of(context).platform == TargetPlatform.android
+                ? DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: Color.alphaBlend(c.tabBg, c.app),
+                      border: Border(top: BorderSide(color: c.line)),
+                    ),
+                  )
+                : BackdropFilter(
+                    filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: c.tabBg,
+                        border: Border(top: BorderSide(color: c.line)),
+                      ),
+                    ),
+                  ),
           ),
         ),
         Padding(

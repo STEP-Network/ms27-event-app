@@ -92,9 +92,35 @@ class SyncEngine {
     await tick();
   }
 
+  /// One sync pass. A tick requested while another is running is coalesced
+  /// into one more pass afterwards (a reconnect must not be lost because the
+  /// periodic tick happened to be in flight).
   Future<void> tick({bool personalOnly = false}) async {
-    if (_ticking) return;
+    if (_ticking) {
+      _rerun = true;
+      _rerunPersonalOnly &= personalOnly;
+      return;
+    }
     _ticking = true;
+    try {
+      var again = true;
+      var personal = personalOnly;
+      while (again) {
+        _rerun = false;
+        _rerunPersonalOnly = true;
+        await _runTick(personalOnly: personal);
+        again = _rerun;
+        personal = _rerunPersonalOnly;
+      }
+    } finally {
+      _ticking = false;
+    }
+  }
+
+  bool _rerun = false;
+  bool _rerunPersonalOnly = true;
+
+  Future<void> _runTick({required bool personalOnly}) async {
     try {
       if (!_healthChecked && !Env.isMock) await _checkHealth();
       final bound = (await _ref.read(authRepositoryProvider).currentSession()) != null;
@@ -103,12 +129,14 @@ class SyncEngine {
       // by the outbox, so against the mock only re-pull after a drain or a bind.
       final personal = bound && (!Env.isMock || personalOnly || !_personalSeeded);
       if (personal) await _syncPersonal();
+      final wasOffline = _ref.read(syncStatusProvider).offline || _ref.read(outboxWorkerProvider).offline;
       _status.online();
+      // The network is back (no connectivity event needed): replay the parked
+      // outbox in queue order; its drained stream then refreshes personal data.
+      if (wasOffline) unawaited(_ref.read(outboxWorkerProvider).drainNow());
     } catch (e, st) {
       debugPrint('sync tick failed: $e\n$st');
       _status.failed(e.toString(), network: e is ApiException && e.isRetryable);
-    } finally {
-      _ticking = false;
     }
   }
 

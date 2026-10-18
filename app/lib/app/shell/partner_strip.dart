@@ -212,11 +212,18 @@ class _SlideRow extends StatelessWidget {
             const SizedBox(height: 3),
             Row(
               children: [
-                for (var i = 0; i < slide.items.length; i++) ...[
-                  if (i > 0) const SizedBox(width: 16),
-                  Flexible(child: PartnerMark(item: slide.items[i])),
-                ],
-                const Spacer(),
+                Expanded(
+                  child: Row(
+                    children: [
+                      for (var i = 0; i < slide.items.length; i++) ...[
+                        if (i > 0) const SizedBox(width: 16),
+                        // Logos keep their width; text marks take what is left and ellipsise.
+                        if (slide.items[i].isText) Flexible(child: PartnerMark(item: slide.items[i])) else PartnerMark(item: slide.items[i]),
+                      ],
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8),
                 MsIcon('next', size: 16, color: c.dim),
               ],
             ),

@@ -42,6 +42,13 @@ class OutboxDao extends DatabaseAccessor<AppDatabase> with _$OutboxDaoMixin {
     return (await q.getSingle()).read(count) ?? 0;
   }
 
+  /// Offline: pushes every pending row that is due before [until] out to
+  /// [until], without counting an attempt, so the queue waits for a reconnect.
+  Future<void> parkAllPending(DateTime until, {String? error}) =>
+      (update(outbox)..where((t) => t.status.equals(OutboxStatus.pending) & t.nextAttemptAt.isSmallerThanValue(until))).write(
+        OutboxCompanion(nextAttemptAt: Value(until), lastError: Value(error)),
+      );
+
   /// Pulls every pending row's next attempt forward to [now] (reconnect).
   Future<void> makeAllDue(DateTime now) =>
       (update(outbox)..where((t) => t.status.equals(OutboxStatus.pending) & t.nextAttemptAt.isBiggerThanValue(now))).write(OutboxCompanion(nextAttemptAt: Value(now)));

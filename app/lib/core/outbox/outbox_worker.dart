@@ -99,6 +99,11 @@ class OutboxWorker {
   Timer? _retryTimer;
   bool _draining = false;
   bool _again = false;
+  bool _offline = false;
+
+  /// True after a transport error parked the queue; cleared by [drainNow] or
+  /// the next successful send.
+  bool get offline => _offline;
 
   /// Fires after each drain pass that processed at least one row.
   Stream<void> get drained => _drained.stream;
@@ -144,17 +149,28 @@ class OutboxWorker {
       var processed = 0;
       do {
         _again = false;
-        final rows = await _db.outboxDao.due(DateTime.now());
-        for (final row in rows) {
+        // One row at a time, re-reading the queue after each: rows that become
+        // due meanwhile (a reconnect's drainNow) join in priority/FIFO order.
+        while (true) {
+          final rows = await _db.outboxDao.due(DateTime.now());
+          if (rows.isEmpty) break;
+          final row = rows.first;
           processed++;
           final result = await _transport.send(row);
           if (result.isOk) {
+            _offline = false;
             await _db.outboxDao.markDone(row.id);
             await _complete(row, result);
-          } else if (result.error!.isRetryable && (result.error!.isTransport || row.attempts + 1 < maxAttempts)) {
-            // Transport errors (offline) never exhaust the attempts: the row waits,
-            // with capped backoff, until the network is back; a reconnect calls
-            // [drainNow].
+          } else if (result.error!.isTransport) {
+            // Offline: park the whole queue instead of retrying row by row with
+            // backoff. Nothing is attempted again until a reconnect ([drainNow],
+            // from a connectivity event or the next successful sync tick) or a
+            // new enqueue; that keeps the replay strictly in queue order and
+            // never exhausts a row's attempts while the network is down.
+            _offline = true;
+            await _db.outboxDao.parkAllPending(DateTime.now().add(const Duration(seconds: 30)), error: result.error.toString());
+            break;
+          } else if (result.error!.isRetryable && row.attempts + 1 < maxAttempts) {
             final attempts = row.attempts + 1;
             final delay = baseDelay * pow(2, attempts - 1).toDouble();
             final capped = delay > const Duration(minutes: 10) ? const Duration(minutes: 10) : delay;
@@ -194,8 +210,12 @@ class OutboxWorker {
 
   /// Reconnect path: every pending row becomes due at once, then drains in order.
   Future<void> drainNow() async {
-    await _db.outboxDao.makeAllDue(DateTime.now());
+    // Cancel the backoff timer first so a single retried row cannot slip ahead
+    // of the queue while the rows are being made due.
     _retryTimer?.cancel();
+    _retryTimer = null;
+    _offline = false;
+    await _db.outboxDao.makeAllDue(DateTime.now());
     await drain();
   }
 

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -42,7 +43,9 @@ Future<void> _settle(WidgetTester tester, [int frames = 15]) async {
 Future<void> _shot(IntegrationTestWidgetsFlutterBinding binding, String name) async {
   debugPrint('SHOT $name');
   await Future<void>.delayed(const Duration(milliseconds: 2500));
-  await binding.takeScreenshot(name);
+  // Android needs convertFlutterSurfaceToImage() for in-app captures and the
+  // host grabs the screen with adb anyway; keep the in-app capture for iOS.
+  if (!Platform.isAndroid) await binding.takeScreenshot(name);
 }
 
 void main() {
@@ -61,6 +64,10 @@ void main() {
     await _waitFor(tester, find.byType(TextField));
     await tester.enterText(find.byType(TextField).first, 'maria@stepnetwork.dk');
     await tester.pump();
+    // On Android the soft keyboard covers the button; drop focus first.
+    FocusManager.instance.primaryFocus?.unfocus();
+    await _settle(tester, 5);
+    await tester.ensureVisible(find.byType(MsButton).first);
     await tester.tap(find.byType(MsButton).first);
     await _waitFor(tester, find.byType(CodeInput));
     await _settle(tester, 5);

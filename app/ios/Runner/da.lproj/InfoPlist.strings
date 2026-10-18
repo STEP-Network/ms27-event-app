@@ -1,0 +1,5 @@
+/* Danish usage strings (English lives in Info.plist). */
+"CFBundleDisplayName" = "Media Summit '27";
+"NSCameraUsageDescription" = "Kameraet scanner billetbekræftelser og andre deltageres kontaktkoder.";
+"NSPhotoLibraryUsageDescription" = "Vælg et profilbillede til din deltagerprofil og del billeder.";
+"NSPhotoLibraryAddUsageDescription" = "Gem dine LinkedIn-delingsbilleder i dit fotobibliotek.";

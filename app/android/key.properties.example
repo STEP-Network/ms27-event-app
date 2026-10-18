@@ -1,0 +1,7 @@
+# Copy to android/key.properties (git-ignored) on the machine that builds the
+# release bundle. Values point at the Play *upload* keystore; Play App Signing
+# holds the app signing key. Never commit the real file or the keystore.
+storeFile=/absolute/path/to/ms27-upload.jks
+storePassword=CHANGE_ME
+keyAlias=upload
+keyPassword=CHANGE_ME

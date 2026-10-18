@@ -79,6 +79,47 @@ flutter drive --profile --no-dds --driver=test_driver/perf_driver.dart --target=
 `flutter drive --driver=test_driver/integration_test.dart --target=integration_test/<file> -d <device> --dart-define-from-file=env/dev.json`
 is the underlying command; the script only adds the screenshot loop.
 
+## End-to-end against the real API (`tool/e2e_http.sh`)
+
+```sh
+# iOS simulator; starts its own portal server on port 3300 against the Neon dev branch and stops it afterwards
+E2E_START_API=1 tool/e2e_http.sh <ios-udid> /tmp/shots-e2e
+# a server you already run on 3300 (E2E_API_URL to point elsewhere); the Android emulator reaches the host on 10.0.2.2
+tool/e2e_http.sh emulator-5554 /tmp/shots-e2e-android
+```
+
+Drives `integration_test/e2e_http_test.dart` with `--dart-define=BACKEND=http` against the portal API
+on the **Neon dev branch** (`DATABASE_URL_DEV` / `DATABASE_URL_DEV_POOLED` in the portal's `.env.local`,
+read line by line, never printed; `PORTAL_DIR` defaults to `~/Desktop/v0-media-summit`). Two seeded
+demo tickets take part (`E2E_EMAIL`, default `mette.holm@example.com`; `E2E_SECOND_EMAIL`, default
+`jonas.sorensen@example.com`); the portal's dev-only `scripts/app-e2e-fixtures.ts` creates the
+`ZZ-TEST-E2E` meeting location and already-ended session the flow needs and removes them again at the
+end, whatever happened.
+
+**Codes.** The server honours only the newest unconsumed code per email and the app's own "Send
+code" mints one, so a code cannot be passed in up front. The test prints
+`E2E NEED_CODE <email> <nonce> start|nostart` to the drive log; the wrapper mints (`start`) or reads
+back (`nostart`) the six digits with the portal's `scripts/app-e2e-code.ts` (dev branch only: the code
+hash is recovered with the server's pepper) and serves them to the device from `<out-dir>/handoff/`
+over a local file server (`E2E_HANDOFF_PORT`, default 3301, `--dart-define=E2E_CODE_URL`). Optional
+`E2E_SECOND_CODE` pre-supplies the second account's code; `E2E_CODE` pre-supplies the first one, in
+which case that sign-in goes through the repository rather than the email step.
+
+The flow (screenshots `e2e-*.png` and `drive.log` in the out dir): onboard by email + code → setup
+(work type, interests, visible on) → programme from the API (24 sessions) → add a session → book a
+masterclass (`/availability` moves) → My day → Ticket (server QR payload) → Meet lists the second
+account (signed in by the test with `POST /auth/verify`, opted in via `PATCH /me`) → meeting request
+(slot + the fixture location) → accepted from the second session → chat both ways → contact scan with
+the second account's code → People I met → inbox → rating of the ended session → NPS → notification
+mute round-trip (`PUT /me/prefs`) → sign out → sign in again with a fresh code on the same device (the
+token rotates, the old one answers 401, setup is skipped, agenda / booking / meeting / contact / rating /
+prefs come back from the server) → the account's test data is removed through the API.
+
+Server read-backs use the app's own bearer token out of secure storage; the second account's token
+lives only in the test process. Dart-defines: `E2E_EMAIL`, `E2E_SECOND_EMAIL`, `E2E_ENDED_SESSION_ID`,
+`E2E_CODE_URL`, optional `E2E_CODE`, `E2E_SECOND_CODE` (pass them by hand through `MS27_DRIVE_ARGS`
+with `MS27_DRIVE_TARGET=integration_test/e2e_http_test.dart`).
+
 ## Release builds
 
 ```sh

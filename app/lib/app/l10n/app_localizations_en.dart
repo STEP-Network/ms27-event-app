@@ -333,7 +333,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String seatsLeft(int left) {
-    return '$left seats left';
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left seats left',
+      one: '1 seat left',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -364,7 +370,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String peopleWaiting(int count) {
-    return '$count people are waiting.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people are waiting.',
+      one: '1 person is waiting.',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -425,7 +437,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String itemsOverlap(int count) {
-    return '$count items overlap';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items overlap',
+      one: '1 item overlaps',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -515,7 +533,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get partnersSub => 'Sponsors and afsendere';
+  String get partnersSub => 'Sponsors and exhibitors';
 
   @override
   String get rateSummit => 'Rate Media Summit \'27';
@@ -796,7 +814,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String rateCardMore(int count) {
-    return '$count sessions to rate. ';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sessions to rate. ',
+      one: '1 session to rate. ',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -995,7 +1019,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String rateSummitOneMore(int count) {
-    return 'You rated $count sessions. One last question';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You rated $count sessions. One last question',
+      one: 'You rated 1 session. One last question',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1013,7 +1043,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String savedContacts(int count) {
-    return '$count saved contacts';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count saved contacts',
+      one: '1 saved contact',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1177,7 +1213,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String tablesFree(int count) {
-    return '$count tables free';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tables free',
+      one: '1 table free',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1826,4 +1868,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get devOfflineSub =>
       'No network: screens read the cache, writes wait in the outbox.';
+
+  @override
+  String starsOutOfFive(int count) {
+    return '$count of 5 stars';
+  }
 }

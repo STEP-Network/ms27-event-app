@@ -3,13 +3,13 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/l10n/locale_setting.dart';
 import '../../../app/theme/ms_colors.dart';
 import '../../../app/theme/ms_text.dart';
 import '../../../core/data/api_exception.dart';
+import '../../../core/logic/event_format.dart';
 import '../../../core/models/models.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../leads/presentation/lead_scan_page.dart';
@@ -221,7 +221,7 @@ class _ResultCard extends StatelessWidget {
         ),
       );
     }
-    final at = r.checkedInAt == null ? '' : DateFormat.Hm(locale).format(r.checkedInAt!.toLocal());
+    final at = r.checkedInAt == null ? '' : EventFormat.time(r.checkedInAt!, locale);
     final color = r.alreadyCheckedIn ? c.warn : c.ok;
     return Semantics(
       liveRegion: true,

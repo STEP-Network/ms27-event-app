@@ -23,7 +23,7 @@ void main() {
     expect(find.text('Requested'), findsOneWidget); // p9 outgoing
     expect(find.textContaining('Met'), findsWidgets); // p1 saved
     expect(find.text('People I met'), findsOneWidget);
-    expect(find.text('1 saved contacts'), findsOneWidget);
+    expect(find.text('1 saved contact'), findsOneWidget);
     expect(find.text('Suggested for you'), findsNothing);
     expect(find.textContaining("You're hidden"), findsNothing);
   });

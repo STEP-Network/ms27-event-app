@@ -210,7 +210,7 @@
     }
   },
   "yourSeatIsBooked": "Your seat is booked",
-  "seatsLeft": "{left} seats left",
+  "seatsLeft": "{left, plural, =1{1 seat left} other{{left} seats left}}",
   "@seatsLeft": {
     "placeholders": {
       "left": {
@@ -236,7 +236,7 @@
   "leaveWaitlist": "Leave waitlist",
   "waitlistPushNote": "We'll send a push if a seat opens.",
   "joinWaitlist": "Join waitlist",
-  "peopleWaiting": "{count} people are waiting.",
+  "peopleWaiting": "{count, plural, =1{1 person is waiting.} other{{count} people are waiting.}}",
   "@peopleWaiting": {
     "placeholders": {
       "count": {
@@ -288,7 +288,7 @@
   "myDayEmptyTitle": "Nothing planned yet",
   "myDayEmptyBody": "Tap the plus on any session in the program to build your day.",
   "openTheProgram": "Open the program",
-  "itemsOverlap": "{count} items overlap",
+  "itemsOverlap": "{count, plural, =1{1 item overlaps} other{{count} items overlap}}",
   "@itemsOverlap": {
     "placeholders": {
       "count": {
@@ -349,7 +349,7 @@
       }
     }
   },
-  "partnersSub": "Sponsors and afsendere",
+  "partnersSub": "Sponsors and exhibitors",
   "rateSummit": "Rate Media Summit '27",
   "rateSummitSub": "Takes 20 seconds",
   "settingsAndPrivacy": "Settings and privacy",
@@ -484,7 +484,7 @@
       }
     }
   },
-  "rateCardMore": "{count} sessions to rate. ",
+  "rateCardMore": "{count, plural, =1{1 session to rate. } other{{count} sessions to rate. }}",
   "@rateCardMore": {
     "placeholders": {
       "count": {
@@ -598,7 +598,7 @@
       }
     }
   },
-  "rateSummitOneMore": "You rated {count} sessions. One last question",
+  "rateSummitOneMore": "{count, plural, =1{You rated 1 session. One last question} other{You rated {count} sessions. One last question}}",
   "@rateSummitOneMore": {
     "placeholders": {
       "count": {
@@ -610,7 +610,7 @@
   "meetSearchLabel": "Search attendees",
   "hiddenWarning": "You're hidden. Others can't find you or request meetings.",
   "suggestedForYou": "Suggested for you",
-  "savedContacts": "{count} saved contacts",
+  "savedContacts": "{count, plural, =1{1 saved contact} other{{count} saved contacts}}",
   "@savedContacts": {
     "placeholders": {
       "count": {
@@ -790,7 +790,7 @@
   },
   "chooseATimeFirst": "Choose a time first.",
   "where": "Where",
-  "tablesFree": "{count} tables free",
+  "tablesFree": "{count, plural, =1{1 table free} other{{count} tables free}}",
   "@tablesFree": {
     "placeholders": {
       "count": {
@@ -1178,5 +1178,13 @@
   "forcedUpdateBody": "This version is too old to talk to the summit servers. Install the latest update to continue.",
   "forcedUpdateCta": "Open the store",
   "devOffline": "Offline (mock)",
-  "devOfflineSub": "No network: screens read the cache, writes wait in the outbox."
+  "devOfflineSub": "No network: screens read the cache, writes wait in the outbox.",
+  "starsOutOfFive": "{count} of 5 stars",
+  "@starsOutOfFive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -1,0 +1,31 @@
+import 'package:intl/intl.dart';
+import 'package:timezone/timezone.dart' as tz;
+
+import '../clock/event_date.dart';
+
+/// Dates and times shown to attendees: always on the event's clock
+/// (Europe/Copenhagen, whatever the phone's zone) and in the active UI locale,
+/// 24-hour. Danish follows the national conventions ("torsdag den 28. januar
+/// 2027", "28. jan.").
+abstract final class EventFormat {
+  static tz.TZDateTime inEventZone(DateTime instant) => tz.TZDateTime.from(instant, EventDate.location);
+
+  static bool _da(String locale) => locale.toLowerCase().startsWith('da');
+
+  static String _cap(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
+
+  /// Pass card: "Thu 28 Jan 2027" / "Tor. 28. jan. 2027".
+  static String dateShort(String locale) =>
+      _cap(DateFormat(_da(locale) ? 'EEE d. MMM yyyy' : 'EEE d MMM yyyy', locale).format(EventDate.midnight));
+
+  /// Hero lines: "Thursday 28 January 2027" / "Torsdag den 28. januar 2027".
+  static String dateLong(String locale) =>
+      _cap(DateFormat(_da(locale) ? "EEEE 'den' d. MMMM yyyy" : 'EEEE d MMMM yyyy', locale).format(EventDate.midnight));
+
+  /// "09:28" on the event clock. Always `HH:mm`: the programme's own times are
+  /// written that way, so the Danish CLDR "09.28" would look inconsistent.
+  static String time(DateTime instant, String locale) => DateFormat('HH:mm', locale).format(inEventZone(instant));
+
+  /// "28 Jan" / "28. jan." for inbox rows older than yesterday.
+  static String dayMonth(DateTime instant, String locale) => DateFormat.MMMd(locale).format(inEventZone(instant));
+}

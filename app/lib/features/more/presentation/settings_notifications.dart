@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/l10n/locale_setting.dart';
 import '../../../app/theme/ms_colors.dart';
 import '../../../app/theme/ms_text.dart';
+import '../../../core/logic/event_format.dart';
 import '../../../core/models/models.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../profile/data/cached_profile_repository.dart';
@@ -96,8 +96,8 @@ class SharedWithSection extends ConsumerWidget {
                               Text(co.name, style: MsText.bold15.copyWith(color: c.tx)),
                               Text(
                                 co.standNo == null
-                                    ? l10n.sharedWithScannedAt(DateFormat.Hm(locale).format(co.sharedAt.toLocal()))
-                                    : l10n.sharedWithStandScannedAt(co.standNo!, DateFormat.Hm(locale).format(co.sharedAt.toLocal())),
+                                    ? l10n.sharedWithScannedAt(EventFormat.time(co.sharedAt, locale))
+                                    : l10n.sharedWithStandScannedAt(co.standNo!, EventFormat.time(co.sharedAt, locale)),
                                 style: MsText.small.copyWith(color: c.dim),
                               ),
                             ],

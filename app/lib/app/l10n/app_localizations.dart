@@ -671,7 +671,7 @@ abstract class AppLocalizations {
   /// No description provided for @seatsLeft.
   ///
   /// In en, this message translates to:
-  /// **'{left} seats left'**
+  /// **'{left, plural, =1{1 seat left} other{{left} seats left}}'**
   String seatsLeft(int left);
 
   /// No description provided for @bookedOfCapacity.
@@ -725,7 +725,7 @@ abstract class AppLocalizations {
   /// No description provided for @peopleWaiting.
   ///
   /// In en, this message translates to:
-  /// **'{count} people are waiting.'**
+  /// **'{count, plural, =1{1 person is waiting.} other{{count} people are waiting.}}'**
   String peopleWaiting(int count);
 
   /// No description provided for @about.
@@ -809,7 +809,7 @@ abstract class AppLocalizations {
   /// No description provided for @itemsOverlap.
   ///
   /// In en, this message translates to:
-  /// **'{count} items overlap'**
+  /// **'{count, plural, =1{1 item overlaps} other{{count} items overlap}}'**
   String itemsOverlap(int count);
 
   /// No description provided for @itemsOverlapHint.
@@ -965,7 +965,7 @@ abstract class AppLocalizations {
   /// No description provided for @partnersSub.
   ///
   /// In en, this message translates to:
-  /// **'Sponsors and afsendere'**
+  /// **'Sponsors and exhibitors'**
   String get partnersSub;
 
   /// No description provided for @rateSummit.
@@ -1463,7 +1463,7 @@ abstract class AppLocalizations {
   /// No description provided for @rateCardMore.
   ///
   /// In en, this message translates to:
-  /// **'{count} sessions to rate. '**
+  /// **'{count, plural, =1{1 session to rate. } other{{count} sessions to rate. }}'**
   String rateCardMore(int count);
 
   /// No description provided for @ticketNumberPending.
@@ -1817,7 +1817,7 @@ abstract class AppLocalizations {
   /// No description provided for @rateSummitOneMore.
   ///
   /// In en, this message translates to:
-  /// **'You rated {count} sessions. One last question'**
+  /// **'{count, plural, =1{You rated 1 session. One last question} other{You rated {count} sessions. One last question}}'**
   String rateSummitOneMore(int count);
 
   /// No description provided for @meetSearchPlaceholder.
@@ -1847,7 +1847,7 @@ abstract class AppLocalizations {
   /// No description provided for @savedContacts.
   ///
   /// In en, this message translates to:
-  /// **'{count} saved contacts'**
+  /// **'{count, plural, =1{1 saved contact} other{{count} saved contacts}}'**
   String savedContacts(int count);
 
   /// No description provided for @speaker.
@@ -2105,7 +2105,7 @@ abstract class AppLocalizations {
   /// No description provided for @tablesFree.
   ///
   /// In en, this message translates to:
-  /// **'{count} tables free'**
+  /// **'{count, plural, =1{1 table free} other{{count} tables free}}'**
   String tablesFree(int count);
 
   /// No description provided for @fullLabel.
@@ -3205,6 +3205,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No network: screens read the cache, writes wait in the outbox.'**
   String get devOfflineSub;
+
+  /// No description provided for @starsOutOfFive.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of 5 stars'**
+  String starsOutOfFive(int count);
 }
 
 class _AppLocalizationsDelegate

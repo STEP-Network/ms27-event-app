@@ -16,7 +16,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String get tabProgram => 'Program';
 
   @override
-  String get tabMyDay => 'Min dag';
+  String get tabMyDay => 'Mit program';
 
   @override
   String get tabTicket => 'Billet';
@@ -187,7 +187,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String nextInYourDay(int minutes) {
-    return 'Næste i din dag, om $minutes min';
+    return 'Næste i dit program, om $minutes min';
   }
 
   @override
@@ -233,7 +233,7 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
-  String get overlapsYourDay => 'Overlapper din dag';
+  String get overlapsYourDay => 'Overlapper dit program';
 
   @override
   String get book => 'Book';
@@ -248,34 +248,34 @@ class AppLocalizationsDa extends AppLocalizations {
   String get waiting => 'Venter';
 
   @override
-  String get addToMyDay => 'Føj til Min dag';
+  String get addToMyDay => 'Føj til Mit program';
 
   @override
-  String get removeFromMyDay => 'Fjern fra Min dag';
+  String get removeFromMyDay => 'Fjern fra Mit program';
 
   @override
   String addToMyDayLabel(String title) {
-    return 'Føj til Min dag: $title';
+    return 'Føj til Mit program: $title';
   }
 
   @override
   String removeFromMyDayLabel(String title) {
-    return 'Fjern fra Min dag: $title';
+    return 'Fjern fra Mit program: $title';
   }
 
   @override
-  String get inMyDay => 'I Min dag';
+  String get inMyDay => 'I Mit program';
 
   @override
   String programDemoNote(String clock) {
-    return 'Eksempelprogram. Eventur: $clock. Skift det under Mere.';
+    return 'Eksempelprogram. Eventets ur: $clock. Skift det under Mere.';
   }
 
   @override
   String get afterTheEvent => 'efter eventet';
 
   @override
-  String get toastAddedToMyDay => 'Føjet til Min dag';
+  String get toastAddedToMyDay => 'Føjet til Mit program';
 
   @override
   String toastAddedOverlaps(String title) {
@@ -283,7 +283,7 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
-  String get toastRemovedFromMyDay => 'Fjernet fra Min dag';
+  String get toastRemovedFromMyDay => 'Fjernet fra Mit program';
 
   @override
   String get toastSeatBooked => 'Plads booket';
@@ -319,7 +319,7 @@ class AppLocalizationsDa extends AppLocalizations {
     String to,
     String more,
   ) {
-    return '$verb $title ($from–$to)$more i din dag.';
+    return '$verb $title ($from–$to)$more i dit program.';
   }
 
   @override
@@ -332,7 +332,13 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String seatsLeft(int left) {
-    return '$left pladser tilbage';
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left pladser tilbage',
+      one: '1 plads tilbage',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -347,10 +353,10 @@ class AppLocalizationsDa extends AppLocalizations {
   String get cancelFreesSeat => 'Annullering frigiver pladsen til ventelisten.';
 
   @override
-  String get bookASeat => 'Book en plads';
+  String get bookASeat => 'Book plads';
 
   @override
-  String get bookingAddsToMyDay => 'Booking føjer den til Min dag.';
+  String get bookingAddsToMyDay => 'Booking føjer den til Mit program.';
 
   @override
   String get leaveWaitlist => 'Forlad venteliste';
@@ -360,18 +366,24 @@ class AppLocalizationsDa extends AppLocalizations {
       'Vi sender en push, hvis en plads bliver ledig.';
 
   @override
-  String get joinWaitlist => 'Skriv mig på ventelisten';
+  String get joinWaitlist => 'Tilmeld venteliste';
 
   @override
   String peopleWaiting(int count) {
-    return '$count personer venter.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count personer venter.',
+      one: '1 person venter.',
+    );
+    return '$_temp0';
   }
 
   @override
   String get about => 'Om';
 
   @override
-  String get showOnMap => 'Vis på kort';
+  String get showOnMap => 'Vis på kortet';
 
   @override
   String placeMasterclass(String room) {
@@ -387,7 +399,7 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
-  String get myDayTitle => 'Min dag';
+  String get myDayTitle => 'Mit program';
 
   @override
   String myDayItemsPlanned(int count) {
@@ -411,21 +423,27 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get addToCalendarStub =>
-      'I den rigtige app føjer dette din dag til din kalender';
+      'I den rigtige app føjer dette dit program til din kalender';
 
   @override
   String get myDayEmptyTitle => 'Intet planlagt endnu';
 
   @override
   String get myDayEmptyBody =>
-      'Tryk på plus ved en session i programmet for at bygge din dag.';
+      'Tryk på plus ved en session for at sammensætte dit program.';
 
   @override
   String get openTheProgram => 'Åbn programmet';
 
   @override
   String itemsOverlap(int count) {
-    return '$count punkter overlapper';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count punkter overlapper',
+      one: '1 punkt overlapper',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -434,7 +452,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get remindersOnNote =>
-      'Påmindelser slået til: vi prikker til dig 10 min før hvert punkt.';
+      'Påmindelser slået til: vi giver dig et prik 10 min før hvert punkt.';
 
   @override
   String nowLabel(String time) {
@@ -498,7 +516,7 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
-  String get allCaughtUp => 'Du er ajour';
+  String get allCaughtUp => 'Alt er læst';
 
   @override
   String get practicalInfoSub => 'Transport, wifi, garderobe';
@@ -507,15 +525,15 @@ class AppLocalizationsDa extends AppLocalizations {
   String get venueMapSub => 'Scener og lokaler';
 
   @override
-  String get peopleIMet => 'Folk jeg mødte';
+  String get peopleIMet => 'Folk jeg har mødt';
 
   @override
   String savedCount(int count) {
-    return '$count gemt';
+    return '$count gemte';
   }
 
   @override
-  String get partnersSub => 'Sponsorer og afsendere';
+  String get partnersSub => 'Sponsorer og udstillere';
 
   @override
   String get rateSummit => 'Bedøm Media Summit \'27';
@@ -533,7 +551,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String get prototypeControls => 'Prototypekontroller';
 
   @override
-  String get eventClock => 'Eventur';
+  String get eventClock => 'Eventets ur';
 
   @override
   String get eventClockHint =>
@@ -572,7 +590,8 @@ class AppLocalizationsDa extends AppLocalizations {
   String get sessionReminders => 'Sessionspåmindelser';
 
   @override
-  String get sessionRemindersSub => '10 minutter før hvert punkt i Min dag.';
+  String get sessionRemindersSub =>
+      '10 minutter før hvert punkt i Mit program.';
 
   @override
   String get privacy => 'Privatliv';
@@ -771,10 +790,10 @@ class AppLocalizationsDa extends AppLocalizations {
   String get waitlistClosed => 'Ventelisten er lukket for denne session';
 
   @override
-  String get calendarShared => 'Din dag er klar til din kalender';
+  String get calendarShared => 'Dit program er klar til din kalender';
 
   @override
-  String get calendarEmpty => 'Tilføj noget til Min dag først';
+  String get calendarEmpty => 'Føj noget til Mit program først';
 
   @override
   String get icsTitle => 'Media Summit \'27';
@@ -795,7 +814,13 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String rateCardMore(int count) {
-    return '$count sessioner at bedømme. ';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sessioner at bedømme. ',
+      one: '1 session at bedømme. ',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -811,7 +836,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get reminderChannelDescription =>
-      '10 minutter før hvert punkt i Min dag';
+      '10 minutter før hvert punkt i Mit program';
 
   @override
   String get reminderInboxTitle => 'Starter snart';
@@ -998,7 +1023,13 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String rateSummitOneMore(int count) {
-    return 'Du har bedømt $count sessioner. Et sidste spørgsmål';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Du har bedømt $count sessioner. Et sidste spørgsmål',
+      one: 'Du har bedømt 1 session. Et sidste spørgsmål',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1009,14 +1040,20 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get hiddenWarning =>
-      'Du er skjult. Andre kan ikke finde dig eller bede om møder.';
+      'Du er skjult. Andre kan ikke finde dig eller anmode om møder.';
 
   @override
   String get suggestedForYou => 'Foreslået til dig';
 
   @override
   String savedContacts(int count) {
-    return '$count gemte kontakter';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gemte kontakter',
+      one: '1 gemt kontakt',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1029,7 +1066,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String get wantsToMeet => 'Vil mødes';
 
   @override
-  String get requested => 'Anmodet';
+  String get requested => 'Afventer svar';
 
   @override
   String get met => 'Mødt';
@@ -1069,7 +1106,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String get decline => 'Afvis';
 
   @override
-  String get requestSent => 'Anmodning sendt';
+  String get requestSent => 'Forespørgsel sendt';
 
   @override
   String requestSentBody(String time, String place, String firstName) {
@@ -1078,32 +1115,32 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String inPeopleIMetSince(String at) {
-    return 'I Folk jeg mødte siden $at';
+    return 'I Folk jeg har mødt siden $at';
   }
 
   @override
-  String get saveToPeopleIMet => 'Gem i Folk jeg mødte';
+  String get saveToPeopleIMet => 'Gem i Folk jeg har mødt';
 
   @override
-  String get toastSavedToPeopleIMet => 'Gemt i Folk jeg mødte';
+  String get toastSavedToPeopleIMet => 'Gemt i Folk jeg har mødt';
 
   @override
   String toastSavedNamed(String name) {
-    return 'Gemte $name i Folk jeg mødte';
+    return '$name er gemt i Folk jeg har mødt';
   }
 
   @override
-  String get toastContactRemoved => 'Fjernet fra Folk jeg mødte';
+  String get toastContactRemoved => 'Fjernet fra Folk jeg har mødt';
 
   @override
-  String get toastMeetingConfirmed => 'Møde bekræftet. Tilføjet til Min dag';
+  String get toastMeetingConfirmed => 'Møde bekræftet. Føjet til Mit program';
 
   @override
   String get toastDeclined => 'Afvist';
 
   @override
   String toastRequestSent(String firstName) {
-    return 'Anmodning sendt til $firstName';
+    return 'Forespørgsel sendt til $firstName';
   }
 
   @override
@@ -1119,7 +1156,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String get toastSlotUnavailable => 'Det tidspunkt er ikke længere ledigt.';
 
   @override
-  String get toastRequestFailed => 'Anmodningen kunne ikke sendes';
+  String get toastRequestFailed => 'Forespørgslen kunne ikke sendes';
 
   @override
   String get toastChatNotAllowed => 'Chatten åbner, når mødet er accepteret';
@@ -1149,7 +1186,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String slotsHint(String firstName) {
-    return 'Tidspunkter hvor I begge er ledige. Overstregede tider kolliderer med din dag eller ${firstName}s.';
+    return 'Tidspunkter hvor I begge er ledige. Overstregede tider kolliderer med dit eller ${firstName}s program.';
   }
 
   @override
@@ -1164,7 +1201,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String warnOverlapsDay(String title, String start, String end) {
-    return 'Overlapper \"$title\" ($start–$end) i din dag. Du kan stadig sende den.';
+    return 'Overlapper \"$title\" ($start–$end) i dit program. Du kan stadig sende den.';
   }
 
   @override
@@ -1180,7 +1217,13 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String tablesFree(int count) {
-    return '$count ledige borde';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ledige borde',
+      one: '1 ledigt bord',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1200,7 +1243,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String get notePlaceholder => 'Hvad vil du gerne tale om?';
 
   @override
-  String get sendRequest => 'Send anmodning';
+  String get sendRequest => 'Send forespørgsel';
 
   @override
   String get noMeeting => 'Intet møde';
@@ -1274,16 +1317,16 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
-  String get metAtTheSummit => 'Mødt på summit';
+  String get metAtTheSummit => 'Mødt på Media Summit';
 
   @override
-  String get theSummit => 'summit';
+  String get theSummit => 'Media Summit';
 
   @override
   String get meetButton => 'Mød';
 
   @override
-  String get vcardTitle => 'Media Summit \'27 kontakter';
+  String get vcardTitle => 'Kontakter fra Media Summit \'27';
 
   @override
   String get vcardEmpty => 'Ingen kontakter at eksportere endnu';
@@ -1433,14 +1476,15 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String toastThanksMoreToRate(int count) {
-    return 'Tak! $count mere at bedømme';
+    return 'Tak! $count tilbage at bedømme';
   }
 
   @override
   String get toastThanksForFeedback => 'Tak for din feedback';
 
   @override
-  String get toastRatingNotInAgenda => 'Du kan kun bedømme sessioner i din dag';
+  String get toastRatingNotInAgenda =>
+      'Du kan kun bedømme sessioner i dit program';
 
   @override
   String get toastRatingWindowClosed =>
@@ -1727,7 +1771,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String get leadsExport => 'Eksportér CSV';
 
   @override
-  String get leadsCsvSubject => 'Media Summit \'27 leads';
+  String get leadsCsvSubject => 'Leads fra Media Summit \'27';
 
   @override
   String get leadsExportFailed => 'Eksport mislykkedes, prøv igen';
@@ -1832,4 +1876,9 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get devOfflineSub =>
       'Intet netværk: skærmene læser fra cachen, og ændringer venter i udbakken.';
+
+  @override
+  String starsOutOfFive(int count) {
+    return '$count af 5 stjerner';
+  }
 }

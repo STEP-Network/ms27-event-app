@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/ms_colors.dart';
 import '../../../app/theme/ms_text.dart';
+import '../../../core/logic/event_format.dart';
 import '../../../core/models/models.dart';
 import '../../../core/widgets/widgets.dart';
 
@@ -67,7 +67,7 @@ class _LeadResultCardState extends State<LeadResultCard> {
     final c = context.ms;
     final lead = widget.lead;
     final f = lead.sharedFields;
-    final time = DateFormat.Hm(widget.locale).format(lead.scannedAt.toLocal());
+    final time = EventFormat.time(lead.scannedAt, widget.locale);
     return MsCard(
       borderColor: widget.isNew ? const Color(0x73009FE3) : null,
       child: Column(

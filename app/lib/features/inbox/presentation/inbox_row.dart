@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/ms_colors.dart';
 import '../../../app/theme/ms_text.dart';
+import '../../../core/logic/event_format.dart';
 import '../../../core/models/models.dart';
 import '../../../core/widgets/widgets.dart';
 
@@ -25,13 +25,14 @@ import '../../../core/widgets/widgets.dart';
 /// rows keep their own label.
 String inboxTimeLabel(InboxItem item, DateTime now, AppLocalizations l10n, String locale) {
   if (item.atLabel.isNotEmpty) return item.atLabel == 'now' ? l10n.justNow : item.atLabel;
-  final t = item.createdAt.toLocal();
-  final today = DateTime(now.year, now.month, now.day);
+  final t = EventFormat.inEventZone(item.createdAt);
+  final n = EventFormat.inEventZone(now);
+  final today = DateTime(n.year, n.month, n.day);
   final day = DateTime(t.year, t.month, t.day);
   if (now.difference(t).inSeconds.abs() < 60) return l10n.justNow;
-  if (day == today) return DateFormat.Hm(locale).format(t);
+  if (day == today) return EventFormat.time(t, locale);
   if (today.difference(day).inDays == 1) return l10n.yesterday;
-  return DateFormat.MMMd(locale).format(t);
+  return EventFormat.dayMonth(t, locale);
 }
 
 /// One inbox row: kind avatar (or the requester's), optional sponsored eyebrow,

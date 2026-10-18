@@ -5,6 +5,7 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/ms_colors.dart';
 import '../../../app/theme/ms_text.dart';
 import '../../../core/clock/event_date.dart';
+import '../../../core/logic/event_format.dart';
 import '../../../core/models/models.dart';
 
 /// The white summit pass: name, role line, dashed divider, QR, ticket number,
@@ -62,7 +63,7 @@ class PassCard extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(24, 16, 24, 18),
               child: Row(
                 children: [
-                  Expanded(child: _Fact(label: l10n.ticketDate, value: 'Thu ${EventDate.day} Jan ${EventDate.year}')),
+                  Expanded(child: _Fact(label: l10n.ticketDate, value: EventFormat.dateShort(Localizations.localeOf(context).toString()))),
                   Expanded(child: _Fact(label: l10n.ticketDoors, value: EventDate.doorsOpen)),
                 ],
               ),

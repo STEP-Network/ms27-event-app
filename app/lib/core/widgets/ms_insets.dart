@@ -1,7 +1,10 @@
 import 'package:flutter/widgets.dart';
 
-/// How far the raised Ticket button pokes above the tab bar (`.tabs .tk{margin-top:-24px}`).
-const double kTabBarRaisedOverhang = 24;
+/// How far the raised Ticket button pokes above the tab bar. The prototype used
+/// 24 px (`.tabs .tk{margin-top:-24px}`); the user asked for it to sit closer to
+/// the other tabs (2026-10-19), so only the icon lifts, by 8 px, and the label
+/// stays aligned with the other labels.
+const double kTabBarRaisedOverhang = 8;
 
 /// Bottom padding for every scrollable inside the app shell. The shell extends
 /// the body behind the blurred tab bar, so `MediaQuery.padding.bottom` already

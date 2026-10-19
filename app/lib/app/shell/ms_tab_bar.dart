@@ -101,16 +101,20 @@ class _TabButton extends StatelessWidget {
     final c = context.ms;
     final color = selected ? c.accent : c.dim;
     final Widget icon = raised
-        ? Container(
-            width: 56,
-            height: 56,
-            decoration: BoxDecoration(
-              gradient: MsBrand.summitGradient,
-              borderRadius: BorderRadius.circular(18),
-              boxShadow: const [BoxShadow(color: Color(0x731E5AC8), offset: Offset(0, 8), blurRadius: 20)],
+        ? Transform.translate(
+            // Only the button lifts; the label below stays level with the others.
+            offset: const Offset(0, -kTabBarRaisedOverhang),
+            child: Container(
+              width: 50,
+              height: 50,
+              decoration: BoxDecoration(
+                gradient: MsBrand.summitGradient,
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: const [BoxShadow(color: Color(0x591E5AC8), offset: Offset(0, 6), blurRadius: 14)],
+              ),
+              alignment: Alignment.center,
+              child: MsIcon(tab.icon, size: 24, color: Colors.white),
             ),
-            alignment: Alignment.center,
-            child: MsIcon(tab.icon, size: 24, color: Colors.white),
           )
         : MsIcon(tab.icon, size: 24, color: color);
     final column = Column(
@@ -138,12 +142,12 @@ class _TabButton extends StatelessWidget {
           child: Stack(
             clipBehavior: Clip.none,
             children: [
-              // `.tabs .tk{margin-top:-24px}`: the Ticket button pokes above the bar.
+              // The Ticket button pokes slightly above the bar (lift applied to the icon above).
               Positioned.fill(
                 child: OverflowBox(
                   maxHeight: 96,
                   alignment: Alignment.bottomCenter,
-                  child: raised ? Transform.translate(offset: const Offset(0, -kTabBarRaisedOverhang), child: column) : column,
+                  child: column,
                 ),
               ),
               if (badge > 0)

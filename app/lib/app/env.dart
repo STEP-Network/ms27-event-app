@@ -41,10 +41,34 @@ abstract final class Env {
   /// Starts the mock backend with no network (every call fails as a transport error).
   static bool get mockOffline => showDevTools && _mockOffline;
 
+  // Android FCM client identifiers, supplied per build (`--dart-define=FIREBASE_ANDROID_*`
+  // or an `env/*.local.json`). They are public app identifiers, not secrets, but they are
+  // still never committed: no `google-services.json`, no generated `firebase_options.dart`.
+  static const _firebaseApiKey = String.fromEnvironment('FIREBASE_ANDROID_API_KEY');
+  static const _firebaseAppId = String.fromEnvironment('FIREBASE_ANDROID_APP_ID');
+  static const _firebaseSenderId = String.fromEnvironment('FIREBASE_ANDROID_SENDER_ID');
+  static const _firebaseProjectId = String.fromEnvironment('FIREBASE_ANDROID_PROJECT_ID');
+
+  /// The Android Firebase app, or null when any of the four defines is missing
+  /// (the push transport then behaves like the local one: no token, no pushes).
+  static FirebaseAndroidConfig? get firebaseAndroid =>
+      _firebaseApiKey.isEmpty || _firebaseAppId.isEmpty || _firebaseSenderId.isEmpty || _firebaseProjectId.isEmpty
+          ? null
+          : const FirebaseAndroidConfig(apiKey: _firebaseApiKey, appId: _firebaseAppId, senderId: _firebaseSenderId, projectId: _firebaseProjectId);
+
   static bool get isDev => flavor == 'dev';
   static bool get isMock => backend == 'mock';
 
   /// Dev-only surfaces (gallery, prototype controls) need both a dev flavour and a
   /// non-release build, so a mis-flagged store build can never expose them.
   static bool get showDevTools => isDev && !kReleaseMode;
+}
+
+/// `FirebaseOptions` without importing firebase_core here (see `Env.firebaseAndroid`).
+class FirebaseAndroidConfig {
+  const FirebaseAndroidConfig({required this.apiKey, required this.appId, required this.senderId, required this.projectId});
+  final String apiKey;
+  final String appId;
+  final String senderId;
+  final String projectId;
 }

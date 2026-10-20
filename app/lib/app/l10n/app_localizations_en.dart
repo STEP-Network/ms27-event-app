@@ -845,6 +845,47 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signedInElsewhere => 'Signed in on another device';
 
   @override
+  String get pushChannelMeetingsName => 'Meetings';
+
+  @override
+  String get pushChannelMeetingsDescription =>
+      'Meeting requests, replies and changes';
+
+  @override
+  String get pushChannelChatName => 'Chat';
+
+  @override
+  String get pushChannelChatDescription => 'Messages from people you meet';
+
+  @override
+  String get pushChannelBroadcastsName => 'Organiser updates';
+
+  @override
+  String get pushChannelBroadcastsDescription =>
+      'Programme changes and announcements from the organisers';
+
+  @override
+  String get pushChannelSponsoredName => 'Partner messages';
+
+  @override
+  String get pushChannelSponsoredDescription =>
+      'Occasional messages from event partners';
+
+  @override
+  String get pushChannelRatingPromptsName => 'Rating prompts';
+
+  @override
+  String get pushChannelRatingPromptsDescription =>
+      'Rate a session after it ends';
+
+  @override
+  String get pushChannelSystemName => 'Account and system';
+
+  @override
+  String get pushChannelSystemDescription =>
+      'Sign-in, ticket and service notices';
+
+  @override
   String get inboxEmpty => 'Nothing here yet';
 
   @override

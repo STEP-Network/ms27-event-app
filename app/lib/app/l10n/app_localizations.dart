@@ -1502,6 +1502,78 @@ abstract class AppLocalizations {
   /// **'Signed in on another device'**
   String get signedInElsewhere;
 
+  /// No description provided for @pushChannelMeetingsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Meetings'**
+  String get pushChannelMeetingsName;
+
+  /// No description provided for @pushChannelMeetingsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting requests, replies and changes'**
+  String get pushChannelMeetingsDescription;
+
+  /// No description provided for @pushChannelChatName.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get pushChannelChatName;
+
+  /// No description provided for @pushChannelChatDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages from people you meet'**
+  String get pushChannelChatDescription;
+
+  /// No description provided for @pushChannelBroadcastsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Organiser updates'**
+  String get pushChannelBroadcastsName;
+
+  /// No description provided for @pushChannelBroadcastsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Programme changes and announcements from the organisers'**
+  String get pushChannelBroadcastsDescription;
+
+  /// No description provided for @pushChannelSponsoredName.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner messages'**
+  String get pushChannelSponsoredName;
+
+  /// No description provided for @pushChannelSponsoredDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Occasional messages from event partners'**
+  String get pushChannelSponsoredDescription;
+
+  /// No description provided for @pushChannelRatingPromptsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating prompts'**
+  String get pushChannelRatingPromptsName;
+
+  /// No description provided for @pushChannelRatingPromptsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate a session after it ends'**
+  String get pushChannelRatingPromptsDescription;
+
+  /// No description provided for @pushChannelSystemName.
+  ///
+  /// In en, this message translates to:
+  /// **'Account and system'**
+  String get pushChannelSystemName;
+
+  /// No description provided for @pushChannelSystemDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in, ticket and service notices'**
+  String get pushChannelSystemDescription;
+
   /// No description provided for @inboxEmpty.
   ///
   /// In en, this message translates to:

@@ -845,6 +845,46 @@ class AppLocalizationsDa extends AppLocalizations {
   String get signedInElsewhere => 'Logget ind på en anden enhed';
 
   @override
+  String get pushChannelMeetingsName => 'Møder';
+
+  @override
+  String get pushChannelMeetingsDescription =>
+      'Mødeanmodninger, svar og ændringer';
+
+  @override
+  String get pushChannelChatName => 'Chat';
+
+  @override
+  String get pushChannelChatDescription => 'Beskeder fra folk, du mødes med';
+
+  @override
+  String get pushChannelBroadcastsName => 'Nyt fra arrangørerne';
+
+  @override
+  String get pushChannelBroadcastsDescription =>
+      'Programændringer og meddelelser fra arrangørerne';
+
+  @override
+  String get pushChannelSponsoredName => 'Partnerbeskeder';
+
+  @override
+  String get pushChannelSponsoredDescription =>
+      'Lejlighedsvise beskeder fra eventets partnere';
+
+  @override
+  String get pushChannelRatingPromptsName => 'Bedømmelser';
+
+  @override
+  String get pushChannelRatingPromptsDescription =>
+      'Bedøm en session, når den er slut';
+
+  @override
+  String get pushChannelSystemName => 'Konto og system';
+
+  @override
+  String get pushChannelSystemDescription => 'Besked om login, billet og drift';
+
+  @override
   String get inboxEmpty => 'Intet her endnu';
 
   @override

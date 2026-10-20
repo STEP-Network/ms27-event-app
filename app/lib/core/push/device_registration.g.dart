@@ -8,20 +8,17 @@ part of 'device_registration.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Mock builds: nothing remote. The platform transports (APNs on iOS, FCM on
-/// Android) replace this once they land.
+/// Mock builds: nothing remote. iOS: APNs through `AppDelegate`. Android: FCM.
 
 @ProviderFor(pushTransport)
 final pushTransportProvider = PushTransportProvider._();
 
-/// Mock builds: nothing remote. The platform transports (APNs on iOS, FCM on
-/// Android) replace this once they land.
+/// Mock builds: nothing remote. iOS: APNs through `AppDelegate`. Android: FCM.
 
 final class PushTransportProvider
     extends $FunctionalProvider<PushTransport, PushTransport, PushTransport>
     with $Provider<PushTransport> {
-  /// Mock builds: nothing remote. The platform transports (APNs on iOS, FCM on
-  /// Android) replace this once they land.
+  /// Mock builds: nothing remote. iOS: APNs through `AppDelegate`. Android: FCM.
   PushTransportProvider._()
     : super(
         from: null,
@@ -55,7 +52,7 @@ final class PushTransportProvider
   }
 }
 
-String _$pushTransportHash() => r'3fcc98f95dc6b7669817a159ed0c9b7b14254fd8';
+String _$pushTransportHash() => r'32cc9fef5d8313a688534669ecd7dfda4584c444';
 
 @ProviderFor(deviceRegistration)
 final deviceRegistrationProvider = DeviceRegistrationProvider._();

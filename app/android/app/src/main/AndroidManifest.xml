@@ -56,6 +56,12 @@
                 <action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>
             </intent-filter>
         </receiver>
+        <!-- FCM: notifications sent with a notification block while the app is in the
+             background land in this channel unless the server names one (the server
+             sends the category as the channel id); the status-bar icon is the monochrome
+             launcher glyph. The channels themselves are created by FirebasePushTransport. -->
+        <meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="system" />
+        <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_launcher_monochrome" />
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

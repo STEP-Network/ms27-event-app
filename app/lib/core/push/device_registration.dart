@@ -10,6 +10,7 @@ import '../../features/auth/data/auth_repository_impl.dart';
 import '../data/api_providers.dart';
 import '../network/dio_client.dart';
 import 'apns_push_transport.dart';
+import 'firebase_push_transport.dart';
 import 'push_transport.dart';
 
 part 'device_registration.g.dart';
@@ -100,12 +101,12 @@ class DeviceRegistration {
   void dispose() => unawaited(_refreshSub?.cancel());
 }
 
-/// Mock builds: nothing remote. iOS: APNs through `AppDelegate`. Android: FCM
-/// (lands with the Firebase transport).
+/// Mock builds: nothing remote. iOS: APNs through `AppDelegate`. Android: FCM.
 @Riverpod(keepAlive: true)
 PushTransport pushTransport(Ref ref) {
   if (Env.isMock || kIsWeb) return const LocalPushTransport();
   if (Platform.isIOS) return ApnsPushTransport();
+  if (Platform.isAndroid) return FirebasePushTransport(ref);
   return const LocalPushTransport();
 }
 

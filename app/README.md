@@ -188,11 +188,11 @@ target iOS 16.
 
 | Needs | Owner | Blocks |
 |---|---|---|
-| Firebase project under STEP's Google org, iOS + Android apps with the **final** bundle / application ids, APNs `.p8` key, `flutterfire configure` | user | Remote push (`FirebasePushTransport`, `firebase_messaging`), device registration against the API. Until then pushes only flow in-process (see `docs/push.md`). |
-| Apple Developer team: bundle id, Push capability, provisioning, App Store Connect record | user | Signed archives, TestFlight, Wallet pass later |
+| Firebase project under STEP's Google org, **Android app only** with the final `applicationId`; the four client ids as `--dart-define=FIREBASE_ANDROID_{API_KEY,APP_ID,SENDER_ID,PROJECT_ID}` (never `google-services.json`, never a committed `firebase_options.dart`) | user | Android push (`FirebasePushTransport`). Without the defines the transport degrades to `LocalPushTransport` and no device is registered (see `docs/push.md`). |
+| Apple Developer team: bundle id, Push capability, provisioning, **APNs Auth Key (.p8)** + Key ID + Team ID, App Store Connect record | user | iOS push (`ApnsPushTransport`, APNs direct — no Firebase on iOS), signed archives, TestFlight, Wallet pass later |
 | Google Play Console: app record, Play App Signing, upload keystore (`key.properties`) | user | Internal testing track, store listing |
 | Sentry DSN (or decision against it) | user | `sentry_flutter` is not added until a project exists |
-| Final `applicationId` / bundle identifier (today `dk.stepnetwork.ms27_app`) | user + Firebase | Must be fixed before the Firebase apps are created |
+| Final `applicationId` / bundle identifier (today `dk.stepnetwork.ms27_app`) | user + Firebase | Must be fixed before the Firebase Android app is created and before the APNs topic is set |
 
 ## Store checklist
 

@@ -93,8 +93,8 @@ abstract class ProfileApi {
   Future<void> completeOnboarding();
   Future<Map<String, bool>> fetchPrefs();
   Future<void> putPrefs(Map<String, bool> prefs);
-  Future<void> putDevice({required String fcmToken, required String platform, String locale = 'en', String? appVersion, String reminderMode = 'local'});
-  Future<void> deleteDevice(String fcmToken);
+  Future<void> putDevice({required String pushToken, required String provider, required String platform, String locale = 'en', String? appVersion, String reminderMode = 'local'});
+  Future<void> deleteDevice(String token);
 
   /// `DELETE /me` — account deletion (immediate scrub, 30-day anonymise).
   Future<void> deleteAccount();

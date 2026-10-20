@@ -842,6 +842,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reminderInboxTitle => 'Starting soon';
 
   @override
+  String get signedInElsewhere => 'Signed in on another device';
+
+  @override
   String get inboxEmpty => 'Nothing here yet';
 
   @override

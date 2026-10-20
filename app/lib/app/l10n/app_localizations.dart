@@ -1496,6 +1496,12 @@ abstract class AppLocalizations {
   /// **'Starting soon'**
   String get reminderInboxTitle;
 
+  /// No description provided for @signedInElsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in on another device'**
+  String get signedInElsewhere;
+
   /// No description provided for @inboxEmpty.
   ///
   /// In en, this message translates to:

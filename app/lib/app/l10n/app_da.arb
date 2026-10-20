@@ -294,6 +294,7 @@
   "reminderChannelName": "Sessionspåmindelser",
   "reminderChannelDescription": "10 minutter før hvert punkt i Mit program",
   "reminderInboxTitle": "Starter snart",
+  "signedInElsewhere": "Logget ind på en anden enhed",
   "inboxEmpty": "Intet her endnu",
   "inboxEmptyBody": "Påmindelser, pladsopdateringer og beskeder fra arrangørerne lander her.",
   "markAllRead": "Markér alle som læst",

@@ -6,6 +6,7 @@ import '../../../app/theme/ms_colors.dart';
 import '../../../app/theme/ms_text.dart';
 import '../../../core/models/models.dart';
 import '../../../core/notifications/reminder_scheduler.dart';
+import '../../../core/push/device_registration.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../content/data/cached_content_repository.dart';
 import '../../profile/data/cached_profile_repository.dart';
@@ -98,9 +99,12 @@ class SetupScreen extends ConsumerWidget {
                   onHero: true,
                   onPressed: () async {
                     final reminders = ref.read(reminderSchedulerProvider);
+                    final devices = ref.read(deviceRegistrationProvider);
                     await repo.update((p) => p.copyWith(onboarded: true));
-                    // Plan B2: notification permission after onboarding, not at launch.
+                    // Plan B2: notification permission after onboarding, not at launch;
+                    // the push token is registered right after the answer.
                     await reminders.requestPermission();
+                    await devices.register();
                   },
                 ),
               ],

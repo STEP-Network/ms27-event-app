@@ -36,7 +36,8 @@ class HttpProfileApi implements ProfileApi {
 
   @override
   Future<void> putDevice({
-    required String fcmToken,
+    required String pushToken,
+    required String provider,
     required String platform,
     String locale = 'en',
     String? appVersion,
@@ -45,7 +46,8 @@ class HttpProfileApi implements ProfileApi {
     await dio.put<Object?>(
       '/me/devices',
       data: {
-        'fcmToken': fcmToken,
+        'pushToken': pushToken,
+        'provider': provider,
         'platform': platform,
         'locale': locale,
         'appVersion': ?appVersion,
@@ -55,8 +57,8 @@ class HttpProfileApi implements ProfileApi {
   });
 
   @override
-  Future<void> deleteDevice(String fcmToken) => guard(() async {
-    await dio.delete<Object?>('/me/devices/${Uri.encodeComponent(fcmToken)}');
+  Future<void> deleteDevice(String token) => guard(() async {
+    await dio.delete<Object?>('/me/devices/${Uri.encodeComponent(token)}');
   });
 
   @override

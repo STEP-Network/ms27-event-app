@@ -1,8 +1,11 @@
 import 'dart:async';
+import 'dart:ui' show Locale;
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../app/env.dart';
+import '../../app/l10n/app_localizations.dart';
+import '../../app/l10n/locale_setting.dart';
 import '../../app/router.dart';
 import '../../features/auth/data/auth_repository_impl.dart';
 import '../../features/inbox/data/cached_inbox_repository.dart';
@@ -17,35 +20,35 @@ import '../mock/mock_server.dart';
 import '../models/models.dart';
 import '../sync/sync_engine.dart';
 import '../widgets/ms_overlays.dart';
+import 'device_registration.dart';
+import 'incoming_push.dart';
+
+export 'incoming_push.dart';
 
 part 'push_service.g.dart';
 
-/// A push as the app sees it, whatever carried it (FCM later, the mock now).
-class IncomingPush {
-  const IncomingPush({required this.item, this.banner = true, this.source = 'MS27', this.titleOverride, this.bodyOverride});
-
-  final InboxItem item;
-  final bool banner;
-  final String source;
-  final String? titleOverride;
-  final String? bodyOverride;
-
-  String get title => titleOverride ?? item.title;
-  String get body => bodyOverride ?? item.body;
-}
-
-/// Foreground push handling (plan C6, app side): store the inbox row, refresh
-/// what the push is about (meetings, chat, inbox), then a banner whose tap
-/// follows the deep link — meeting accepted → person, chat → chat, critical /
-/// sponsored → inbox. A chat push for the conversation on screen refreshes
-/// silently and is marked read. The FCM token registration arrives with the
-/// Firebase project; the mock server feeds this today.
+/// Push handling (plan C6, app side). Silent types first: `content_changed`
+/// is a sync tick (Android only; iOS polls the manifest instead) and
+/// `session_revoked` signs the device out locally with a toast — the server
+/// has already dropped its token row. Everything else: store the inbox row,
+/// refresh what the push is about (meetings, chat, inbox), then a banner whose
+/// tap follows the deep link — meeting accepted → person, chat → chat,
+/// critical / sponsored → inbox. A chat push for the conversation on screen
+/// refreshes silently and is marked read.
 class PushService {
   PushService(this._ref);
 
   final Ref _ref;
 
   Future<void> handle(IncomingPush push) async {
+    switch (push.silentType) {
+      case 'content_changed':
+        await _ref.read(syncEngineProvider).tick();
+        return;
+      case 'session_revoked':
+        await _sessionRevoked();
+        return;
+    }
     final item = push.item;
     await _ref.read(inboxRepositoryProvider).addLocal(item);
     final activeChat = _ref.read(activeChatProvider);
@@ -66,6 +69,15 @@ class PushService {
     unawaited(_ref.read(syncEngineProvider).tick(personalOnly: true));
     if (!push.banner) return;
     _ref.read(bannerControllerProvider.notifier).show(push.title, push.body, source: push.source, onTap: () => open(item));
+  }
+
+  /// The ticket was bound on another phone: local sign-out only (the bearer
+  /// is dead and the device row is gone), then "Signed in on another device".
+  Future<void> _sessionRevoked() async {
+    _ref.read(deviceRegistrationProvider).forgetLocally();
+    await _ref.read(authRepositoryProvider).forceSignOut();
+    final l10n = lookupAppLocalizations(Locale(_ref.read(uiLanguageCodeProvider)));
+    _ref.read(toastControllerProvider.notifier).show(l10n.signedInElsewhere);
   }
 
   /// Follows an inbox row's deep link (banner tap / notification tap).

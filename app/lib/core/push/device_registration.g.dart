@@ -8,13 +8,20 @@ part of 'device_registration.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// Mock builds: nothing remote. The platform transports (APNs on iOS, FCM on
+/// Android) replace this once they land.
 
 @ProviderFor(pushTransport)
 final pushTransportProvider = PushTransportProvider._();
 
+/// Mock builds: nothing remote. The platform transports (APNs on iOS, FCM on
+/// Android) replace this once they land.
+
 final class PushTransportProvider
     extends $FunctionalProvider<PushTransport, PushTransport, PushTransport>
     with $Provider<PushTransport> {
+  /// Mock builds: nothing remote. The platform transports (APNs on iOS, FCM on
+  /// Android) replace this once they land.
   PushTransportProvider._()
     : super(
         from: null,

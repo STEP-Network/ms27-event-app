@@ -842,6 +842,9 @@ class AppLocalizationsDa extends AppLocalizations {
   String get reminderInboxTitle => 'Starter snart';
 
   @override
+  String get signedInElsewhere => 'Logget ind på en anden enhed';
+
+  @override
   String get inboxEmpty => 'Intet her endnu';
 
   @override

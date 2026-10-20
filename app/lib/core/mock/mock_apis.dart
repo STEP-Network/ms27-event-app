@@ -220,11 +220,11 @@ class MockProfileApi implements ProfileApi {
   Future<void> putPrefs(Map<String, bool> prefs) => _call(_server, 'PUT', '/me/prefs', prefs);
 
   @override
-  Future<void> putDevice({required String fcmToken, required String platform, String locale = 'en', String? appVersion, String reminderMode = 'local'}) =>
-      _call(_server, 'PUT', '/me/devices', {'fcmToken': fcmToken, 'platform': platform, 'locale': locale, 'appVersion': appVersion, 'reminderMode': reminderMode});
+  Future<void> putDevice({required String pushToken, required String provider, required String platform, String locale = 'en', String? appVersion, String reminderMode = 'local'}) =>
+      _call(_server, 'PUT', '/me/devices', {'pushToken': pushToken, 'provider': provider, 'platform': platform, 'locale': locale, 'appVersion': appVersion, 'reminderMode': reminderMode});
 
   @override
-  Future<void> deleteDevice(String fcmToken) => _call(_server, 'DELETE', '/me/devices/$fcmToken');
+  Future<void> deleteDevice(String token) => _call(_server, 'DELETE', '/me/devices/${Uri.encodeComponent(token)}');
 
   @override
   Future<void> deleteAccount() => _call(_server, 'DELETE', '/me');

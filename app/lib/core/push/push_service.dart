@@ -80,6 +80,13 @@ class PushService {
     _ref.read(toastControllerProvider.notifier).show(l10n.signedInElsewhere);
   }
 
+  /// A tapped remote notification: the tap may be the first time this process
+  /// sees the push, so store + refresh first, then follow the deep link.
+  Future<void> opened(IncomingPush push) async {
+    await handle(IncomingPush(item: push.item, banner: false, source: push.source, type: push.type, pushId: push.pushId));
+    if (push.silentType == null) open(push.item);
+  }
+
   /// Follows an inbox row's deep link (banner tap / notification tap).
   void open(InboxItem item) {
     unawaited(_ref.read(inboxRepositoryProvider).markRead(item.id));

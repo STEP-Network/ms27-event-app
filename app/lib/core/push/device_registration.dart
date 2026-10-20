@@ -4,10 +4,12 @@ import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../app/env.dart';
 import '../../app/l10n/locale_setting.dart';
 import '../../features/auth/data/auth_repository_impl.dart';
 import '../data/api_providers.dart';
 import '../network/dio_client.dart';
+import 'apns_push_transport.dart';
 import 'push_transport.dart';
 
 part 'device_registration.g.dart';
@@ -98,10 +100,14 @@ class DeviceRegistration {
   void dispose() => unawaited(_refreshSub?.cancel());
 }
 
-/// Mock builds: nothing remote. The platform transports (APNs on iOS, FCM on
-/// Android) replace this once they land.
+/// Mock builds: nothing remote. iOS: APNs through `AppDelegate`. Android: FCM
+/// (lands with the Firebase transport).
 @Riverpod(keepAlive: true)
-PushTransport pushTransport(Ref ref) => const LocalPushTransport();
+PushTransport pushTransport(Ref ref) {
+  if (Env.isMock || kIsWeb) return const LocalPushTransport();
+  if (Platform.isIOS) return ApnsPushTransport();
+  return const LocalPushTransport();
+}
 
 @Riverpod(keepAlive: true)
 DeviceRegistration deviceRegistration(Ref ref) {

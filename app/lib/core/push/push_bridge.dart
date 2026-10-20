@@ -9,8 +9,8 @@ import 'push_service.dart';
 part 'push_bridge.g.dart';
 
 /// Remote pushes → [PushService]: a push received while the app runs is
-/// handled (inbox row, refresh, banner); a tapped notification follows its
-/// deep link. No-op in mock builds, where `mockPushBridge` plays the server.
+/// handled (inbox row, refresh, banner); a tapped notification is stored and
+/// then followed. No-op in mock builds, where `mockPushBridge` plays the server.
 @Riverpod(keepAlive: true)
 void pushBridge(Ref ref) {
   if (Env.isMock) return;
@@ -18,7 +18,7 @@ void pushBridge(Ref ref) {
   final service = ref.read(pushServiceProvider);
   final subs = [
     transport.foreground.listen((p) => unawaited(service.handle(p))),
-    transport.opened.listen((p) => service.open(p.item)),
+    transport.opened.listen((p) => unawaited(service.opened(p))),
   ];
   ref.onDispose(() {
     for (final s in subs) {

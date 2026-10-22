@@ -21,6 +21,7 @@ import '../logic/event_format.dart';
 import '../logic/reminders.dart';
 import '../models/models.dart';
 import '../widgets/ms_overlays.dart';
+import 'reminder_copy.dart';
 
 part 'reminder_scheduler.g.dart';
 
@@ -30,13 +31,19 @@ const reminderChannelId = 'reminders';
 /// item: reschedules on every change of the day items / reminders pref with
 /// stable ids, body = location, payload = `ms27://more/map?loc=…`. Permission is
 /// asked after onboarding, never at launch. When a reminder is due while the app
-/// is in the foreground an inbox row and a banner are shown as well.
+/// is in the foreground an inbox row is written as well — and a banner only
+/// when the OS notification could not be scheduled, so one reminder produces
+/// one artefact.
 class ReminderScheduler {
   ReminderScheduler(this._ref, {FlutterLocalNotificationsPlugin? plugin}) : _plugin = plugin ?? FlutterLocalNotificationsPlugin();
 
   final Ref _ref;
   final FlutterLocalNotificationsPlugin _plugin;
   final Map<int, ReminderPlan> _current = {};
+
+  /// Ids the OS accepted a notification for. Those present themselves, so the
+  /// in-app banner would be a second copy of the same reminder.
+  final Set<int> _scheduled = {};
   Timer? _foreground;
   bool _initialised = false;
   bool _exact = false;
@@ -110,9 +117,9 @@ class ReminderScheduler {
       now: _ref.read(eventClockProvider).now(),
       enabled: enabled,
       lead: _lead,
-      title: (i) => _l10n.reminderTitle(leadMin, i.title),
-      body: (i) => i.subtitle.isNotEmpty ? i.subtitle : i.timeRange,
-      payload: (i) => PayloadRouter.mapLink(i.subtitle.isNotEmpty ? i.subtitle : i.title),
+      title: (i) => ReminderCopy.title(_l10n, leadMin, i),
+      body: ReminderCopy.body,
+      payload: ReminderCopy.payload,
     );
   }
 
@@ -121,6 +128,7 @@ class ReminderScheduler {
     final diff = diffReminders({for (final e in _current.entries) e.key: e.value.at}, desired);
     for (final id in diff.cancel) {
       _current.remove(id);
+      _scheduled.remove(id);
       try {
         await _plugin.cancel(id: id);
       } catch (e) {
@@ -148,7 +156,9 @@ class ReminderScheduler {
           ),
           androidScheduleMode: _exact ? AndroidScheduleMode.exactAllowWhileIdle : AndroidScheduleMode.inexactAllowWhileIdle,
         );
+        _scheduled.add(p.id);
       } catch (e) {
+        _scheduled.remove(p.id);
         debugPrint('schedule reminder ${p.itemId} failed: $e');
       }
     }
@@ -164,7 +174,8 @@ class ReminderScheduler {
     _foreground = Timer(next.at.difference(now), () => unawaited(fire(next)));
   }
 
-  /// Foreground delivery: inbox row (idempotent id) + banner, then re-arm.
+  /// Foreground delivery: an inbox row (idempotent id), plus a banner only
+  /// when no OS notification is going to present this reminder.
   Future<void> fire(ReminderPlan p) async {
     final now = _ref.read(eventClockProvider).now();
     final item = InboxItem(
@@ -177,7 +188,9 @@ class ReminderScheduler {
       deepLink: p.payload,
     );
     await _db.inboxDao.insert(item);
-    _ref.read(bannerControllerProvider.notifier).show(p.title, p.body, onTap: () => _open(p.payload));
+    if (!_scheduled.remove(p.id)) {
+      _ref.read(bannerControllerProvider.notifier).show(p.title, p.body, onTap: () => _open(p.payload));
+    }
     _current.remove(p.id);
     _armForeground();
   }

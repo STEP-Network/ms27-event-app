@@ -8,17 +8,29 @@ part of 'day_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// My day entries with clash flags. Subtitles are localised by the widgets.
+/// My day entries with clash flags.
+///
+/// The subtitles are built here, in the UI language, because they are what a
+/// reminder reads out ("Viper, 1st floor", "Meeting, lounge A") — leaving
+/// them empty made every reminder body fall back to the time range.
 
 @ProviderFor(dayItems)
 final dayItemsProvider = DayItemsProvider._();
 
-/// My day entries with clash flags. Subtitles are localised by the widgets.
+/// My day entries with clash flags.
+///
+/// The subtitles are built here, in the UI language, because they are what a
+/// reminder reads out ("Viper, 1st floor", "Meeting, lounge A") — leaving
+/// them empty made every reminder body fall back to the time range.
 
 final class DayItemsProvider
     extends $FunctionalProvider<List<DayItem>, List<DayItem>, List<DayItem>>
     with $Provider<List<DayItem>> {
-  /// My day entries with clash flags. Subtitles are localised by the widgets.
+  /// My day entries with clash flags.
+  ///
+  /// The subtitles are built here, in the UI language, because they are what a
+  /// reminder reads out ("Viper, 1st floor", "Meeting, lounge A") — leaving
+  /// them empty made every reminder body fall back to the time range.
   DayItemsProvider._()
     : super(
         from: null,
@@ -52,7 +64,7 @@ final class DayItemsProvider
   }
 }
 
-String _$dayItemsHash() => r'b0443c768592a6aef800c6bc1fafef0c9cf59a3d';
+String _$dayItemsHash() => r'b80bc599e369f8a7f9aaf5fc5ead9a2d3c5b7280';
 
 /// Day items overlapping [sessionId]'s slot, excluding itself.
 

@@ -15,6 +15,7 @@ class DayItem implements Timed {
     required this.endsAt,
     required this.title,
     required this.subtitle,
+    this.loc = '',
     this.sessionId,
     this.personId,
     this.clash = false,
@@ -28,6 +29,12 @@ class DayItem implements Timed {
   final DateTime endsAt;
   final String title;
   final String subtitle;
+
+  /// Where the entry happens, as the venue map knows it (`Session.loc`, or a
+  /// meeting's location name). Feeds the `ms27://more/map?loc=` reminder
+  /// payload; the session title never would have resolved.
+  final String loc;
+
   final String? sessionId;
   final String? personId;
   final bool clash;
@@ -43,6 +50,7 @@ class DayItem implements Timed {
     endsAt: endsAt,
     title: title,
     subtitle: subtitle,
+    loc: loc,
     sessionId: sessionId,
     personId: personId,
     clash: value,
@@ -77,6 +85,7 @@ List<DayItem> buildDayItems({
           endsAt: s.endsAt,
           title: s.title,
           subtitle: subtitleFor(s),
+          loc: s.loc,
         ),
     for (final m in meetings)
       if (m.status == MeetingStatus.accepted && people[m.personId] != null)
@@ -88,6 +97,7 @@ List<DayItem> buildDayItems({
           endsAt: m.startsAt.add(const Duration(minutes: meetingLengthMinutes)),
           title: '${people[m.personId]!.name}, ${people[m.personId]!.companyLabel}',
           subtitle: meetingSubtitle(m),
+          loc: m.location,
         ),
   ]..sort((a, b) => a.startsAt.compareTo(b.startsAt));
   return [

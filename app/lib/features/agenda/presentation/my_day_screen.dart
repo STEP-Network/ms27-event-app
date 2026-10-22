@@ -15,6 +15,7 @@ import '../../../core/logic/ics.dart';
 import '../../../core/models/models.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../content/data/cached_content_repository.dart';
+import '../../content/presentation/app_text.dart';
 import '../../meet/data/cached_meeting_repository.dart';
 import '../../profile/data/cached_profile_repository.dart';
 import '../../program/data/cached_program_repository.dart';
@@ -250,12 +251,12 @@ Future<void> _shareIcs(BuildContext context, WidgetRef ref, List<DayItem> items)
   );
 }
 
-class _Empty extends StatelessWidget {
+class _Empty extends ConsumerWidget {
   const _Empty({required this.l10n});
   final AppLocalizations l10n;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final c = context.ms;
     return Padding(
       padding: const EdgeInsets.fromLTRB(36, 44, 36, 16),
@@ -264,12 +265,12 @@ class _Empty extends StatelessWidget {
           MsIcon('day', size: 40, color: c.dim),
           const SizedBox(height: 8),
           Text(
-            l10n.myDayEmptyTitle,
+            ref.watch(appTextProvider('empty.myDayTitle', l10n.myDayEmptyTitle)),
             style: MsText.style(size: 17, weight: 700, color: c.tx),
           ),
           const SizedBox(height: 8),
           Text(
-            l10n.myDayEmptyBody,
+            ref.watch(appTextProvider('empty.myDayBody', l10n.myDayEmptyBody)),
             textAlign: TextAlign.center,
             style: MsText.body.copyWith(color: c.mut),
           ),

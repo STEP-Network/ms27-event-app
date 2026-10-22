@@ -15,6 +15,7 @@ import '../../agenda/data/cached_agenda_repository.dart';
 import '../../agenda/presentation/agenda_actions.dart';
 import '../../agenda/presentation/day_providers.dart';
 import '../../content/data/cached_content_repository.dart';
+import '../../content/presentation/app_text.dart';
 import '../../inbox/data/cached_inbox_repository.dart';
 import '../../profile/data/cached_profile_repository.dart';
 import 'program_cards.dart';
@@ -300,14 +301,14 @@ class _Note extends StatelessWidget {
   }
 }
 
-class _Empty extends StatelessWidget {
+class _Empty extends ConsumerWidget {
   const _Empty({required this.query, required this.onClear});
 
   final String query;
   final VoidCallback onClear;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final c = context.ms;
     final searching = query.trim().isNotEmpty;
@@ -322,7 +323,11 @@ class _Empty extends StatelessWidget {
             const SizedBox(height: 16),
             MsButton.small(label: l10n.clearSearch, variant: MsButtonVariant.ghost, onPressed: onClear),
           ] else
-            Text(l10n.programEmpty, textAlign: TextAlign.center, style: MsText.body.copyWith(color: c.mut)),
+            Text(
+              ref.watch(appTextProvider('empty.program', l10n.programEmpty)),
+              textAlign: TextAlign.center,
+              style: MsText.body.copyWith(color: c.mut),
+            ),
         ],
       ),
     );

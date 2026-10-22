@@ -1,0 +1,72 @@
+{
+  "onboarding": {
+    "findTicket": {
+      "en": "Find your ticket",
+      "da": "Find din billet"
+    },
+    "scanHint": {
+      "en": "Point the camera at the QR code on your ticket confirmation.",
+      "da": "Peg kameraet mod QR-koden på din billetbekræftelse."
+    },
+    "codeTitle": {
+      "en": "Enter your code",
+      "da": "Indtast din kode"
+    },
+    "staffLink": {
+      "en": "I'm exhibitor staff / organiser",
+      "da": "Jeg er udstillerpersonale / arrangør"
+    }
+  },
+  "empty": {
+    "program": {
+      "en": "Nothing here yet.",
+      "da": "Intet her endnu."
+    },
+    "myDayTitle": {
+      "en": "Nothing planned yet",
+      "da": "Intet planlagt endnu"
+    },
+    "myDayBody": {
+      "en": "Tap the plus on any session in the program to build your day.",
+      "da": "Tryk på plus ved en session for at sammensætte dit program."
+    },
+    "meet": {
+      "en": "The attendee list arrives once you're online.",
+      "da": "Deltagerlisten kommer, når du er online."
+    },
+    "inboxTitle": {
+      "en": "Nothing here yet",
+      "da": "Intet her endnu"
+    },
+    "inboxBody": {
+      "en": "Reminders, seat updates and messages from the organisers land here.",
+      "da": "Påmindelser, pladsopdateringer og beskeder fra arrangørerne lander her."
+    },
+    "peopleIMetTitle": {
+      "en": "No one yet",
+      "da": "Ingen endnu"
+    },
+    "peopleIMetBody": {
+      "en": "Scan someone's contact code to save them here. Faster than swapping cards.",
+      "da": "Scan nogens kontaktkode for at gemme dem her. Hurtigere end at bytte visitkort."
+    }
+  },
+  "ticket": {
+    "showAtEntrance": {
+      "en": "Show this at the entrance. We turn up your brightness.",
+      "da": "Vis denne ved indgangen. Vi skruer op for lysstyrken."
+    }
+  },
+  "info": {
+    "empty": {
+      "en": "Practical info arrives closer to the day.",
+      "da": "Praktisk info kommer tættere på dagen."
+    }
+  },
+  "map": {
+    "noFloors": {
+      "en": "The venue map arrives with the final floor plan.",
+      "da": "Kortet kommer sammen med den endelige plantegning."
+    }
+  }
+}

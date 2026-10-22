@@ -13,6 +13,7 @@ import '../../../app/theme/ms_text.dart';
 import '../../../core/models/models.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../content/data/cached_content_repository.dart';
+import '../../content/presentation/app_text.dart';
 
 /// vInfo: gradient hero (date, venue, doors), Venue map button and sections of
 /// icon rows from `content/practical_info`; read from the Drift cache, so it
@@ -61,7 +62,7 @@ class PracticalInfoScreen extends ConsumerWidget {
                   if (info.isEmpty)
                     Padding(
                       padding: const EdgeInsets.only(top: 20),
-                      child: Text(l10n.infoEmpty, textAlign: TextAlign.center, style: MsText.body.copyWith(color: c.mut)),
+                      child: Text(ref.watch(appTextProvider('info.empty', l10n.infoEmpty)), textAlign: TextAlign.center, style: MsText.body.copyWith(color: c.mut)),
                     )
                   else ...[
                     GradientHero(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:ms27_app/app/l10n/locale_setting.dart';
 import 'package:ms27_app/core/data/api_exception.dart';
 import 'package:ms27_app/core/widgets/ms_button.dart';
 import 'package:ms27_app/features/auth/data/auth_repository_impl.dart';
@@ -26,7 +27,11 @@ void main() {
   Future<void> pump(WidgetTester tester) => pumpScreen(
     tester,
     const OnboardScreen(),
-    overrides: [authRepositoryProvider.overrideWithValue(repo), authFlowClockProvider.overrideWithValue(() => now)],
+    overrides: [
+      authRepositoryProvider.overrideWithValue(repo),
+      authFlowClockProvider.overrideWithValue(() => now),
+      uiLanguageCodeProvider.overrideWithValue('en'),
+    ],
   );
 
   testWidgets('landing offers scan first, then the email path', (tester) async {

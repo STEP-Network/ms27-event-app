@@ -11,6 +11,7 @@ import '../../../core/clock/clock_providers.dart';
 import '../../../core/deeplinks/payload_router.dart';
 import '../../../core/models/models.dart';
 import '../../../core/widgets/widgets.dart';
+import '../../content/presentation/app_text.dart';
 import '../../meet/data/cached_directory_repository.dart';
 import '../../meet/data/cached_meeting_repository.dart';
 import '../../meet/presentation/meeting_actions.dart';
@@ -123,9 +124,9 @@ class InboxScreen extends ConsumerWidget {
                         children: [
                           MsIcon('inbox', size: 40, color: c.dim),
                           const SizedBox(height: 8),
-                          Text(l10n.inboxEmpty, style: MsText.style(size: 17, weight: 700, color: c.tx)),
+                          Text(ref.watch(appTextProvider('empty.inboxTitle', l10n.inboxEmpty)), style: MsText.style(size: 17, weight: 700, color: c.tx)),
                           const SizedBox(height: 8),
-                          Text(l10n.inboxEmptyBody, textAlign: TextAlign.center, style: MsText.body.copyWith(color: c.mut)),
+                          Text(ref.watch(appTextProvider('empty.inboxBody', l10n.inboxEmptyBody)), textAlign: TextAlign.center, style: MsText.body.copyWith(color: c.mut)),
                         ],
                       ),
                     )

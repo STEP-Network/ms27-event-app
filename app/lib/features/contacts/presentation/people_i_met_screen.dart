@@ -9,6 +9,7 @@ import '../../../core/clock/event_date.dart';
 import '../../../core/logic/time.dart';
 import '../../../core/models/models.dart';
 import '../../../core/widgets/widgets.dart';
+import '../../content/presentation/app_text.dart';
 import '../../meet/data/cached_meeting_repository.dart';
 import '../../meet/presentation/meeting_actions.dart';
 import '../../meet/presentation/person_row.dart';
@@ -62,9 +63,9 @@ class PeopleIMetScreen extends ConsumerWidget {
                         children: [
                           MsIcon('scan', size: 40, color: c.dim),
                           const SizedBox(height: 8),
-                          Text(l10n.noOneYet, style: MsText.style(size: 17, weight: 700, color: c.tx)),
+                          Text(ref.watch(appTextProvider('empty.peopleIMetTitle', l10n.noOneYet)), style: MsText.style(size: 17, weight: 700, color: c.tx)),
                           const SizedBox(height: 8),
-                          Text(l10n.noOneYetBody, textAlign: TextAlign.center, style: MsText.body.copyWith(color: c.mut)),
+                          Text(ref.watch(appTextProvider('empty.peopleIMetBody', l10n.noOneYetBody)), textAlign: TextAlign.center, style: MsText.body.copyWith(color: c.mut)),
                           const SizedBox(height: 20),
                           MsButton(label: l10n.scanAPerson, expand: false, onPressed: () => showContactScanSheet(context)),
                         ],

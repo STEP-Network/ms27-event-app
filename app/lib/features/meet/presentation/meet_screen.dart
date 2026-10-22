@@ -11,6 +11,7 @@ import '../../../core/widgets/widgets.dart';
 import '../../contacts/data/cached_contact_repository.dart';
 import '../../contacts/presentation/contact_scan_sheet.dart';
 import '../../content/data/cached_content_repository.dart';
+import '../../content/presentation/app_text.dart';
 import '../../profile/data/cached_profile_repository.dart';
 import '../data/cached_directory_repository.dart';
 import '../data/cached_meeting_repository.dart';
@@ -140,7 +141,7 @@ class _MeetScreenState extends ConsumerState<MeetScreen> {
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 30),
                       child: Text(
-                        allPeople.isEmpty ? l10n.meetEmpty : l10n.meetNoMatch(filter.query),
+                        allPeople.isEmpty ? ref.watch(appTextProvider('empty.meet', l10n.meetEmpty)) : l10n.meetNoMatch(filter.query),
                         textAlign: TextAlign.center,
                         style: MsText.body.copyWith(color: c.mut),
                       ),

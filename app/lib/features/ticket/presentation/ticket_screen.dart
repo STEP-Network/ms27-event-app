@@ -13,6 +13,7 @@ import '../../../core/models/models.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../auth/data/auth_repository_impl.dart';
 import '../../content/data/cached_content_repository.dart';
+import '../../content/presentation/app_text.dart';
 import '../../profile/data/cached_profile_repository.dart';
 import 'pass_card.dart';
 
@@ -111,7 +112,7 @@ class _TicketScreenState extends ConsumerState<TicketScreen> {
                 PassCard(profile: profile, ticketNo: ticketNo, qrPayload: qrPayload),
                 const SizedBox(height: 16),
                 Text(
-                  l10n.ticketShowAtEntrance,
+                  ref.watch(appTextProvider('ticket.showAtEntrance', l10n.ticketShowAtEntrance)),
                   textAlign: TextAlign.center,
                   style: MsText.style(size: 14, weight: 400, color: const Color(0xEBFFFFFF)),
                 ),

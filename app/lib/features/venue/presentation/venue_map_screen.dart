@@ -8,6 +8,7 @@ import '../../../app/theme/ms_text.dart';
 import '../../../core/models/models.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../content/data/cached_content_repository.dart';
+import '../../content/presentation/app_text.dart';
 import 'floor_painter.dart';
 
 /// vMap: floor segmented control, zoomable plan (image or drawn placeholder) with
@@ -54,7 +55,7 @@ class _VenueMapScreenState extends ConsumerState<VenueMapScreen> {
                   ? Center(
                       child: Padding(
                         padding: const EdgeInsets.all(32),
-                        child: Text(l10n.mapNoFloors, textAlign: TextAlign.center, style: MsText.body.copyWith(color: c.mut)),
+                        child: Text(ref.watch(appTextProvider('map.noFloors', l10n.mapNoFloors)), textAlign: TextAlign.center, style: MsText.body.copyWith(color: c.mut)),
                       ),
                     )
                   : InteractiveViewer(

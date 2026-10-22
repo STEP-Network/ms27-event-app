@@ -592,6 +592,25 @@
       }
     }
   },
+  "infoDoorsAndStart": "Doors open {doors}. Programme starts {start}.",
+  "@infoDoorsAndStart": {
+    "placeholders": {
+      "doors": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      }
+    }
+  },
+  "infoDoorsOnly": "Doors open {doors}.",
+  "@infoDoorsOnly": {
+    "placeholders": {
+      "doors": {
+        "type": "String"
+      }
+    }
+  },
   "infoEmpty": "Practical info arrives closer to the day.",
   "partnersEmpty": "Partners are announced as contracts sign.",
   "partnerVisitWebsite": "Visit website",

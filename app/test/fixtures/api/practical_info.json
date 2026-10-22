@@ -1,0 +1,67 @@
+{
+  "date": "2027-01-28",
+  "dateLabel": { "en": "Thursday 28 January 2027", "da": "Torsdag den 28. januar 2027" },
+  "venue": "The Hangar, Comfort Hotel Copenhagen Airport",
+  "doorsOpenAt": "08:00",
+  "programmeStartsAt": "09:00",
+  "intro": {
+    "en": "Doors open 08:00. Programme starts 09:00.",
+    "da": "Dørene åbner kl. 08:00. Programmet starter kl. 09:00."
+  },
+  "sections": [
+    {
+      "title": { "en": "Getting there", "da": "Sådan kommer du frem" },
+      "rows": [
+        {
+          "icon": "map",
+          "title": { "en": "Metro and train", "da": "Metro og tog" },
+          "body": {
+            "en": "Take the M2 metro or the train to Copenhagen Airport, Terminal 3. The venue is about 5 minutes away on foot.",
+            "da": "Tag M2-metroen eller toget til Københavns Lufthavn, Terminal 3. Der er ca. 5 minutters gang til stedet."
+          },
+          "action": { "type": "url", "value": "https://www.mediasummit.io/practical" }
+        },
+        {
+          "icon": "day",
+          "title": { "en": "By car", "da": "I bil" },
+          "body": { "en": "Parking details to be confirmed.", "da": "Parkeringsoplysninger følger." }
+        }
+      ]
+    },
+    {
+      "title": { "en": "On the day", "da": "På dagen" },
+      "rows": [
+        {
+          "icon": "check",
+          "title": { "en": "Wardrobe", "da": "Garderobe" },
+          "body": { "en": "In the foyer by the entrance.", "da": "I foyeren ved indgangen." },
+          "action": { "type": "map", "value": "entry" }
+        },
+        {
+          "icon": "chat",
+          "title": { "en": "Need help?", "da": "Brug for hjælp?" },
+          "body": {
+            "en": "Find the event team at the info desk by the entrance.",
+            "da": "Find eventteamet ved infoskranken ved indgangen."
+          },
+          "action": { "type": "tel", "value": "+45 70 20 30 40" }
+        },
+        {
+          "icon": "heart",
+          "title": { "en": "Food and allergies", "da": "Mad og allergier" },
+          "body": {
+            "en": "Lunch and two coffee breaks are included. Tell the organisers about allergies before the event.",
+            "da": "Frokost og to kaffepauser er inkluderet. Giv arrangørerne besked om allergier inden eventet."
+          },
+          "action": { "type": "mail", "value": "info@mediasummit.io" }
+        },
+        {
+          "icon": "ticket",
+          "title": { "en": "Your pass", "da": "Dit pas" },
+          "body": { "en": "Show the QR code at the entrance.", "da": "Vis QR-koden ved indgangen." },
+          "action": { "type": "url", "value": "ms27://ticket" }
+        }
+      ]
+    }
+  ]
+}

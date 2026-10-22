@@ -1045,6 +1045,16 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
+  String infoDoorsAndStart(String doors, String start) {
+    return 'Dørene åbner $doors. Programmet starter $start.';
+  }
+
+  @override
+  String infoDoorsOnly(String doors) {
+    return 'Dørene åbner $doors.';
+  }
+
+  @override
   String get infoEmpty => 'Praktisk info kommer tættere på dagen.';
 
   @override

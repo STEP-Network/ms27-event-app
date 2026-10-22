@@ -20,6 +20,17 @@ import '../../content/data/cached_content_repository.dart';
 class PracticalInfoScreen extends ConsumerWidget {
   const PracticalInfoScreen({super.key});
 
+  /// The hero's third line: the document's own doors text when it has one,
+  /// else composed here from the server's raw `doorsOpenAt` /
+  /// `programmeStartsAt` so it reads in the UI language.
+  static String _doorsLine(PracticalInfo info, AppLocalizations l10n, String lang) {
+    if (!info.heroDoors.isBlank) return info.heroDoors.pick(lang);
+    final doors = info.doorsOpenAt;
+    final start = info.programmeStartsAt;
+    if (doors == null) return '';
+    return start == null ? l10n.infoDoorsOnly(doors) : l10n.infoDoorsAndStart(doors, start);
+  }
+
   /// `/more/info` → `/more`, `/ticket/info` → `/ticket`: the map lives beside us.
   static String branchOf(BuildContext context) {
     final seg = GoRouterState.of(context).uri.pathSegments;
@@ -64,7 +75,7 @@ class PracticalInfoScreen extends ConsumerWidget {
                           const SizedBox(height: 4),
                           Text(info.heroVenue.pick(lang), style: MsText.style(size: 19, weight: 800, height: 1.2, color: Colors.white)),
                           const SizedBox(height: 6),
-                          Text(info.heroDoors.pick(lang), style: MsText.style(size: 13.5, weight: 400, color: Colors.white)),
+                          Text(_doorsLine(info, l10n, lang), style: MsText.style(size: 13.5, weight: 400, color: Colors.white)),
                         ],
                       ),
                     ),
@@ -100,22 +111,22 @@ class InfoRowTile extends StatelessWidget {
   final InfoRow row;
   final String lang;
 
+  /// The map opens in this tab's branch, an `ms27://` action goes through the
+  /// `PayloadRouter` allow-list, and anything else is handed to the OS — only
+  /// after `isSafeExternalUrl`, on top of the model's own validation.
   Future<void> _open(BuildContext context) async {
     final a = row.action!;
-    switch (a.type) {
-      case 'map':
-        unawaited(context.push(Routes.map(branch: PracticalInfoScreen.branchOf(context), loc: a.value)));
-      case 'tel':
-        await _launch('tel:${a.value.replaceAll(' ', '')}');
-      case 'mail':
-        await _launch(a.value.startsWith('mailto:') ? a.value : 'mailto:${a.value}');
-      default:
-        await _launch(a.value);
+    if (a.type == 'map') {
+      unawaited(context.push(Routes.map(branch: PracticalInfoScreen.branchOf(context), loc: a.value)));
+      return;
     }
-  }
-
-  static Future<void> _launch(String url) async {
-    if (!isSafeExternalUrl(url)) return;
+    final route = a.appRoute;
+    if (route != null) {
+      unawaited(context.push(route));
+      return;
+    }
+    final url = a.externalUrl;
+    if (url == null || !isSafeExternalUrl(url)) return;
     await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
   }
 

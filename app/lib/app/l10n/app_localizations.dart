@@ -1862,6 +1862,18 @@ abstract class AppLocalizations {
   /// **'Floor plan: {floor}'**
   String mapFloorLabel(String floor);
 
+  /// No description provided for @infoDoorsAndStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Doors open {doors}. Programme starts {start}.'**
+  String infoDoorsAndStart(String doors, String start);
+
+  /// No description provided for @infoDoorsOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Doors open {doors}.'**
+  String infoDoorsOnly(String doors);
+
   /// No description provided for @infoEmpty.
   ///
   /// In en, this message translates to:

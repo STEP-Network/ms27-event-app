@@ -379,6 +379,25 @@
       }
     }
   },
+  "infoDoorsAndStart": "Dørene åbner {doors}. Programmet starter {start}.",
+  "@infoDoorsAndStart": {
+    "placeholders": {
+      "doors": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      }
+    }
+  },
+  "infoDoorsOnly": "Dørene åbner {doors}.",
+  "@infoDoorsOnly": {
+    "placeholders": {
+      "doors": {
+        "type": "String"
+      }
+    }
+  },
   "infoEmpty": "Praktisk info kommer tættere på dagen.",
   "partnersEmpty": "Partnere offentliggøres, efterhånden som aftalerne lander.",
   "partnerVisitWebsite": "Besøg hjemmeside",

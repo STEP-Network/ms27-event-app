@@ -176,10 +176,14 @@ abstract class Session with _$Session implements Timed {
 
   bool get speakerAnnounced => !RegExp('announced|^Panel|^Hosts').hasMatch(who);
 
-  /// Slides / recording links may be shown once the organiser released them
-  /// (`materialsReleasedAt` in the past, or unset) and the session has ended.
+  /// Slides / recording links may be shown once the session has ended **and**
+  /// the organiser released them (`materialsReleasedAt` in the past, or unset).
+  /// The end check used to be missing, so a link pasted into the admin before
+  /// the talk appeared on the session screen while it was still running.
   bool materialsReleased(DateTime now) =>
-      (slidesUrl != null || recordingUrl != null) && (materialsReleasedAt == null || !materialsReleasedAt!.isAfter(now));
+      (slidesUrl != null || recordingUrl != null) &&
+      !endsAt.isAfter(now) &&
+      (materialsReleasedAt == null || !materialsReleasedAt!.isAfter(now));
 
   /// Only web links from the published programme are ever opened.
   static String? _httpsOnly(String? url) {

@@ -125,4 +125,51 @@ void main() {
     expect(s.materialsReleased(DateTime.parse('2027-01-28T12:00:00.000Z')), isFalse);
     expect(s.materialsReleased(DateTime.parse('2027-01-28T18:00:00.000Z')), isTrue);
   });
+
+  group('Session.materialsReleased', () {
+    Session session({String? slidesUrl, String? recordingUrl, String? releasedAt}) => Session.fromApiJson(
+      {
+        'id': 's1',
+        'kind': 'main',
+        'title': {'en': 'T', 'da': 'T'},
+        'startsAt': '2027-01-28T08:00:00.000Z',
+        'endsAt': '2027-01-28T08:30:00.000Z',
+        'slidesUrl': ?slidesUrl,
+        'recordingUrl': ?recordingUrl,
+        'materialsReleasedAt': ?releasedAt,
+      },
+      stages: const {},
+      speakers: const {},
+    );
+
+    final duringTheTalk = DateTime.parse('2027-01-28T08:15:00.000Z');
+    final afterTheTalk = DateTime.parse('2027-01-28T09:00:00.000Z');
+
+    test('nothing to show when the programme carries no links', () {
+      final s = session();
+      expect(s.slidesUrl, isNull);
+      expect(s.recordingUrl, isNull);
+      expect(s.materialsReleasedAt, isNull);
+      expect(s.materialsReleased(afterTheTalk), isFalse);
+    });
+
+    test('a link pasted before the talk stays hidden until the session has ended', () {
+      final s = session(slidesUrl: 'https://cdn.example/slides.pdf');
+      expect(s.materialsReleased(duringTheTalk), isFalse);
+      expect(s.materialsReleased(DateTime.parse('2027-01-28T08:30:00.000Z')), isTrue, reason: 'the end instant counts as ended');
+      expect(s.materialsReleased(afterTheTalk), isTrue);
+    });
+
+    test('an explicit release time in the future holds the link back after the end too', () {
+      final s = session(recordingUrl: 'https://cdn.example/rec.mp4', releasedAt: '2027-01-29T10:00:00.000Z');
+      expect(s.materialsReleased(afterTheTalk), isFalse);
+      expect(s.materialsReleased(DateTime.parse('2027-01-29T11:00:00.000Z')), isTrue);
+    });
+
+    test('a release time already past still needs the session to have ended', () {
+      final s = session(slidesUrl: 'https://cdn.example/slides.pdf', releasedAt: '2027-01-27T09:00:00.000Z');
+      expect(s.materialsReleased(duringTheTalk), isFalse);
+      expect(s.materialsReleased(afterTheTalk), isTrue);
+    });
+  });
 }

@@ -17,6 +17,9 @@ abstract class Profile with _$Profile {
     @Default('') String workType,
     @Default(<String>[]) List<String> interests,
     @Default(true) bool visible,
+    @Default(true) bool showTitle,
+    @Default(true) bool showCompany,
+    @Default(true) bool showPhoto,
     @Default(true) bool remindersOn,
     @Default(true) bool leadsAllowed,
     @Default(false) bool onboarded,
@@ -30,6 +33,10 @@ abstract class Profile with _$Profile {
   factory Profile.fromAccount(Map<String, Object?> account, {Map<String, Object?>? prefs, bool onboarded = false}) {
     final display = (account['displayName'] as String?)?.trim() ?? '';
     final full = '${account['firstName'] ?? ''} ${account['lastName'] ?? ''}'.trim();
+    // Per-field visibility (§4.7). A key the server has not sent counts as
+    // shown, which is what a fresh account gets.
+    final raw = account['fieldVisibility'];
+    final fields = raw is Map ? raw.cast<String, Object?>() : const <String, Object?>{};
     return Profile(
       name: display.isNotEmpty ? display : full,
       title: (account['title'] as String?) ?? '',
@@ -38,6 +45,9 @@ abstract class Profile with _$Profile {
       workType: (account['workType'] as String?) ?? '',
       interests: ((account['interests'] as List?) ?? const []).cast<String>(),
       visible: account['directoryVisible'] == true,
+      showTitle: fields['title'] != false,
+      showCompany: fields['company'] != false,
+      showPhoto: fields['photo'] != false,
       remindersOn: prefs == null || prefs['reminders'] != false,
       onboarded: onboarded,
       kitLanguage: (account['locale'] as String?) ?? 'en',
@@ -48,7 +58,8 @@ abstract class Profile with _$Profile {
 
   String get roleLine => [title, company].where((s) => s.isNotEmpty).join(', ');
 
-  /// `PATCH /me` body (only the fields the API accepts).
+  /// `PATCH /me` body (only the fields the API accepts). `fieldVisibility` is
+  /// merged server-side, so leaving `email` out keeps whatever is stored.
   Map<String, Object?> toPatchBody() => {
     'displayName': name.isEmpty ? null : name,
     'title': title.isEmpty ? null : title,
@@ -56,6 +67,7 @@ abstract class Profile with _$Profile {
     'workType': workType.isEmpty ? null : workType,
     'interests': interests,
     'directoryVisible': visible,
+    'fieldVisibility': {'title': showTitle, 'company': showCompany, 'photo': showPhoto},
   };
 
   /// Fields that reach the server through `PATCH /me`; a change in any of them
@@ -66,6 +78,9 @@ abstract class Profile with _$Profile {
       company == other.company &&
       workType == other.workType &&
       visible == other.visible &&
+      showTitle == other.showTitle &&
+      showCompany == other.showCompany &&
+      showPhoto == other.showPhoto &&
       interests.join(',') == other.interests.join(',');
 }
 

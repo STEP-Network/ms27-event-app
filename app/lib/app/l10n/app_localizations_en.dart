@@ -121,6 +121,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get visibleSubtitle => 'Others can find you and request meetings.';
 
   @override
+  String get fieldTitleTitle => 'Show my job title';
+
+  @override
+  String get fieldTitleSubtitle => 'Your title appears on your directory card.';
+
+  @override
+  String get fieldCompanyTitle => 'Show my company';
+
+  @override
+  String get fieldCompanySubtitle =>
+      'Your company appears on your directory card.';
+
+  @override
+  String get fieldPhotoTitle => 'Show my photo';
+
+  @override
+  String get fieldPhotoSubtitle => 'Without it others see your initials.';
+
+  @override
+  String get fieldsHiddenNote =>
+      'You are hidden from the attendee list, so these make no difference until you switch it back on.';
+
+  @override
   String get setupShowMyProgram => 'Show my program';
 
   @override

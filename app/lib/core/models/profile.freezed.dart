@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Profile {
 
- String get name; String get title; String get company; String? get photoUrl; String get workType; List<String> get interests; bool get visible; bool get remindersOn; bool get leadsAllowed; bool get onboarded; String get kitLanguage;
+ String get name; String get title; String get company; String? get photoUrl; String get workType; List<String> get interests; bool get visible; bool get showTitle; bool get showCompany; bool get showPhoto; bool get remindersOn; bool get leadsAllowed; bool get onboarded; String get kitLanguage;
 /// Create a copy of Profile
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $ProfileCopyWith<Profile> get copyWith => _$ProfileCopyWithImpl<Profile>(this as
 @override
 bool operator ==(Object other) {
   final _this = this as Profile;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Profile&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.company, _this.company) || other.company == _this.company)&&(identical(other.photoUrl, _this.photoUrl) || other.photoUrl == _this.photoUrl)&&(identical(other.workType, _this.workType) || other.workType == _this.workType)&&const DeepCollectionEquality().equals(other.interests, _this.interests)&&(identical(other.visible, _this.visible) || other.visible == _this.visible)&&(identical(other.remindersOn, _this.remindersOn) || other.remindersOn == _this.remindersOn)&&(identical(other.leadsAllowed, _this.leadsAllowed) || other.leadsAllowed == _this.leadsAllowed)&&(identical(other.onboarded, _this.onboarded) || other.onboarded == _this.onboarded)&&(identical(other.kitLanguage, _this.kitLanguage) || other.kitLanguage == _this.kitLanguage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Profile&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.company, _this.company) || other.company == _this.company)&&(identical(other.photoUrl, _this.photoUrl) || other.photoUrl == _this.photoUrl)&&(identical(other.workType, _this.workType) || other.workType == _this.workType)&&const DeepCollectionEquality().equals(other.interests, _this.interests)&&(identical(other.visible, _this.visible) || other.visible == _this.visible)&&(identical(other.showTitle, _this.showTitle) || other.showTitle == _this.showTitle)&&(identical(other.showCompany, _this.showCompany) || other.showCompany == _this.showCompany)&&(identical(other.showPhoto, _this.showPhoto) || other.showPhoto == _this.showPhoto)&&(identical(other.remindersOn, _this.remindersOn) || other.remindersOn == _this.remindersOn)&&(identical(other.leadsAllowed, _this.leadsAllowed) || other.leadsAllowed == _this.leadsAllowed)&&(identical(other.onboarded, _this.onboarded) || other.onboarded == _this.onboarded)&&(identical(other.kitLanguage, _this.kitLanguage) || other.kitLanguage == _this.kitLanguage));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Profile;
-  return Object.hash(runtimeType,_this.name,_this.title,_this.company,_this.photoUrl,_this.workType,const DeepCollectionEquality().hash(_this.interests),_this.visible,_this.remindersOn,_this.leadsAllowed,_this.onboarded,_this.kitLanguage);
+  return Object.hash(runtimeType,_this.name,_this.title,_this.company,_this.photoUrl,_this.workType,const DeepCollectionEquality().hash(_this.interests),_this.visible,_this.showTitle,_this.showCompany,_this.showPhoto,_this.remindersOn,_this.leadsAllowed,_this.onboarded,_this.kitLanguage);
 }
 
 @override
 String toString() {
   final _this = this as Profile;
-  return 'Profile(name: ${_this.name}, title: ${_this.title}, company: ${_this.company}, photoUrl: ${_this.photoUrl}, workType: ${_this.workType}, interests: ${_this.interests}, visible: ${_this.visible}, remindersOn: ${_this.remindersOn}, leadsAllowed: ${_this.leadsAllowed}, onboarded: ${_this.onboarded}, kitLanguage: ${_this.kitLanguage})';
+  return 'Profile(name: ${_this.name}, title: ${_this.title}, company: ${_this.company}, photoUrl: ${_this.photoUrl}, workType: ${_this.workType}, interests: ${_this.interests}, visible: ${_this.visible}, showTitle: ${_this.showTitle}, showCompany: ${_this.showCompany}, showPhoto: ${_this.showPhoto}, remindersOn: ${_this.remindersOn}, leadsAllowed: ${_this.leadsAllowed}, onboarded: ${_this.onboarded}, kitLanguage: ${_this.kitLanguage})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $ProfileCopyWith<$Res>  {
   factory $ProfileCopyWith(Profile value, $Res Function(Profile) _then) = _$ProfileCopyWithImpl;
 @useResult
 $Res call({
- String name, String title, String company, String? photoUrl, String workType, List<String> interests, bool visible, bool remindersOn, bool leadsAllowed, bool onboarded, String kitLanguage
+ String name, String title, String company, String? photoUrl, String workType, List<String> interests, bool visible, bool showTitle, bool showCompany, bool showPhoto, bool remindersOn, bool leadsAllowed, bool onboarded, String kitLanguage
 });
 
 
@@ -71,7 +71,7 @@ class _$ProfileCopyWithImpl<$Res>
 
 /// Create a copy of Profile
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? title = null,Object? company = null,Object? photoUrl = freezed,Object? workType = null,Object? interests = null,Object? visible = null,Object? remindersOn = null,Object? leadsAllowed = null,Object? onboarded = null,Object? kitLanguage = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? title = null,Object? company = null,Object? photoUrl = freezed,Object? workType = null,Object? interests = null,Object? visible = null,Object? showTitle = null,Object? showCompany = null,Object? showPhoto = null,Object? remindersOn = null,Object? leadsAllowed = null,Object? onboarded = null,Object? kitLanguage = null,}) {
   return _then(Profile(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -80,6 +80,9 @@ as String,photoUrl: freezed == photoUrl ? _self.photoUrl : photoUrl // ignore: c
 as String?,workType: null == workType ? _self.workType : workType // ignore: cast_nullable_to_non_nullable
 as String,interests: null == interests ? _self.interests : interests // ignore: cast_nullable_to_non_nullable
 as List<String>,visible: null == visible ? _self.visible : visible // ignore: cast_nullable_to_non_nullable
+as bool,showTitle: null == showTitle ? _self.showTitle : showTitle // ignore: cast_nullable_to_non_nullable
+as bool,showCompany: null == showCompany ? _self.showCompany : showCompany // ignore: cast_nullable_to_non_nullable
+as bool,showPhoto: null == showPhoto ? _self.showPhoto : showPhoto // ignore: cast_nullable_to_non_nullable
 as bool,remindersOn: null == remindersOn ? _self.remindersOn : remindersOn // ignore: cast_nullable_to_non_nullable
 as bool,leadsAllowed: null == leadsAllowed ? _self.leadsAllowed : leadsAllowed // ignore: cast_nullable_to_non_nullable
 as bool,onboarded: null == onboarded ? _self.onboarded : onboarded // ignore: cast_nullable_to_non_nullable
@@ -169,10 +172,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  String title,  String company,  String? photoUrl,  String workType,  List<String> interests,  bool visible,  bool remindersOn,  bool leadsAllowed,  bool onboarded,  String kitLanguage)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  String title,  String company,  String? photoUrl,  String workType,  List<String> interests,  bool visible,  bool showTitle,  bool showCompany,  bool showPhoto,  bool remindersOn,  bool leadsAllowed,  bool onboarded,  String kitLanguage)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Profile() when $default != null:
-return $default(_that.name,_that.title,_that.company,_that.photoUrl,_that.workType,_that.interests,_that.visible,_that.remindersOn,_that.leadsAllowed,_that.onboarded,_that.kitLanguage);case _:
+return $default(_that.name,_that.title,_that.company,_that.photoUrl,_that.workType,_that.interests,_that.visible,_that.showTitle,_that.showCompany,_that.showPhoto,_that.remindersOn,_that.leadsAllowed,_that.onboarded,_that.kitLanguage);case _:
   return orElse();
 
 }
@@ -190,10 +193,10 @@ return $default(_that.name,_that.title,_that.company,_that.photoUrl,_that.workTy
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  String title,  String company,  String? photoUrl,  String workType,  List<String> interests,  bool visible,  bool remindersOn,  bool leadsAllowed,  bool onboarded,  String kitLanguage)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  String title,  String company,  String? photoUrl,  String workType,  List<String> interests,  bool visible,  bool showTitle,  bool showCompany,  bool showPhoto,  bool remindersOn,  bool leadsAllowed,  bool onboarded,  String kitLanguage)  $default,) {final _that = this;
 switch (_that) {
 case _Profile():
-return $default(_that.name,_that.title,_that.company,_that.photoUrl,_that.workType,_that.interests,_that.visible,_that.remindersOn,_that.leadsAllowed,_that.onboarded,_that.kitLanguage);case _:
+return $default(_that.name,_that.title,_that.company,_that.photoUrl,_that.workType,_that.interests,_that.visible,_that.showTitle,_that.showCompany,_that.showPhoto,_that.remindersOn,_that.leadsAllowed,_that.onboarded,_that.kitLanguage);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -210,10 +213,10 @@ return $default(_that.name,_that.title,_that.company,_that.photoUrl,_that.workTy
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  String title,  String company,  String? photoUrl,  String workType,  List<String> interests,  bool visible,  bool remindersOn,  bool leadsAllowed,  bool onboarded,  String kitLanguage)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  String title,  String company,  String? photoUrl,  String workType,  List<String> interests,  bool visible,  bool showTitle,  bool showCompany,  bool showPhoto,  bool remindersOn,  bool leadsAllowed,  bool onboarded,  String kitLanguage)?  $default,) {final _that = this;
 switch (_that) {
 case _Profile() when $default != null:
-return $default(_that.name,_that.title,_that.company,_that.photoUrl,_that.workType,_that.interests,_that.visible,_that.remindersOn,_that.leadsAllowed,_that.onboarded,_that.kitLanguage);case _:
+return $default(_that.name,_that.title,_that.company,_that.photoUrl,_that.workType,_that.interests,_that.visible,_that.showTitle,_that.showCompany,_that.showPhoto,_that.remindersOn,_that.leadsAllowed,_that.onboarded,_that.kitLanguage);case _:
   return null;
 
 }
@@ -225,7 +228,7 @@ return $default(_that.name,_that.title,_that.company,_that.photoUrl,_that.workTy
 @JsonSerializable()
 
 class _Profile extends Profile {
-  const _Profile({this.name = '', this.title = '', this.company = '', this.photoUrl, this.workType = '',  List<String> interests = const <String>[], this.visible = true, this.remindersOn = true, this.leadsAllowed = true, this.onboarded = false, this.kitLanguage = 'en'}): _interests = interests,super._();
+  const _Profile({this.name = '', this.title = '', this.company = '', this.photoUrl, this.workType = '',  List<String> interests = const <String>[], this.visible = true, this.showTitle = true, this.showCompany = true, this.showPhoto = true, this.remindersOn = true, this.leadsAllowed = true, this.onboarded = false, this.kitLanguage = 'en'}): _interests = interests,super._();
   factory _Profile.fromJson(Map<String, dynamic> json) => _$ProfileFromJson(json);
 
 @override@JsonKey() final  String name;
@@ -241,6 +244,9 @@ class _Profile extends Profile {
 }
 
 @override@JsonKey() final  bool visible;
+@override@JsonKey() final  bool showTitle;
+@override@JsonKey() final  bool showCompany;
+@override@JsonKey() final  bool showPhoto;
 @override@JsonKey() final  bool remindersOn;
 @override@JsonKey() final  bool leadsAllowed;
 @override@JsonKey() final  bool onboarded;
@@ -259,18 +265,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Profile&&(identical(other.name, name) || other.name == name)&&(identical(other.title, title) || other.title == title)&&(identical(other.company, company) || other.company == company)&&(identical(other.photoUrl, photoUrl) || other.photoUrl == photoUrl)&&(identical(other.workType, workType) || other.workType == workType)&&const DeepCollectionEquality().equals(other.interests, _interests)&&(identical(other.visible, visible) || other.visible == visible)&&(identical(other.remindersOn, remindersOn) || other.remindersOn == remindersOn)&&(identical(other.leadsAllowed, leadsAllowed) || other.leadsAllowed == leadsAllowed)&&(identical(other.onboarded, onboarded) || other.onboarded == onboarded)&&(identical(other.kitLanguage, kitLanguage) || other.kitLanguage == kitLanguage));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Profile&&(identical(other.name, name) || other.name == name)&&(identical(other.title, title) || other.title == title)&&(identical(other.company, company) || other.company == company)&&(identical(other.photoUrl, photoUrl) || other.photoUrl == photoUrl)&&(identical(other.workType, workType) || other.workType == workType)&&const DeepCollectionEquality().equals(other.interests, _interests)&&(identical(other.visible, visible) || other.visible == visible)&&(identical(other.showTitle, showTitle) || other.showTitle == showTitle)&&(identical(other.showCompany, showCompany) || other.showCompany == showCompany)&&(identical(other.showPhoto, showPhoto) || other.showPhoto == showPhoto)&&(identical(other.remindersOn, remindersOn) || other.remindersOn == remindersOn)&&(identical(other.leadsAllowed, leadsAllowed) || other.leadsAllowed == leadsAllowed)&&(identical(other.onboarded, onboarded) || other.onboarded == onboarded)&&(identical(other.kitLanguage, kitLanguage) || other.kitLanguage == kitLanguage));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,name,title,company,photoUrl,workType,const DeepCollectionEquality().hash(_interests),visible,remindersOn,leadsAllowed,onboarded,kitLanguage);
+    return Object.hash(runtimeType,name,title,company,photoUrl,workType,const DeepCollectionEquality().hash(_interests),visible,showTitle,showCompany,showPhoto,remindersOn,leadsAllowed,onboarded,kitLanguage);
 }
 
 @override
 String toString() {
-    return 'Profile(name: $name, title: $title, company: $company, photoUrl: $photoUrl, workType: $workType, interests: $interests, visible: $visible, remindersOn: $remindersOn, leadsAllowed: $leadsAllowed, onboarded: $onboarded, kitLanguage: $kitLanguage)';
+    return 'Profile(name: $name, title: $title, company: $company, photoUrl: $photoUrl, workType: $workType, interests: $interests, visible: $visible, showTitle: $showTitle, showCompany: $showCompany, showPhoto: $showPhoto, remindersOn: $remindersOn, leadsAllowed: $leadsAllowed, onboarded: $onboarded, kitLanguage: $kitLanguage)';
 }
 
 
@@ -281,7 +287,7 @@ abstract mixin class _$ProfileCopyWith<$Res> implements $ProfileCopyWith<$Res> {
   factory _$ProfileCopyWith(_Profile value, $Res Function(_Profile) _then) = __$ProfileCopyWithImpl;
 @override @useResult
 $Res call({
- String name, String title, String company, String? photoUrl, String workType, List<String> interests, bool visible, bool remindersOn, bool leadsAllowed, bool onboarded, String kitLanguage
+ String name, String title, String company, String? photoUrl, String workType, List<String> interests, bool visible, bool showTitle, bool showCompany, bool showPhoto, bool remindersOn, bool leadsAllowed, bool onboarded, String kitLanguage
 });
 
 
@@ -298,7 +304,7 @@ class __$ProfileCopyWithImpl<$Res>
 
 /// Create a copy of Profile
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? title = null,Object? company = null,Object? photoUrl = freezed,Object? workType = null,Object? interests = null,Object? visible = null,Object? remindersOn = null,Object? leadsAllowed = null,Object? onboarded = null,Object? kitLanguage = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? title = null,Object? company = null,Object? photoUrl = freezed,Object? workType = null,Object? interests = null,Object? visible = null,Object? showTitle = null,Object? showCompany = null,Object? showPhoto = null,Object? remindersOn = null,Object? leadsAllowed = null,Object? onboarded = null,Object? kitLanguage = null,}) {
   return _then(_Profile(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -307,6 +313,9 @@ as String,photoUrl: freezed == photoUrl ? _self.photoUrl : photoUrl // ignore: c
 as String?,workType: null == workType ? _self.workType : workType // ignore: cast_nullable_to_non_nullable
 as String,interests: null == interests ? _self._interests : interests // ignore: cast_nullable_to_non_nullable
 as List<String>,visible: null == visible ? _self.visible : visible // ignore: cast_nullable_to_non_nullable
+as bool,showTitle: null == showTitle ? _self.showTitle : showTitle // ignore: cast_nullable_to_non_nullable
+as bool,showCompany: null == showCompany ? _self.showCompany : showCompany // ignore: cast_nullable_to_non_nullable
+as bool,showPhoto: null == showPhoto ? _self.showPhoto : showPhoto // ignore: cast_nullable_to_non_nullable
 as bool,remindersOn: null == remindersOn ? _self.remindersOn : remindersOn // ignore: cast_nullable_to_non_nullable
 as bool,leadsAllowed: null == leadsAllowed ? _self.leadsAllowed : leadsAllowed // ignore: cast_nullable_to_non_nullable
 as bool,onboarded: null == onboarded ? _self.onboarded : onboarded // ignore: cast_nullable_to_non_nullable

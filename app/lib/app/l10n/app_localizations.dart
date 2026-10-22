@@ -308,6 +308,48 @@ abstract class AppLocalizations {
   /// **'Others can find you and request meetings.'**
   String get visibleSubtitle;
 
+  /// No description provided for @fieldTitleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show my job title'**
+  String get fieldTitleTitle;
+
+  /// No description provided for @fieldTitleSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your title appears on your directory card.'**
+  String get fieldTitleSubtitle;
+
+  /// No description provided for @fieldCompanyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show my company'**
+  String get fieldCompanyTitle;
+
+  /// No description provided for @fieldCompanySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your company appears on your directory card.'**
+  String get fieldCompanySubtitle;
+
+  /// No description provided for @fieldPhotoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show my photo'**
+  String get fieldPhotoTitle;
+
+  /// No description provided for @fieldPhotoSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Without it others see your initials.'**
+  String get fieldPhotoSubtitle;
+
+  /// No description provided for @fieldsHiddenNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You are hidden from the attendee list, so these make no difference until you switch it back on.'**
+  String get fieldsHiddenNote;
+
   /// No description provided for @setupShowMyProgram.
   ///
   /// In en, this message translates to:

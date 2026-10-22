@@ -110,14 +110,50 @@ class SettingsScreen extends ConsumerWidget {
                   h2(l10n.privacy),
                   MsCard(
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-                    child: MsToggleRow(
-                      title: l10n.visibleTitle,
-                      subtitle: l10n.visibleSubtitle,
-                      value: profile.visible,
-                      onChanged: (v) {
-                        repo.update((p) => p.copyWith(visible: v));
-                        toast.show(v ? l10n.toastVisible : l10n.toastHidden);
-                      },
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        MsToggleRow(
+                          title: l10n.visibleTitle,
+                          subtitle: l10n.visibleSubtitle,
+                          value: profile.visible,
+                          onChanged: (v) {
+                            repo.update((p) => p.copyWith(visible: v));
+                            toast.show(v ? l10n.toastVisible : l10n.toastHidden);
+                          },
+                        ),
+                        // §4.7: what the directory card shows. Nothing to choose
+                        // while the profile is hidden from the list altogether.
+                        MsToggleRow(
+                          key: const ValueKey('fieldTitle'),
+                          title: l10n.fieldTitleTitle,
+                          subtitle: l10n.fieldTitleSubtitle,
+                          value: profile.showTitle,
+                          enabled: profile.visible,
+                          onChanged: (v) => repo.update((p) => p.copyWith(showTitle: v)),
+                        ),
+                        MsToggleRow(
+                          key: const ValueKey('fieldCompany'),
+                          title: l10n.fieldCompanyTitle,
+                          subtitle: l10n.fieldCompanySubtitle,
+                          value: profile.showCompany,
+                          enabled: profile.visible,
+                          onChanged: (v) => repo.update((p) => p.copyWith(showCompany: v)),
+                        ),
+                        MsToggleRow(
+                          key: const ValueKey('fieldPhoto'),
+                          title: l10n.fieldPhotoTitle,
+                          subtitle: l10n.fieldPhotoSubtitle,
+                          value: profile.showPhoto,
+                          enabled: profile.visible,
+                          onChanged: (v) => repo.update((p) => p.copyWith(showPhoto: v)),
+                        ),
+                        if (!profile.visible)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 10),
+                            child: Text(l10n.fieldsHiddenNote, style: MsText.small.copyWith(color: c.dim)),
+                          ),
+                      ],
                     ),
                   ),
                   h2(l10n.sharedWith),

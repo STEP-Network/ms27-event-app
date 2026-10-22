@@ -52,6 +52,10 @@ extension _MockRoutes on MockServer {
           workType: body.containsKey('workType') ? (body['workType'] as String?) ?? '' : profile.workType,
           interests: body['interests'] is List ? (body['interests']! as List).cast<String>() : profile.interests,
           visible: body['directoryVisible'] is bool ? body['directoryVisible']! as bool : profile.visible,
+          // `fieldVisibility` is merged, never replaced (as the API does).
+          showTitle: _fieldFlag(body, 'title') ?? profile.showTitle,
+          showCompany: _fieldFlag(body, 'company') ?? profile.showCompany,
+          showPhoto: _fieldFlag(body, 'photo') ?? profile.showPhoto,
         );
         return MockResponse(200, _account());
       case 'POST me/onboarding/complete':
@@ -184,12 +188,21 @@ extension _MockRoutes on MockServer {
       'workType': profile.workType.isEmpty ? null : profile.workType,
       'interests': profile.interests,
       'directoryVisible': profile.visible,
-      'fieldVisibility': {'title': true, 'company': true, 'photo': true},
+      'fieldVisibility': {'title': profile.showTitle, 'company': profile.showCompany, 'photo': profile.showPhoto},
       'locale': 'en',
       'contactCode': MockServer.mockContactCode,
       'onboardedAt': onboardingCompleted ? DateTime.now().toUtc().toIso8601String() : null,
       'createdAt': '2026-10-15T08:00:00.000Z',
     };
+  }
+
+  /// One `fieldVisibility` flag from a `PATCH /me` body, or null when the
+  /// caller left it out.
+  static bool? _fieldFlag(Map<String, Object?> body, String key) {
+    final fields = body['fieldVisibility'];
+    if (fields is! Map) return null;
+    final value = fields[key];
+    return value is bool ? value : null;
   }
 
   /// `maria@stepnetwork.dk` → `m***@stepnetwork.dk`.

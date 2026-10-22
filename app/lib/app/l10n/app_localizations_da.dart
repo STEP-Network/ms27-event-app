@@ -120,6 +120,30 @@ class AppLocalizationsDa extends AppLocalizations {
   String get visibleSubtitle => 'Andre kan finde dig og foreslå møder.';
 
   @override
+  String get fieldTitleTitle => 'Vis min jobtitel';
+
+  @override
+  String get fieldTitleSubtitle =>
+      'Din titel står på dit kort i deltagerlisten.';
+
+  @override
+  String get fieldCompanyTitle => 'Vis mit firma';
+
+  @override
+  String get fieldCompanySubtitle =>
+      'Dit firma står på dit kort i deltagerlisten.';
+
+  @override
+  String get fieldPhotoTitle => 'Vis mit billede';
+
+  @override
+  String get fieldPhotoSubtitle => 'Uden det ser andre dine initialer.';
+
+  @override
+  String get fieldsHiddenNote =>
+      'Du er skjult i deltagerlisten, så disse gør ingen forskel, før du slår den til igen.';
+
+  @override
   String get setupShowMyProgram => 'Vis mit program';
 
   @override

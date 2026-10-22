@@ -129,6 +129,10 @@ void main() {
       expect(p.visible, isFalse);
       expect(p.remindersOn, isFalse);
       expect(p.kitLanguage, 'da');
+      expect((p.showTitle, p.showCompany, p.showPhoto), (true, true, true));
+      final hidden = Profile.fromAccount({...account, 'fieldVisibility': {'title': false, 'photo': false}});
+      expect((hidden.showTitle, hidden.showCompany, hidden.showPhoto), (false, true, false), reason: 'an absent key counts as shown');
+      expect(Profile.fromAccount({...account, 'fieldVisibility': 'nope'}).showTitle, isTrue);
       expect(p.toPatchBody(), {
         'displayName': 'Maria Andersen',
         'title': 'Head of Product',
@@ -136,9 +140,11 @@ void main() {
         'workType': 'pub',
         'interests': ['data'],
         'directoryVisible': false,
+        'fieldVisibility': {'title': true, 'company': true, 'photo': true},
       });
       expect(p.samePatchAs(p.copyWith(remindersOn: true)), isTrue);
       expect(p.samePatchAs(p.copyWith(interests: ['prog'])), isFalse);
+      expect(p.samePatchAs(p.copyWith(showPhoto: false)), isFalse, reason: 'per-field visibility reaches the server');
     });
 
     test('AuthSession.fromApi reads ticket, role, company and features from /me; ticket number from the QR', () {

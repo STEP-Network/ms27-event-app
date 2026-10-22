@@ -316,7 +316,7 @@ $PersonCopyWith<$Res> get person {
 /// @nodoc
 mixin _$Recommendation {
 
- String get personId; List<String> get sharedInterests; int get score; Person? get person;
+ String get personId; List<String> get sharedInterests; int get sharedSessions; String? get complementaryWorkType; int get score; Person? get person;
 /// Create a copy of Recommendation
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -330,20 +330,20 @@ $RecommendationCopyWith<Recommendation> get copyWith => _$RecommendationCopyWith
 @override
 bool operator ==(Object other) {
   final _this = this as Recommendation;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Recommendation&&(identical(other.personId, _this.personId) || other.personId == _this.personId)&&const DeepCollectionEquality().equals(other.sharedInterests, _this.sharedInterests)&&(identical(other.score, _this.score) || other.score == _this.score)&&(identical(other.person, _this.person) || other.person == _this.person));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Recommendation&&(identical(other.personId, _this.personId) || other.personId == _this.personId)&&const DeepCollectionEquality().equals(other.sharedInterests, _this.sharedInterests)&&(identical(other.sharedSessions, _this.sharedSessions) || other.sharedSessions == _this.sharedSessions)&&(identical(other.complementaryWorkType, _this.complementaryWorkType) || other.complementaryWorkType == _this.complementaryWorkType)&&(identical(other.score, _this.score) || other.score == _this.score)&&(identical(other.person, _this.person) || other.person == _this.person));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Recommendation;
-  return Object.hash(runtimeType,_this.personId,const DeepCollectionEquality().hash(_this.sharedInterests),_this.score,_this.person);
+  return Object.hash(runtimeType,_this.personId,const DeepCollectionEquality().hash(_this.sharedInterests),_this.sharedSessions,_this.complementaryWorkType,_this.score,_this.person);
 }
 
 @override
 String toString() {
   final _this = this as Recommendation;
-  return 'Recommendation(personId: ${_this.personId}, sharedInterests: ${_this.sharedInterests}, score: ${_this.score}, person: ${_this.person})';
+  return 'Recommendation(personId: ${_this.personId}, sharedInterests: ${_this.sharedInterests}, sharedSessions: ${_this.sharedSessions}, complementaryWorkType: ${_this.complementaryWorkType}, score: ${_this.score}, person: ${_this.person})';
 }
 
 
@@ -354,7 +354,7 @@ abstract mixin class $RecommendationCopyWith<$Res>  {
   factory $RecommendationCopyWith(Recommendation value, $Res Function(Recommendation) _then) = _$RecommendationCopyWithImpl;
 @useResult
 $Res call({
- String personId, List<String> sharedInterests, int score, Person? person
+ String personId, List<String> sharedInterests, int sharedSessions, String? complementaryWorkType, int score, Person? person
 });
 
 
@@ -371,11 +371,13 @@ class _$RecommendationCopyWithImpl<$Res>
 
 /// Create a copy of Recommendation
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? personId = null,Object? sharedInterests = null,Object? score = null,Object? person = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? personId = null,Object? sharedInterests = null,Object? sharedSessions = null,Object? complementaryWorkType = freezed,Object? score = null,Object? person = freezed,}) {
   return _then(Recommendation(
 personId: null == personId ? _self.personId : personId // ignore: cast_nullable_to_non_nullable
 as String,sharedInterests: null == sharedInterests ? _self.sharedInterests : sharedInterests // ignore: cast_nullable_to_non_nullable
-as List<String>,score: null == score ? _self.score : score // ignore: cast_nullable_to_non_nullable
+as List<String>,sharedSessions: null == sharedSessions ? _self.sharedSessions : sharedSessions // ignore: cast_nullable_to_non_nullable
+as int,complementaryWorkType: freezed == complementaryWorkType ? _self.complementaryWorkType : complementaryWorkType // ignore: cast_nullable_to_non_nullable
+as String?,score: null == score ? _self.score : score // ignore: cast_nullable_to_non_nullable
 as int,person: freezed == person ? _self.person : person // ignore: cast_nullable_to_non_nullable
 as Person?,
   ));
@@ -474,10 +476,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String personId,  List<String> sharedInterests,  int score,  Person? person)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String personId,  List<String> sharedInterests,  int sharedSessions,  String? complementaryWorkType,  int score,  Person? person)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Recommendation() when $default != null:
-return $default(_that.personId,_that.sharedInterests,_that.score,_that.person);case _:
+return $default(_that.personId,_that.sharedInterests,_that.sharedSessions,_that.complementaryWorkType,_that.score,_that.person);case _:
   return orElse();
 
 }
@@ -495,10 +497,10 @@ return $default(_that.personId,_that.sharedInterests,_that.score,_that.person);c
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String personId,  List<String> sharedInterests,  int score,  Person? person)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String personId,  List<String> sharedInterests,  int sharedSessions,  String? complementaryWorkType,  int score,  Person? person)  $default,) {final _that = this;
 switch (_that) {
 case _Recommendation():
-return $default(_that.personId,_that.sharedInterests,_that.score,_that.person);case _:
+return $default(_that.personId,_that.sharedInterests,_that.sharedSessions,_that.complementaryWorkType,_that.score,_that.person);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -515,10 +517,10 @@ return $default(_that.personId,_that.sharedInterests,_that.score,_that.person);c
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String personId,  List<String> sharedInterests,  int score,  Person? person)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String personId,  List<String> sharedInterests,  int sharedSessions,  String? complementaryWorkType,  int score,  Person? person)?  $default,) {final _that = this;
 switch (_that) {
 case _Recommendation() when $default != null:
-return $default(_that.personId,_that.sharedInterests,_that.score,_that.person);case _:
+return $default(_that.personId,_that.sharedInterests,_that.sharedSessions,_that.complementaryWorkType,_that.score,_that.person);case _:
   return null;
 
 }
@@ -530,7 +532,7 @@ return $default(_that.personId,_that.sharedInterests,_that.score,_that.person);c
 @JsonSerializable()
 
 class _Recommendation extends Recommendation {
-  const _Recommendation({required this.personId,  List<String> sharedInterests = const <String>[], this.score = 0, this.person}): _sharedInterests = sharedInterests,super._();
+  const _Recommendation({required this.personId,  List<String> sharedInterests = const <String>[], this.sharedSessions = 0, this.complementaryWorkType, this.score = 0, this.person}): _sharedInterests = sharedInterests,super._();
   factory _Recommendation.fromJson(Map<String, dynamic> json) => _$RecommendationFromJson(json);
 
 @override final  String personId;
@@ -541,6 +543,8 @@ class _Recommendation extends Recommendation {
   return EqualUnmodifiableListView(_sharedInterests);
 }
 
+@override@JsonKey() final  int sharedSessions;
+@override final  String? complementaryWorkType;
 @override@JsonKey() final  int score;
 @override final  Person? person;
 
@@ -557,18 +561,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Recommendation&&(identical(other.personId, personId) || other.personId == personId)&&const DeepCollectionEquality().equals(other.sharedInterests, _sharedInterests)&&(identical(other.score, score) || other.score == score)&&(identical(other.person, person) || other.person == person));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Recommendation&&(identical(other.personId, personId) || other.personId == personId)&&const DeepCollectionEquality().equals(other.sharedInterests, _sharedInterests)&&(identical(other.sharedSessions, sharedSessions) || other.sharedSessions == sharedSessions)&&(identical(other.complementaryWorkType, complementaryWorkType) || other.complementaryWorkType == complementaryWorkType)&&(identical(other.score, score) || other.score == score)&&(identical(other.person, person) || other.person == person));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,personId,const DeepCollectionEquality().hash(_sharedInterests),score,person);
+    return Object.hash(runtimeType,personId,const DeepCollectionEquality().hash(_sharedInterests),sharedSessions,complementaryWorkType,score,person);
 }
 
 @override
 String toString() {
-    return 'Recommendation(personId: $personId, sharedInterests: $sharedInterests, score: $score, person: $person)';
+    return 'Recommendation(personId: $personId, sharedInterests: $sharedInterests, sharedSessions: $sharedSessions, complementaryWorkType: $complementaryWorkType, score: $score, person: $person)';
 }
 
 
@@ -579,7 +583,7 @@ abstract mixin class _$RecommendationCopyWith<$Res> implements $RecommendationCo
   factory _$RecommendationCopyWith(_Recommendation value, $Res Function(_Recommendation) _then) = __$RecommendationCopyWithImpl;
 @override @useResult
 $Res call({
- String personId, List<String> sharedInterests, int score, Person? person
+ String personId, List<String> sharedInterests, int sharedSessions, String? complementaryWorkType, int score, Person? person
 });
 
 
@@ -596,11 +600,13 @@ class __$RecommendationCopyWithImpl<$Res>
 
 /// Create a copy of Recommendation
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? personId = null,Object? sharedInterests = null,Object? score = null,Object? person = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? personId = null,Object? sharedInterests = null,Object? sharedSessions = null,Object? complementaryWorkType = freezed,Object? score = null,Object? person = freezed,}) {
   return _then(_Recommendation(
 personId: null == personId ? _self.personId : personId // ignore: cast_nullable_to_non_nullable
 as String,sharedInterests: null == sharedInterests ? _self._sharedInterests : sharedInterests // ignore: cast_nullable_to_non_nullable
-as List<String>,score: null == score ? _self.score : score // ignore: cast_nullable_to_non_nullable
+as List<String>,sharedSessions: null == sharedSessions ? _self.sharedSessions : sharedSessions // ignore: cast_nullable_to_non_nullable
+as int,complementaryWorkType: freezed == complementaryWorkType ? _self.complementaryWorkType : complementaryWorkType // ignore: cast_nullable_to_non_nullable
+as String?,score: null == score ? _self.score : score // ignore: cast_nullable_to_non_nullable
 as int,person: freezed == person ? _self.person : person // ignore: cast_nullable_to_non_nullable
 as Person?,
   ));

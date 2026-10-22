@@ -9,6 +9,8 @@ import '../../../core/data/apis.dart';
 import '../../../core/db/app_database.dart';
 import '../../../core/logic/recommendations.dart';
 import '../../../core/models/models.dart';
+import '../../agenda/data/cached_agenda_repository.dart';
+import '../../auth/data/auth_repository_impl.dart';
 import '../../contacts/data/cached_contact_repository.dart';
 import '../../profile/data/cached_profile_repository.dart';
 import '../domain/directory_repository.dart';
@@ -95,9 +97,10 @@ Map<String, Person> peopleById(Ref ref) => {
 @Riverpod(keepAlive: true)
 Stream<List<Recommendation>> serverRecommendations(Ref ref) => ref.watch(directoryRepositoryProvider).watchRecommendations();
 
-/// "Suggested for you": the server's list when it has one, else the local
-/// ranking by shared interests (max 3; never speakers, contacts or people
-/// with an open meeting).
+/// "Suggested for you": the server's list stays authoritative whenever it has
+/// one; offline the same scorer runs locally (shared interests, shared My-day
+/// sessions, complementary work type — max 3, never speakers, hidden profiles,
+/// contacts already met or anyone with an open meeting).
 @riverpod
 List<Recommendation> recommendations(Ref ref) {
   final people = ref.watch(peopleByIdProvider);
@@ -107,5 +110,13 @@ List<Recommendation> recommendations(Ref ref) {
   final server = ref.watch(serverRecommendationsProvider).value ?? const <Recommendation>[];
   final fromServer = [for (final r in server) if (people[r.personId] != null && !exclude.contains(r.personId)) r.copyWith(person: people[r.personId])];
   if (fromServer.isNotEmpty) return fromServer.take(3).toList();
-  return rankPeople(people: people.values.toList(), myInterests: ref.watch(myInterestsProvider), excludeIds: exclude);
+  final me = ref.watch(profileProvider).value ?? const Profile();
+  return rankPeople(
+    people: people.values.toList(),
+    myInterests: me.interests.toSet(),
+    mySessionIds: ref.watch(mineSessionIdsProvider),
+    myWorkType: me.workType,
+    myId: ref.watch(authSessionProvider).value?.accountId ?? '',
+    excludeIds: exclude,
+  );
 }

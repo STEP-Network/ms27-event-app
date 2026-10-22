@@ -1,4 +1,20 @@
 {
+  "suggestionSharedSessions": "{count, plural, =1{1 session in common} other{{count} sessions in common}}",
+  "@suggestionSharedSessions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "suggestionWorksIn": "Works in {workType}",
+  "@suggestionWorksIn": {
+    "placeholders": {
+      "workType": {
+        "type": "String"
+      }
+    }
+  },
   "@@locale": "en",
   "appTitle": "Media Summit '27",
   "tabProgram": "Program",

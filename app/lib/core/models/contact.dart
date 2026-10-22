@@ -47,6 +47,8 @@ abstract class Recommendation with _$Recommendation {
   const factory Recommendation({
     required String personId,
     @Default(<String>[]) List<String> sharedInterests,
+    @Default(0) int sharedSessions,
+    String? complementaryWorkType,
     @Default(0) int score,
     Person? person,
   }) = _Recommendation;
@@ -56,10 +58,15 @@ abstract class Recommendation with _$Recommendation {
   /// `{person, score, reasons: [{kind: interests, slugs} | {kind: sessions, count} | {kind: role, theirs}]}`.
   factory Recommendation.fromApiJson(Map<String, Object?> j) {
     final person = Person.fromApiJson((j['person']! as Map).cast<String, Object?>());
-    final slugs = <String>[
-      for (final r in (j['reasons'] as List?) ?? const [])
-        if (r is Map && r['kind'] == 'interests') ...((r['slugs'] as List?) ?? const []).cast<String>(),
-    ];
-    return Recommendation(personId: person.id, sharedInterests: slugs, score: (j['score'] as num?)?.toInt() ?? 0, person: person);
+    final reasons = [for (final r in (j['reasons'] as List?) ?? const []) if (r is Map) r.cast<String, Object?>()];
+    Map<String, Object?>? reason(String kind) => reasons.where((r) => r['kind'] == kind).firstOrNull;
+    return Recommendation(
+      personId: person.id,
+      sharedInterests: ((reason('interests')?['slugs'] as List?) ?? const []).cast<String>(),
+      sharedSessions: (reason('sessions')?['count'] as num?)?.toInt() ?? 0,
+      complementaryWorkType: reason('role')?['theirs'] as String?,
+      score: (j['score'] as num?)?.toInt() ?? 0,
+      person: person,
+    );
   }
 }

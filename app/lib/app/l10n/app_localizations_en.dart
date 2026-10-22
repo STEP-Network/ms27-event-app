@@ -10,6 +10,22 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String suggestionSharedSessions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sessions in common',
+      one: '1 session in common',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String suggestionWorksIn(String workType) {
+    return 'Works in $workType';
+  }
+
+  @override
   String get appTitle => 'Media Summit \'27';
 
   @override

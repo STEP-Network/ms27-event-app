@@ -33,6 +33,15 @@ abstract class Person with _$Person {
     required String colorHex,
     @Default(<String>[]) List<String> interests,
     @Default(<int>[]) List<int> busyMinutes,
+
+    /// Programme sessions this person has in their own day, when the server
+    /// sends them. Empty until it does — the offline recommender then scores
+    /// the other two factors only.
+    @Default(<String>[]) List<String> sessionIds,
+
+    /// False only for someone who switched themselves out of the attendee list
+    /// but is still cached (never recommend them).
+    @Default(true) bool directoryVisible,
     String? photoUrl,
     String? title,
     String? company,
@@ -75,6 +84,9 @@ abstract class Person with _$Person {
       group: j['isSpeaker'] == true ? 'speaker' : (j['workType'] as String?) ?? '',
       colorHex: avatarColorFor(id),
       interests: ((j['interests'] as List?) ?? const []).cast<String>(),
+      // Not in the contract yet: absent means "unknown", not "none".
+      sessionIds: ((j['sessionIds'] as List?) ?? const []).cast<String>(),
+      directoryVisible: j['directoryVisible'] != false,
       photoUrl: j['photoUrl'] as String?,
       title: title,
       company: company,
@@ -97,6 +109,8 @@ abstract class Person with _$Person {
       'interests': interests,
       'isSpeaker': isSpeaker,
       'speakerId': isSpeaker ? 'spk-$id' : null,
+      if (sessionIds.isNotEmpty) 'sessionIds': sessionIds,
+      if (!directoryVisible) 'directoryVisible': false,
       if (withEmail) 'email': email,
     };
   }

@@ -147,4 +147,5 @@ abstract class EventLists with _$EventLists {
 
   String trackName(String? id) => tracks.where((t) => t.id == id).map((t) => t.label).firstOrNull ?? '';
   String interestName(String id) => interests.where((t) => t.id == id).map((t) => t.label).firstOrNull ?? id;
+  String workTypeName(String? id) => workTypes.where((t) => t.id == id).map((t) => t.label).firstOrNull ?? (id ?? '');
 }

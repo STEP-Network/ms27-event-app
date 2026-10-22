@@ -16,7 +16,12 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Person {
 
- String get id; String get name; String get role; String get group; String get colorHex; List<String> get interests; List<int> get busyMinutes; String? get photoUrl; String? get title; String? get company; String? get email;
+ String get id; String get name; String get role; String get group; String get colorHex; List<String> get interests; List<int> get busyMinutes;/// Programme sessions this person has in their own day, when the server
+/// sends them. Empty until it does — the offline recommender then scores
+/// the other two factors only.
+ List<String> get sessionIds;/// False only for someone who switched themselves out of the attendee list
+/// but is still cached (never recommend them).
+ bool get directoryVisible; String? get photoUrl; String? get title; String? get company; String? get email;
 /// Create a copy of Person
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +35,20 @@ $PersonCopyWith<Person> get copyWith => _$PersonCopyWithImpl<Person>(this as Per
 @override
 bool operator ==(Object other) {
   final _this = this as Person;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Person&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.role, _this.role) || other.role == _this.role)&&(identical(other.group, _this.group) || other.group == _this.group)&&(identical(other.colorHex, _this.colorHex) || other.colorHex == _this.colorHex)&&const DeepCollectionEquality().equals(other.interests, _this.interests)&&const DeepCollectionEquality().equals(other.busyMinutes, _this.busyMinutes)&&(identical(other.photoUrl, _this.photoUrl) || other.photoUrl == _this.photoUrl)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.company, _this.company) || other.company == _this.company)&&(identical(other.email, _this.email) || other.email == _this.email));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Person&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.role, _this.role) || other.role == _this.role)&&(identical(other.group, _this.group) || other.group == _this.group)&&(identical(other.colorHex, _this.colorHex) || other.colorHex == _this.colorHex)&&const DeepCollectionEquality().equals(other.interests, _this.interests)&&const DeepCollectionEquality().equals(other.busyMinutes, _this.busyMinutes)&&const DeepCollectionEquality().equals(other.sessionIds, _this.sessionIds)&&(identical(other.directoryVisible, _this.directoryVisible) || other.directoryVisible == _this.directoryVisible)&&(identical(other.photoUrl, _this.photoUrl) || other.photoUrl == _this.photoUrl)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.company, _this.company) || other.company == _this.company)&&(identical(other.email, _this.email) || other.email == _this.email));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Person;
-  return Object.hash(runtimeType,_this.id,_this.name,_this.role,_this.group,_this.colorHex,const DeepCollectionEquality().hash(_this.interests),const DeepCollectionEquality().hash(_this.busyMinutes),_this.photoUrl,_this.title,_this.company,_this.email);
+  return Object.hash(runtimeType,_this.id,_this.name,_this.role,_this.group,_this.colorHex,const DeepCollectionEquality().hash(_this.interests),const DeepCollectionEquality().hash(_this.busyMinutes),const DeepCollectionEquality().hash(_this.sessionIds),_this.directoryVisible,_this.photoUrl,_this.title,_this.company,_this.email);
 }
 
 @override
 String toString() {
   final _this = this as Person;
-  return 'Person(id: ${_this.id}, name: ${_this.name}, role: ${_this.role}, group: ${_this.group}, colorHex: ${_this.colorHex}, interests: ${_this.interests}, busyMinutes: ${_this.busyMinutes}, photoUrl: ${_this.photoUrl}, title: ${_this.title}, company: ${_this.company}, email: ${_this.email})';
+  return 'Person(id: ${_this.id}, name: ${_this.name}, role: ${_this.role}, group: ${_this.group}, colorHex: ${_this.colorHex}, interests: ${_this.interests}, busyMinutes: ${_this.busyMinutes}, sessionIds: ${_this.sessionIds}, directoryVisible: ${_this.directoryVisible}, photoUrl: ${_this.photoUrl}, title: ${_this.title}, company: ${_this.company}, email: ${_this.email})';
 }
 
 
@@ -54,7 +59,7 @@ abstract mixin class $PersonCopyWith<$Res>  {
   factory $PersonCopyWith(Person value, $Res Function(Person) _then) = _$PersonCopyWithImpl;
 @useResult
 $Res call({
- String id, String name, String role, String group, String colorHex, List<String> interests, List<int> busyMinutes, String? photoUrl, String? title, String? company, String? email
+ String id, String name, String role, String group, String colorHex, List<String> interests, List<int> busyMinutes, List<String> sessionIds, bool directoryVisible, String? photoUrl, String? title, String? company, String? email
 });
 
 
@@ -71,7 +76,7 @@ class _$PersonCopyWithImpl<$Res>
 
 /// Create a copy of Person
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? role = null,Object? group = null,Object? colorHex = null,Object? interests = null,Object? busyMinutes = null,Object? photoUrl = freezed,Object? title = freezed,Object? company = freezed,Object? email = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? role = null,Object? group = null,Object? colorHex = null,Object? interests = null,Object? busyMinutes = null,Object? sessionIds = null,Object? directoryVisible = null,Object? photoUrl = freezed,Object? title = freezed,Object? company = freezed,Object? email = freezed,}) {
   return _then(Person(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -80,7 +85,9 @@ as String,group: null == group ? _self.group : group // ignore: cast_nullable_to
 as String,colorHex: null == colorHex ? _self.colorHex : colorHex // ignore: cast_nullable_to_non_nullable
 as String,interests: null == interests ? _self.interests : interests // ignore: cast_nullable_to_non_nullable
 as List<String>,busyMinutes: null == busyMinutes ? _self.busyMinutes : busyMinutes // ignore: cast_nullable_to_non_nullable
-as List<int>,photoUrl: freezed == photoUrl ? _self.photoUrl : photoUrl // ignore: cast_nullable_to_non_nullable
+as List<int>,sessionIds: null == sessionIds ? _self.sessionIds : sessionIds // ignore: cast_nullable_to_non_nullable
+as List<String>,directoryVisible: null == directoryVisible ? _self.directoryVisible : directoryVisible // ignore: cast_nullable_to_non_nullable
+as bool,photoUrl: freezed == photoUrl ? _self.photoUrl : photoUrl // ignore: cast_nullable_to_non_nullable
 as String?,title: freezed == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String?,company: freezed == company ? _self.company : company // ignore: cast_nullable_to_non_nullable
 as String?,email: freezed == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
@@ -169,10 +176,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String role,  String group,  String colorHex,  List<String> interests,  List<int> busyMinutes,  String? photoUrl,  String? title,  String? company,  String? email)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String role,  String group,  String colorHex,  List<String> interests,  List<int> busyMinutes,  List<String> sessionIds,  bool directoryVisible,  String? photoUrl,  String? title,  String? company,  String? email)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Person() when $default != null:
-return $default(_that.id,_that.name,_that.role,_that.group,_that.colorHex,_that.interests,_that.busyMinutes,_that.photoUrl,_that.title,_that.company,_that.email);case _:
+return $default(_that.id,_that.name,_that.role,_that.group,_that.colorHex,_that.interests,_that.busyMinutes,_that.sessionIds,_that.directoryVisible,_that.photoUrl,_that.title,_that.company,_that.email);case _:
   return orElse();
 
 }
@@ -190,10 +197,10 @@ return $default(_that.id,_that.name,_that.role,_that.group,_that.colorHex,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String role,  String group,  String colorHex,  List<String> interests,  List<int> busyMinutes,  String? photoUrl,  String? title,  String? company,  String? email)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String role,  String group,  String colorHex,  List<String> interests,  List<int> busyMinutes,  List<String> sessionIds,  bool directoryVisible,  String? photoUrl,  String? title,  String? company,  String? email)  $default,) {final _that = this;
 switch (_that) {
 case _Person():
-return $default(_that.id,_that.name,_that.role,_that.group,_that.colorHex,_that.interests,_that.busyMinutes,_that.photoUrl,_that.title,_that.company,_that.email);case _:
+return $default(_that.id,_that.name,_that.role,_that.group,_that.colorHex,_that.interests,_that.busyMinutes,_that.sessionIds,_that.directoryVisible,_that.photoUrl,_that.title,_that.company,_that.email);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -210,10 +217,10 @@ return $default(_that.id,_that.name,_that.role,_that.group,_that.colorHex,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String role,  String group,  String colorHex,  List<String> interests,  List<int> busyMinutes,  String? photoUrl,  String? title,  String? company,  String? email)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String role,  String group,  String colorHex,  List<String> interests,  List<int> busyMinutes,  List<String> sessionIds,  bool directoryVisible,  String? photoUrl,  String? title,  String? company,  String? email)?  $default,) {final _that = this;
 switch (_that) {
 case _Person() when $default != null:
-return $default(_that.id,_that.name,_that.role,_that.group,_that.colorHex,_that.interests,_that.busyMinutes,_that.photoUrl,_that.title,_that.company,_that.email);case _:
+return $default(_that.id,_that.name,_that.role,_that.group,_that.colorHex,_that.interests,_that.busyMinutes,_that.sessionIds,_that.directoryVisible,_that.photoUrl,_that.title,_that.company,_that.email);case _:
   return null;
 
 }
@@ -225,7 +232,7 @@ return $default(_that.id,_that.name,_that.role,_that.group,_that.colorHex,_that.
 @JsonSerializable()
 
 class _Person extends Person {
-  const _Person({required this.id, required this.name, required this.role, required this.group, required this.colorHex,  List<String> interests = const <String>[],  List<int> busyMinutes = const <int>[], this.photoUrl, this.title, this.company, this.email}): _interests = interests,_busyMinutes = busyMinutes,super._();
+  const _Person({required this.id, required this.name, required this.role, required this.group, required this.colorHex,  List<String> interests = const <String>[],  List<int> busyMinutes = const <int>[],  List<String> sessionIds = const <String>[], this.directoryVisible = true, this.photoUrl, this.title, this.company, this.email}): _interests = interests,_busyMinutes = busyMinutes,_sessionIds = sessionIds,super._();
   factory _Person.fromJson(Map<String, dynamic> json) => _$PersonFromJson(json);
 
 @override final  String id;
@@ -247,6 +254,22 @@ class _Person extends Person {
   return EqualUnmodifiableListView(_busyMinutes);
 }
 
+/// Programme sessions this person has in their own day, when the server
+/// sends them. Empty until it does — the offline recommender then scores
+/// the other two factors only.
+ final  List<String> _sessionIds;
+/// Programme sessions this person has in their own day, when the server
+/// sends them. Empty until it does — the offline recommender then scores
+/// the other two factors only.
+@override@JsonKey() List<String> get sessionIds {
+  if (_sessionIds is EqualUnmodifiableListView) return _sessionIds;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_sessionIds);
+}
+
+/// False only for someone who switched themselves out of the attendee list
+/// but is still cached (never recommend them).
+@override@JsonKey() final  bool directoryVisible;
 @override final  String? photoUrl;
 @override final  String? title;
 @override final  String? company;
@@ -265,18 +288,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Person&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.role, role) || other.role == role)&&(identical(other.group, group) || other.group == group)&&(identical(other.colorHex, colorHex) || other.colorHex == colorHex)&&const DeepCollectionEquality().equals(other.interests, _interests)&&const DeepCollectionEquality().equals(other.busyMinutes, _busyMinutes)&&(identical(other.photoUrl, photoUrl) || other.photoUrl == photoUrl)&&(identical(other.title, title) || other.title == title)&&(identical(other.company, company) || other.company == company)&&(identical(other.email, email) || other.email == email));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Person&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.role, role) || other.role == role)&&(identical(other.group, group) || other.group == group)&&(identical(other.colorHex, colorHex) || other.colorHex == colorHex)&&const DeepCollectionEquality().equals(other.interests, _interests)&&const DeepCollectionEquality().equals(other.busyMinutes, _busyMinutes)&&const DeepCollectionEquality().equals(other.sessionIds, _sessionIds)&&(identical(other.directoryVisible, directoryVisible) || other.directoryVisible == directoryVisible)&&(identical(other.photoUrl, photoUrl) || other.photoUrl == photoUrl)&&(identical(other.title, title) || other.title == title)&&(identical(other.company, company) || other.company == company)&&(identical(other.email, email) || other.email == email));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,name,role,group,colorHex,const DeepCollectionEquality().hash(_interests),const DeepCollectionEquality().hash(_busyMinutes),photoUrl,title,company,email);
+    return Object.hash(runtimeType,id,name,role,group,colorHex,const DeepCollectionEquality().hash(_interests),const DeepCollectionEquality().hash(_busyMinutes),const DeepCollectionEquality().hash(_sessionIds),directoryVisible,photoUrl,title,company,email);
 }
 
 @override
 String toString() {
-    return 'Person(id: $id, name: $name, role: $role, group: $group, colorHex: $colorHex, interests: $interests, busyMinutes: $busyMinutes, photoUrl: $photoUrl, title: $title, company: $company, email: $email)';
+    return 'Person(id: $id, name: $name, role: $role, group: $group, colorHex: $colorHex, interests: $interests, busyMinutes: $busyMinutes, sessionIds: $sessionIds, directoryVisible: $directoryVisible, photoUrl: $photoUrl, title: $title, company: $company, email: $email)';
 }
 
 
@@ -287,7 +310,7 @@ abstract mixin class _$PersonCopyWith<$Res> implements $PersonCopyWith<$Res> {
   factory _$PersonCopyWith(_Person value, $Res Function(_Person) _then) = __$PersonCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String name, String role, String group, String colorHex, List<String> interests, List<int> busyMinutes, String? photoUrl, String? title, String? company, String? email
+ String id, String name, String role, String group, String colorHex, List<String> interests, List<int> busyMinutes, List<String> sessionIds, bool directoryVisible, String? photoUrl, String? title, String? company, String? email
 });
 
 
@@ -304,7 +327,7 @@ class __$PersonCopyWithImpl<$Res>
 
 /// Create a copy of Person
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? role = null,Object? group = null,Object? colorHex = null,Object? interests = null,Object? busyMinutes = null,Object? photoUrl = freezed,Object? title = freezed,Object? company = freezed,Object? email = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? role = null,Object? group = null,Object? colorHex = null,Object? interests = null,Object? busyMinutes = null,Object? sessionIds = null,Object? directoryVisible = null,Object? photoUrl = freezed,Object? title = freezed,Object? company = freezed,Object? email = freezed,}) {
   return _then(_Person(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -313,7 +336,9 @@ as String,group: null == group ? _self.group : group // ignore: cast_nullable_to
 as String,colorHex: null == colorHex ? _self.colorHex : colorHex // ignore: cast_nullable_to_non_nullable
 as String,interests: null == interests ? _self._interests : interests // ignore: cast_nullable_to_non_nullable
 as List<String>,busyMinutes: null == busyMinutes ? _self._busyMinutes : busyMinutes // ignore: cast_nullable_to_non_nullable
-as List<int>,photoUrl: freezed == photoUrl ? _self.photoUrl : photoUrl // ignore: cast_nullable_to_non_nullable
+as List<int>,sessionIds: null == sessionIds ? _self._sessionIds : sessionIds // ignore: cast_nullable_to_non_nullable
+as List<String>,directoryVisible: null == directoryVisible ? _self.directoryVisible : directoryVisible // ignore: cast_nullable_to_non_nullable
+as bool,photoUrl: freezed == photoUrl ? _self.photoUrl : photoUrl // ignore: cast_nullable_to_non_nullable
 as String?,title: freezed == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String?,company: freezed == company ? _self.company : company // ignore: cast_nullable_to_non_nullable
 as String?,email: freezed == email ? _self.email : email // ignore: cast_nullable_to_non_nullable

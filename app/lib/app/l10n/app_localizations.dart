@@ -98,6 +98,18 @@ abstract class AppLocalizations {
     Locale('en'),
   ];
 
+  /// No description provided for @suggestionSharedSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 session in common} other{{count} sessions in common}}'**
+  String suggestionSharedSessions(int count);
+
+  /// No description provided for @suggestionWorksIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Works in {workType}'**
+  String suggestionWorksIn(String workType);
+
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:

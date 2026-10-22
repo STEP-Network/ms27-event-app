@@ -183,6 +183,14 @@ class _SuggestionCard extends StatelessWidget {
   final EventLists lists;
   final VoidCallback onTap;
 
+  /// Why this person is suggested, in the server's own priority order.
+  String _reason(AppLocalizations l10n) {
+    if (rec.sharedInterests.isNotEmpty) return rec.sharedInterests.map(lists.interestName).join(', ');
+    if (rec.sharedSessions > 0) return l10n.suggestionSharedSessions(rec.sharedSessions);
+    final role = rec.complementaryWorkType;
+    return role == null ? '' : l10n.suggestionWorksIn(lists.workTypeName(role));
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = context.ms;
@@ -203,7 +211,7 @@ class _SuggestionCard extends StatelessWidget {
             Text(p.role, style: MsText.small.copyWith(color: c.dim), maxLines: 2, overflow: TextOverflow.ellipsis),
             const Spacer(),
             Text(
-              rec.sharedInterests.map(lists.interestName).join(', '),
+              _reason(AppLocalizations.of(context)),
               style: MsText.small.copyWith(color: c.accent, fontWeight: FontWeight.w700),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,

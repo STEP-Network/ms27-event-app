@@ -20,6 +20,12 @@ _Person _$PersonFromJson(Map<String, dynamic> json) => _Person(
           ?.map((e) => (e as num).toInt())
           .toList() ??
       const <int>[],
+  sessionIds:
+      (json['sessionIds'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      const <String>[],
+  directoryVisible: json['directoryVisible'] as bool? ?? true,
   photoUrl: json['photoUrl'] as String?,
   title: json['title'] as String?,
   company: json['company'] as String?,
@@ -34,6 +40,8 @@ Map<String, dynamic> _$PersonToJson(_Person instance) => <String, dynamic>{
   'colorHex': instance.colorHex,
   'interests': instance.interests,
   'busyMinutes': instance.busyMinutes,
+  'sessionIds': instance.sessionIds,
+  'directoryVisible': instance.directoryVisible,
   'photoUrl': instance.photoUrl,
   'title': instance.title,
   'company': instance.company,

@@ -50,7 +50,7 @@ void main() {
       expect(ids, isNot(contains('p6'))); // speaker with data+eff
       expect(ids, isNot(contains('p2'))); // open meeting
       expect(ids.first, 'p9'); // retail + data = 6
-      expect((people.first['reasons']! as List).first, {'kind': 'interests', 'slugs': ['retail', 'data']});
+      expect((people.first['reasons']! as List).first, {'kind': 'interests', 'slugs': ['data', 'retail']}, reason: 'alphabetical, as the API sends them');
     });
   });
 

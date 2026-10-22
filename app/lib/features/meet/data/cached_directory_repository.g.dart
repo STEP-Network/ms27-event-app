@@ -185,16 +185,18 @@ final class ServerRecommendationsProvider
 String _$serverRecommendationsHash() =>
     r'95071f9d45d29c82d3438f8e199486c835e9abc1';
 
-/// "Suggested for you": the server's list when it has one, else the local
-/// ranking by shared interests (max 3; never speakers, contacts or people
-/// with an open meeting).
+/// "Suggested for you": the server's list stays authoritative whenever it has
+/// one; offline the same scorer runs locally (shared interests, shared My-day
+/// sessions, complementary work type — max 3, never speakers, hidden profiles,
+/// contacts already met or anyone with an open meeting).
 
 @ProviderFor(recommendations)
 final recommendationsProvider = RecommendationsProvider._();
 
-/// "Suggested for you": the server's list when it has one, else the local
-/// ranking by shared interests (max 3; never speakers, contacts or people
-/// with an open meeting).
+/// "Suggested for you": the server's list stays authoritative whenever it has
+/// one; offline the same scorer runs locally (shared interests, shared My-day
+/// sessions, complementary work type — max 3, never speakers, hidden profiles,
+/// contacts already met or anyone with an open meeting).
 
 final class RecommendationsProvider
     extends
@@ -204,9 +206,10 @@ final class RecommendationsProvider
           List<Recommendation>
         >
     with $Provider<List<Recommendation>> {
-  /// "Suggested for you": the server's list when it has one, else the local
-  /// ranking by shared interests (max 3; never speakers, contacts or people
-  /// with an open meeting).
+  /// "Suggested for you": the server's list stays authoritative whenever it has
+  /// one; offline the same scorer runs locally (shared interests, shared My-day
+  /// sessions, complementary work type — max 3, never speakers, hidden profiles,
+  /// contacts already met or anyone with an open meeting).
   RecommendationsProvider._()
     : super(
         from: null,
@@ -241,4 +244,4 @@ final class RecommendationsProvider
   }
 }
 
-String _$recommendationsHash() => r'ef394d916b5583aebbe20959e91cccc19f50cadf';
+String _$recommendationsHash() => r'96daa3db6af31a5fa4518ca1508c261b7773115b';

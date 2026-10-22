@@ -1130,6 +1130,9 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
+  String get groupEveryone => 'Alle';
+
+  @override
   String get meetEmpty => 'Deltagerlisten kommer, når du er online.';
 
   @override

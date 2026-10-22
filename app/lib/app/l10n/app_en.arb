@@ -663,6 +663,7 @@
       }
     }
   },
+  "groupEveryone": "Everyone",
   "meetEmpty": "The attendee list arrives once you're online.",
   "requestAMeeting": "Request a meeting",
   "meetingConfirmed": "Meeting confirmed",

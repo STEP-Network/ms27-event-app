@@ -117,19 +117,33 @@ abstract class EventLists with _$EventLists {
 
   factory EventLists.fromJson(Map<String, Object?> json) => _$EventListsFromJson(json);
 
-  /// `GET /lists` merged over [base] (the API has no groups, slots, locations or
-  /// clocks yet; those stay from the seed).
-  factory EventLists.fromApi(Map<String, Object?> json, {EventLists base = const EventLists(), String locale = 'en'}) =>
-      base.copyWith(
-        interests: LabelledId.listFromApi(json['interests'], locale: locale),
-        workTypes: LabelledId.listFromApi(json['companyTypes'], locale: locale),
-        ratingTags: [for (final t in LabelledId.listFromApi(json['ratingTags'], locale: locale)) t.label],
-        quickReplies: [for (final t in LabelledId.listFromApi(json['quickReplies'], locale: locale)) t.label],
-      );
+  /// `GET /lists` merged over [base]: slots, locations and clocks have no
+  /// endpoint yet and stay from the seed, and so do the directory groups until
+  /// the server publishes its `directory_groups` list.
+  factory EventLists.fromApi(Map<String, Object?> json, {EventLists base = const EventLists(), String locale = 'en'}) {
+    final published = LabelledId.listFromApi(json['directoryGroups'] ?? json['directory_groups'] ?? json['groups'], locale: locale);
+    return base.copyWith(
+      interests: LabelledId.listFromApi(json['interests'], locale: locale),
+      workTypes: LabelledId.listFromApi(json['companyTypes'], locale: locale),
+      groups: published.isEmpty ? base.groups : published,
+      ratingTags: [for (final t in LabelledId.listFromApi(json['ratingTags'], locale: locale)) t.label],
+      quickReplies: [for (final t in LabelledId.listFromApi(json['quickReplies'], locale: locale)) t.label],
+    );
+  }
 
-  /// Groups for the Meet tab: the content list `directoryGroups` when published,
-  /// else [groups] from the seed.
-  List<LabelledId> get directoryGroups => groups;
+  /// The group id that means "no filter" (`filteredPeople` and the directory
+  /// query both treat it that way).
+  static const allGroupId = 'all';
+
+  /// Chips for the Meet tab: the published `directory_groups` list when the
+  /// server sends one, else the `companyTypes` the directory's own `group`
+  /// filter matches on (`accounts.work_type`). An "Everyone" chip is always
+  /// first — localised here, never from content — so the row is never empty.
+  List<LabelledId> directoryGroups(String everyoneLabel) => [
+    LabelledId(id: allGroupId, label: everyoneLabel),
+    for (final g in groups.isNotEmpty ? groups : workTypes)
+      if (g.id != allGroupId) g,
+  ];
 
   String trackName(String? id) => tracks.where((t) => t.id == id).map((t) => t.label).firstOrNull ?? '';
   String interestName(String id) => interests.where((t) => t.id == id).map((t) => t.label).firstOrNull ?? id;

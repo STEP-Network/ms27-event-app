@@ -1976,6 +1976,12 @@ abstract class AppLocalizations {
   /// **'No one matches \"{query}\".'**
   String meetNoMatch(String query);
 
+  /// No description provided for @groupEveryone.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone'**
+  String get groupEveryone;
+
   /// No description provided for @meetEmpty.
   ///
   /// In en, this message translates to:

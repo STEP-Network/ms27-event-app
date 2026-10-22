@@ -98,7 +98,7 @@ class _MeetScreenState extends ConsumerState<MeetScreen> {
             ],
             MsChipRow(
               children: [
-                for (final g in lists.directoryGroups) MsChip(label: g.label, selected: filter.group == g.id, onTap: () => ctl.setGroup(g.id)),
+                for (final g in lists.directoryGroups(l10n.groupEveryone)) MsChip(label: g.label, selected: filter.group == g.id, onTap: () => ctl.setGroup(g.id)),
               ],
             ),
             Padding(

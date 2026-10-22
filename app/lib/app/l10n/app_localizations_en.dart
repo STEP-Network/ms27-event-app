@@ -1127,6 +1127,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get groupEveryone => 'Everyone';
+
+  @override
   String get meetEmpty => 'The attendee list arrives once you\'re online.';
 
   @override

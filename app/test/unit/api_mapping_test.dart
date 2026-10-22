@@ -203,6 +203,54 @@ void main() {
     expect(lists.workTypes.single.label, 'Annoncør');
     expect(lists.ratingTags, ['Inspirerende']);
     expect(lists.tracks, testLists.tracks);
+    expect(lists.groups, testLists.groups, reason: 'no directory_groups in the payload: keep what we had');
+  });
+
+  group('Meet group chips', () {
+    Map<String, Object?> listsBody(Object? groups) => {
+      'version': 3,
+      'interests': const [],
+      'companyTypes': [
+        {'slug': 'adv', 'label': {'en': 'Advertiser', 'da': 'Annoncør'}, 'sortOrder': 1},
+        {'slug': 'agency', 'label': {'en': 'Agency', 'da': 'Agentur'}, 'sortOrder': 2},
+      ],
+      'ratingTags': const [],
+      'quickReplies': const [],
+      'directory_groups': ?groups,
+    };
+
+    test('directory_groups is used when the server publishes it', () {
+      final lists = EventLists.fromApi(
+        listsBody([
+          {'slug': 'media', 'label': {'en': 'Media', 'da': 'Medier'}, 'sortOrder': 2},
+          {'slug': 'adv', 'label': {'en': 'Advertisers', 'da': 'Annoncører'}, 'sortOrder': 1},
+        ]),
+        locale: 'da',
+      );
+      expect(lists.groups.map((g) => g.id), ['adv', 'media']);
+      expect(lists.directoryGroups('Alle').map((g) => g.id), ['all', 'adv', 'media']);
+      expect(lists.directoryGroups('Alle').first.label, 'Alle');
+      expect(lists.directoryGroups('Alle')[1].label, 'Annoncører');
+    });
+
+    test('the camelCase spelling is accepted too', () {
+      final body = listsBody(null)..['directoryGroups'] = [
+        {'slug': 'media', 'label': {'en': 'Media', 'da': 'Medier'}, 'sortOrder': 1},
+      ];
+      expect(EventLists.fromApi(body).groups.map((g) => g.id), ['media']);
+    });
+
+    test('without a published list the chips fall back to the company types the filter matches', () {
+      final lists = EventLists.fromApi(listsBody(null));
+      expect(lists.groups, isEmpty);
+      expect(lists.directoryGroups('Everyone').map((g) => g.id), ['all', 'adv', 'agency']);
+    });
+
+    test('the chip row is never empty, and never shows two Everyone chips', () {
+      expect(const EventLists().directoryGroups('Everyone').map((g) => g.id), ['all']);
+      expect(testLists.directoryGroups('Alle').map((g) => g.id), ['all', 'adv', 'agency', 'speaker']);
+      expect(testLists.directoryGroups('Alle').first.label, 'Alle', reason: 'the Everyone label is localised, never taken from content');
+    });
   });
 
   test('KitTemplates.fromShareTemplates groups by language and keeps the seed date/venue', () {

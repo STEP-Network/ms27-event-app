@@ -436,6 +436,7 @@
   "requested": "Afventer svar",
   "met": "Mødt",
   "meetNoMatch": "Ingen matcher \"{query}\".",
+  "groupEveryone": "Alle",
   "meetEmpty": "Deltagerlisten kommer, når du er online.",
   "requestAMeeting": "Anmod om et møde",
   "meetingConfirmed": "Møde bekræftet",

@@ -34,17 +34,30 @@ const _seedKey = 'seed_version';
 const _seedVersion = '3';
 
 /// Keeps Drift in step with the backend (plan B2): seeds on first launch (from
-/// the API, else the bundled fixtures, so the app is never blank), then ticks on
+/// the API, else — in a mock build only — the bundled fixtures), then ticks on
 /// start, resume and every 60 s in the foreground. Each tick polls
 /// `GET /content/manifest`, compares `versions` with `sync_state` and pulls only
 /// the collections that changed (ETag / `updated_since` underneath); when a
 /// ticket is bound it also refreshes `/me`, `/me/agenda` and the masterclass
 /// availability. Failures mark the app offline instead of crashing.
 class SyncEngine {
-  SyncEngine(this._ref, {this.interval = const Duration(seconds: 60)});
+  SyncEngine(this._ref, {this.interval = const Duration(seconds: 60), bool? allowBundledFixtures, this.seedBundle})
+    : allowBundledFixtures = allowBundledFixtures ?? Env.isMock;
 
   final Ref _ref;
   final Duration interval;
+
+  /// Whether a failed first sync may fall back to `assets/mock`.
+  ///
+  /// Those fixtures are invented demo content — sample sessions, made-up
+  /// attendees and partners — and carry no marker once they are in Drift, so
+  /// they may only ever be written in a mock build. In an http build a failed
+  /// first sync leaves the cache empty: the offline affordance shows and every
+  /// screen renders its own empty state until a tick succeeds.
+  final bool allowBundledFixtures;
+
+  /// Where [SeedLoader] reads the fixtures from (tests pass a disk bundle).
+  final AssetBundle? seedBundle;
   Timer? _timer;
   AppLifecycleListener? _lifecycle;
   StreamSubscription<void>? _drainSub;
@@ -57,15 +70,22 @@ class SyncEngine {
   AppDatabase get _db => _ref.read(appDatabaseProvider);
   SyncStatus get _status => _ref.read(syncStatusProvider.notifier);
 
-  /// Loads content + programme once. Safe to await before the first frame.
+  /// Loads content + programme once. Safe to await before the first frame. A
+  /// failure falls back to the bundled fixtures only when
+  /// [allowBundledFixtures]; otherwise the cache stays empty and the app goes
+  /// offline.
   Future<void> seedIfNeeded() async {
     final seeded = await _db.kvGet(_seedKey);
     if (seeded == _seedVersion) return;
     try {
       await _syncShared();
     } catch (e) {
-      debugPrint('initial sync failed, using bundled fixtures: $e');
-      await SeedLoader(_db).load();
+      if (allowBundledFixtures) {
+        debugPrint('initial sync failed, using bundled fixtures: $e');
+        await SeedLoader(_db, allowed: allowBundledFixtures, bundle: seedBundle).load();
+      } else {
+        debugPrint('initial sync failed; no bundled fixtures outside a mock build: $e');
+      }
       _status.failed(e.toString(), network: e is ApiException && e.isRetryable);
     }
     await _db.kvSet(_seedKey, _seedVersion);

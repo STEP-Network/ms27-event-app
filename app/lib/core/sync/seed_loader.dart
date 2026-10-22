@@ -1,20 +1,35 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show AssetBundle;
 
+import '../../app/env.dart';
 import '../db/app_database.dart';
 import '../db/daos/content_dao.dart';
 import '../mock/mock_server.dart';
 import '../models/models.dart';
 
 /// Writes the bundled prototype fixtures (`assets/mock`) into Drift so a first
-/// launch without a reachable API is never blank. Versions stay 0 so the next
+/// launch of a mock build is never blank. Versions stay 0 so the next
 /// successful manifest poll replaces everything.
+///
+/// The fixtures are invented demo content (sample sessions, made-up attendees
+/// and partners) and nothing marks them as such once they are in Drift, so
+/// [load] refuses outside a mock build — an http build shows the offline
+/// affordance and empty states instead (audit item 5, 2026-10-22).
 class SeedLoader {
-  const SeedLoader(this._db);
+  SeedLoader(this._db, {bool? allowed, this.bundle}) : _allowed = allowed ?? Env.isMock;
 
   final AppDatabase _db;
+  final bool _allowed;
+
+  /// Tests read the fixtures from disk; the app reads them from `rootBundle`.
+  final AssetBundle? bundle;
 
   Future<void> load() async {
-    final seed = MockServer(minLatency: Duration.zero, maxLatency: const Duration(milliseconds: 1));
+    if (!_allowed) {
+      debugPrint('bundled demo fixtures refused: mock builds only');
+      return;
+    }
+    final seed = MockServer(bundle: bundle, minLatency: Duration.zero, maxLatency: const Duration(milliseconds: 1));
     await seed.ensureLoaded();
     await _db.sessionsDao.replaceAll(seed.sessions);
     await _db.sessionsDao.replaceStages([

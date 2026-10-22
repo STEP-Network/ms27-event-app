@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/ms_colors.dart';
 import '../../../app/theme/ms_text.dart';
-import '../../../core/clock/event_date.dart';
+import '../../../core/clock/clock_providers.dart';
 import '../../../core/logic/event_format.dart';
 import '../../../core/models/models.dart';
 
 /// The white summit pass: name, role line, dashed divider, QR, ticket number,
 /// date and doors. The QR is the server-minted check-in payload; while it is
 /// not cached yet the card says so instead of showing a fake code.
-class PassCard extends StatelessWidget {
+class PassCard extends ConsumerWidget {
   const PassCard({super.key, required this.profile, required this.ticketNo, required this.qrPayload});
 
   final Profile profile;
@@ -19,8 +20,10 @@ class PassCard extends StatelessWidget {
   final String qrPayload;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    // Date and doors are editable (`content/event_config`): watch, don't read.
+    final event = ref.watch(eventConfigProvider);
     const muted = Color(0xFF6E6A85);
     return Semantics(
       label: '${l10n.ticketSummitPass}, ${profile.name}, $ticketNo',
@@ -64,7 +67,7 @@ class PassCard extends StatelessWidget {
               child: Row(
                 children: [
                   Expanded(child: _Fact(label: l10n.ticketDate, value: EventFormat.dateShort(Localizations.localeOf(context).toString()))),
-                  Expanded(child: _Fact(label: l10n.ticketDoors, value: EventDate.doorsOpen)),
+                  Expanded(child: _Fact(label: l10n.ticketDoors, value: event.doorsOpenAt)),
                 ],
               ),
             ),

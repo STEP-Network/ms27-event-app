@@ -11,10 +11,8 @@ import '../../app/l10n/app_localizations.dart';
 import '../../app/l10n/locale_setting.dart';
 import '../../app/router.dart';
 import '../../features/agenda/presentation/day_providers.dart';
-import '../../features/content/data/cached_content_repository.dart';
 import '../../features/profile/data/cached_profile_repository.dart';
 import '../clock/clock_providers.dart';
-import '../clock/event_date.dart';
 import '../db/app_database.dart';
 import '../deeplinks/payload_router.dart';
 import '../logic/event_format.dart';
@@ -102,10 +100,7 @@ class ReminderScheduler {
     }
   }
 
-  Duration get _lead {
-    final cfg = _ref.read(eventConfigDocProvider).value;
-    return Duration(minutes: (cfg?['reminderLeadMin'] as num?)?.toInt() ?? 10);
-  }
+  Duration get _lead => Duration(minutes: _ref.read(eventConfigProvider).reminderLeadMin);
 
   AppLocalizations get _l10n => lookupAppLocalizations(Locale(_ref.read(uiLanguageCodeProvider)));
 
@@ -143,7 +138,7 @@ class ReminderScheduler {
           title: p.title,
           body: p.body,
           payload: p.payload,
-          scheduledDate: tz.TZDateTime.from(p.at, EventDate.location),
+          scheduledDate: tz.TZDateTime.from(p.at, _ref.read(eventConfigProvider).location),
           notificationDetails: NotificationDetails(
             android: AndroidNotificationDetails(
               reminderChannelId,

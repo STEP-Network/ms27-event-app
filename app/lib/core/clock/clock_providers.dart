@@ -4,11 +4,27 @@ import 'package:flutter/widgets.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../app/env.dart';
+import '../../features/content/data/cached_content_repository.dart';
 import '../logic/event_format.dart';
 import 'event_clock.dart';
-import 'event_date.dart';
+import 'event_config.dart';
 
 part 'clock_providers.g.dart';
+
+/// The editable `content/event_config` document as a model: the event day, zone,
+/// doors, meeting window, rating window and reminder lead, each falling back to
+/// [EventConfig.fallback] until the document has synced (or if an admin typed
+/// something the app cannot read).
+///
+/// Watching this rebuilds the UI when the document changes. Seeding
+/// [EventConfigScope] here keeps the synchronous accessor behind [EventDate] —
+/// used by model `fromJson`, pure logic and the mock server — on the same value.
+@Riverpod(keepAlive: true)
+EventConfig eventConfig(Ref ref) {
+  final config = EventConfig.fromJson(ref.watch(eventConfigDocProvider).value);
+  EventConfigScope.seed(config);
+  return config;
+}
 
 /// The app's clock. Overridable in dev (prototype clock chips), real in prod.
 @Riverpod(keepAlive: true)
@@ -49,11 +65,11 @@ DateTime eventNow(Ref ref) {
 @riverpod
 String nowLabel(Ref ref) {
   final now = ref.watch(eventNowProvider);
-  if (!now.isBefore(EventDate.endOfDay)) return '24:00';
+  if (!now.isBefore(ref.watch(eventConfigProvider).endOfDay)) return '24:00';
   return EventFormat.hhmm(now);
 }
 
 /// True from midnight after the event day (post-event states: NPS prompt,
-/// recordings, "after the event" copy).
+/// recordings, "after the event" copy). Moves with `event_config.eventDate`.
 @riverpod
-bool isAfterEvent(Ref ref) => !ref.watch(eventNowProvider).isBefore(EventDate.endOfDay);
+bool isAfterEvent(Ref ref) => !ref.watch(eventNowProvider).isBefore(ref.watch(eventConfigProvider).endOfDay);

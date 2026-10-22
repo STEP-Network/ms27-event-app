@@ -8,6 +8,73 @@ part of 'clock_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
+/// The editable `content/event_config` document as a model: the event day, zone,
+/// doors, meeting window, rating window and reminder lead, each falling back to
+/// [EventConfig.fallback] until the document has synced (or if an admin typed
+/// something the app cannot read).
+///
+/// Watching this rebuilds the UI when the document changes. Seeding
+/// [EventConfigScope] here keeps the synchronous accessor behind [EventDate] —
+/// used by model `fromJson`, pure logic and the mock server — on the same value.
+
+@ProviderFor(eventConfig)
+final eventConfigProvider = EventConfigProvider._();
+
+/// The editable `content/event_config` document as a model: the event day, zone,
+/// doors, meeting window, rating window and reminder lead, each falling back to
+/// [EventConfig.fallback] until the document has synced (or if an admin typed
+/// something the app cannot read).
+///
+/// Watching this rebuilds the UI when the document changes. Seeding
+/// [EventConfigScope] here keeps the synchronous accessor behind [EventDate] —
+/// used by model `fromJson`, pure logic and the mock server — on the same value.
+
+final class EventConfigProvider
+    extends $FunctionalProvider<EventConfig, EventConfig, EventConfig>
+    with $Provider<EventConfig> {
+  /// The editable `content/event_config` document as a model: the event day, zone,
+  /// doors, meeting window, rating window and reminder lead, each falling back to
+  /// [EventConfig.fallback] until the document has synced (or if an admin typed
+  /// something the app cannot read).
+  ///
+  /// Watching this rebuilds the UI when the document changes. Seeding
+  /// [EventConfigScope] here keeps the synchronous accessor behind [EventDate] —
+  /// used by model `fromJson`, pure logic and the mock server — on the same value.
+  EventConfigProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'eventConfigProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$eventConfigHash();
+
+  @$internal
+  @override
+  $ProviderElement<EventConfig> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  EventConfig create(Ref ref) {
+    return eventConfig(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(EventConfig value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<EventConfig>(value),
+    );
+  }
+}
+
+String _$eventConfigHash() => r'92efcc6eadc1ee41aefd39dd44d89e9f9dd21623';
+
 /// The app's clock. Overridable in dev (prototype clock chips), real in prod.
 
 @ProviderFor(eventClock)
@@ -185,21 +252,21 @@ final class NowLabelProvider extends $FunctionalProvider<String, String, String>
   }
 }
 
-String _$nowLabelHash() => r'ee0bb5da3704ec811798f5805cd8f83c27663961';
+String _$nowLabelHash() => r'a91c3960768b5b14a232e65063571dc8df27baea';
 
 /// True from midnight after the event day (post-event states: NPS prompt,
-/// recordings, "after the event" copy).
+/// recordings, "after the event" copy). Moves with `event_config.eventDate`.
 
 @ProviderFor(isAfterEvent)
 final isAfterEventProvider = IsAfterEventProvider._();
 
 /// True from midnight after the event day (post-event states: NPS prompt,
-/// recordings, "after the event" copy).
+/// recordings, "after the event" copy). Moves with `event_config.eventDate`.
 
 final class IsAfterEventProvider extends $FunctionalProvider<bool, bool, bool>
     with $Provider<bool> {
   /// True from midnight after the event day (post-event states: NPS prompt,
-  /// recordings, "after the event" copy).
+  /// recordings, "after the event" copy). Moves with `event_config.eventDate`.
   IsAfterEventProvider._()
     : super(
         from: null,
@@ -233,4 +300,4 @@ final class IsAfterEventProvider extends $FunctionalProvider<bool, bool, bool>
   }
 }
 
-String _$isAfterEventHash() => r'435b51f28c7d8940f4d7f3a1444e519592256b89';
+String _$isAfterEventHash() => r'c0d092f80194ed9b9b35ae7305952151fb177a00';

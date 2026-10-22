@@ -163,7 +163,7 @@ final class MeetingWindowProvider
   }
 }
 
-String _$meetingWindowHash() => r'e810439418e27e83bcc2e9f08a9c512776992a96';
+String _$meetingWindowHash() => r'63af21ca0931a6e7a01c0fc37c08b2912f6a1f8d';
 
 /// `event_config.suggestedSlots`, else the lists document's slots.
 
@@ -209,4 +209,4 @@ final class SuggestedSlotsProvider
   }
 }
 
-String _$suggestedSlotsHash() => r'1bab2f0fb96ef8d11356b9964bd2fa92b64532a1';
+String _$suggestedSlotsHash() => r'2c9babf4dcb2e85acb13f555f9ffdd8e16dd4f6e';

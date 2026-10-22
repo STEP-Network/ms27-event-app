@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ms27_app/core/clock/event_config.dart';
 import 'package:ms27_app/core/clock/event_date.dart';
 import 'package:ms27_app/core/logic/time.dart';
 import 'package:ms27_app/core/models/models.dart';
@@ -31,8 +32,8 @@ void main() {
     expect(canRateSession(m1, mine: true, now: before, windowClosesAt: closes), isTrue);
     expect(canRateSession(m1, mine: true, now: after, windowClosesAt: closes), isFalse);
     expect(canRateSession(m1, mine: true, now: after), isTrue, reason: 'no window published → open');
-    expect(ratingWindowOf(const {'ratingWindowClosesAt': '2027-02-04T23:59:00+01:00'}), closes);
-    expect(ratingWindowOf(const {}), isNull);
+    expect(EventConfig.fromJson(const {'ratingWindowClosesAt': '2027-02-04T23:59:00+01:00'}).ratingWindowClosesAt, closes);
+    expect(EventConfig.fromJson(const {}).ratingWindowClosesAt, isNull);
   });
 
   test('toRate: unrated rateable sessions, latest first, breaks excluded', () {

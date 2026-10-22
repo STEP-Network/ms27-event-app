@@ -8,7 +8,6 @@ import '../../../app/router.dart';
 import '../../../app/theme/ms_colors.dart';
 import '../../../app/theme/ms_text.dart';
 import '../../../core/clock/clock_providers.dart';
-import '../../../core/clock/event_date.dart';
 import '../../../core/logic/event_format.dart';
 import '../../../core/models/models.dart';
 import '../../../core/widgets/widgets.dart';
@@ -53,6 +52,7 @@ class _ProgramScreenState extends ConsumerState<ProgramScreen> {
     final unread = ref.watch(inboxUnreadProvider).value ?? 0;
     final nowLabel = ref.watch(nowLabelProvider);
     final afterEvent = ref.watch(isAfterEventProvider);
+    final event = ref.watch(eventConfigProvider);
     final locale = ref.watch(uiLanguageCodeProvider);
     ref.listen(agendaFailuresProvider, (_, next) {
       final f = next.value;
@@ -129,7 +129,7 @@ class _ProgramScreenState extends ConsumerState<ProgramScreen> {
                 SliverPersistentHeader(
                   pinned: true,
                   // Sessions on another day carry their date in the header.
-                  delegate: _TimeHeader(EventFormat.hhmm(start), c, date: EventDate.isOnEventDay(start) ? null : EventFormat.weekdayDayMonth(start, locale)),
+                  delegate: _TimeHeader(EventFormat.hhmm(start), c, date: event.isOnEventDay(start) ? null : EventFormat.weekdayDayMonth(start, locale)),
                 ),
                 SliverPadding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),

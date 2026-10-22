@@ -95,7 +95,7 @@ bool canRate(Ref ref, String sessionId) {
     s,
     mine: ref.watch(mineSessionIdsProvider).contains(sessionId),
     now: ref.watch(eventNowProvider),
-    windowClosesAt: ratingWindowOf(ref.watch(eventConfigDocProvider).value),
+    windowClosesAt: ref.watch(eventConfigProvider).ratingWindowClosesAt,
   );
 }
 
@@ -108,6 +108,6 @@ List<Session> sessionsToRate(Ref ref) {
     mine: ref.watch(mineSessionIdsProvider),
     rated: ref.watch(ratingBySessionProvider).keys.toSet(),
     now: ref.watch(eventNowProvider),
-    windowClosesAt: ratingWindowOf(ref.watch(eventConfigDocProvider).value),
+    windowClosesAt: ref.watch(eventConfigProvider).ratingWindowClosesAt,
   );
 }

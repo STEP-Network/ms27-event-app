@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../../core/logic/time.dart';
+import '../../../core/clock/clock_providers.dart';
 import '../../../core/models/models.dart';
 import '../../content/data/cached_content_repository.dart';
 import '../data/cached_directory_repository.dart';
@@ -66,15 +66,14 @@ List<Person> filteredPeople(Ref ref) {
 /// defaults 08:00–18:30 / 5 min when unpublished.
 @riverpod
 ({int from, int to, int step}) meetingWindow(Ref ref) {
-  final h = (ref.watch(eventConfigDocProvider).value?['meetingHours'] as Map?)?.cast<String, Object?>();
-  int hm(Object? v, int fallback) => v is String && v.contains(':') ? mins(v) : fallback;
-  return (from: hm(h?['from'], 8 * 60), to: hm(h?['to'], 18 * 60 + 30), step: (h?['stepMin'] as num?)?.toInt() ?? 5);
+  final h = ref.watch(eventConfigProvider).meetingHours;
+  return (from: h.from, to: h.to, step: h.stepMin);
 }
 
 /// `event_config.suggestedSlots`, else the lists document's slots.
 @riverpod
 List<int> suggestedSlots(Ref ref) {
-  final raw = ref.watch(eventConfigDocProvider).value?['suggestedSlots'] as List?;
-  if (raw != null && raw.isNotEmpty) return [for (final s in raw) if (s is String && s.contains(':')) mins(s)];
+  final slots = ref.watch(eventConfigProvider).suggestedSlots;
+  if (slots.isNotEmpty) return slots;
   return (ref.watch(eventListsProvider).value ?? const EventLists()).meetingSlots;
 }

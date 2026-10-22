@@ -37,9 +37,6 @@ List<Session> rateableSessions(
     if (!rated.contains(s.id) && canRateSession(s, mine: mine.contains(s.id), now: now, windowClosesAt: windowClosesAt)) s,
 ]..sort((a, b) => b.endsAt.compareTo(a.endsAt));
 
-/// `ratingWindowClosesAt` from the event config document, if published.
-DateTime? ratingWindowOf(Map<String, Object?>? eventConfig) => DateTime.tryParse((eventConfig?['ratingWindowClosesAt'] as String?) ?? '');
-
 /// Star validation for the sheet: 1–5 required, up to 10 tags, comment ≤ 1000.
 String? ratingValidationError(int stars, {int tagCount = 0, String comment = ''}) {
   if (stars < 1 || stars > 5) return 'stars';

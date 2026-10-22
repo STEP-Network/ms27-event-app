@@ -6,8 +6,12 @@ import 'package:riverpod_annotation/riverpod_annotation.dart' show ProviderListe
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/analytics/analytics_sink.dart';
+import '../core/clock/clock_providers.dart';
+import '../core/clock/event_config.dart';
 import '../core/clock/timezones.dart';
 import '../core/data/api_providers.dart';
+import '../core/db/app_database.dart';
+import '../core/db/daos/content_dao.dart';
 import '../core/models/models.dart';
 import '../core/notifications/reminder_scheduler.dart';
 import '../core/outbox/outbox_worker.dart';
@@ -31,6 +35,14 @@ Future<ProviderContainer> bootstrap() async {
   final container = ProviderContainer(
     overrides: [prefsProvider.overrideWithValue(prefs), ...backendOverrides(Env.backend)],
   );
+
+  // The event day, zone and doors are editable (`content/event_config`). Seed the
+  // synchronous accessor from the cache before anything parses a `HH:MM` fixture
+  // or a stored meeting, then follow the document for the rest of the session.
+  EventConfigScope.seed(
+    EventConfig.fromJson(await container.read(appDatabaseProvider).contentDao.getDoc(ContentKeys.eventConfig)),
+  );
+  container.listen(eventConfigProvider, (_, next) => EventConfigScope.seed(next), fireImmediately: true);
 
   final sync = container.read(syncEngineProvider);
   await sync.seedIfNeeded();

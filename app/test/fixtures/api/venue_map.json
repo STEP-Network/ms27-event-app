@@ -1,0 +1,110 @@
+{
+  "floors": [
+    {
+      "key": "0193f2c1-7a10-7c4e-9b31-aa0000000001",
+      "name": { "en": "The Hangar", "da": "The Hangar" },
+      "aspect": 0.7954545454545454,
+      "imageUrl": null,
+      "areas": [
+        {
+          "key": "0193f2c1-7a10-7c4e-9b31-bb0000000001",
+          "kind": "stage",
+          "label": { "en": "Main Stage", "da": "Hovedscenen" },
+          "sub_en": "Hall A, LED wall",
+          "sub_da": "Hal A, LED-væg",
+          "x": 0.0514,
+          "y": 0.0409,
+          "w": 0.8971,
+          "h": 0.3409,
+          "roomId": null,
+          "companyId": null,
+          "locationId": null
+        },
+        {
+          "key": "0193f2c1-7a10-7c4e-9b31-bb0000000002",
+          "kind": "stage",
+          "label": { "en": "Performance & Monetization", "da": "Performance & Monetization" },
+          "x": 0.0514,
+          "y": 0.4136,
+          "w": 0.4286,
+          "h": 0.15,
+          "roomId": null,
+          "companyId": null,
+          "locationId": null
+        },
+        {
+          "key": "0193f2c1-7a10-7c4e-9b31-bb0000000003",
+          "kind": "lounge",
+          "label": { "en": "Expo, foyer and lounges", "da": "Expo, foyer og lounger" },
+          "sub_en": "Stands, meeting lounges A and B",
+          "sub_da": "Stande, mødelounge A og B",
+          "x": 0.0514,
+          "y": 0.7773,
+          "w": 0.6571,
+          "h": 0.1818,
+          "roomId": null,
+          "companyId": null,
+          "locationId": "0193f2c1-7a10-7c4e-9b31-cc0000000001"
+        },
+        {
+          "key": "0193f2c1-7a10-7c4e-9b31-bb0000000004",
+          "kind": "stand",
+          "label": { "en": "Stand 12", "da": "Stand 12" },
+          "x": 0.52,
+          "y": 0.7773,
+          "w": 0.12,
+          "h": 0.1,
+          "roomId": null,
+          "companyId": "0193f2c1-7a10-7c4e-9b31-dd0000000001",
+          "locationId": null
+        },
+        {
+          "key": "0193f2c1-7a10-7c4e-9b31-bb0000000005",
+          "kind": "entry",
+          "label": { "en": "Entry", "da": "Indgang" },
+          "x": 0.7486,
+          "y": 0.7773,
+          "w": 0.2,
+          "h": 0.1818,
+          "roomId": null,
+          "companyId": null,
+          "locationId": null
+        }
+      ]
+    },
+    {
+      "key": "0193f2c1-7a10-7c4e-9b31-aa0000000002",
+      "name": { "en": "1st floor", "da": "1. sal" },
+      "aspect": 1.0606060606060606,
+      "imageUrl": "https://blob.example.test/app/venue/first-floor.png",
+      "areas": [
+        {
+          "key": "0193f2c1-7a10-7c4e-9b31-bb0000000006",
+          "kind": "room",
+          "label": { "en": "Viper", "da": "Viper" },
+          "sub_en": "up to 16",
+          "sub_da": "op til 16",
+          "x": 0.0514,
+          "y": 0.0545,
+          "w": 0.2857,
+          "h": 0.2727,
+          "roomId": "0193f2c1-7a10-7c4e-9b31-ee0000000001",
+          "companyId": null,
+          "locationId": null
+        },
+        {
+          "key": "0193f2c1-7a10-7c4e-9b31-bb0000000007",
+          "kind": "service",
+          "label": { "en": "Stairs and lifts from the foyer", "da": "Trapper og elevatorer fra foyeren" },
+          "x": 0.0514,
+          "y": 0.7758,
+          "w": 0.8971,
+          "h": 0.1697,
+          "roomId": null,
+          "companyId": null,
+          "locationId": null
+        }
+      ]
+    }
+  ]
+}

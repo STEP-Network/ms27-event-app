@@ -13,7 +13,12 @@ abstract class ContentRepository {
   Stream<Map<String, Object?>?> watchDoc(String key);
 
   /// Pulls one manifest collection (`program` excluded; see ProgramRepository).
-  Future<void> refreshCollection(String collection, {int version = 0});
+  ///
+  /// [manifestVersion] is what the manifest claimed, used only to decide
+  /// whether to ask at all and as a last-resort stand-in for a response that
+  /// carries no `version`; what gets recorded is the version the response
+  /// actually carried.
+  Future<void> refreshCollection(String collection, {int manifestVersion = 0});
 
   /// Pulls `/partners` and `/partner-slots` (not in the manifest; every tick).
   Future<void> refreshPartners();

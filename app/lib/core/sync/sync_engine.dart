@@ -183,17 +183,18 @@ class SyncEngine {
     if (changed.isEmpty) return;
     debugPrint('sync: pulling ${changed.join(', ')}');
     for (final collection in changed) {
-      final version = manifest.versions[collection] ?? 0;
+      // Neither branch records the MANIFEST's version. The manifest and each
+      // collection are cached independently at the CDN, so a tick inside that
+      // skew window can see a manifest at N+1 while the collection endpoint
+      // still serves N; writing N+1 here latched a version the device never
+      // received and `planSync` then stopped selecting the collection until
+      // the next publish. Each repository stores the version its own response
+      // carried (and nothing at all on a not-modified result), so an
+      // unconverged collection is simply pulled again on the following tick.
       if (collection == SyncCollections.program) {
         await _ref.read(programRepositoryProvider).refresh();
-        await _db.contentDao.putSyncState(
-          collection,
-          etag: (await _db.contentDao.syncStateFor(collection))?.etag,
-          version: version,
-          updatedSince: (await _db.contentDao.syncStateFor(collection))?.updatedSince,
-        );
       } else {
-        await _ref.read(contentRepositoryProvider).refreshCollection(collection, version: version);
+        await _ref.read(contentRepositoryProvider).refreshCollection(collection, manifestVersion: manifest.versions[collection] ?? 0);
       }
     }
   }

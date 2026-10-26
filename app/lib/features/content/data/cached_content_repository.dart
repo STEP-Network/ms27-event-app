@@ -35,22 +35,34 @@ class CachedContentRepository implements ContentRepository {
   @override
   Stream<Map<String, Object?>?> watchDoc(String key) => _db.contentDao.watchDoc(key);
 
+  /// Pulls one collection and records **the version the response carried**,
+  /// never the manifest's.
+  ///
+  /// The manifest and each document are cached independently at the CDN
+  /// (`public, s-maxage=20, stale-while-revalidate=60`), so a tick inside that
+  /// skew window can read a manifest at version N+1 while the document
+  /// endpoint still serves N. Recording N+1 then latched a version the device
+  /// never received: `planSync` stopped selecting the collection and the body
+  /// the device held stayed stale until the *next* publish — silently, with no
+  /// error and no symptom. So the version written is `doc.version`, and a
+  /// not-modified response writes nothing at all: the next tick asks again and
+  /// converges as soon as the CDN catches up.
   @override
-  Future<void> refreshCollection(String collection, {int version = 0}) async {
+  Future<void> refreshCollection(String collection, {int manifestVersion = 0}) async {
     final state = await _db.contentDao.syncStateFor(collection);
     switch (collection) {
       case SyncCollections.lists:
         final current = await _db.contentDao.getDoc(ContentKeys.lists);
         final doc = await _api.fetchLists(etag: state?.etag, base: current == null ? const EventLists() : EventLists.fromJson(current));
-        if (!doc.modified) break;
+        if (!doc.modified) return;
         await _db.contentDao.putDoc(ContentKeys.lists, doc.value!.toJson(), etag: doc.etag, version: doc.version);
-        await _db.contentDao.putSyncState(collection, etag: doc.etag, version: version);
+        await _db.contentDao.putSyncState(collection, etag: doc.etag, version: _carried(doc.version, manifestVersion));
       case SyncCollections.shareTemplates:
         final current = await _db.contentDao.getDoc(ContentKeys.kit);
         final doc = await _api.fetchShareTemplates(etag: state?.etag, base: current == null ? null : KitTemplates.fromJson(current));
-        if (!doc.modified) break;
+        if (!doc.modified) return;
         await _db.contentDao.putDoc(ContentKeys.kit, doc.value!.toJson(), etag: doc.etag, version: doc.version);
-        await _db.contentDao.putSyncState(collection, etag: doc.etag, version: version);
+        await _db.contentDao.putSyncState(collection, etag: doc.etag, version: _carried(doc.version, manifestVersion));
       default:
         if (!ContentKeys.serverDocs.contains(collection)) return;
         final DocFetch<Map<String, Object?>> doc;
@@ -59,24 +71,28 @@ class CachedContentRepository implements ContentRepository {
         } on ApiException catch (e) {
           // No published version yet: keep whatever is cached (or the seed) and
           // remember the manifest version so the tick does not retry forever.
+          // There is no body to converge on here, and publishing the document
+          // bumps the version again, so this cannot latch a version we missed.
           if (e.statusCode != 404) rethrow;
-          await _db.contentDao.putSyncState(collection, etag: state?.etag, version: version);
+          await _db.contentDao.putSyncState(collection, etag: state?.etag, version: manifestVersion);
           return;
         }
-        if (!doc.modified) break;
+        if (!doc.modified) return;
         await _db.contentDao.putDoc(collection, doc.value!, etag: doc.etag, version: doc.version);
-        await _db.contentDao.putSyncState(collection, etag: doc.etag, version: version);
-    }
-    if (state == null || state.version != version) {
-      await _db.contentDao.putSyncState(collection, etag: state?.etag, version: version);
+        await _db.contentDao.putSyncState(collection, etag: doc.etag, version: _carried(doc.version, manifestVersion));
     }
   }
+
+  /// The version to record: the one the body carried. [manifestVersion] only
+  /// stands in for a server that omits `version` from the body (0), where
+  /// there is no other number to converge on.
+  static int _carried(int bodyVersion, int manifestVersion) => bodyVersion > 0 ? bodyVersion : manifestVersion;
 
   @override
   Future<void> refresh() async {
     final manifest = await _api.fetchManifest();
     for (final c in SyncCollections.all.where((c) => c != SyncCollections.program)) {
-      await refreshCollection(c, version: manifest.versions[c] ?? 0);
+      await refreshCollection(c, manifestVersion: manifest.versions[c] ?? 0);
     }
     await refreshPartners();
   }

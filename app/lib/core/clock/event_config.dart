@@ -59,6 +59,7 @@ class EventConfig {
     required this.doorsOpenAt,
     required this.meetingHours,
     required this.reminderLeadMin,
+    this.syncInterval = defaultSyncInterval,
     this.suggestedSlots = const <int>[],
     this.ratingWindowClosesAt,
   });
@@ -78,8 +79,26 @@ class EventConfig {
   final String doorsOpenAt;
   final MeetingHours meetingHours;
   final int reminderLeadMin;
+
+  /// How often the app asks `/content/manifest` whether anything changed,
+  /// from `pollIntervalSec.sync`. Organisers can tighten it for the event day
+  /// and relax it afterwards without a release; [SyncEngine] picks a new value
+  /// up on the tick after the document arrives.
+  final Duration syncInterval;
+
   final List<int> suggestedSlots;
   final DateTime? ratingWindowClosesAt;
+
+  /// Shipped default, and the value used until `event_config` has synced once.
+  static const defaultSyncInterval = Duration(seconds: 60);
+
+  /// A published interval is clamped into this range. Below the floor a device
+  /// would hammer the API and drain its battery for no benefit (the CDN caches
+  /// the manifest for 20 s anyway); above the ceiling a typo — or a hostile
+  /// value — could park a device for hours and look exactly like the content
+  /// having stopped updating.
+  static const minSyncInterval = Duration(seconds: 15);
+  static const maxSyncInterval = Duration(minutes: 15);
 
   factory EventConfig.fromJson(Map<String, Object?>? json) {
     if (json == null) return fallback;
@@ -90,9 +109,21 @@ class EventConfig {
       doorsOpenAt: _minutes(json['doorsOpenAt']) == null ? fallback.doorsOpenAt : (json['doorsOpenAt']! as String).trim(),
       meetingHours: MeetingHours.fromJson(json['meetingHours']),
       reminderLeadMin: _int(json['reminderLeadMin']) ?? fallback.reminderLeadMin,
+      syncInterval: _syncInterval(json['pollIntervalSec']),
       suggestedSlots: slots is! List ? const <int>[] : [for (final s in slots) ?_minutes(s)],
       ratingWindowClosesAt: DateTime.tryParse(json['ratingWindowClosesAt'] is String ? json['ratingWindowClosesAt']! as String : ''),
     );
+  }
+
+  /// `pollIntervalSec.sync` in seconds, clamped; the default for anything
+  /// missing, non-numeric or not finite.
+  static Duration _syncInterval(Object? value) {
+    final seconds = value is Map ? _int(value['sync']) : null;
+    if (seconds == null || seconds <= 0) return defaultSyncInterval;
+    final d = Duration(seconds: seconds);
+    if (d < minSyncInterval) return minSyncInterval;
+    if (d > maxSyncInterval) return maxSyncInterval;
+    return d;
   }
 
   static String? _iso(Object? value) {

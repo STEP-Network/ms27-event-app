@@ -18,6 +18,7 @@ import '../../features/nps/data/nps_repository.dart';
 import '../../features/profile/data/cached_profile_repository.dart';
 import '../../features/program/data/cached_program_repository.dart';
 import '../../features/ratings/data/rating_repository.dart';
+import '../clock/event_config.dart';
 import '../data/api_exception.dart';
 import '../data/api_providers.dart';
 import '../db/app_database.dart';
@@ -41,11 +42,25 @@ const _seedVersion = '3';
 /// ticket is bound it also refreshes `/me`, `/me/agenda` and the masterclass
 /// availability. Failures mark the app offline instead of crashing.
 class SyncEngine {
-  SyncEngine(this._ref, {this.interval = const Duration(seconds: 60), bool? allowBundledFixtures, this.seedBundle})
-    : allowBundledFixtures = allowBundledFixtures ?? Env.isMock;
+  SyncEngine(this._ref, {Duration? interval, bool? allowBundledFixtures, this.seedBundle})
+    : _pinnedInterval = interval,
+      _interval = interval ?? EventConfig.defaultSyncInterval,
+      allowBundledFixtures = allowBundledFixtures ?? Env.isMock;
 
   final Ref _ref;
-  final Duration interval;
+
+  /// A period a caller asked for explicitly (tests). Set, it wins over the
+  /// published one for the engine's whole life.
+  final Duration? _pinnedInterval;
+
+  /// The period the running timer uses. Starts at the shipped default and
+  /// follows `event_config.pollIntervalSec.sync` once that document is in the
+  /// cache, so organisers can tighten the tick for the event day and relax it
+  /// afterwards without a release.
+  Duration _interval;
+
+  /// What the timer is currently firing at, for tests and the dev tools.
+  Duration get interval => _interval;
 
   /// Whether a failed first sync may fall back to `assets/mock`.
   ///
@@ -94,7 +109,7 @@ class SyncEngine {
   void start() {
     if (_running) return;
     _running = true;
-    _timer = Timer.periodic(interval, (_) => unawaited(tick()));
+    _timer = Timer.periodic(_interval, (_) => unawaited(tick()));
     _lifecycle = AppLifecycleListener(onResume: () => unawaited(tick()));
     _drainSub = _ref.read(outboxWorkerProvider).drained.listen((_) => unawaited(tick(personalOnly: true)));
     if (!Env.isMock) {
@@ -134,6 +149,29 @@ class SyncEngine {
       }
     } finally {
       _ticking = false;
+    }
+    await _retuneInterval();
+  }
+
+  /// Re-arms the periodic timer when the published interval has changed.
+  /// Read from the cache, not the network: the value arrives with the rest of
+  /// `event_config` and takes effect on the tick after that. A failure here
+  /// must never cost a sync, so it only ever leaves the current period alone.
+  Future<void> _retuneInterval() async {
+    if (_pinnedInterval != null) return;
+    try {
+      final published = EventConfig.fromJson(await _db.contentDao.getDoc(ContentKeys.eventConfig)).syncInterval;
+      if (published == _interval) return;
+      debugPrint('sync: tick period ${_interval.inSeconds}s -> ${published.inSeconds}s');
+      _interval = published;
+      // Only re-arm a timer that is actually running: a tick can be driven
+      // directly (bind, resume, a test) without the engine having started.
+      if (_timer != null) {
+        _timer!.cancel();
+        _timer = Timer.periodic(_interval, (_) => unawaited(tick()));
+      }
+    } on Object catch (e) {
+      debugPrint('sync: keeping the ${_interval.inSeconds}s tick period: $e');
     }
   }
 

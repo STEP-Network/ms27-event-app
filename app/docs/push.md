@@ -49,7 +49,7 @@ Data payload, identical on both providers:
 
 | Type | iOS | Android |
 |---|---|---|
-| `content_changed` | **never sent.** Apple throttles background pushes, so the app polls `GET /content/manifest` every 60 s foregrounded and on resume instead. | sent as a data-only push and treated as a sync tick (`SyncEngine.tick()`) **while the process is alive**. No background isolate handler is registered, so one that arrives while the app is dead is dropped and the next resume catches up. |
+| `content_changed` | **never sent.** Apple throttles background pushes, so the app polls `GET /content/manifest` on resume and on a timer instead (60 s by default, or whatever `event_config.pollIntervalSec.sync` publishes, clamped to 15 s - 15 min). | sent as a data-only push and treated as a sync tick (`SyncEngine.tick()`) **while the process is alive**. No background isolate handler is registered, so one that arrives while the app is dead is dropped and the next resume catches up. |
 | `session_revoked` | visible alert "Signed in on another device" / "Logget ind på en anden enhed" | same |
 
 `session_revoked` is deliberately a *visible* alert on both providers rather than a silent push: the data `type`

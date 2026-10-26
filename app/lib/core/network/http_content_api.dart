@@ -42,7 +42,14 @@ class HttpContentApi implements ContentApi {
     final doc = await _get('/share-templates', etag: etag);
     if (!doc.modified) return const DocFetch.notModified();
     final rows = (doc.value!['templates'] as List?) ?? const [];
-    return DocFetch.value(KitTemplates.fromShareTemplates(rows, base: base, version: doc.version), etag: doc.etag, version: doc.version);
+    // `kit` is the share kit's frame (date, venue, placeholder defaults) and
+    // rides this endpoint, not `/content/share_kit_settings`: one fetch, one
+    // ETag, one version for the copy and the frame around it.
+    return DocFetch.value(
+      KitTemplates.fromShareTemplates(rows, kit: doc.value!['kit'], base: base, version: doc.version),
+      etag: doc.etag,
+      version: doc.version,
+    );
   });
 
   @override

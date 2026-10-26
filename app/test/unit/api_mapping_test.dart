@@ -275,4 +275,71 @@ void main() {
     expect(kit.da.variants, isEmpty);
     expect(kit.accents, ['#F2C46B']);
   });
+
+  group('the share kit frame served beside the templates', () {
+    const base = KitTemplates(
+      en: KitLanguage(date: 'bundled date', venue: 'bundled venue', variants: [], posts: [], defaults: {'int': 'THE BIG DEBATE'}),
+      da: KitLanguage(date: 'bundled dato', venue: 'bundled sted', variants: [], posts: [], defaults: {'int': 'DEBATTEN'}),
+      defaultSessionId: 'm3',
+    );
+    const rows = [
+      {'variant': 'classic', 'lang': 'en', 'label': 'Classic', 'kicker': 'K', 'headline': 'H', 'subtitle': 'S', 'postText': 'P', 'sortOrder': 1},
+      {'variant': 'classic', 'lang': 'da', 'label': 'Klassisk', 'kicker': 'K', 'headline': 'H', 'subtitle': 'S', 'postText': 'P', 'sortOrder': 1},
+    ];
+
+    test('date, venue, defaults and the default session come from the server', () {
+      final kit = KitTemplates.fromShareTemplates(
+        rows,
+        kit: const {
+          'en': {'date': '28 JANUARY 2027', 'venue': 'THE HANGAR, COPENHAGEN', 'defaults': {'mainStage': 'Main Stage, Hall A'}},
+          'da': {'date': '28. JANUAR 2027', 'venue': 'THE HANGAR, KØBENHAVN', 'defaults': {'mainStage': 'Hovedscenen, Hal A'}},
+          'defaultSessionId': 'sess-7',
+          'hashtags': ['#mediasummit27'],
+          'eventUrl': 'https://mediasummit.io',
+        },
+        base: base,
+      );
+      expect(kit.en.date, '28 JANUARY 2027');
+      expect(kit.da.venue, 'THE HANGAR, KØBENHAVN');
+      expect(kit.da.fallback('mainStage', 'x'), 'Hovedscenen, Hal A');
+      expect(kit.da.fallback('int', 'x'), 'x', reason: 'a published defaults map replaces the bundle, it does not merge');
+      expect(kit.defaultSessionId, 'sess-7');
+    });
+
+    test('an absent, empty or malformed frame keeps the bundled values', () {
+      for (final frame in <Object?>[
+        null,
+        'nonsense',
+        const <String, Object?>{},
+        const {'en': {'date': '  ', 'venue': '', 'defaults': <String, Object?>{}}, 'da': 42, 'defaultSessionId': null},
+        const {'en': {'defaults': {'int': 7}}},
+      ]) {
+        final kit = KitTemplates.fromShareTemplates(rows, kit: frame, base: base);
+        expect(kit.en.date, 'bundled date', reason: '$frame');
+        expect(kit.da.venue, 'bundled sted', reason: '$frame');
+        expect(kit.en.fallback('int', 'x'), 'THE BIG DEBATE', reason: '$frame');
+        expect(kit.defaultSessionId, 'm3', reason: '$frame');
+      }
+    });
+
+    test('with no bundle to fall back on the frame is empty, never English', () {
+      final kit = KitTemplates.fromShareTemplates(rows, kit: const {'en': {'date': '28 JANUARY 2027'}});
+      expect(kit.en.date, '28 JANUARY 2027');
+      expect(kit.en.venue, '');
+      expect(kit.da.date, '');
+      expect(kit.en.defaults, isEmpty);
+      expect(kit.defaultSessionId, '');
+    });
+
+    test('the frame still applies when the server has no rows for a language', () {
+      final kit = KitTemplates.fromShareTemplates(
+        [rows.first],
+        kit: const {'da': {'date': '28. JANUAR 2027', 'venue': 'THE HANGAR'}},
+        base: base,
+      );
+      expect(kit.da.variants, isEmpty, reason: 'no Danish rows: the bundled copy stands in');
+      expect(kit.da.date, '28. JANUAR 2027', reason: 'but the published frame is not thrown away with it');
+      expect(kit.da.venue, 'THE HANGAR');
+    });
+  });
 }

@@ -83,17 +83,35 @@ abstract class KitTemplates with _$KitTemplates {
   String accentFor(int i, KitVariant v) => v.accent ?? (accents.isEmpty ? '#F8C9DF' : accents[i % accents.length]);
 
   /// `GET /share-templates` rows `{variant, lang, label, kicker, headline,
-  /// subtitle, postText, colours, sortOrder}` over [base] (date, venue, defaults
-  /// and the seed colours stay from the bundle until the API carries them).
-  factory KitTemplates.fromShareTemplates(List<Object?> rows, {KitTemplates? base, int version = 0}) {
+  /// subtitle, postText, colours, sortOrder}` plus the [kit] frame the server
+  /// serves beside them: `{en: {date, venue, defaults}, da: {…},
+  /// defaultSessionId, hashtags, eventUrl}` (portal
+  /// `lib/app/services/share-kit.ts`; `hashtags`, `eventUrl` and
+  /// `defaultVariant` have no consumer in the app yet and are ignored).
+  ///
+  /// The frame is read tolerantly — it is admin-edited JSON that may be absent,
+  /// half-filled or the wrong shape, and a share kit is not worth an exception.
+  /// Each field falls back to [base]: the previously cached document, or the
+  /// bundled fixtures in a mock build. When neither has it the value is empty
+  /// rather than English: a blank line beats "Main Stage, Hall A" inside a
+  /// Danish post. The seed colours still come from [base] only.
+  factory KitTemplates.fromShareTemplates(List<Object?> rows, {Object? kit, KitTemplates? base, int version = 0}) {
+    final frame = _map(kit);
+
     KitLanguage lang(String code, KitLanguage? fallback) {
+      final own = _map(frame[code]);
+      final date = _text(own['date']) ?? fallback?.date ?? '';
+      final venue = _text(own['venue']) ?? fallback?.venue ?? '';
+      final published = _stringMap(own['defaults']);
+      // An empty `defaults` is the server's cue to keep ours (it says so).
+      final defaults = published.isNotEmpty ? published : (fallback?.defaults ?? const <String, String>{});
       final mine = [for (final r in rows) if ((r! as Map)['lang'] == code) r as Map<String, Object?>]
         ..sort((a, b) => ((a['sortOrder'] as num?) ?? 0).compareTo((b['sortOrder'] as num?) ?? 0));
-      if (mine.isEmpty && fallback != null) return fallback;
+      if (mine.isEmpty && fallback != null) return fallback.copyWith(date: date, venue: venue, defaults: defaults);
       return KitLanguage(
-        date: fallback?.date ?? '',
-        venue: fallback?.venue ?? '',
-        defaults: fallback?.defaults ?? const {},
+        date: date,
+        venue: venue,
+        defaults: defaults,
         variants: [
           for (final r in mine)
             KitVariant(
@@ -115,10 +133,25 @@ abstract class KitTemplates with _$KitTemplates {
       da: lang('da', base?.da),
       gradients: base?.gradients ?? const [],
       accents: base?.accents ?? const [],
-      defaultSessionId: base?.defaultSessionId ?? '',
+      defaultSessionId: _text(frame['defaultSessionId']) ?? base?.defaultSessionId ?? '',
       version: version,
     );
   }
+
+  static Map<String, Object?> _map(Object? v) => v is Map ? v.cast<String, Object?>() : const {};
+
+  /// A non-blank string, or null — the server sends `""` / `null` for "unset".
+  static String? _text(Object? v) {
+    final s = v is String ? v.trim() : '';
+    return s.isEmpty ? null : s;
+  }
+
+  /// String-valued entries only; a nested object or a number is dropped, not
+  /// coerced (same rule as the server's `stringMap`).
+  static Map<String, String> _stringMap(Object? v) => {
+    for (final e in _map(v).entries)
+      if (_text(e.value) != null) e.key: e.value! as String,
+  };
 
   /// `colours: {from, mid, to, accent}` or `{gradient: [...]}`.
   static List<String> _gradientOf(Object? colours) {

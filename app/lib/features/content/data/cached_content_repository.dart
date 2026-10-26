@@ -58,11 +58,7 @@ class CachedContentRepository implements ContentRepository {
         await _db.contentDao.putDoc(ContentKeys.lists, doc.value!.toJson(), etag: doc.etag, version: doc.version);
         await _db.contentDao.putSyncState(collection, etag: doc.etag, version: _carried(doc.version, manifestVersion));
       case SyncCollections.shareTemplates:
-        final current = await _db.contentDao.getDoc(ContentKeys.kit);
-        final doc = await _api.fetchShareTemplates(etag: state?.etag, base: current == null ? null : KitTemplates.fromJson(current));
-        if (!doc.modified) return;
-        await _db.contentDao.putDoc(ContentKeys.kit, doc.value!.toJson(), etag: doc.etag, version: doc.version);
-        await _db.contentDao.putSyncState(collection, etag: doc.etag, version: _carried(doc.version, manifestVersion));
+        await _refreshShareTemplates(etag: state?.etag, manifestVersion: manifestVersion);
       default:
         if (!ContentKeys.serverDocs.contains(collection)) return;
         final DocFetch<Map<String, Object?>> doc;
@@ -80,7 +76,25 @@ class CachedContentRepository implements ContentRepository {
         if (!doc.modified) return;
         await _db.contentDao.putDoc(collection, doc.value!, etag: doc.etag, version: doc.version);
         await _db.contentDao.putSyncState(collection, etag: doc.etag, version: _carried(doc.version, manifestVersion));
+        // The share kit's frame (date, venue, placeholder defaults) is served
+        // on `/share-templates` beside the copy, but publishing the settings
+        // document bumps only THIS key: `share_templates` keeps its version
+        // and therefore its ETag, so the frame has to be asked for again
+        // without one or the edit would never reach the image.
+        if (collection == ContentKeys.shareKitSettings) await _refreshShareTemplates();
     }
+  }
+
+  /// `/share-templates` → the cached `kit` document. Without [etag] the fetch
+  /// is unconditional; a null [manifestVersion] leaves `sync_state` alone
+  /// because the pull was triggered by another collection's version.
+  Future<void> _refreshShareTemplates({String? etag, int? manifestVersion}) async {
+    final current = await _db.contentDao.getDoc(ContentKeys.kit);
+    final doc = await _api.fetchShareTemplates(etag: etag, base: current == null ? null : KitTemplates.fromJson(current));
+    if (!doc.modified) return;
+    await _db.contentDao.putDoc(ContentKeys.kit, doc.value!.toJson(), etag: doc.etag, version: doc.version);
+    if (manifestVersion == null) return;
+    await _db.contentDao.putSyncState(SyncCollections.shareTemplates, etag: doc.etag, version: _carried(doc.version, manifestVersion));
   }
 
   /// The version to record: the one the body carried. [manifestVersion] only

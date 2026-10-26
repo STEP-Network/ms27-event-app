@@ -47,19 +47,24 @@ KitVars resolveKitVars({
 }) {
   final s = kitSession(sessions: sessions, agenda: agenda, defaultSessionId: defaultSessionId);
   final ints = [for (final id in profile.interests.take(2)) lists.interestName(id)];
+  // Every phrase comes from the server's `defaults` for THIS language, and from
+  // nothing when it has none. The English strings that used to stand in here
+  // ("THE BIG DEBATE", "Main Stage, Hall A", "{track} stage") were painted into
+  // Danish posts and onto public LinkedIn images; `and` falls back to
+  // punctuation, which belongs to no language.
   final where = s == null
       ? ''
       : switch (s.kind) {
-          SessionKind.masterclass => fillTemplate(copy.fallback('masterclass', 'Masterclass, {room}'), {'room': s.room ?? ''}),
-          SessionKind.main => copy.fallback('mainStage', 'Main Stage, Hall A'),
-          SessionKind.breakout => fillTemplate(copy.fallback('trackStage', '{track} stage'), {'track': lists.trackName(s.track)}),
+          SessionKind.masterclass => fillTemplate(copy.fallback('masterclass', ''), {'room': s.room ?? ''}),
+          SessionKind.main => copy.fallback('mainStage', ''),
+          SessionKind.breakout => fillTemplate(copy.fallback('trackStage', ''), {'track': lists.trackName(s.track)}),
           SessionKind.info => s.who,
         };
   return KitVars({
-    'int': ints.isEmpty ? copy.fallback('int', 'THE BIG DEBATE') : ints.join(' + ').toUpperCase(),
-    'intLower': ints.isEmpty ? copy.fallback('intLower', 'the big debate') : ints.join(copy.fallback('and', ' and ')),
+    'int': ints.isEmpty ? copy.fallback('int', '') : ints.join(' + ').toUpperCase(),
+    'intLower': ints.isEmpty ? copy.fallback('intLower', '') : ints.join(copy.fallback('and', ', ')),
     'sess': s?.title ?? '',
-    'sessWhere': s == null ? '' : '$where, ${s.startLabel}',
+    'sessWhere': s == null ? '' : [where, s.startLabel].where((p) => p.isNotEmpty).join(', '),
     'name': profile.name,
     'company': profile.company,
   }, session: s);

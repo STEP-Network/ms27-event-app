@@ -81,4 +81,43 @@ void main() {
       await expectLater(find.byType(RawImage), matchesGoldenFile('goldens/kit_${v.id}_en.png'));
     }
   });
+
+  /// The footer is `<date>   ·   <venue>`, and in an http build neither comes
+  /// from the bundle: both are published in `share_kit_settings` and served as
+  /// the `kit` frame on `/share-templates`. Until the app read that frame this
+  /// image went out with `"   ·   "` under the accent rule.
+  testWidgets('the footer paints the date and venue the server published', (tester) async {
+    final templates = KitTemplates.fromShareTemplates(
+      const [],
+      kit: const {
+        'en': {'date': '28 JANUARY 2027', 'venue': 'THE HANGAR, COPENHAGEN AIRPORT'},
+        'da': {'date': '28. JANUAR 2027', 'venue': 'THE HANGAR, KØBENHAVNS LUFTHAVN'},
+      },
+      base: _templates(),
+    );
+    final (assets, photo) = (await tester.runAsync(() async => (await KitAssets.load(), await _fakePhoto())))!;
+    final copy = templates.en;
+    final vars = resolveKitVars(copy: copy, profile: profile, lists: testLists, sessions: sessions, agenda: agenda, defaultSessionId: templates.defaultSessionId);
+    final v = copy.variants.first;
+    final spec = KitRenderSpec(
+      index: 0,
+      variantId: v.id,
+      kicker: vars.fill(v.kicker),
+      headline: vars.fill(v.headline),
+      subtitle: vars.fill(v.subtitle),
+      gradient: [for (final c in templates.gradientFor(0, v)) colorFromHex(c)],
+      accent: colorFromHex(templates.accentFor(0, v)),
+      date: copy.date,
+      venue: copy.venue,
+      name: profile.name,
+      role: profile.roleLine,
+      photoUrl: profile.photoUrl,
+    );
+    expect(spec.date, '28 JANUARY 2027');
+    expect(spec.venue, 'THE HANGAR, COPENHAGEN AIRPORT');
+
+    final image = (await tester.runAsync(() => renderKitImage(spec, assets, photo: photo)))!;
+    await tester.pumpWidget(Center(child: RawImage(image: image, width: 600, height: 313.5)));
+    await expectLater(find.byType(RawImage), matchesGoldenFile('goldens/kit_classic_en_server_frame.png'));
+  });
 }

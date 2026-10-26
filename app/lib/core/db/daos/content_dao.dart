@@ -19,8 +19,14 @@ abstract final class ContentKeys {
   static const featureFlags = 'feature_flags';
   static const eventConfig = 'event_config';
 
+  /// The share kit's frame as an editable document. The app reads the frame off
+  /// `/share-templates` (where the server projects it next to the copy), but
+  /// publishing the document bumps *this* manifest key, so it has to be tracked
+  /// or an edited date, venue or placeholder would never reach the device.
+  static const shareKitSettings = 'share_kit_settings';
+
   /// Documents served by `GET /content/:key`, stored under the same key.
-  static const serverDocs = [practicalInfo, appTexts, venueMap, featureFlags, eventConfig];
+  static const serverDocs = [practicalInfo, appTexts, venueMap, featureFlags, eventConfig, shareKitSettings];
 }
 
 /// Collections tracked in `sync_state`, keyed like the manifest `versions`.

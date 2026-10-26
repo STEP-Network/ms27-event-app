@@ -116,6 +116,18 @@ class $SessionsTable extends Sessions
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _stageNameMeta = const VerificationMeta(
+    'stageName',
+  );
+  @override
+  late final GeneratedColumn<String> stageName = GeneratedColumn<String>(
+    'stage_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
   static const VerificationMeta _capacityMeta = const VerificationMeta(
     'capacity',
   );
@@ -233,6 +245,7 @@ class $SessionsTable extends Sessions
     description,
     track,
     room,
+    stageName,
     capacity,
     baseBooked,
     pollJson,
@@ -336,6 +349,12 @@ class $SessionsTable extends Sessions
       context.handle(
         _roomMeta,
         room.isAcceptableOrUnknown(data['room']!, _roomMeta),
+      );
+    }
+    if (data.containsKey('stage_name')) {
+      context.handle(
+        _stageNameMeta,
+        stageName.isAcceptableOrUnknown(data['stage_name']!, _stageNameMeta),
       );
     }
     if (data.containsKey('capacity')) {
@@ -451,6 +470,10 @@ class $SessionsTable extends Sessions
         DriftSqlType.string,
         data['${effectivePrefix}room'],
       ),
+      stageName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}stage_name'],
+      )!,
       capacity: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}capacity'],
@@ -508,6 +531,11 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
   final String description;
   final String? track;
   final String? room;
+
+  /// The published stage's own name, so the UI never has to fall back to the
+  /// compiled-in "Main Stage, Hall A". Empty when the programme has no stage
+  /// record for the session (the bundled fixtures).
+  final String stageName;
   final int? capacity;
   final int? baseBooked;
   final String? pollJson;
@@ -529,6 +557,7 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
     required this.description,
     this.track,
     this.room,
+    required this.stageName,
     this.capacity,
     this.baseBooked,
     this.pollJson,
@@ -557,6 +586,7 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
     if (!nullToAbsent || room != null) {
       map['room'] = Variable<String>(room);
     }
+    map['stage_name'] = Variable<String>(stageName);
     if (!nullToAbsent || capacity != null) {
       map['capacity'] = Variable<int>(capacity);
     }
@@ -598,6 +628,7 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
           ? const Value.absent()
           : Value(track),
       room: room == null && nullToAbsent ? const Value.absent() : Value(room),
+      stageName: Value(stageName),
       capacity: capacity == null && nullToAbsent
           ? const Value.absent()
           : Value(capacity),
@@ -641,6 +672,7 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
       description: serializer.fromJson<String>(json['description']),
       track: serializer.fromJson<String?>(json['track']),
       room: serializer.fromJson<String?>(json['room']),
+      stageName: serializer.fromJson<String>(json['stageName']),
       capacity: serializer.fromJson<int?>(json['capacity']),
       baseBooked: serializer.fromJson<int?>(json['baseBooked']),
       pollJson: serializer.fromJson<String?>(json['pollJson']),
@@ -669,6 +701,7 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
       'description': serializer.toJson<String>(description),
       'track': serializer.toJson<String?>(track),
       'room': serializer.toJson<String?>(room),
+      'stageName': serializer.toJson<String>(stageName),
       'capacity': serializer.toJson<int?>(capacity),
       'baseBooked': serializer.toJson<int?>(baseBooked),
       'pollJson': serializer.toJson<String?>(pollJson),
@@ -693,6 +726,7 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
     String? description,
     Value<String?> track = const Value.absent(),
     Value<String?> room = const Value.absent(),
+    String? stageName,
     Value<int?> capacity = const Value.absent(),
     Value<int?> baseBooked = const Value.absent(),
     Value<String?> pollJson = const Value.absent(),
@@ -714,6 +748,7 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
     description: description ?? this.description,
     track: track.present ? track.value : this.track,
     room: room.present ? room.value : this.room,
+    stageName: stageName ?? this.stageName,
     capacity: capacity.present ? capacity.value : this.capacity,
     baseBooked: baseBooked.present ? baseBooked.value : this.baseBooked,
     pollJson: pollJson.present ? pollJson.value : this.pollJson,
@@ -743,6 +778,7 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
           : this.description,
       track: data.track.present ? data.track.value : this.track,
       room: data.room.present ? data.room.value : this.room,
+      stageName: data.stageName.present ? data.stageName.value : this.stageName,
       capacity: data.capacity.present ? data.capacity.value : this.capacity,
       baseBooked: data.baseBooked.present
           ? data.baseBooked.value
@@ -775,6 +811,7 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
           ..write('description: $description, ')
           ..write('track: $track, ')
           ..write('room: $room, ')
+          ..write('stageName: $stageName, ')
           ..write('capacity: $capacity, ')
           ..write('baseBooked: $baseBooked, ')
           ..write('pollJson: $pollJson, ')
@@ -789,7 +826,7 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
   }
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     id,
     kind,
     title,
@@ -801,6 +838,7 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
     description,
     track,
     room,
+    stageName,
     capacity,
     baseBooked,
     pollJson,
@@ -810,7 +848,7 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
     materialsReleasedAt,
     version,
     updatedAt,
-  );
+  ]);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -826,6 +864,7 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
           other.description == this.description &&
           other.track == this.track &&
           other.room == this.room &&
+          other.stageName == this.stageName &&
           other.capacity == this.capacity &&
           other.baseBooked == this.baseBooked &&
           other.pollJson == this.pollJson &&
@@ -849,6 +888,7 @@ class SessionsCompanion extends UpdateCompanion<SessionRow> {
   final Value<String> description;
   final Value<String?> track;
   final Value<String?> room;
+  final Value<String> stageName;
   final Value<int?> capacity;
   final Value<int?> baseBooked;
   final Value<String?> pollJson;
@@ -871,6 +911,7 @@ class SessionsCompanion extends UpdateCompanion<SessionRow> {
     this.description = const Value.absent(),
     this.track = const Value.absent(),
     this.room = const Value.absent(),
+    this.stageName = const Value.absent(),
     this.capacity = const Value.absent(),
     this.baseBooked = const Value.absent(),
     this.pollJson = const Value.absent(),
@@ -894,6 +935,7 @@ class SessionsCompanion extends UpdateCompanion<SessionRow> {
     this.description = const Value.absent(),
     this.track = const Value.absent(),
     this.room = const Value.absent(),
+    this.stageName = const Value.absent(),
     this.capacity = const Value.absent(),
     this.baseBooked = const Value.absent(),
     this.pollJson = const Value.absent(),
@@ -923,6 +965,7 @@ class SessionsCompanion extends UpdateCompanion<SessionRow> {
     Expression<String>? description,
     Expression<String>? track,
     Expression<String>? room,
+    Expression<String>? stageName,
     Expression<int>? capacity,
     Expression<int>? baseBooked,
     Expression<String>? pollJson,
@@ -946,6 +989,7 @@ class SessionsCompanion extends UpdateCompanion<SessionRow> {
       if (description != null) 'description': description,
       if (track != null) 'track': track,
       if (room != null) 'room': room,
+      if (stageName != null) 'stage_name': stageName,
       if (capacity != null) 'capacity': capacity,
       if (baseBooked != null) 'base_booked': baseBooked,
       if (pollJson != null) 'poll_json': pollJson,
@@ -972,6 +1016,7 @@ class SessionsCompanion extends UpdateCompanion<SessionRow> {
     Value<String>? description,
     Value<String?>? track,
     Value<String?>? room,
+    Value<String>? stageName,
     Value<int?>? capacity,
     Value<int?>? baseBooked,
     Value<String?>? pollJson,
@@ -995,6 +1040,7 @@ class SessionsCompanion extends UpdateCompanion<SessionRow> {
       description: description ?? this.description,
       track: track ?? this.track,
       room: room ?? this.room,
+      stageName: stageName ?? this.stageName,
       capacity: capacity ?? this.capacity,
       baseBooked: baseBooked ?? this.baseBooked,
       pollJson: pollJson ?? this.pollJson,
@@ -1043,6 +1089,9 @@ class SessionsCompanion extends UpdateCompanion<SessionRow> {
     }
     if (room.present) {
       map['room'] = Variable<String>(room.value);
+    }
+    if (stageName.present) {
+      map['stage_name'] = Variable<String>(stageName.value);
     }
     if (capacity.present) {
       map['capacity'] = Variable<int>(capacity.value);
@@ -1093,6 +1142,7 @@ class SessionsCompanion extends UpdateCompanion<SessionRow> {
           ..write('description: $description, ')
           ..write('track: $track, ')
           ..write('room: $room, ')
+          ..write('stageName: $stageName, ')
           ..write('capacity: $capacity, ')
           ..write('baseBooked: $baseBooked, ')
           ..write('pollJson: $pollJson, ')
@@ -9221,6 +9271,7 @@ typedef $$SessionsTableCreateCompanionBuilder = SessionsCompanion Function({
   Value<String> description,
   Value<String?> track,
   Value<String?> room,
+  Value<String> stageName,
   Value<int?> capacity,
   Value<int?> baseBooked,
   Value<String?> pollJson,
@@ -9244,6 +9295,7 @@ typedef $$SessionsTableUpdateCompanionBuilder = SessionsCompanion Function({
   Value<String> description,
   Value<String?> track,
   Value<String?> room,
+  Value<String> stageName,
   Value<int?> capacity,
   Value<int?> baseBooked,
   Value<String?> pollJson,
@@ -9317,6 +9369,11 @@ class $$SessionsTableFilterComposer
 
   ColumnFilters<String> get room => $composableBuilder(
     column: $table.room,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get stageName => $composableBuilder(
+    column: $table.stageName,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -9430,6 +9487,11 @@ class $$SessionsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get stageName => $composableBuilder(
+    column: $table.stageName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get capacity => $composableBuilder(
     column: $table.capacity,
     builder: (column) => ColumnOrderings(column),
@@ -9522,6 +9584,9 @@ class $$SessionsTableAnnotationComposer
   GeneratedColumn<String> get room =>
       $composableBuilder(column: $table.room, builder: (column) => column);
 
+  GeneratedColumn<String> get stageName =>
+      $composableBuilder(column: $table.stageName, builder: (column) => column);
+
   GeneratedColumn<int> get capacity =>
       $composableBuilder(column: $table.capacity, builder: (column) => column);
 
@@ -9598,6 +9663,7 @@ class $$SessionsTableTableManager
                 Value<String> description = const Value.absent(),
                 Value<String?> track = const Value.absent(),
                 Value<String?> room = const Value.absent(),
+                Value<String> stageName = const Value.absent(),
                 Value<int?> capacity = const Value.absent(),
                 Value<int?> baseBooked = const Value.absent(),
                 Value<String?> pollJson = const Value.absent(),
@@ -9620,6 +9686,7 @@ class $$SessionsTableTableManager
                 description: description,
                 track: track,
                 room: room,
+                stageName: stageName,
                 capacity: capacity,
                 baseBooked: baseBooked,
                 pollJson: pollJson,
@@ -9644,6 +9711,7 @@ class $$SessionsTableTableManager
                 Value<String> description = const Value.absent(),
                 Value<String?> track = const Value.absent(),
                 Value<String?> room = const Value.absent(),
+                Value<String> stageName = const Value.absent(),
                 Value<int?> capacity = const Value.absent(),
                 Value<int?> baseBooked = const Value.absent(),
                 Value<String?> pollJson = const Value.absent(),
@@ -9666,6 +9734,7 @@ class $$SessionsTableTableManager
                 description: description,
                 track: track,
                 room: room,
+                stageName: stageName,
                 capacity: capacity,
                 baseBooked: baseBooked,
                 pollJson: pollJson,

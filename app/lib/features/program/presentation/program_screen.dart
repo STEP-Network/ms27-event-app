@@ -110,7 +110,7 @@ class _ProgramScreenState extends ConsumerState<ProgramScreen> {
                     ],
                   ),
                 if (filter.segment == ProgramSegment.masterclass)
-                  _Note(l10n.programMasterclassNote),
+                  _Note(ref.watch(appTextProvider('program.masterclassNote', l10n.programMasterclassNote))),
                 if (filter.segment == ProgramSegment.forYou)
                   _Note(
                     l10n.programForYouNote(interests.map(lists.interestName).join(', ')),
@@ -319,7 +319,11 @@ class _Empty extends ConsumerWidget {
           if (searching) ...[
             Text(l10n.programNoMatch(query), textAlign: TextAlign.center, style: MsText.style(size: 16, weight: 700, color: c.tx)),
             const SizedBox(height: 8),
-            Text(l10n.programNoMatchHint, textAlign: TextAlign.center, style: MsText.body.copyWith(color: c.mut)),
+            Text(
+              ref.watch(appTextProvider('program.noMatchHint', l10n.programNoMatchHint)),
+              textAlign: TextAlign.center,
+              style: MsText.body.copyWith(color: c.mut),
+            ),
             const SizedBox(height: 16),
             MsButton.small(label: l10n.clearSearch, variant: MsButtonVariant.ghost, onPressed: onClear),
           ] else

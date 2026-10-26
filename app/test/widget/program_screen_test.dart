@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ms27_app/core/clock/event_date.dart';
 import 'package:ms27_app/core/models/models.dart';
 import 'package:ms27_app/core/widgets/ms_chip.dart';
+import 'package:ms27_app/features/content/presentation/app_text.dart';
 import 'package:ms27_app/features/program/presentation/program_providers.dart';
 import 'package:ms27_app/features/program/presentation/program_screen.dart';
 
@@ -118,6 +119,33 @@ void main() {
     expect(find.text('09:00'), findsOneWidget, reason: 'the event-day 09:00 group has no date');
     expect(find.textContaining('Fri 29 Jan'), findsOneWidget);
     expect(find.text('Post-summit workshop'), findsOneWidget);
+  });
+
+  testWidgets('the two programme notes come from app_texts when the organiser publishes them', (tester) async {
+    await pumpScreen(
+      tester,
+      const ProgramScreen(),
+      overrides: [
+        ...screenOverrides(sessions: sessions),
+        appTextsDocProvider.overrideWith(
+          (_) => Stream.value(const {
+            'program': {
+              'masterclassNote': {'en': 'Ground floor, 10 seats each. Book early.'},
+              'noMatchHint': {'en': 'Try a speaker, a room or a stage.'},
+            },
+          }),
+        ),
+      ],
+    );
+
+    await tester.tap(find.text('Masterclass'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ground floor, 10 seats each. Book early.'), findsOneWidget);
+    expect(find.text('On the 1st floor, with limited seats. Book to secure your place.'), findsNothing);
+
+    await tester.enterText(find.byType(TextField), 'zzz');
+    await tester.pumpAndSettle();
+    expect(find.text('Try a speaker, a room or a stage.'), findsOneWidget);
   });
 
   test('ProgramFilter clears the track when leaving Breakouts', () {

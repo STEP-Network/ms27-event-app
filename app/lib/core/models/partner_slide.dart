@@ -76,6 +76,12 @@ class PartnerSlide {
   /// `GET /partner-slots`: the plan shape `{slides: [{…, items}]}` or the flat
   /// OpenAPI list `{slots: [{slideGroup, logoDarkUrl, textLabel, targetType, …}]}`
   /// where each slot becomes a one-item slide. The single place for this mapping.
+  ///
+  /// The caption above the logos is the *group's* caption ("Presented by"),
+  /// taken from the published `groupLabels` when the API sends them and from
+  /// [_groupLabels] otherwise. A slot's own `label` is only a last resort: in
+  /// the admin it is usually just the company's name, which read as a caption
+  /// turned the strip into "Adform / ADFORM".
   static List<PartnerSlide> listFromApi(Map<String, Object?>? json) {
     if (json == null) return const [];
     if (json['slides'] is List) {
@@ -83,11 +89,19 @@ class PartnerSlide {
     }
     final rows = [for (final r in (json['slots'] as List?) ?? const []) (r! as Map).cast<String, Object?>()]
       ..sort((a, b) => ((a['sortOrder'] as num?) ?? 0).compareTo((b['sortOrder'] as num?) ?? 0));
+    final published = json['groupLabels'] is Map ? (json['groupLabels']! as Map).cast<String, Object?>() : const <String, Object?>{};
+    LText caption(Map<String, Object?> r) {
+      final group = r['slideGroup'];
+      final own = group is String && published[group] != null ? ltext(published[group]) : const <String, String>{};
+      if (own.isNotEmpty) return own;
+      return _groupLabels[group] ?? (r['label'] is String ? ltext(r['label']) : const {});
+    }
+
     return [
       for (final r in rows)
         PartnerSlide(
           id: '${r['id']}',
-          label: r['label'] is String ? ltext(r['label']) : (_groupLabels[r['slideGroup']] ?? const {}),
+          label: caption(r),
           weight: ((r['weight'] as num?) ?? 1).toInt().clamp(1, 100),
           activeFrom: _time(r['activeFrom']),
           activeTo: _time(r['activeTo']),
@@ -97,6 +111,7 @@ class PartnerSlide {
     ];
   }
 
+  /// Shipped captions, used until `/partner-slots` publishes `groupLabels`.
   static const _groupLabels = <String, LText>{
     'presented_by': {'en': 'Presented by', 'da': 'Præsenteret af'},
     'main_sponsors': {'en': 'Main sponsor', 'da': 'Hovedsponsor'},

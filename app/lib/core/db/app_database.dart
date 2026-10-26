@@ -52,7 +52,7 @@ class AppDatabase extends _$AppDatabase {
   );
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -88,6 +88,13 @@ class AppDatabase extends _$AppDatabase {
         // the programme's sync cursor so the next sync pulls everything again.
         await m.deleteTable('sessions');
         await m.createTable(sessions);
+        await (delete(syncState)..where((t) => t.collection.equals('program'))).go();
+      }
+      if (from < 7) {
+        // Sessions keep the published stage's name instead of the ARB
+        // constants. Existing rows have none, so drop the programme cursor
+        // too: the next sync pulls the whole programme and fills it in.
+        await m.addColumn(sessions, sessions.stageName);
         await (delete(syncState)..where((t) => t.collection.equals('program'))).go();
       }
     },

@@ -34,6 +34,7 @@ _Session _$SessionFromJson(Map<String, dynamic> json) => _Session(
   description: json['description'] as String? ?? '',
   track: json['track'] as String?,
   room: json['room'] as String?,
+  stageName: json['stageName'] as String? ?? '',
   capacity: (json['capacity'] as num?)?.toInt(),
   baseBooked: (json['baseBooked'] as num?)?.toInt(),
   poll: json['poll'] == null
@@ -63,6 +64,7 @@ Map<String, dynamic> _$SessionToJson(_Session instance) => <String, dynamic>{
   'description': instance.description,
   'track': instance.track,
   'room': instance.room,
+  'stageName': instance.stageName,
   'capacity': instance.capacity,
   'baseBooked': instance.baseBooked,
   'poll': instance.poll,

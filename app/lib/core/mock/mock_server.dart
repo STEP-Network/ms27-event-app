@@ -82,7 +82,7 @@ class MockServer {
     'lists': 1,
     'share_templates': 1,
     'practical_info': 1,
-    'app_texts': 1,
+    'app_texts': 2,
     'venue_map': 1,
     'feature_flags': 2,
     'event_config': 1,

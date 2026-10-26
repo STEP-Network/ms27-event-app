@@ -6,7 +6,9 @@ up on its next sync tick, and the new wording appears without a store release.
 
 It covers the strings most likely to need a last-minute change: the first screens
 a new attendee sees, the empty states people hit before the data arrives, the
-instruction on the ticket pass, and the two "not published yet" notes.
+instruction on the ticket pass, the two "not published yet" notes, and the two
+programme notes that name real places ("1st floor", "a room like Charlie") and
+would otherwise need a release when the venue changes.
 
 ## How a value is read
 
@@ -37,6 +39,8 @@ instruction on the ticket pass, and the two "not published yet" notes.
 | `empty.inboxBody` | Empty inbox (body) | Reminders, seat updates and messages from the organisers land here. |
 | `empty.peopleIMetTitle` | People I met, nobody scanned yet (heading) | No one yet |
 | `empty.peopleIMetBody` | People I met, nobody scanned yet (body) | Scan someone's contact code to save them here. Faster than swapping cards. |
+| `program.masterclassNote` | Note above the masterclass filter | On the 1st floor, with limited seats. Book to secure your place. |
+| `program.noMatchHint` | Under "No results" when a search finds nothing | Try a speaker name, a room like Charlie, or a stage. |
 | `ticket.showAtEntrance` | Line under the summit pass | Show this at the entrance. We turn up your brightness. |
 | `info.empty` | Practical info before it is published | Practical info arrives closer to the day. |
 | `map.noFloors` | Venue map before a floor plan is published | The venue map arrives with the final floor plan. |

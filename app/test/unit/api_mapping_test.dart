@@ -46,6 +46,7 @@ void main() {
       expect(s.who, 'Karen Nelson-Field, Amplified Intelligence');
       expect(s.description, 'About measurement');
       expect(s.loc, 'dt');
+      expect(s.stageName, 'Data, Tech & Measurement', reason: 'the published stage name reaches the screens');
       expect(s.version, 3);
       expect(s.updatedAt, DateTime.utc(2026, 10, 15, 12));
     });
@@ -68,8 +69,12 @@ void main() {
       expect(mc.capacity, 49);
       expect(mc.baseBooked, 37);
       expect(mc.who, 'Panel');
+      expect(mc.stageName, 'Masterclass');
       final br = Session.fromApiJson(apiSession(kind: 'break'), stages: const {}, speakers: const {});
       expect(br.isBreak, isTrue);
+      expect(br.stageName, '');
+      final noKind = Session.fromApiJson({...apiSession(), 'kind': null}, stages: {'st-dt': stage}, speakers: const {});
+      expect(noKind.kind, SessionKind.breakout, reason: 'the stage’s kind stands in when the session names none');
     });
   });
 

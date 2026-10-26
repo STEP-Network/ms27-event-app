@@ -52,11 +52,14 @@ KitVars resolveKitVars({
   // ("THE BIG DEBATE", "Main Stage, Hall A", "{track} stage") were painted into
   // Danish posts and onto public LinkedIn images; `and` falls back to
   // punctuation, which belongs to no language.
+  // The published stage name wins over the kit's own place phrases, the same
+  // way it does on the programme screens.
   final where = s == null
       ? ''
       : switch (s.kind) {
           SessionKind.masterclass => fillTemplate(copy.fallback('masterclass', ''), {'room': s.room ?? ''}),
-          SessionKind.main => copy.fallback('mainStage', ''),
+          SessionKind.main => s.stageName.isNotEmpty ? s.stageName : copy.fallback('mainStage', ''),
+          SessionKind.breakout when s.stageName.isNotEmpty => s.stageName,
           SessionKind.breakout => fillTemplate(copy.fallback('trackStage', ''), {'track': lists.trackName(s.track)}),
           SessionKind.info => s.who,
         };

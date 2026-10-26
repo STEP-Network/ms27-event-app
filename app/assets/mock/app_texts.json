@@ -51,6 +51,16 @@
       "da": "Scan nogens kontaktkode for at gemme dem her. Hurtigere end at bytte visitkort."
     }
   },
+  "program": {
+    "masterclassNote": {
+      "en": "On the 1st floor, with limited seats. Book to secure your place.",
+      "da": "På 1. sal med begrænsede pladser. Book for at sikre din plads."
+    },
+    "noMatchHint": {
+      "en": "Try a speaker name, a room like Charlie, or a stage.",
+      "da": "Prøv et talernavn, et lokale som Charlie eller en scene."
+    }
+  },
   "ticket": {
     "showAtEntrance": {
       "en": "Show this at the entrance. We turn up your brightness.",

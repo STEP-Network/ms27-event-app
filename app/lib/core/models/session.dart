@@ -66,6 +66,12 @@ abstract class Session with _$Session implements Timed {
     @Default('') String description,
     String? track,
     String? room,
+
+    /// The published stage's own name ("Main Stage", "Data, Tech &
+    /// Measurement"). Empty when the programme carries no stage record for
+    /// this session, which is the only case where the UI falls back to the
+    /// translated constants.
+    @Default('') String stageName,
     int? capacity,
     int? baseBooked,
     Poll? poll,
@@ -106,7 +112,9 @@ abstract class Session with _$Session implements Timed {
   /// who, startsAt, endsAt, speakerIds, interests, capacity, bookedCount,
   /// waitlistEnabled, bookingClosesAt, qaEnabled, mapLocation, updatedAt}`.
   /// Breakout stages carry the track slug; masterclass rooms come from
-  /// `mapLocation` until `/rooms` exists.
+  /// `mapLocation` until `/rooms` exists. The stage's own name is kept on the
+  /// session ([stageName]) so screens can show what the organiser published
+  /// instead of the compiled-in "Main Stage, Hall A".
   factory Session.fromApiJson(
     Map<String, Object?> j, {
     required Map<String, StageInfo> stages,
@@ -114,13 +122,14 @@ abstract class Session with _$Session implements Timed {
     String locale = 'en',
     int version = 0,
   }) {
-    final kind = switch (j['kind']) {
+    final stage = stages[j['stageId'] as String?];
+    // The stage's own kind stands in when the session does not name one.
+    final kind = switch (j['kind'] ?? stage?.kind) {
       'main' => SessionKind.main,
       'breakout' => SessionKind.breakout,
       'masterclass' => SessionKind.masterclass,
       _ => SessionKind.info,
     };
-    final stage = stages[j['stageId'] as String?];
     final ids = ((j['speakerIds'] as List?) ?? const []).cast<String>();
     final names = [for (final id in ids) if (speakers[id] != null) speakers[id]!];
     final who = (j['who'] as String?)?.trim();
@@ -143,6 +152,7 @@ abstract class Session with _$Session implements Timed {
       description: localized(j['description'], locale),
       track: kind == SessionKind.breakout ? stage?.slug : null,
       room: kind == SessionKind.masterclass ? (mapLocation?.isNotEmpty == true ? mapLocation : stage?.name) : null,
+      stageName: stage?.name ?? '',
       capacity: (j['capacity'] as num?)?.toInt(),
       baseBooked: (j['bookedCount'] as num?)?.toInt(),
       qaEnabled: j['qaEnabled'] == true,

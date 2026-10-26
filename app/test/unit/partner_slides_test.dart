@@ -57,6 +57,51 @@ void main() {
       expect(slides[1].label.pick('en'), 'Main sponsor');
       expect(slides[1].target.value, 'c-adform');
     });
+
+    test('the caption is the group’s, not the slot label that is just the company name', () {
+      final slides = PartnerSlide.listFromApi({
+        'slots': [
+          {'id': 's1', 'slideGroup': 'presented_by', 'label': 'Adnami', 'textLabel': 'ADNAMI', 'targetType': 'partners', 'sortOrder': 1},
+        ],
+      });
+      expect(slides.single.label.pick('en'), 'Presented by');
+      expect(slides.single.items.single.text, 'ADNAMI', reason: 'the slot label is not the mark either');
+    });
+
+    test('published group labels win over the shipped captions, in both languages', () {
+      final slides = PartnerSlide.listFromApi({
+        'groupLabels': {
+          'presented_by': {'en': 'Brought to you by', 'da': 'Bragt til dig af'},
+          'main_sponsors': 'Partners',
+        },
+        'slots': [
+          {'id': 's1', 'slideGroup': 'presented_by', 'label': null, 'targetType': 'partners', 'sortOrder': 1},
+          {'id': 's2', 'slideGroup': 'main_sponsors', 'label': null, 'targetType': 'partners', 'sortOrder': 2},
+          {'id': 's3', 'slideGroup': 'collaboration', 'label': null, 'targetType': 'partners', 'sortOrder': 3},
+        ],
+      });
+      expect(slides[0].label.pick('da'), 'Bragt til dig af');
+      expect(slides[1].label.pick('da'), 'Partners', reason: 'a plain string counts for both languages');
+      expect(slides[2].label.pick('en'), 'In collaboration with', reason: 'an unpublished group keeps the shipped caption');
+    });
+
+    test('a malformed or unknown groupLabels never blanks a caption', () {
+      for (final labels in <Object?>[null, 'nonsense', const <String, Object?>{}, const {'presented_by': 42}]) {
+        final slides = PartnerSlide.listFromApi({
+          'groupLabels': labels,
+          'slots': [
+            {'id': 's1', 'slideGroup': 'presented_by', 'label': null, 'targetType': 'partners', 'sortOrder': 1},
+          ],
+        });
+        expect(slides.single.label.pick('en'), 'Presented by', reason: '$labels');
+      }
+      final unknown = PartnerSlide.listFromApi({
+        'slots': [
+          {'id': 's1', 'slideGroup': 'something_new', 'label': 'Media partner', 'targetType': 'partners', 'sortOrder': 1},
+        ],
+      });
+      expect(unknown.single.label.pick('en'), 'Media partner', reason: 'a group we do not know falls back to the slot label');
+    });
   });
 
   test('stripSequence drops inactive slides and repeats by weight', () {

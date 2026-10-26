@@ -15,6 +15,11 @@ class Sessions extends Table {
   TextColumn get description => text().withDefault(const Constant(''))();
   TextColumn get track => text().nullable()();
   TextColumn get room => text().nullable()();
+
+  /// The published stage's own name, so the UI never has to fall back to the
+  /// compiled-in "Main Stage, Hall A". Empty when the programme has no stage
+  /// record for the session (the bundled fixtures).
+  TextColumn get stageName => text().withDefault(const Constant(''))();
   IntColumn get capacity => integer().nullable()();
   IntColumn get baseBooked => integer().nullable()();
   TextColumn get pollJson => text().nullable()();

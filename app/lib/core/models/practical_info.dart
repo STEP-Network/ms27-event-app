@@ -1,7 +1,8 @@
 import '../deeplinks/payload_router.dart';
 import 'localized.dart';
 
-/// `url` | `tel` | `mail` | `map` with its value (href, number, address, loc id).
+/// `url` | `tel` | `mail` | `map` with its value (href, number, address, map
+/// link or location id).
 ///
 /// Values arrive from the editable `practical_info` document, so only the four
 /// known types are kept and only a safe value: a phone number, an email
@@ -16,6 +17,9 @@ class InfoAction {
 
   static const types = {'url', 'tel', 'mail', 'map'};
 
+  /// What [PayloadRouter] resolves `ms27://more/map` to.
+  static const _mapRoute = '/more/map';
+
   static InfoAction? fromJson(Object? j) {
     if (j is! Map) return null;
     final type = (j['type'] as String?)?.trim().toLowerCase();
@@ -29,6 +33,18 @@ class InfoAction {
   /// The in-app route this action opens, or null when it leaves the app or is
   /// the venue map (the screen builds that route for its own tab branch).
   String? get appRoute => type == 'url' && _isDeepLink ? PayloadRouter.resolveLink(value) : null;
+
+  /// Where a `map` action points: the venue-map location to highlight, or null
+  /// for the map as a whole (and for every other type). The admin writes the
+  /// link form `ms27://more/map[?loc=…]` — its validator requires it — while
+  /// the bundled fixture writes a bare location id; both are read here so the
+  /// screen never has to know which one it got.
+  String? get mapLoc {
+    if (type != 'map') return null;
+    if (!_isDeepLink) return value;
+    final loc = Uri.tryParse(PayloadRouter.resolveLink(value) ?? '')?.queryParameters['loc'];
+    return loc == null || loc.isEmpty ? null : loc;
+  }
 
   /// The href to hand to the browser / dialler / mail client, or null when the
   /// action stays inside the app.
@@ -53,8 +69,18 @@ class InfoAction {
         final u = Uri.tryParse(value);
         return u != null && u.scheme == 'https' && u.host.isNotEmpty;
       case 'map':
-        // A location id or name, resolved against the venue map; a scheme or a
-        // path separator would mean someone tried to build a link out of it.
+        // Two shapes. The admin writes `ms27://more/map[?loc=…]` (the server's
+        // validator accepts nothing else), which is checked by resolving it
+        // through the same [PayloadRouter] allow-list that routes every other
+        // deep link — never a second parser of our own — and requiring the
+        // venue-map route: another host, another path, a smuggled
+        // `javascript:` or an `https:` link all fail it. The bundled fixture
+        // writes a bare location id, where a scheme or a path separator would
+        // mean someone tried to build a link out of it.
+        if (lower.startsWith('${PayloadRouter.scheme}:')) {
+          final route = PayloadRouter.resolveLink(value);
+          return route != null && (route == _mapRoute || route.startsWith('$_mapRoute?'));
+        }
         return !lower.contains(':') && !value.contains('/') && value.length <= 120;
       default:
         return false;

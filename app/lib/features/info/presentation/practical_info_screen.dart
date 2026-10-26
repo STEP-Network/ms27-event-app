@@ -118,7 +118,7 @@ class InfoRowTile extends StatelessWidget {
   Future<void> _open(BuildContext context) async {
     final a = row.action!;
     if (a.type == 'map') {
-      unawaited(context.push(Routes.map(branch: PracticalInfoScreen.branchOf(context), loc: a.value)));
+      unawaited(context.push(Routes.map(branch: PracticalInfoScreen.branchOf(context), loc: a.mapLoc)));
       return;
     }
     final route = a.appRoute;

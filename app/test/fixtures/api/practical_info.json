@@ -35,7 +35,7 @@
           "icon": "check",
           "title": { "en": "Wardrobe", "da": "Garderobe" },
           "body": { "en": "In the foyer by the entrance.", "da": "I foyeren ved indgangen." },
-          "action": { "type": "map", "value": "entry" }
+          "action": { "type": "map", "value": "ms27://more/map?loc=entry" }
         },
         {
           "icon": "chat",

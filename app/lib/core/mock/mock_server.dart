@@ -174,7 +174,15 @@ class MockServer {
   Profile profile = const Profile();
   AuthSession? session;
   bool onboardingCompleted = false;
-  final Map<String, bool> prefs = {'reminders': true, 'meetings': true, 'chat': true, 'broadcasts': true, 'sponsored': true, 'ratingPrompts': true};
+  final Map<String, bool> prefs = {
+    'reminders': true,
+    'meetings': true,
+    'chat': true,
+    'broadcasts': true,
+    'sponsored': true,
+    'programme': true,
+    'ratingPrompts': true,
+  };
 
   /// `POST /auth/start` bookkeeping: email → wrong attempts so far.
   final Map<String, int> codeAttempts = {};

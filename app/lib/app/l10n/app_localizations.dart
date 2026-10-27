@@ -2984,6 +2984,18 @@ abstract class AppLocalizations {
   /// **'A nudge to rate a session after it ends.'**
   String get prefRatingPromptsSub;
 
+  /// No description provided for @prefProgramme.
+  ///
+  /// In en, this message translates to:
+  /// **'Programme changes'**
+  String get prefProgramme;
+
+  /// No description provided for @prefProgrammeSub.
+  ///
+  /// In en, this message translates to:
+  /// **'When a session in your day moves, changes room or is cancelled.'**
+  String get prefProgrammeSub;
+
   /// No description provided for @prefCriticalNote.
   ///
   /// In en, this message translates to:

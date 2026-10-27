@@ -55,6 +55,17 @@ void main() {
       expect(prefsDiff(before, before), isEmpty);
       expect(prefsDiff(before, {...before, 'bogus': false}), isEmpty);
       expect(prefsDiff(const {}, const {'meetings': true}), {'meetings': true}, reason: 'unknown before → send');
+      expect(prefsDiff(const {'programme': true}, const {'programme': false}), {'programme': false});
+    });
+
+    /// A category the server knows and the settings screen does not is a mute
+    /// an attendee cannot reach: the push keeps arriving with nowhere to turn
+    /// it off. `programme` was added on 2026-10-27 and this is the guard that
+    /// the next one is not forgotten.
+    test('every key has a default, and the defaults carry no key the list does not', () {
+      expect(defaultNotificationPrefs.keys.toSet(), notificationPrefKeys.toSet());
+      expect(defaultNotificationPrefs.values.every((v) => v), isTrue, reason: 'everything starts on; the attendee opts out');
+      expect(notificationPrefKeys, contains('programme'));
     });
   });
 }

@@ -1759,6 +1759,13 @@ class AppLocalizationsDa extends AppLocalizations {
       'Et puf til at bedømme en session, når den er slut.';
 
   @override
+  String get prefProgramme => 'Programændringer';
+
+  @override
+  String get prefProgrammeSub =>
+      'Når en session i dit program flytter tid, skifter lokale eller aflyses.';
+
+  @override
   String get prefCriticalNote =>
       'Kritiske beskeder fra arrangørerne (sikkerhed, store ændringer) kommer altid igennem, uanset hvad du slår fra.';
 

@@ -1750,6 +1750,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get prefRatingPromptsSub => 'A nudge to rate a session after it ends.';
 
   @override
+  String get prefProgramme => 'Programme changes';
+
+  @override
+  String get prefProgrammeSub =>
+      'When a session in your day moves, changes room or is cancelled.';
+
+  @override
   String get prefCriticalNote =>
       'Critical messages from the organisers (safety, major changes) always arrive, whatever you mute.';
 

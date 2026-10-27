@@ -31,6 +31,7 @@ class NotificationsSection extends ConsumerWidget {
       ('chat', l10n.prefChat, l10n.prefChatSub),
       ('broadcasts', l10n.prefBroadcasts, l10n.prefBroadcastsSub),
       ('sponsored', l10n.prefSponsored, l10n.prefSponsoredSub),
+      ('programme', l10n.prefProgramme, l10n.prefProgrammeSub),
       ('ratingPrompts', l10n.prefRatingPrompts, l10n.prefRatingPromptsSub),
     ];
     return Column(

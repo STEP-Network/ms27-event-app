@@ -1101,6 +1101,8 @@
   "prefSponsoredSub": "A few sponsored messages a day, at most.",
   "prefRatingPrompts": "Rating prompts",
   "prefRatingPromptsSub": "A nudge to rate a session after it ends.",
+  "prefProgramme": "Programme changes",
+  "prefProgrammeSub": "When a session in your day moves, changes room or is cancelled.",
   "prefCriticalNote": "Critical messages from the organisers (safety, major changes) always arrive, whatever you mute.",
   "sharedWithScannedAt": "Scanned at {time}",
   "@sharedWithScannedAt": {

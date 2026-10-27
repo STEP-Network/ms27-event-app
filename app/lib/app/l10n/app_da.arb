@@ -716,6 +716,8 @@
   "prefSponsoredSub": "Højst et par sponsorerede beskeder om dagen.",
   "prefRatingPrompts": "Bedømmelsespåmindelser",
   "prefRatingPromptsSub": "Et puf til at bedømme en session, når den er slut.",
+  "prefProgramme": "Programændringer",
+  "prefProgrammeSub": "Når en session i dit program flytter tid, skifter lokale eller aflyses.",
   "prefCriticalNote": "Kritiske beskeder fra arrangørerne (sikkerhed, store ændringer) kommer altid igennem, uanset hvad du slår fra.",
   "sharedWithScannedAt": "Scannet kl. {time}",
   "@sharedWithScannedAt": {

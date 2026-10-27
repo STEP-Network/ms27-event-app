@@ -34,10 +34,14 @@ abstract class Person with _$Person {
     @Default(<String>[]) List<String> interests,
     @Default(<int>[]) List<int> busyMinutes,
 
-    /// Programme sessions this person has in their own day, when the server
-    /// sends them. Empty until it does — the offline recommender then scores
-    /// the other two factors only.
-    @Default(<String>[]) List<String> sessionIds,
+    /// Programme sessions THIS PERSON AND I both have in our day.
+    ///
+    /// The overlap, not their agenda: the server deliberately sends only the
+    /// intersection with my own day, because publishing every visible
+    /// attendee's whereabouts to a thousand people is not something the
+    /// directory is for. Empty when we share nothing, and empty from an older
+    /// server — the offline recommender then scores the other two factors.
+    @Default(<String>[]) List<String> sharedSessionIds,
 
     /// False only for someone who switched themselves out of the attendee list
     /// but is still cached (never recommend them).
@@ -84,8 +88,11 @@ abstract class Person with _$Person {
       group: j['isSpeaker'] == true ? 'speaker' : (j['workType'] as String?) ?? '',
       colorHex: avatarColorFor(id),
       interests: ((j['interests'] as List?) ?? const []).cast<String>(),
-      // Not in the contract yet: absent means "unknown", not "none".
-      sessionIds: ((j['sessionIds'] as List?) ?? const []).cast<String>(),
+      // `sessionIds` is the older key, still what the bundled mock fixtures
+      // carry (a whole invented agenda). Scoring intersects with my own day
+      // either way, so one path reads both shapes and the richer one cannot
+      // widen what gets scored.
+      sharedSessionIds: ((j['sharedSessionIds'] ?? j['sessionIds']) as List? ?? const []).cast<String>(),
       directoryVisible: j['directoryVisible'] != false,
       photoUrl: j['photoUrl'] as String?,
       title: title,
@@ -109,7 +116,7 @@ abstract class Person with _$Person {
       'interests': interests,
       'isSpeaker': isSpeaker,
       'speakerId': isSpeaker ? 'spk-$id' : null,
-      if (sessionIds.isNotEmpty) 'sessionIds': sessionIds,
+      if (sharedSessionIds.isNotEmpty) 'sharedSessionIds': sharedSessionIds,
       if (!directoryVisible) 'directoryVisible': false,
       if (withEmail) 'email': email,
     };

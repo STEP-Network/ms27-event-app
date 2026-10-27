@@ -8,7 +8,7 @@ Person person(
   String id, {
   String group = '',
   List<String> interests = const [],
-  List<String> sessionIds = const [],
+  List<String> sharedSessionIds = const [],
   bool directoryVisible = true,
 }) => Person(
   id: id,
@@ -17,7 +17,7 @@ Person person(
   group: group,
   colorHex: '#000000',
   interests: interests,
-  sessionIds: sessionIds,
+  sharedSessionIds: sharedSessionIds,
   directoryVisible: directoryVisible,
 );
 
@@ -39,7 +39,7 @@ void main() {
   group('scorePerson', () {
     test('weights shared interests 3, shared sessions 2, complementary role 1 — with reasons', () {
       final s = scorePerson(
-        person('a', group: 'agency', interests: ['data', 'prog', 'other'], sessionIds: ['s2', 's9']),
+        person('a', group: 'agency', interests: ['data', 'prog', 'other'], sharedSessionIds: ['s2', 's9']),
         myInterests: myInterests,
         mySessionIds: mySessions,
         myWorkType: myWorkType,
@@ -52,7 +52,7 @@ void main() {
 
     test('counts duplicates once and gives no reason for nothing', () {
       final dupes = scorePerson(
-        person('a', interests: ['data', 'data'], sessionIds: ['s1', 's1']),
+        person('a', interests: ['data', 'data'], sharedSessionIds: ['s1', 's1']),
         myInterests: myInterests,
         mySessionIds: mySessions,
         myWorkType: myWorkType,
@@ -71,13 +71,13 @@ void main() {
 
     test('an attendee with no interests still gets the other two factors', () {
       final s = scorePerson(
-        person('a', group: 'media', sessionIds: ['s1']),
+        person('a', group: 'media', sharedSessionIds: ['s1']),
         myInterests: const {},
         mySessionIds: mySessions,
         myWorkType: myWorkType,
       );
       expect(s.score, 3, reason: 'one shared session + a complementary role');
-      expect(rank([person('a', group: 'media', sessionIds: ['s1'])]), hasLength(1));
+      expect(rank([person('a', group: 'media', sharedSessionIds: ['s1'])]), hasLength(1));
     });
   });
 
@@ -98,7 +98,7 @@ void main() {
     final pool = [
       person('tie-b', interests: ['prog']), // 3
       person('tie-a', interests: ['data']), // 3
-      person('best', interests: ['prog', 'data'], sessionIds: ['s1']), // 8
+      person('best', interests: ['prog', 'data'], sharedSessionIds: ['s1']), // 8
       person('role-only', group: 'media'), // 1
       person('hidden', interests: ['prog', 'data', 'retail'], directoryVisible: false),
       person('speaker', group: 'speaker', interests: ['prog', 'data', 'retail']),
@@ -108,7 +108,7 @@ void main() {
       person('zero'),
     ];
 
-    test('excludes self, speakers, hidden profiles, contacts and open-meeting partners; top 3 by score then id', () {
+    test('excludes self, speakers, hidden profiles, contacts and open-meeting partners; top 3 in the spec order', () {
       final out = rank(pool, exclude: {'contact', 'meeting'});
       expect(out.map((r) => r.personId).toList(), ['best', 'tie-a', 'tie-b']);
       expect(out.first.score, 8);
@@ -129,8 +129,30 @@ void main() {
       expect(a.map((r) => r.personId), b.map((r) => r.personId));
     });
 
-    test('the session factor is simply inert while the server omits sessionIds', () {
-      final noSessions = [for (final p in pool) p.copyWith(sessionIds: const [])];
+    /// Mirrors `recommendations.test.ts` → "the spec's priority order". Both
+    /// sides rank by shared interests first, so the weighted score no longer
+    /// decides anything; if these two files ever disagree, the offline list
+    /// stops matching what the server would have sent.
+    test('one shared interest beats two shared sessions, as the spec orders it', () {
+      final out = rank([
+        person('sessions', sharedSessionIds: ['s1', 's2']), // score 4
+        person('interest', interests: ['data']), //            score 3
+      ], max: 10);
+      expect(out.map((r) => r.personId).toList(), ['interest', 'sessions']);
+      expect(out.first.score, lessThan(out.last.score), reason: 'the sum would have ordered these the other way');
+    });
+
+    test('sessions break a tie on interests, then a complementary role', () {
+      final out = rank([
+        person('c', interests: ['data'], group: 'tech'),
+        person('b', interests: ['data'], group: 'media'),
+        person('a', interests: ['data'], sharedSessionIds: ['s1'], group: 'tech'),
+      ], max: 10);
+      expect(out.map((r) => r.personId).toList(), ['a', 'b', 'c']);
+    });
+
+    test('the session factor is simply inert while the server omits sharedSessionIds', () {
+      final noSessions = [for (final p in pool) p.copyWith(sharedSessionIds: const [])];
       expect(rank(noSessions, exclude: {'contact', 'meeting'}).map((r) => r.personId).toList(), ['best', 'tie-a', 'tie-b']);
       expect(rank(noSessions, exclude: {'contact', 'meeting'}).first.score, 6, reason: 'interests only');
     });

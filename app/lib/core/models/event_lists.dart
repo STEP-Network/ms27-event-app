@@ -13,7 +13,7 @@ abstract class LabelledId with _$LabelledId {
 
   factory LabelledId.fromJson(Map<String, Object?> json) => _$LabelledIdFromJson(json);
 
-  /// `{"pm": "Performance & Monetization", ...}` → ordered list.
+  /// `{"pm": "Insights, Growth & Innovation", ...}` → ordered list.
   static List<LabelledId> listFromPrototypeMap(Map<String, Object?> m) => [
     for (final e in m.entries) LabelledId(id: e.key, label: e.value! as String),
   ];

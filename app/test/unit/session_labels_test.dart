@@ -16,7 +16,7 @@ void main() {
 
   final en = lookupAppLocalizations(const Locale('en'));
   final da = lookupAppLocalizations(const Locale('da'));
-  const lists = EventLists(tracks: [LabelledId(id: 'pm', label: 'Performance & Monetization')]);
+  const lists = EventLists(tracks: [LabelledId(id: 'pm', label: 'Insights, Growth & Innovation')]);
 
   test('a main-stage session shows the stage the organiser published', () {
     final s = makeSession('m1', '09:00', '09:30').copyWith(stageName: 'The Hangar Stage');
@@ -34,7 +34,7 @@ void main() {
 
   test('a breakout prefers the stage name over the track list', () {
     final s = makeSession('b5', '14:30', '15:00', kind: SessionKind.breakout, track: 'pm');
-    expect(s.placeLabel(en, lists), 'Performance & Monetization stage');
+    expect(s.placeLabel(en, lists), 'Insights, Growth & Innovation stage');
     final named = s.copyWith(stageName: 'Stage 2');
     expect(named.kindLabel(en, lists), 'Stage 2');
     expect(named.placeLabel(en, lists), 'Stage 2');

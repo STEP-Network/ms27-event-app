@@ -97,7 +97,7 @@ void main() {
 
   group('buildDayItems labels and locations (what the providers pass)', () {
     final l10n = lookupAppLocalizations(const Locale('en'));
-    const lists = EventLists(tracks: [LabelledId(id: 'pm', label: 'Performance & Monetization')]);
+    const lists = EventLists(tracks: [LabelledId(id: 'pm', label: 'Insights, Growth & Innovation')]);
 
     List<DayItem> build({List<Session> sessions = const [], List<Meeting> meetings = const [], Map<String, Person> people = const {}}) =>
         buildDayItems(
@@ -120,7 +120,7 @@ void main() {
     test('a breakout reminder names its stage', () {
       final session = makeSession('b5', '14:30', '15:00', kind: SessionKind.breakout, track: 'pm', title: 'Incrementality');
       final day = build(sessions: [session]).single;
-      expect(day.subtitle, 'Performance & Monetization stage');
+      expect(day.subtitle, 'Insights, Growth & Innovation stage');
     });
 
     test('a meeting reminder names the place and keeps it as the map location', () {

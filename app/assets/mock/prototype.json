@@ -18,7 +18,7 @@
     ]
   ],
   "TRACKS": {
-    "pm": "Performance & Monetization",
+    "pm": "Insights, Growth & Innovation",
     "dt": "Data, Tech & Measurement",
     "cb": "Creative, Brand & Effect",
     "dp": "Distribution, Platforms & Market Dynamics"
@@ -131,7 +131,7 @@
       "int": [
         "prog"
       ],
-      "desc": "Main sponsor session on the Performance & Monetization stage."
+      "desc": "Main sponsor session on the Insights, Growth & Innovation stage."
     },
     {
       "id": "b2",

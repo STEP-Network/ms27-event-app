@@ -78,7 +78,7 @@ Session makeSession(
 }
 
 const testLists = EventLists(
-  tracks: [LabelledId(id: 'pm', label: 'Performance & Monetization'), LabelledId(id: 'dt', label: 'Data, Tech & Measurement')],
+  tracks: [LabelledId(id: 'pm', label: 'Insights, Growth & Innovation'), LabelledId(id: 'dt', label: 'Data, Tech & Measurement')],
   interests: [LabelledId(id: 'data', label: 'Data & measurement'), LabelledId(id: 'prog', label: 'Programmatic'), LabelledId(id: 'retail', label: 'Retail media')],
   workTypes: [LabelledId(id: 'adv', label: 'Advertiser')],
   groups: [LabelledId(id: 'all', label: 'Everyone'), LabelledId(id: 'adv', label: 'Advertisers'), LabelledId(id: 'agency', label: 'Agencies'), LabelledId(id: 'speaker', label: 'Speakers')],

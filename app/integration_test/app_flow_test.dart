@@ -120,7 +120,7 @@ void main() {
     await tester.enterText(find.byType(TextField).first, MockServer.validCode);
     await _waitFor(tester, find.byType(SetupScreen));
 
-    await tester.tap(find.byType(MsButton).last);
+    await _finishSetup(tester);
     await _waitFor(tester, find.byType(ProgramScreen));
     await _settle(tester);
     await _shot(binding, 'app-program');
@@ -377,7 +377,20 @@ Future<void> _staffLogin(WidgetTester tester, ProviderContainer container, Strin
   await _settle(tester, 5);
   await tester.enterText(find.descendant(of: find.byType(CodeInput), matching: find.byType(TextField)), MockServer.validCode);
   await _waitFor(tester, find.byType(SetupScreen));
-  await tester.tap(find.byType(MsButton).last);
+  await _finishSetup(tester);
   await _waitFor(tester, find.byType(ProgramScreen));
   await _settle(tester, 10);
+}
+
+/// Taps the setup screen's call to action.
+///
+/// Not `find.byType(MsButton).last`: the screen scrolls, and the moment it
+/// grew a data-use notice the button fell outside the list's build range and
+/// that finder threw "No element" (2026-11-24). Scroll to the button by its
+/// own label instead, which is what a person does.
+Future<void> _finishSetup(WidgetTester tester) async {
+  final cta = find.widgetWithText(MsButton, 'Skip for now');
+  await tester.dragUntilVisible(cta, find.byType(ListView).last, const Offset(0, -200));
+  await _settle(tester, 3);
+  await tester.tap(cta);
 }

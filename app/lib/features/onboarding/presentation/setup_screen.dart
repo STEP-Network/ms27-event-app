@@ -105,29 +105,27 @@ class SetupScreen extends ConsumerWidget {
                     ),
                   ),
                 ),
+                // Plain text on the hero rather than a card: the screen was
+                // already long enough that the call to action sits below the
+                // fold, and two more cards pushed it out of the list's build
+                // range entirely. Headings plus white text is this screen's
+                // own language; cards are for things you touch.
                 h2(l10n.setupNotificationsTitle),
-                MsCard(
-                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-                  child: Text(l10n.setupNotificationsBody, style: MsText.body.copyWith(color: c.mut)),
-                ),
+                Text(l10n.setupNotificationsBody, style: MsText.body.copyWith(color: const Color(0xD9FFFFFF))),
                 const SizedBox(height: 18),
-                MsCard(
-                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(ref.watch(appTextProvider('legal.notice', l10n.legalNotice)), style: MsText.small.copyWith(color: c.mut)),
-                      Align(
-                        alignment: Alignment.centerLeft,
-                        child: MsButton.ghost(
-                          label: ref.watch(appTextProvider('legal.policyLink', l10n.legalPolicyLink)),
-                          onPressed: () => unawaited(openPrivacyPolicy(ref)),
-                        ),
-                      ),
-                    ],
+                Text(
+                  ref.watch(appTextProvider('legal.notice', l10n.legalNotice)),
+                  style: MsText.small.copyWith(color: const Color(0xB3FFFFFF)),
+                ),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: MsButton.ghost(
+                    label: ref.watch(appTextProvider('legal.policyLink', l10n.legalPolicyLink)),
+                    onHero: true,
+                    onPressed: () => unawaited(openPrivacyPolicy(ref)),
                   ),
                 ),
-                const SizedBox(height: 26),
+                const SizedBox(height: 18),
                 MsButton(
                   label: chosen ? l10n.setupShowMyProgram : l10n.setupSkip,
                   onHero: true,

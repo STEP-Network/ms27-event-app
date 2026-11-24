@@ -38,6 +38,7 @@ til ConferenceManager. Hvis CEC også scanner i deres system, viser portalen beg
 | Lokaleplan med etager og områder | **Venue** |
 | Praktisk info: døre, garderobe, wifi, mad, kontakt | **Content**, Practical info |
 | Faste tekster i appen, for eksempel tomme skærme og onboarding | **Content**, App texts |
+| Teksten om databrug på første skærm, og linket til privatlivspolitikken | **Content**, App texts og Event config |
 | Lister: interesser, brancher, bedømmelsesord, hurtige svar | **Content**, Lists |
 | Eventdato, dørene åbner, mødetider | **Content**, Event config |
 | Hvilke funktioner er tændt | **Content**, Feature flags |
@@ -92,7 +93,22 @@ det igennem på hjemmesiden, men ikke i appen, for appen viser det navn der stå
 slags omdøbning skal ske under **Programme**, i afsnittet Stages. Så er den ude i appen efter et
 minut, og ingen skal ind i koden.
 
-## 6. Det mangler stadig rigtigt indhold
+## 6. Hvad deltageren selv tager stilling til
+
+Ved første åbning: om hun vil vises på deltagerlisten. Den står som **fra**, så
+listen og møderne er tomme indtil folk selv slår det til. Derfor står der også
+på samme skærm hvad appen bruger data til, med link til privatlivspolitikken,
+og en forklaring på hvad notifikationer bruges til, inden telefonen spørger om
+lov. Alle tre beslutninger er samlet på én skærm med vilje.
+
+Senere, under Indstillinger: om titel, firma og billede skal vises, hvilke
+notifikationer hun vil have, sprog og tema, og sletning af kontoen. Hun kan
+også se hvilke stande der har scannet hende.
+
+Deling med sponsorer bliver ikke besluttet i appen. Det sker ved billetkøbet i
+ConferenceManager, og appen viser kun hvad der blev svaret.
+
+## 7. Det mangler stadig rigtigt indhold
 
 Disse står med pladsholdere og skal udfyldes inden vi går i luften:
 

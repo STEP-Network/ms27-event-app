@@ -78,5 +78,15 @@
       "en": "The venue map arrives with the final floor plan.",
       "da": "Kortet kommer sammen med den endelige plantegning."
     }
+  },
+  "legal": {
+    "notice": {
+      "en": "Your name and company come from your ticket. Nothing is shared with sponsors unless you agreed to it when you bought it.",
+      "da": "Dit navn og firma kommer fra din billet. Intet bliver delt med sponsorer, medmindre du sagde ja til det, da du købte den."
+    },
+    "policyLink": {
+      "en": "Privacy policy",
+      "da": "Privatlivspolitik"
+    }
   }
 }

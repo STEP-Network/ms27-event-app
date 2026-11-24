@@ -718,6 +718,10 @@
   "prefRatingPromptsSub": "Et puf til at bedømme en session, når den er slut.",
   "prefProgramme": "Programændringer",
   "prefProgrammeSub": "Når en session i dit program flytter tid, skifter lokale eller aflyses.",
+  "legalNotice": "Dit navn og firma kommer fra din billet. Intet bliver delt med sponsorer, medmindre du sagde ja til det, da du købte den.",
+  "legalPolicyLink": "Privatlivspolitik",
+  "setupNotificationsTitle": "Påmindelser og beskeder",
+  "setupNotificationsBody": "Vi minder dig om hver ting i dit program 10 minutter før og fortæller dig om mødeanmodninger og beskeder. Din telefon spørger om lov nu.",
   "prefCriticalNote": "Kritiske beskeder fra arrangørerne (sikkerhed, store ændringer) kommer altid igennem, uanset hvad du slår fra.",
   "sharedWithScannedAt": "Scannet kl. {time}",
   "@sharedWithScannedAt": {

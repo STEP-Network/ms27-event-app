@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -9,10 +11,20 @@ import '../../../core/notifications/reminder_scheduler.dart';
 import '../../../core/push/device_registration.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../content/data/cached_content_repository.dart';
+import '../../content/presentation/app_text.dart';
+import '../../content/presentation/privacy_policy.dart';
 import '../../profile/data/cached_profile_repository.dart';
 
 /// vSetup: "I work at", interests, visibility toggle, CTA that reads
 /// "Show my program" once anything is chosen and "Skip for now" otherwise.
+///
+/// Also the only place the app tells a new attendee what it does with their
+/// data, and the only place it explains notifications before the operating
+/// system asks (2026-11-24). Both texts come from `app_texts` so the wording
+/// can be corrected without a release, and the policy URL from `event_config`.
+/// The permission is awaited BEFORE `onboarded` is written: setting it first
+/// let the router move to the programme, so the system dialog used to appear
+/// over a screen that had never mentioned notifications.
 class SetupScreen extends ConsumerWidget {
   const SetupScreen({super.key});
 
@@ -93,6 +105,28 @@ class SetupScreen extends ConsumerWidget {
                     ),
                   ),
                 ),
+                h2(l10n.setupNotificationsTitle),
+                MsCard(
+                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+                  child: Text(l10n.setupNotificationsBody, style: MsText.body.copyWith(color: c.mut)),
+                ),
+                const SizedBox(height: 18),
+                MsCard(
+                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(ref.watch(appTextProvider('legal.notice', l10n.legalNotice)), style: MsText.small.copyWith(color: c.mut)),
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: MsButton.ghost(
+                          label: ref.watch(appTextProvider('legal.policyLink', l10n.legalPolicyLink)),
+                          onPressed: () => unawaited(openPrivacyPolicy(ref)),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
                 const SizedBox(height: 26),
                 MsButton(
                   label: chosen ? l10n.setupShowMyProgram : l10n.setupSkip,
@@ -100,10 +134,13 @@ class SetupScreen extends ConsumerWidget {
                   onPressed: () async {
                     final reminders = ref.read(reminderSchedulerProvider);
                     final devices = ref.read(deviceRegistrationProvider);
+                    // Ask while this screen is still on top, and only then let
+                    // the router move on. A null answer means no prompt was
+                    // shown (a drive sets `promptEnabled = false`), which must
+                    // not be read as "the attendee said no".
+                    final granted = await reminders.requestPermission();
+                    if (granted == false) await repo.update((p) => p.copyWith(remindersOn: false));
                     await repo.update((p) => p.copyWith(onboarded: true));
-                    // Plan B2: notification permission after onboarding, not at launch;
-                    // the push token is registered right after the answer.
-                    await reminders.requestPermission();
                     await devices.register();
                   },
                 ),

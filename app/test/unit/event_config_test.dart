@@ -74,6 +74,40 @@ void main() {
         isA<EventConfig>().having((c) => c.isoDate, 'keeps the default day', EventConfig.fallback.isoDate).having((c) => c.doorsOpenAt, 'takes the new doors', '09:15'),
       );
     });
+
+    /// The policy address is editable content shown on the first screen a new
+    /// attendee sees, so it has to survive an empty cache AND it must not be
+    /// able to hand the launcher a scheme nobody intended.
+    test('the privacy policy URL is taken from the document when it is a real http(s) address', () {
+      expect(EventConfig.fromJson(null).privacyPolicyUrl, EventConfig.defaultPrivacyPolicyUrl);
+      expect(EventConfig.fromJson(const {}).privacyPolicyUrl, EventConfig.defaultPrivacyPolicyUrl);
+      expect(EventConfig.fromJson(const {'privacyPolicyUrl': 'https://mediasummit.io/privat'}).privacyPolicyUrl, 'https://mediasummit.io/privat');
+      expect(EventConfig.fromJson(const {'privacyPolicyUrl': 'http://example.dk/p'}).privacyPolicyUrl, 'http://example.dk/p');
+    });
+
+    test('anything that is not an absolute http(s) URL keeps the shipped address', () {
+      for (final bad in [
+        '',
+        '   ',
+        'mediasummit.io/privat',
+        '/privatlivspolitik',
+        'javascript:alert(1)',
+        'tel:+4512345678',
+        'mailto:info@mediasummit.io',
+        'ms27://more/settings',
+        'file:///etc/passwd',
+        'https://',
+        42,
+        true,
+        ['https://mediasummit.io'],
+      ]) {
+        expect(
+          EventConfig.fromJson({'privacyPolicyUrl': bad}).privacyPolicyUrl,
+          EventConfig.defaultPrivacyPolicyUrl,
+          reason: 'accepted $bad',
+        );
+      }
+    });
   });
 
   group('the document moves the event', () {

@@ -2996,6 +2996,30 @@ abstract class AppLocalizations {
   /// **'When a session in your day moves, changes room or is cancelled.'**
   String get prefProgrammeSub;
 
+  /// No description provided for @legalNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name and company come from your ticket. Nothing is shared with sponsors unless you agreed to it when you bought it.'**
+  String get legalNotice;
+
+  /// No description provided for @legalPolicyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get legalPolicyLink;
+
+  /// No description provided for @setupNotificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders and messages'**
+  String get setupNotificationsTitle;
+
+  /// No description provided for @setupNotificationsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll remind you 10 minutes before each thing in your day, and tell you about meeting requests and messages. Your phone will ask next.'**
+  String get setupNotificationsBody;
+
   /// No description provided for @prefCriticalNote.
   ///
   /// In en, this message translates to:

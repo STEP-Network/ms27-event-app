@@ -44,6 +44,8 @@ would otherwise need a release when the venue changes.
 | `ticket.showAtEntrance` | Line under the summit pass | Show this at the entrance. We turn up your brightness. |
 | `info.empty` | Practical info before it is published | Practical info arrives closer to the day. |
 | `map.noFloors` | Venue map before a floor plan is published | The venue map arrives with the final floor plan. |
+| `legal.notice` | Setup screen, above the button, and Settings | Your name and company come from your ticket. Nothing is shared with sponsors unless you agreed to it when you bought it. |
+| `legal.policyLink` | The tappable link under that notice | Privacy policy |
 
 ## Example
 

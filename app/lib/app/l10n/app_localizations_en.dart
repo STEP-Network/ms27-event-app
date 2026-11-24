@@ -1757,6 +1757,20 @@ class AppLocalizationsEn extends AppLocalizations {
       'When a session in your day moves, changes room or is cancelled.';
 
   @override
+  String get legalNotice =>
+      'Your name and company come from your ticket. Nothing is shared with sponsors unless you agreed to it when you bought it.';
+
+  @override
+  String get legalPolicyLink => 'Privacy policy';
+
+  @override
+  String get setupNotificationsTitle => 'Reminders and messages';
+
+  @override
+  String get setupNotificationsBody =>
+      'We\'ll remind you 10 minutes before each thing in your day, and tell you about meeting requests and messages. Your phone will ask next.';
+
+  @override
   String get prefCriticalNote =>
       'Critical messages from the organisers (safety, major changes) always arrive, whatever you mute.';
 

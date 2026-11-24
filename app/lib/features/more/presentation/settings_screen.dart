@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -10,6 +12,8 @@ import '../../../core/models/models.dart';
 import '../../../core/sync/sync_engine.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../content/data/cached_content_repository.dart';
+import '../../content/presentation/app_text.dart';
+import '../../content/presentation/privacy_policy.dart';
 import '../../profile/data/cached_profile_repository.dart';
 import 'settings_account.dart';
 import 'settings_notifications.dart';
@@ -160,6 +164,26 @@ class SettingsScreen extends ConsumerWidget {
                   const SharedWithSection(),
                   h2(l10n.account),
                   const AccountSection(),
+                  // The policy lives on mediasummit.io and its address is
+                  // editable in event_config; the setup screen shows the same
+                  // notice, and this is where an attendee looks for it later.
+                  const SizedBox(height: 18),
+                  MsCard(
+                    padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(ref.watch(appTextProvider('legal.notice', l10n.legalNotice)), style: MsText.small.copyWith(color: c.mut)),
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: MsButton.ghost(
+                            label: ref.watch(appTextProvider('legal.policyLink', l10n.legalPolicyLink)),
+                            onPressed: () => unawaited(openPrivacyPolicy(ref)),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                   const SizedBox(height: 26),
                   const VersionFooter(),
                 ],

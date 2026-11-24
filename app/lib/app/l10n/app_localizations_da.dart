@@ -1766,6 +1766,20 @@ class AppLocalizationsDa extends AppLocalizations {
       'Når en session i dit program flytter tid, skifter lokale eller aflyses.';
 
   @override
+  String get legalNotice =>
+      'Dit navn og firma kommer fra din billet. Intet bliver delt med sponsorer, medmindre du sagde ja til det, da du købte den.';
+
+  @override
+  String get legalPolicyLink => 'Privatlivspolitik';
+
+  @override
+  String get setupNotificationsTitle => 'Påmindelser og beskeder';
+
+  @override
+  String get setupNotificationsBody =>
+      'Vi minder dig om hver ting i dit program 10 minutter før og fortæller dig om mødeanmodninger og beskeder. Din telefon spørger om lov nu.';
+
+  @override
   String get prefCriticalNote =>
       'Kritiske beskeder fra arrangørerne (sikkerhed, store ændringer) kommer altid igennem, uanset hvad du slår fra.';
 

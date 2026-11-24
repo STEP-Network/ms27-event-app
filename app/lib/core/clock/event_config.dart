@@ -59,6 +59,7 @@ class EventConfig {
     required this.doorsOpenAt,
     required this.meetingHours,
     required this.reminderLeadMin,
+    this.privacyPolicyUrl = defaultPrivacyPolicyUrl,
     this.syncInterval = defaultSyncInterval,
     this.suggestedSlots = const <int>[],
     this.ratingWindowClosesAt,
@@ -80,6 +81,15 @@ class EventConfig {
   final MeetingHours meetingHours;
   final int reminderLeadMin;
 
+  /// Where "Privacy policy" goes, from `event_config.privacyPolicyUrl`.
+  ///
+  /// Editable in the portal because the policy may move, and read on the very
+  /// first screen a new attendee sees — which is also why there is a compiled
+  /// default: a cold first launch may not have synced anything yet, and a
+  /// policy link that is missing exactly when someone is deciding whether to
+  /// sign up is the one moment it has to be there.
+  final String privacyPolicyUrl;
+
   /// How often the app asks `/content/manifest` whether anything changed,
   /// from `pollIntervalSec.sync`. Organisers can tighten it for the event day
   /// and relax it afterwards without a release; [SyncEngine] picks a new value
@@ -88,6 +98,10 @@ class EventConfig {
 
   final List<int> suggestedSlots;
   final DateTime? ratingWindowClosesAt;
+
+  /// The published policy on mediasummit.io, used until `event_config` says
+  /// otherwise. Kept in sync with the seed in the portal's `lib/app/seed`.
+  static const defaultPrivacyPolicyUrl = 'https://mediasummit.io/privatlivs-og-cookiepolitik';
 
   /// Shipped default, and the value used until `event_config` has synced once.
   static const defaultSyncInterval = Duration(seconds: 60);
@@ -109,10 +123,24 @@ class EventConfig {
       doorsOpenAt: _minutes(json['doorsOpenAt']) == null ? fallback.doorsOpenAt : (json['doorsOpenAt']! as String).trim(),
       meetingHours: MeetingHours.fromJson(json['meetingHours']),
       reminderLeadMin: _int(json['reminderLeadMin']) ?? fallback.reminderLeadMin,
+      privacyPolicyUrl: _httpUrl(json['privacyPolicyUrl']) ?? defaultPrivacyPolicyUrl,
       syncInterval: _syncInterval(json['pollIntervalSec']),
       suggestedSlots: slots is! List ? const <int>[] : [for (final s in slots) ?_minutes(s)],
       ratingWindowClosesAt: DateTime.tryParse(json['ratingWindowClosesAt'] is String ? json['ratingWindowClosesAt']! as String : ''),
     );
+  }
+
+  /// An editable URL is only honoured when it is an absolute http(s) address
+  /// with a host. The shared `isSafeExternalUrl` also allows `tel:` and
+  /// `mailto:`, which would be nonsense here and, since this value arrives
+  /// from the server, is a scheme nobody should be able to hand the launcher
+  /// through a content document.
+  static String? _httpUrl(Object? value) {
+    final raw = (value is String ? value : '').trim();
+    if (raw.isEmpty) return null;
+    final uri = Uri.tryParse(raw);
+    if (uri == null || !uri.isAbsolute || uri.host.isEmpty) return null;
+    return uri.scheme == 'http' || uri.scheme == 'https' ? raw : null;
   }
 
   /// `pollIntervalSec.sync` in seconds, clamped; the default for anything

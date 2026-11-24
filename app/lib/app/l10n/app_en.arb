@@ -1103,6 +1103,10 @@
   "prefRatingPromptsSub": "A nudge to rate a session after it ends.",
   "prefProgramme": "Programme changes",
   "prefProgrammeSub": "When a session in your day moves, changes room or is cancelled.",
+  "legalNotice": "Your name and company come from your ticket. Nothing is shared with sponsors unless you agreed to it when you bought it.",
+  "legalPolicyLink": "Privacy policy",
+  "setupNotificationsTitle": "Reminders and messages",
+  "setupNotificationsBody": "We'll remind you 10 minutes before each thing in your day, and tell you about meeting requests and messages. Your phone will ask next.",
   "prefCriticalNote": "Critical messages from the organisers (safety, major changes) always arrive, whatever you mute.",
   "sharedWithScannedAt": "Scanned at {time}",
   "@sharedWithScannedAt": {

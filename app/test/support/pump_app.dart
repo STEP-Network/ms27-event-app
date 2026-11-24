@@ -192,7 +192,10 @@ class _DismissedKitCard extends KitCardDismissed {
   bool build() => true;
 }
 
-Future<void> pumpScreen(WidgetTester tester, Widget screen, {required List<Override> overrides}) async {
+/// [locale] forces the app's UI language, for a test that checks a Danish
+/// string actually exists rather than falling through to English. Null keeps
+/// the platform default, which is what every other test wants.
+Future<void> pumpScreen(WidgetTester tester, Widget screen, {required List<Override> overrides, Locale? locale}) async {
   ensureTimeZones();
   // Tall phone so lazily built slivers are all on screen.
   tester.view.physicalSize = const Size(430, 2600);
@@ -214,6 +217,7 @@ Future<void> pumpScreen(WidgetTester tester, Widget screen, {required List<Overr
           GlobalCupertinoLocalizations.delegate,
         ],
         supportedLocales: AppLocalizations.supportedLocales,
+        locale: locale,
         routerConfig: router,
         builder: (_, child) => MsOverlayHost(child: child!),
       ),

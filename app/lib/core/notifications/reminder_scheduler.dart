@@ -80,10 +80,14 @@ class ReminderScheduler {
     });
   }
 
-  /// POST_NOTIFICATIONS (Android 13+) / alert+badge+sound (iOS). Called once
-  /// onboarding completes.
-  Future<bool> requestPermission() async {
-    if (!promptEnabled) return false;
+  /// POST_NOTIFICATIONS (Android 13+) / alert+badge+sound (iOS), asked from
+  /// the setup screen while it is still on top.
+  ///
+  /// `null` means no prompt was shown at all — a drive sets [promptEnabled] to
+  /// false — and must never be read as a refusal, or an automated run would
+  /// quietly switch the attendee's reminders off (2026-11-24).
+  Future<bool?> requestPermission() async {
+    if (!promptEnabled) return null;
     try {
       if (Platform.isIOS) {
         return await _plugin.resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>()?.requestPermissions(alert: true, badge: true, sound: true) ?? false;

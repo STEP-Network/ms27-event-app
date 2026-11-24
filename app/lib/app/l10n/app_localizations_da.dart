@@ -1780,6 +1780,65 @@ class AppLocalizationsDa extends AppLocalizations {
       'Vi minder dig om hver ting i dit program 10 minutter før og fortæller dig om mødeanmodninger og beskeder. Din telefon spørger om lov nu.';
 
   @override
+  String get safetyAction => 'Anmeld eller blokér';
+
+  @override
+  String get safetyTitle => 'Anmeld eller blokér';
+
+  @override
+  String get safetyBody =>
+      'Anmeldelser går til arrangørerne. Personen får aldrig at vide, at du har anmeldt eller blokeret.';
+
+  @override
+  String get safetyBlockTitle => 'Blokér denne person';
+
+  @override
+  String get safetyBlockBody =>
+      'I forsvinder fra hinandens deltagerliste, og ingen af jer kan foreslå et møde eller sende en besked.';
+
+  @override
+  String get safetyReasonHarassment => 'Chikane eller krænkende adfærd';
+
+  @override
+  String get safetyReasonSpam => 'Spam eller salg';
+
+  @override
+  String get safetyReasonImpersonation => 'Udgiver sig for at være en anden';
+
+  @override
+  String get safetyReasonInappropriate => 'Upassende indhold';
+
+  @override
+  String get safetyReasonOther => 'Noget andet';
+
+  @override
+  String get safetyNoteHint => 'Noget arrangørerne bør vide (valgfrit)';
+
+  @override
+  String get safetySend => 'Send anmeldelse';
+
+  @override
+  String get safetySent => 'Tak. Arrangørerne ser på det.';
+
+  @override
+  String get safetyBlocked => 'Blokeret. I kan ikke se hinanden.';
+
+  @override
+  String get safetyUnblocked => 'Blokeringen er fjernet.';
+
+  @override
+  String get safetyFailed => 'Kunne ikke sendes. Prøv igen når du er online.';
+
+  @override
+  String get safetyBlockedListTitle => 'Blokerede personer';
+
+  @override
+  String get safetyBlockedListEmpty => 'Du har ikke blokeret nogen.';
+
+  @override
+  String get safetyUnblock => 'Fjern blokering';
+
+  @override
   String get prefCriticalNote =>
       'Kritiske beskeder fra arrangørerne (sikkerhed, store ændringer) kommer altid igennem, uanset hvad du slår fra.';
 

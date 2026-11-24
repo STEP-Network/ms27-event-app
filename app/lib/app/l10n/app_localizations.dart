@@ -3020,6 +3020,120 @@ abstract class AppLocalizations {
   /// **'We\'ll remind you 10 minutes before each thing in your day, and tell you about meeting requests and messages. Your phone will ask next.'**
   String get setupNotificationsBody;
 
+  /// No description provided for @safetyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Report or block'**
+  String get safetyAction;
+
+  /// No description provided for @safetyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Report or block'**
+  String get safetyTitle;
+
+  /// No description provided for @safetyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports go to the organisers. The person is never told you reported or blocked them.'**
+  String get safetyBody;
+
+  /// No description provided for @safetyBlockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Block this person'**
+  String get safetyBlockTitle;
+
+  /// No description provided for @safetyBlockBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You disappear from each other\'s attendee list, and neither of you can request a meeting or send a message.'**
+  String get safetyBlockBody;
+
+  /// No description provided for @safetyReasonHarassment.
+  ///
+  /// In en, this message translates to:
+  /// **'Harassment or abuse'**
+  String get safetyReasonHarassment;
+
+  /// No description provided for @safetyReasonSpam.
+  ///
+  /// In en, this message translates to:
+  /// **'Spam or selling'**
+  String get safetyReasonSpam;
+
+  /// No description provided for @safetyReasonImpersonation.
+  ///
+  /// In en, this message translates to:
+  /// **'Pretending to be someone else'**
+  String get safetyReasonImpersonation;
+
+  /// No description provided for @safetyReasonInappropriate.
+  ///
+  /// In en, this message translates to:
+  /// **'Inappropriate content'**
+  String get safetyReasonInappropriate;
+
+  /// No description provided for @safetyReasonOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get safetyReasonOther;
+
+  /// No description provided for @safetyNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything the organisers should know (optional)'**
+  String get safetyNoteHint;
+
+  /// No description provided for @safetySend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send report'**
+  String get safetySend;
+
+  /// No description provided for @safetySent.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks. The organisers will look at it.'**
+  String get safetySent;
+
+  /// No description provided for @safetyBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked. You will not see each other.'**
+  String get safetyBlocked;
+
+  /// No description provided for @safetyUnblocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblocked.'**
+  String get safetyUnblocked;
+
+  /// No description provided for @safetyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send that. Try again when you are online.'**
+  String get safetyFailed;
+
+  /// No description provided for @safetyBlockedListTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked people'**
+  String get safetyBlockedListTitle;
+
+  /// No description provided for @safetyBlockedListEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not blocked anyone.'**
+  String get safetyBlockedListEmpty;
+
+  /// No description provided for @safetyUnblock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock'**
+  String get safetyUnblock;
+
   /// No description provided for @prefCriticalNote.
   ///
   /// In en, this message translates to:

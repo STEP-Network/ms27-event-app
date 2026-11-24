@@ -1771,6 +1771,66 @@ class AppLocalizationsEn extends AppLocalizations {
       'We\'ll remind you 10 minutes before each thing in your day, and tell you about meeting requests and messages. Your phone will ask next.';
 
   @override
+  String get safetyAction => 'Report or block';
+
+  @override
+  String get safetyTitle => 'Report or block';
+
+  @override
+  String get safetyBody =>
+      'Reports go to the organisers. The person is never told you reported or blocked them.';
+
+  @override
+  String get safetyBlockTitle => 'Block this person';
+
+  @override
+  String get safetyBlockBody =>
+      'You disappear from each other\'s attendee list, and neither of you can request a meeting or send a message.';
+
+  @override
+  String get safetyReasonHarassment => 'Harassment or abuse';
+
+  @override
+  String get safetyReasonSpam => 'Spam or selling';
+
+  @override
+  String get safetyReasonImpersonation => 'Pretending to be someone else';
+
+  @override
+  String get safetyReasonInappropriate => 'Inappropriate content';
+
+  @override
+  String get safetyReasonOther => 'Something else';
+
+  @override
+  String get safetyNoteHint => 'Anything the organisers should know (optional)';
+
+  @override
+  String get safetySend => 'Send report';
+
+  @override
+  String get safetySent => 'Thanks. The organisers will look at it.';
+
+  @override
+  String get safetyBlocked => 'Blocked. You will not see each other.';
+
+  @override
+  String get safetyUnblocked => 'Unblocked.';
+
+  @override
+  String get safetyFailed =>
+      'Could not send that. Try again when you are online.';
+
+  @override
+  String get safetyBlockedListTitle => 'Blocked people';
+
+  @override
+  String get safetyBlockedListEmpty => 'You have not blocked anyone.';
+
+  @override
+  String get safetyUnblock => 'Unblock';
+
+  @override
   String get prefCriticalNote =>
       'Critical messages from the organisers (safety, major changes) always arrive, whatever you mute.';
 

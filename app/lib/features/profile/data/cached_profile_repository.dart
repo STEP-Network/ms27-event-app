@@ -10,6 +10,7 @@ import '../../../core/data/apis.dart';
 import '../../../core/db/app_database.dart';
 import '../../../core/models/models.dart';
 import '../../../core/outbox/outbox_worker.dart';
+import '../../../core/storage/secure_storage.dart';
 import '../domain/profile_repository.dart';
 
 part 'cached_profile_repository.g.dart';
@@ -28,11 +29,15 @@ const kConsentVersion = '2026-12-a';
 /// (`prefs:save`), finishing setup → `POST /me/onboarding/complete`
 /// (`profile:onboarding`).
 class CachedProfileRepository implements ProfileRepository {
-  CachedProfileRepository(this._db, this._api, this._outbox);
+  CachedProfileRepository(this._db, this._api, this._outbox, {this.token});
 
   final AppDatabase _db;
   final ProfileApi _api;
   final OutboxWorker _outbox;
+
+  /// The bearer token, read at the moment a `GET /me` response is applied.
+  /// Null in tests that do not care; see [applyServer].
+  final Future<String?> Function()? token;
 
   static Profile _decode(String? raw) =>
       raw == null ? const Profile() : Profile.fromJson(jsonDecode(raw) as Map<String, Object?>);
@@ -123,7 +128,14 @@ class CachedProfileRepository implements ProfileRepository {
 
   /// Merges a `GET /me` snapshot: the ticket and session always update; profile
   /// fields only when nothing local is still waiting in the outbox.
+  ///
+  /// Nothing is applied once the token is gone. A `GET /me` already in flight
+  /// when somebody signs out used to land afterwards and write the session
+  /// back into `kv`, which put the app straight back inside with a session it
+  /// no longer had a token for — a flicker in ordinary use, and on a shared
+  /// phone the next person briefly seeing the last one's name (2026-12-14).
   Future<void> applyServer(MeSnapshot me) async {
+    if (token != null && await token!() == null) return;
     final local = await current();
     final pending = await _db.outboxDao.pendingCountFor('profile') + await _db.outboxDao.pendingCountFor('prefs');
     final merged = pending > 0
@@ -144,8 +156,12 @@ class CachedProfileRepository implements ProfileRepository {
 }
 
 @Riverpod(keepAlive: true)
-CachedProfileRepository cachedProfileRepository(Ref ref) =>
-    CachedProfileRepository(ref.watch(appDatabaseProvider), ref.watch(profileApiProvider), ref.watch(outboxWorkerProvider));
+CachedProfileRepository cachedProfileRepository(Ref ref) => CachedProfileRepository(
+  ref.watch(appDatabaseProvider),
+  ref.watch(profileApiProvider),
+  ref.watch(outboxWorkerProvider),
+  token: ref.watch(secureStoreProvider).readToken,
+);
 
 @Riverpod(keepAlive: true)
 ProfileRepository profileRepository(Ref ref) => ref.watch(cachedProfileRepositoryProvider);

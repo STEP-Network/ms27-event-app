@@ -69,6 +69,17 @@ Future<void> _waitFor(WidgetTester tester, Finder finder, {Duration timeout = co
   expect(finder, findsWidgets);
 }
 
+/// Like [_waitFor] but answers whether it turned up instead of failing — for
+/// a step that may already have been passed.
+Future<bool> _appears(WidgetTester tester, Finder finder, {Duration timeout = const Duration(seconds: 5)}) async {
+  final end = DateTime.now().add(timeout);
+  while (DateTime.now().isBefore(end)) {
+    await tester.pump(const Duration(milliseconds: 100));
+    if (finder.evaluate().isNotEmpty) return true;
+  }
+  return false;
+}
+
 /// Screenshot hook: the host (`tools/drive_shots.sh`) watches the drive log for
 /// `SHOT <name>` and grabs the simulator screen with `simctl`, so each capture
 /// shows the screen at that moment (in-app captures are collected only at the
@@ -355,6 +366,11 @@ void main() {
     await _shot(binding, 'app-report-reason');
     Navigator.of(rootNavigatorKey.currentContext!, rootNavigator: true).pop();
     await _settle(tester, 5);
+    // Leave the person screen too: the staff sign-in below starts from
+    // onboarding, and a route still pushed on top of it hides the staff link.
+    router.go(Routes.program);
+    await _waitFor(tester, find.byType(ProgramScreen));
+    await _settle(tester, 5);
 
     // Exhibitor staff: "I'm exhibitor staff / organiser" → email → code → Leads.
     await _staffLogin(tester, container, 'stand@adform.com');
@@ -399,20 +415,37 @@ Future<void> _staffLogin(WidgetTester tester, ProviderContainer container, Strin
   final staffLink = find.descendant(of: find.byType(OnboardScreen), matching: find.byType(TextButton));
   await _waitFor(tester, staffLink);
   await _settle(tester, 5);
-  await tester.tap(staffLink.first);
+  // The landing step cross-fades, and a toast from the step before can still
+  // be over the link: re-find it at the moment of the tap, and tap again if
+  // the step did not change. This has failed both ways — "No element" on a
+  // finder resolved a frame too early, and a tap that landed on nothing.
+  for (var attempt = 0; attempt < 4 && find.byType(EmailStep).evaluate().isEmpty; attempt++) {
+    final found = await _appears(tester, staffLink);
+    if (found) await tester.tap(staffLink.first, warnIfMissed: false);
+    await _settle(tester, 5);
+  }
   await _waitFor(tester, find.byType(EmailStep));
-  // The step switcher cross-fades for 200 ms; tap only once the old step is gone.
+  // The step switcher cross-fades for 200 ms, and for a few frames the email
+  // field exists in neither step: wait for the field itself, not the step.
+  final emailField = find.descendant(of: find.byType(EmailStep), matching: find.byType(TextField));
+  await _waitFor(tester, emailField);
   await _settle(tester, 5);
-  await tester.enterText(find.descendant(of: find.byType(EmailStep), matching: find.byType(TextField)), email);
+  await _waitFor(tester, emailField);
+  await tester.enterText(emailField.first, email);
   await tester.pump();
   FocusManager.instance.primaryFocus?.unfocus();
   await _settle(tester, 5);
-  await tester.tap(find.descendant(of: find.byType(EmailStep), matching: find.byType(MsButton)).first);
+  final emailCta = find.descendant(of: find.byType(EmailStep), matching: find.byType(MsButton));
+  await _waitFor(tester, emailCta);
+  await tester.tap(emailCta.first);
   await _waitFor(tester, find.byType(CodeInput));
   // Let the step switcher finish so the code lands in the code field, not the
   // outgoing email field.
+  final codeField = find.descendant(of: find.byType(CodeInput), matching: find.byType(TextField));
+  await _waitFor(tester, codeField);
   await _settle(tester, 5);
-  await tester.enterText(find.descendant(of: find.byType(CodeInput), matching: find.byType(TextField)), MockServer.validCode);
+  await _waitFor(tester, codeField);
+  await tester.enterText(codeField.first, MockServer.validCode);
   await _finishConsent(tester);
   await _waitFor(tester, find.byType(SetupScreen));
   await _finishSetup(tester);

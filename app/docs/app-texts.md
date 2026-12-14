@@ -4,6 +4,13 @@
 Publishing a new version bumps the content manifest, every running app picks it
 up on its next sync tick, and the new wording appears without a store release.
 
+The four `consent.*` keys are a special case: they are the wording of a legal
+consent, so changing what they *mean* is not a copy edit. Fix a typo or a
+clumsy sentence freely; if the change alters what the attendee is agreeing to,
+the consent version has to be bumped as well (`kConsentVersion` in the app and
+`CONSENT_VERSIONS` in the portal), or the stored record will name a wording
+nobody saw.
+
 It covers the strings most likely to need a last-minute change: the first screens
 a new attendee sees, the empty states people hit before the data arrives, the
 instruction on the ticket pass, the two "not published yet" notes, and the two
@@ -44,8 +51,12 @@ would otherwise need a release when the venue changes.
 | `ticket.showAtEntrance` | Line under the summit pass | Show this at the entrance. We turn up your brightness. |
 | `info.empty` | Practical info before it is published | Practical info arrives closer to the day. |
 | `map.noFloors` | Venue map before a floor plan is published | The venue map arrives with the final floor plan. |
-| `legal.notice` | Setup screen, above the button, and Settings | Your name and company come from your ticket. Nothing is shared with sponsors unless you agreed to it when you bought it. |
+| `legal.notice` | Setup screen, above the button, and Settings | Your name and company come from your ticket. Nothing is shared with sponsors unless you have said yes — at ticket purchase or here in the app. |
 | `legal.policyLink` | The tappable link under that notice | Privacy policy |
+| `consent.intro` | The consent screen (step 2 of 3), under the heading | Two things are yours to decide. Both are off until you turn them on, and you can change them any time under More → Settings. |
+| `consent.directory` | Under "Show me in the attendee list", on the consent screen and in Settings | Your name, title, company and photo are shown to the other attendees, so they can find you and ask for a meeting. |
+| `consent.leads` | Under "Share my details with stands I visit", same two places | When a stand scans your ticket they get your name, title, company and email. Turning it off later stops new stands; it does not take back what a stand already has. |
+| `consent.footnote` | The line under the two switches | The app works in full either way. Nothing here is needed to see the programme, your ticket or your sessions. |
 
 ## Example
 

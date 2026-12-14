@@ -16,6 +16,7 @@ import 'package:ms27_app/features/auth/data/auth_repository_impl.dart';
 import 'package:ms27_app/features/meet/presentation/meet_screen.dart';
 import 'package:ms27_app/features/more/presentation/settings_screen.dart';
 import 'package:ms27_app/features/onboarding/presentation/code_input.dart';
+import 'package:ms27_app/features/onboarding/presentation/consent_screen.dart';
 import 'package:ms27_app/features/onboarding/presentation/onboard_screen.dart';
 import 'package:ms27_app/features/onboarding/presentation/setup_screen.dart';
 import 'package:ms27_app/features/program/presentation/program_screen.dart';
@@ -72,6 +73,14 @@ void main() {
     await _waitFor(tester, find.byType(CodeInput));
     await _settle(tester, 5);
     await tester.enterText(find.byType(TextField).first, MockServer.validCode);
+    await _waitFor(tester, find.byType(ConsentScreen));
+    await _settle(tester, 5);
+    await _shot(binding, 'a11y-consent');
+    // At 200 % the two buttons sit below the fold, as on setup below.
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -2000));
+    await _settle(tester, 5);
+    await _shot(binding, 'a11y-consent-bottom');
+    await tester.tap(find.widgetWithText(MsButton, 'Allow both'));
     await _waitFor(tester, find.byType(SetupScreen));
     await _settle(tester, 5);
     await _shot(binding, 'a11y-setup');

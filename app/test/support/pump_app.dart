@@ -14,6 +14,7 @@ import 'package:ms27_app/core/models/models.dart';
 import 'package:ms27_app/core/widgets/ms_overlays.dart';
 import 'package:ms27_app/features/agenda/data/cached_agenda_repository.dart';
 import 'package:ms27_app/features/agenda/domain/agenda_repository.dart';
+import 'package:ms27_app/features/auth/data/auth_repository_impl.dart';
 import 'package:ms27_app/features/contacts/data/cached_contact_repository.dart';
 import 'package:ms27_app/features/contacts/domain/contact_repository.dart';
 import 'package:ms27_app/features/content/data/cached_content_repository.dart';
@@ -30,6 +31,7 @@ import 'package:ms27_app/features/more/data/notification_prefs_repository.dart';
 import 'package:ms27_app/features/more/domain/prefs_diff.dart';
 import 'package:ms27_app/features/nps/data/nps_repository.dart';
 import 'package:ms27_app/features/profile/data/cached_profile_repository.dart';
+import 'package:ms27_app/features/profile/domain/profile_repository.dart';
 import 'package:ms27_app/features/program/data/cached_program_repository.dart';
 import 'package:ms27_app/features/program/presentation/program_cards.dart';
 import 'package:ms27_app/features/ratings/data/rating_repository.dart';
@@ -140,6 +142,11 @@ List<Override> screenOverrides({
   NpsRepository? npsRepo,
   LeadRepository? leadRepo,
   NotificationPrefsRepository? prefsRepo,
+  ProfileRepository? profileRepo,
+  AuthSession? session,
+  /// The app's own language setting, which is what `appText` keys off; pass
+  /// `pumpScreen(locale:)` alongside it to move the ARB strings too.
+  String language = 'en',
 }) {
   ensureTimeZones();
   final clock = OverridableEventClock(initial: EventDate.at(mins(now)));
@@ -179,7 +186,9 @@ List<Override> screenOverrides({
     if (contactRepo != null) contactRepositoryProvider.overrideWithValue(contactRepo),
     if (inboxRepo != null) inboxRepositoryProvider.overrideWithValue(inboxRepo),
     profileProvider.overrideWith((_) => Stream.value(profile)),
-    uiLanguageCodeProvider.overrideWithValue('en'),
+    if (profileRepo != null) profileRepositoryProvider.overrideWithValue(profileRepo),
+    if (session != null) authSessionProvider.overrideWith((_) => Stream.value(session)),
+    uiLanguageCodeProvider.overrideWithValue(language),
     eventClockProvider.overrideWithValue(clock),
     nowProvider.overrideWith((_) => Stream.value(EventDate.at(mins(now)))),
     agendaFailuresProvider.overrideWith((_) => const Stream<AgendaFailure>.empty()),

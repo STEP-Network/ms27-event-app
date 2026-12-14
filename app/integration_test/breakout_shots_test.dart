@@ -15,6 +15,7 @@ import 'package:ms27_app/core/widgets/ms_chip.dart';
 import 'package:ms27_app/features/agenda/presentation/my_day_screen.dart';
 import 'package:ms27_app/features/auth/data/auth_repository_impl.dart';
 import 'package:ms27_app/features/onboarding/presentation/code_input.dart';
+import 'package:ms27_app/features/onboarding/presentation/consent_screen.dart';
 import 'package:ms27_app/features/onboarding/presentation/onboard_screen.dart';
 import 'package:ms27_app/features/onboarding/presentation/setup_screen.dart';
 import 'package:ms27_app/features/program/presentation/program_screen.dart';
@@ -57,7 +58,7 @@ void main() {
     container.read(reminderSchedulerProvider).promptEnabled = false;
     await tester.pumpWidget(UncontrolledProviderScope(container: container, child: const Ms27App()));
 
-    // Sign in with the mock ticket and clear the two onboarding screens.
+    // Sign in with the mock ticket and clear the three onboarding screens.
     await _waitFor(tester, find.byType(OnboardScreen));
     await _settle(tester);
     await tester.tap(find.byType(MsButton).at(1));
@@ -71,6 +72,12 @@ void main() {
     await _waitFor(tester, find.byType(CodeInput));
     await _settle(tester, 5);
     await tester.enterText(find.byType(TextField).first, MockServer.validCode);
+    await _waitFor(tester, find.byType(ConsentScreen));
+    await _settle(tester, 5);
+    final allow = find.widgetWithText(MsButton, 'Allow both');
+    await tester.dragUntilVisible(allow, find.byType(ListView).last, const Offset(0, -200));
+    await _settle(tester, 3);
+    await tester.tap(allow);
     await _waitFor(tester, find.byType(SetupScreen));
     await _settle(tester, 5);
     final cta = find.widgetWithText(MsButton, 'Skip for now');

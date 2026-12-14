@@ -117,12 +117,17 @@ class SettingsScreen extends ConsumerWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
+                        // Through `answerConsent`, not a plain save: this is
+                        // the same decision the consent screen records, so
+                        // changing it here has to carry the same evidence —
+                        // this device's clock and the wording that was shown.
                         MsToggleRow(
+                          key: const ValueKey('visible'),
                           title: l10n.visibleTitle,
                           subtitle: l10n.visibleSubtitle,
                           value: profile.visible,
                           onChanged: (v) {
-                            repo.update((p) => p.copyWith(visible: v));
+                            repo.answerConsent(directoryVisible: v);
                             toast.show(v ? l10n.toastVisible : l10n.toastHidden);
                           },
                         ),

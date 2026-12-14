@@ -111,7 +111,7 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
-  String get setupStep => 'Trin 2 af 2';
+  String get setupStep => 'Trin 3 af 3';
 
   @override
   String get setupTitle => 'Gør den til din';
@@ -793,7 +793,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get sharedWithNote =>
-      'Stande får kun dine oplysninger, hvis du sagde ja til det, da du købte din billet. Udstillere behandler dem efter deres egen privatlivspolitik.';
+      'Stande får kun dine oplysninger, hvis du har sagt ja — da du købte din billet, eller med knappen ovenfor. Slår du den fra, stopper det nye stande, men det henter ikke tilbage, hvad en stand allerede har. Udstillere behandler dine oplysninger efter deres egen privatlivspolitik.';
 
   @override
   String get account => 'Konto';
@@ -1767,7 +1767,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get legalNotice =>
-      'Dit navn og firma kommer fra din billet. Intet bliver delt med sponsorer, medmindre du sagde ja til det, da du købte den.';
+      'Dit navn og firma kommer fra din billet. Intet bliver delt med sponsorer, medmindre du har sagt ja — da du købte billetten eller her i appen.';
 
   @override
   String get legalPolicyLink => 'Privatlivspolitik';
@@ -2057,4 +2057,59 @@ class AppLocalizationsDa extends AppLocalizations {
   String starsOutOfFive(int count) {
     return '$count af 5 stjerner';
   }
+
+  @override
+  String get consentStep => 'Trin 2 af 3';
+
+  @override
+  String get consentTitle => 'Hvad du deler';
+
+  @override
+  String get consentIntro =>
+      'To ting er dine at bestemme. Begge er slået fra, indtil du selv slår dem til, og du kan ændre dem når som helst under Mere → Indstillinger.';
+
+  @override
+  String get consentDirectoryTitle => 'Vis mig i deltagerlisten';
+
+  @override
+  String get consentDirectoryBody =>
+      'Dit navn, din titel, dit firma og dit billede vises for de andre deltagere, så de kan finde dig og foreslå et møde.';
+
+  @override
+  String get consentLeadsTitle =>
+      'Del mine oplysninger med stande, jeg besøger';
+
+  @override
+  String get consentLeadsBody =>
+      'Når en stand scanner din billet, får de dit navn, din titel, dit firma og din mail. Slår du det fra senere, stopper det nye stande, men det henter ikke tilbage, hvad en stand allerede har.';
+
+  @override
+  String get consentAllowAll => 'Tillad begge';
+
+  @override
+  String get consentAllowOne => 'Tillad dette';
+
+  @override
+  String get consentContinue => 'Fortsæt';
+
+  @override
+  String get consentContinueWithout => 'Fortsæt uden';
+
+  @override
+  String get consentFootnote =>
+      'Appen virker fuldt ud uanset hvad. Intet her er nødvendigt for at se programmet, din billet eller dine sessioner.';
+
+  @override
+  String get leadSharingTitle => 'Del mine oplysninger med stande';
+
+  @override
+  String get leadSharingSubtitle =>
+      'En stand, der scanner din billet, får dit navn, din titel, dit firma og din mail.';
+
+  @override
+  String get leadSharingFromTicket =>
+      'Det svarede du på, da du købte din billet, så det kan ikke ændres her. Spørg i informationen, hvis du vil have det ændret.';
+
+  @override
+  String get leadSharingNotAsked => 'Det har du ikke taget stilling til endnu.';
 }

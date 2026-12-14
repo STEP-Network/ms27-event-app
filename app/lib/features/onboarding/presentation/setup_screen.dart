@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/l10n/app_localizations.dart';
-import '../../../app/theme/ms_colors.dart';
 import '../../../app/theme/ms_text.dart';
 import '../../../core/models/models.dart';
 import '../../../core/notifications/reminder_scheduler.dart';
@@ -15,8 +14,12 @@ import '../../content/presentation/app_text.dart';
 import '../../content/presentation/privacy_policy.dart';
 import '../../profile/data/cached_profile_repository.dart';
 
-/// vSetup: "I work at", interests, visibility toggle, CTA that reads
-/// "Show my program" once anything is chosen and "Skip for now" otherwise.
+/// vSetup: "I work at", interests, and a CTA that reads "Show my program"
+/// once anything is chosen and "Skip for now" otherwise. Step 3 of 3.
+///
+/// The attendee-list switch used to sit here too; it moved to the consent
+/// screen before this one (2026-12-14), so that agreeing to be listed is its
+/// own decision rather than something the same tap does on the way past.
 ///
 /// Also the only place the app tells a new attendee what it does with their
 /// data, and the only place it explains notifications before the operating
@@ -31,11 +34,9 @@ class SetupScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final c = context.ms;
     final profile = ref.watch(profileProvider).value ?? const Profile();
     final lists = ref.watch(eventListsProvider).value ?? const EventLists();
     final repo = ref.read(profileRepositoryProvider);
-    final toast = ref.read(toastControllerProvider.notifier);
     final chosen = profile.interests.isNotEmpty || profile.workType.isNotEmpty;
 
     Widget h2(String text) => Padding(
@@ -88,22 +89,6 @@ class SetupScreen extends ConsumerWidget {
                         ),
                       ),
                   ],
-                ),
-                h2(l10n.setupPrivacy),
-                MsCard(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-                  child: DefaultTextStyle(
-                    style: MsText.body.copyWith(color: c.tx),
-                    child: MsToggleRow(
-                      title: l10n.visibleTitle,
-                      subtitle: l10n.visibleSubtitle,
-                      value: profile.visible,
-                      onChanged: (v) {
-                        repo.update((p) => p.copyWith(visible: v));
-                        toast.show(v ? l10n.toastVisible : l10n.toastHidden);
-                      },
-                    ),
-                  ),
                 ),
                 // Plain text on the hero rather than a card: the screen was
                 // already long enough that the call to action sits below the

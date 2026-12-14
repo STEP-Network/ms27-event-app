@@ -46,6 +46,7 @@ import 'package:ms27_app/features/more/presentation/settings_notifications.dart'
 import 'package:ms27_app/features/more/presentation/settings_screen.dart';
 import 'package:ms27_app/features/nps/presentation/nps_sheet.dart';
 import 'package:ms27_app/features/onboarding/presentation/code_input.dart';
+import 'package:ms27_app/features/onboarding/presentation/consent_screen.dart';
 import 'package:ms27_app/features/onboarding/presentation/onboard_screen.dart';
 import 'package:ms27_app/features/onboarding/presentation/setup_screen.dart';
 import 'package:ms27_app/features/profile/data/cached_profile_repository.dart';
@@ -293,7 +294,7 @@ void main() {
     } else {
       await _signInThroughUi(tester, email: _email);
     }
-    await _waitFor(tester, find.byType(SetupScreen), timeout: const Duration(seconds: 30));
+    await _waitFor(tester, find.byType(ConsentScreen), timeout: const Duration(seconds: 30));
     await _settle(tester, 10);
     final deviceId = await container.read(secureStoreProvider).deviceId();
     final firstToken = (await container.read(secureStoreProvider).readToken())!;
@@ -305,9 +306,34 @@ void main() {
     await _clearServerState(me);
     await container.read(syncEngineProvider).syncAfterBind();
     await _settle(tester, 5);
+    await _shot(binding, 'e2e-consent');
+
+    // ---- 1b. Consent: nothing pre-ticked, and no way past without answering ----
+    // The gate, not a nicety: a fresh account cannot reach the programme until
+    // the question has been put and answered (2026-12-14).
+    expect(find.byType(ProgramScreen), findsNothing, reason: 'the consent screen stands in front of the app');
+    final consentToggles = find.descendant(of: find.byType(ConsentScreen), matching: find.byType(MsToggle));
+    await _waitFor(tester, consentToggles);
+    expect(
+      tester.widgetList<MsToggle>(consentToggles).every((t) => !t.value),
+      isTrue,
+      reason: 'nothing is pre-ticked (GDPR art. 4(11); CJEU Planet49)',
+    );
+    final allowBoth = find.widgetWithText(MsButton, 'Allow both');
+    await tester.dragUntilVisible(allowBoth, find.byType(ListView).last, const Offset(0, -200));
+    await _settle(tester, 3);
+    await tester.tap(allowBoth);
+    await _waitFor(tester, find.byType(SetupScreen));
+    await _drained(tester, db, reason: 'PATCH /me with the consent answers');
+    final consented = (((await me.json('GET', '/me'))['account'])! as Map).cast<String, Object?>();
+    expect(consented['directoryVisible'], isTrue);
+    expect(consented['leadSharingConsent'], isTrue, reason: 'the app answered where the ticket was silent');
+    expect(consented['consentAnsweredAt'], isNotNull, reason: 'art. 7(1): the organisers must be able to show when');
+    expect(consented['consentVersion'], isNotNull, reason: 'and which wording was on screen');
+    await _settle(tester, 5);
     await _shot(binding, 'e2e-setup');
 
-    // ---- 2. Setup: work type, two interests, visible on ----
+    // ---- 2. Setup: work type and two interests ----
     final setupChips = find.descendant(of: find.byType(SetupScreen), matching: find.byType(MsChip));
     await _waitFor(tester, setupChips);
     await tester.tap(setupChips.at(0));
@@ -319,17 +345,13 @@ void main() {
     await _settle(tester, 3);
     await tester.tap(setupChips.at(workTypes + 1));
     await _settle(tester, 3);
-    final toggle = find.descendant(of: find.byType(SetupScreen), matching: find.byType(MsToggle));
-    await tester.ensureVisible(toggle);
-    await _settle(tester, 3);
     final l10n = AppLocalizations.of(rootNavigatorKey.currentContext!);
-    if (!container.read(profileProvider).value!.visible) {
-      await tester.tap(toggle);
-      await _settle(tester, 3);
-    }
+    expect(
+      find.descendant(of: find.byType(SetupScreen), matching: find.byType(MsToggle)),
+      findsNothing,
+      reason: 'the attendee-list switch lives on the consent screen now',
+    );
     await _shot(binding, 'e2e-setup-filled');
-    // The "You're visible" toast sits over the CTA for a few seconds.
-    await _waitUntil(tester, () async => find.text(l10n.toastVisible).evaluate().isEmpty, reason: 'toast gone');
     await tester.ensureVisible(find.byType(MsButton).last);
     await tester.tap(find.byType(MsButton).last);
     await _waitFor(tester, find.byType(ProgramScreen));

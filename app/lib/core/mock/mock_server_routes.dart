@@ -136,7 +136,6 @@ extension _MockRoutes on MockServer {
           analyticsEvents += events.length;
         }
         return MockResponse(202, {'accepted': true, 'counters': counters.length, 'events': events.length});
-
     }
     return MockServer._error(404, 'not_found', 'No mock route for $key');
   }
@@ -153,8 +152,8 @@ extension _MockRoutes on MockServer {
     role = !staff
         ? 'attendee'
         : email.contains('organiser') || email.contains('organizer')
-            ? 'organiser'
-            : 'exhibitor_staff';
+        ? 'organiser'
+        : 'exhibitor_staff';
     session = AuthSession(
       accountId: MockServer.mockAccountId,
       email: email,
@@ -166,11 +165,7 @@ extension _MockRoutes on MockServer {
       standNo: role == 'exhibitor_staff' ? mockCompany['standNo'] as String : null,
       features: {'leads': role == 'exhibitor_staff', 'checkin': role == 'organiser'},
     );
-    return MockResponse(201, {
-      'token': 'ms27_mock_${_random.nextInt(1 << 30)}',
-      'account': _account(),
-      'onboardingRequired': !onboardingCompleted,
-    });
+    return MockResponse(201, {'token': 'ms27_mock_${_random.nextInt(1 << 30)}', 'account': _account(), 'onboardingRequired': !onboardingCompleted});
   }
 
   Map<String, Object?> _account() {
@@ -219,11 +214,19 @@ extension _MockRoutes on MockServer {
     'role': role,
     'company': role == 'exhibitor_staff' ? mockCompany : null,
     'features': {
-      ...{for (final e in (docs['feature_flags'] ?? const {}).entries) if (e.value is bool) e.key: e.value},
+      ...{
+        for (final e in (docs['feature_flags'] ?? const {}).entries)
+          if (e.value is bool) e.key: e.value,
+      },
       'leads': role == 'exhibitor_staff' && (docs['feature_flags']?['leads'] as bool? ?? true),
       'checkin': role == 'organiser',
     },
-    'ticket': role == 'attendee' ? {'type': 'Attendee', 'qrPayload': MockServer.mockQrPayload, 'checkedInAt': null, 'shareConsent': true} : null,
+    // The ticket is unanswered, which is what every ticket bought since CEC
+    // dropped the consent checkbox on 30 November 2026 looks like: the consent
+    // screen asks, and until it does, nothing is shared (2026-12-14).
+    'ticket': role == 'attendee'
+        ? {'type': 'Attendee', 'qrPayload': MockServer.mockQrPayload, 'checkedInAt': null, 'shareConsent': false, 'leadConsentSource': 'unanswered'}
+        : null,
     'prefs': Map.of(prefs),
     'onboardingCompleted': onboardingCompleted,
   };
@@ -236,7 +239,10 @@ extension _MockRoutes on MockServer {
   };
 
   Map<String, Object?> _agendaBody() => {
-    'items': [for (final e in agenda.entries) if (e.value == AgendaKind.added) _agendaItem(e.key)],
+    'items': [
+      for (final e in agenda.entries)
+        if (e.value == AgendaKind.added) _agendaItem(e.key),
+    ],
     'bookings': [
       for (final e in agenda.entries)
         if (e.value != AgendaKind.added)

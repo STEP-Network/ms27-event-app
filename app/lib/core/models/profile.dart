@@ -24,6 +24,13 @@ abstract class Profile with _$Profile {
     @Default(true) bool leadsAllowed,
     @Default(false) bool onboarded,
     @Default('en') String kitLanguage,
+    /// The consent screen's own answers (2026-12-14), kept apart from the
+    /// profile fields because they are a record, not a setting: three-valued
+    /// (null = nobody has asked), stamped with the device's own clock, and
+    /// carrying the wording that was on screen.
+    bool? leadSharingConsent,
+    DateTime? consentAnsweredAt,
+    String? consentVersion,
   }) = _Profile;
 
   factory Profile.fromJson(Map<String, Object?> json) => _$ProfileFromJson(json);
@@ -50,6 +57,9 @@ abstract class Profile with _$Profile {
       showPhoto: fields['photo'] != false,
       remindersOn: prefs == null || prefs['reminders'] != false,
       onboarded: onboarded,
+      leadSharingConsent: account['leadSharingConsent'] as bool?,
+      consentAnsweredAt: DateTime.tryParse((account['directoryConsentAt'] as String?) ?? ''),
+      consentVersion: account['consentVersion'] as String?,
       kitLanguage: (account['locale'] as String?) ?? 'en',
     );
   }
@@ -100,6 +110,10 @@ abstract class AuthSession with _$AuthSession {
     String? contactCode,
     String? companyName,
     String? standNo,
+    /// Where the governing lead-sharing answer comes from: `ticket` when the
+    /// purchase settled it, `app` when the consent screen did, `unanswered`
+    /// when nobody has. Only the last means the app may ask (2026-12-14).
+    String? leadConsentSource,
     @Default(<String, bool>{}) Map<String, bool> features,
   }) = _AuthSession;
 
@@ -119,9 +133,15 @@ abstract class AuthSession with _$AuthSession {
       contactCode: account['contactCode'] as String?,
       companyName: company?['name'] as String?,
       standNo: company?['standNo'] as String?,
+      leadConsentSource: ticket?['leadConsentSource'] as String?,
       features: {for (final e in (features ?? const {}).entries) e.key as String: e.value == true},
     );
   }
+
+  /// True when the purchase settled lead sharing, so the app must not ask and
+  /// Settings shows the answer as read-only. A missing source (an older
+  /// server, or no ticket at all) counts as askable.
+  bool get leadConsentFromTicket => leadConsentSource == 'ticket';
 
   /// `features.leads` / `features.checkin` from `GET /me` (role-gated screens).
   bool feature(String key) => features[key] ?? false;

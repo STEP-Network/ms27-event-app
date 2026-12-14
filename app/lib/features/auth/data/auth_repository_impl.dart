@@ -119,13 +119,18 @@ AuthRepository authRepository(Ref ref) {
 @Riverpod(keepAlive: true)
 Stream<AuthSession?> authSession(Ref ref) => ref.watch(authRepositoryProvider).watchSession();
 
-/// Routing gate: null while loading, otherwise whether a ticket is bound and
-/// onboarding is complete.
+/// Routing gate: null while loading, otherwise whether a ticket is bound, the
+/// consent screen has been answered and onboarding is complete. The three are
+/// separate so a first run interrupted halfway resumes where it stopped.
 class AppGate {
-  const AppGate({required this.bound, required this.onboarded});
+  const AppGate({required this.bound, required this.consentAnswered, required this.onboarded});
   final bool bound;
+
+  /// The consent screen has been through — whatever the answers were. A "no"
+  /// counts as answered; only "nobody has asked" sends the attendee back.
+  final bool consentAnswered;
   final bool onboarded;
-  bool get inApp => bound && onboarded;
+  bool get inApp => bound && consentAnswered && onboarded;
 }
 
 @Riverpod(keepAlive: true)
@@ -133,5 +138,9 @@ AppGate? appGate(Ref ref) {
   final session = ref.watch(authSessionProvider);
   final profile = ref.watch(profileProvider);
   if (session.isLoading || profile.isLoading) return null;
-  return AppGate(bound: session.value != null, onboarded: profile.value?.onboarded ?? false);
+  return AppGate(
+    bound: session.value != null,
+    consentAnswered: profile.value?.consentAnsweredAt != null,
+    onboarded: profile.value?.onboarded ?? false,
+  );
 }

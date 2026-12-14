@@ -40,6 +40,7 @@ import 'package:ms27_app/features/meet/presentation/person_screen.dart';
 import 'package:ms27_app/features/more/presentation/settings_screen.dart';
 import 'package:ms27_app/features/nps/presentation/nps_sheet.dart';
 import 'package:ms27_app/features/onboarding/presentation/code_input.dart';
+import 'package:ms27_app/features/onboarding/presentation/consent_screen.dart';
 import 'package:ms27_app/features/onboarding/presentation/onboard_screen.dart';
 import 'package:ms27_app/features/onboarding/presentation/onboard_steps.dart';
 import 'package:ms27_app/features/onboarding/presentation/setup_screen.dart';
@@ -118,6 +119,10 @@ void main() {
     await _shot(binding, 'app-code');
 
     await tester.enterText(find.byType(TextField).first, MockServer.validCode);
+    await _waitFor(tester, find.byType(ConsentScreen));
+    await _settle(tester, 5);
+    await _shot(binding, 'app-consent');
+    await _finishConsent(tester);
     await _waitFor(tester, find.byType(SetupScreen));
 
     await _finishSetup(tester);
@@ -376,10 +381,23 @@ Future<void> _staffLogin(WidgetTester tester, ProviderContainer container, Strin
   // outgoing email field.
   await _settle(tester, 5);
   await tester.enterText(find.descendant(of: find.byType(CodeInput), matching: find.byType(TextField)), MockServer.validCode);
+  await _finishConsent(tester);
   await _waitFor(tester, find.byType(SetupScreen));
   await _finishSetup(tester);
   await _waitFor(tester, find.byType(ProgramScreen));
   await _settle(tester, 10);
+}
+
+/// Answers the consent screen, which now stands between the code and setup
+/// (2026-12-14). "Allow both" so the rest of the drive sees a visible profile;
+/// the refusal path has its own widget test.
+Future<void> _finishConsent(WidgetTester tester) async {
+  await _waitFor(tester, find.byType(ConsentScreen));
+  await _settle(tester, 5);
+  final allow = find.widgetWithText(MsButton, 'Allow both');
+  await tester.dragUntilVisible(allow, find.byType(ListView).last, const Offset(0, -200));
+  await _settle(tester, 3);
+  await tester.tap(allow);
 }
 
 /// Taps the setup screen's call to action.

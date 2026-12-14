@@ -73,7 +73,7 @@ void main() {
   setUp(() {
     api = _FakeProfileApi();
     transport = _FakeTransport(current: 'tok-1');
-    gate = ValueNotifier(const AppGate(bound: true, onboarded: true));
+    gate = ValueNotifier(const AppGate(bound: true, consentAnswered: true, onboarded: true));
     locale = ValueNotifier('en');
     container = ProviderContainer(
       overrides: [
@@ -156,7 +156,7 @@ void main() {
   test('unbind forgets the registered token on the server', () async {
     reg().start();
     await settle();
-    gate.value = const AppGate(bound: false, onboarded: false);
+    gate.value = const AppGate(bound: false, consentAnswered: true, onboarded: false);
     await settle();
     expect(api.deletes, ['tok-1']);
     expect(reg().registeredToken, isNull);
@@ -166,12 +166,12 @@ void main() {
   });
 
   test('not bound: no activation, no call; binding later registers', () async {
-    gate.value = const AppGate(bound: false, onboarded: false);
+    gate.value = const AppGate(bound: false, consentAnswered: true, onboarded: false);
     reg().start();
     await settle();
     expect(transport.activations, 0);
     expect(api.puts, isEmpty);
-    gate.value = const AppGate(bound: true, onboarded: true);
+    gate.value = const AppGate(bound: true, consentAnswered: true, onboarded: true);
     await settle();
     expect(transport.activations, 1);
     expect(api.puts.single['pushToken'], 'tok-1');
@@ -193,7 +193,7 @@ void main() {
     await settle();
     reg().forgetLocally();
     expect(reg().registeredToken, isNull);
-    gate.value = const AppGate(bound: false, onboarded: false);
+    gate.value = const AppGate(bound: false, consentAnswered: true, onboarded: false);
     await settle();
     expect(api.deletes, isEmpty);
   });

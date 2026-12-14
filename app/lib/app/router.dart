@@ -19,6 +19,7 @@ import '../features/meet/presentation/meet_screen.dart';
 import '../features/meet/presentation/person_screen.dart';
 import '../features/more/presentation/more_screen.dart';
 import '../features/more/presentation/settings_screen.dart';
+import '../features/onboarding/presentation/consent_screen.dart';
 import '../features/onboarding/presentation/onboard_screen.dart';
 import '../features/onboarding/presentation/setup_screen.dart';
 import '../features/partners/presentation/partners_screen.dart';
@@ -38,6 +39,7 @@ final rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 /// payloads. Only these are navigable; anything else falls back to `/program`.
 abstract final class Routes {
   static const onboard = '/onboard';
+  static const consent = '/consent';
   static const setup = '/setup';
   static const program = '/program';
   static const day = '/day';
@@ -86,13 +88,18 @@ GoRouter router(Ref ref) {
       if (gate == null) return null;
       if (path.startsWith('/dev') && !Env.showDevTools) return Routes.program;
       if (!gate.bound) return path == Routes.onboard ? null : Routes.onboard;
+      // The consent screen comes before "Make it yours": the buttons there
+      // mean one thing only, and a saved interest must not share a tap with a
+      // given consent.
+      if (!gate.consentAnswered) return path == Routes.consent ? null : Routes.consent;
       if (!gate.onboarded) return path == Routes.setup ? null : Routes.setup;
-      if (path == Routes.onboard || path == Routes.setup) return Routes.program;
+      if (path == Routes.onboard || path == Routes.consent || path == Routes.setup) return Routes.program;
       return null;
     },
     onException: (_, state, router) => router.go(Routes.program),
     routes: [
       GoRoute(path: Routes.onboard, builder: (_, _) => const OnboardScreen()),
+      GoRoute(path: Routes.consent, builder: (_, _) => const ConsentScreen()),
       GoRoute(path: Routes.setup, builder: (_, _) => const SetupScreen()),
       GoRoute(path: Routes.gallery, builder: (_, _) => const GalleryScreen()),
       GoRoute(path: Routes.update, builder: (_, _) => const ForcedUpdateScreen()),

@@ -275,7 +275,7 @@ abstract class AppLocalizations {
   /// No description provided for @setupStep.
   ///
   /// In en, this message translates to:
-  /// **'Step 2 of 2'**
+  /// **'Step 3 of 3'**
   String get setupStep;
 
   /// No description provided for @setupTitle.
@@ -1409,7 +1409,7 @@ abstract class AppLocalizations {
   /// No description provided for @sharedWithNote.
   ///
   /// In en, this message translates to:
-  /// **'Stands get your details only if you agreed to it when you bought your ticket. Exhibitors handle them under their own privacy policy.'**
+  /// **'Stands get your details only when you have said yes — when you bought your ticket, or with the switch above. Switching it off stops new stands; it does not take back what a stand already has. Exhibitors handle your details under their own privacy policy.'**
   String get sharedWithNote;
 
   /// No description provided for @account.
@@ -2999,7 +2999,7 @@ abstract class AppLocalizations {
   /// No description provided for @legalNotice.
   ///
   /// In en, this message translates to:
-  /// **'Your name and company come from your ticket. Nothing is shared with sponsors unless you agreed to it when you bought it.'**
+  /// **'Your name and company come from your ticket. Nothing is shared with sponsors unless you have said yes — at ticket purchase or here in the app.'**
   String get legalNotice;
 
   /// No description provided for @legalPolicyLink.
@@ -3511,6 +3511,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} of 5 stars'**
   String starsOutOfFive(int count);
+
+  /// No description provided for @consentStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step 2 of 3'**
+  String get consentStep;
+
+  /// No description provided for @consentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What you share'**
+  String get consentTitle;
+
+  /// No description provided for @consentIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Two things are yours to decide. Both are off until you turn them on, and you can change them any time under More → Settings.'**
+  String get consentIntro;
+
+  /// No description provided for @consentDirectoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show me in the attendee list'**
+  String get consentDirectoryTitle;
+
+  /// No description provided for @consentDirectoryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name, title, company and photo are shown to the other attendees, so they can find you and ask for a meeting.'**
+  String get consentDirectoryBody;
+
+  /// No description provided for @consentLeadsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share my details with stands I visit'**
+  String get consentLeadsTitle;
+
+  /// No description provided for @consentLeadsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When a stand scans your ticket they get your name, title, company and email. Turning it off later stops new stands; it does not take back what a stand already has.'**
+  String get consentLeadsBody;
+
+  /// No description provided for @consentAllowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow both'**
+  String get consentAllowAll;
+
+  /// No description provided for @consentAllowOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow this'**
+  String get consentAllowOne;
+
+  /// No description provided for @consentContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get consentContinue;
+
+  /// No description provided for @consentContinueWithout.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue without'**
+  String get consentContinueWithout;
+
+  /// No description provided for @consentFootnote.
+  ///
+  /// In en, this message translates to:
+  /// **'The app works in full either way. Nothing here is needed to see the programme, your ticket or your sessions.'**
+  String get consentFootnote;
+
+  /// No description provided for @leadSharingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share my details with stands'**
+  String get leadSharingTitle;
+
+  /// No description provided for @leadSharingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A stand that scans your ticket gets your name, title, company and email.'**
+  String get leadSharingSubtitle;
+
+  /// No description provided for @leadSharingFromTicket.
+  ///
+  /// In en, this message translates to:
+  /// **'You answered this when you bought your ticket, so it cannot be changed here. Ask at the help desk if you want it changed.'**
+  String get leadSharingFromTicket;
+
+  /// No description provided for @leadSharingNotAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not answered this yet.'**
+  String get leadSharingNotAsked;
 }
 
 class _AppLocalizationsDelegate

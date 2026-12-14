@@ -11,6 +11,13 @@ abstract class ProfileRepository {
   Future<void> save(Profile profile);
   Future<void> update(Profile Function(Profile) change);
 
+  /// Records the consent screen's answers (2026-12-14) and queues the one
+  /// `PATCH /me` that carries them, stamped with this device's clock and the
+  /// wording that was on screen. [leadSharing] is null when the question was
+  /// not put — the purchase had already answered it — and a null must not be
+  /// read as a refusal.
+  Future<void> answerConsent({required bool directoryVisible, bool? leadSharing, DateTime? at});
+
   /// Pulls `GET /me`; local edits still in the outbox win over the server copy.
   Future<void> refresh();
 

@@ -112,7 +112,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get setupStep => 'Step 2 of 2';
+  String get setupStep => 'Step 3 of 3';
 
   @override
   String get setupTitle => 'Make it yours';
@@ -792,7 +792,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sharedWithNote =>
-      'Stands get your details only if you agreed to it when you bought your ticket. Exhibitors handle them under their own privacy policy.';
+      'Stands get your details only when you have said yes — when you bought your ticket, or with the switch above. Switching it off stops new stands; it does not take back what a stand already has. Exhibitors handle your details under their own privacy policy.';
 
   @override
   String get account => 'Account';
@@ -1758,7 +1758,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get legalNotice =>
-      'Your name and company come from your ticket. Nothing is shared with sponsors unless you agreed to it when you bought it.';
+      'Your name and company come from your ticket. Nothing is shared with sponsors unless you have said yes — at ticket purchase or here in the app.';
 
   @override
   String get legalPolicyLink => 'Privacy policy';
@@ -2050,4 +2050,58 @@ class AppLocalizationsEn extends AppLocalizations {
   String starsOutOfFive(int count) {
     return '$count of 5 stars';
   }
+
+  @override
+  String get consentStep => 'Step 2 of 3';
+
+  @override
+  String get consentTitle => 'What you share';
+
+  @override
+  String get consentIntro =>
+      'Two things are yours to decide. Both are off until you turn them on, and you can change them any time under More → Settings.';
+
+  @override
+  String get consentDirectoryTitle => 'Show me in the attendee list';
+
+  @override
+  String get consentDirectoryBody =>
+      'Your name, title, company and photo are shown to the other attendees, so they can find you and ask for a meeting.';
+
+  @override
+  String get consentLeadsTitle => 'Share my details with stands I visit';
+
+  @override
+  String get consentLeadsBody =>
+      'When a stand scans your ticket they get your name, title, company and email. Turning it off later stops new stands; it does not take back what a stand already has.';
+
+  @override
+  String get consentAllowAll => 'Allow both';
+
+  @override
+  String get consentAllowOne => 'Allow this';
+
+  @override
+  String get consentContinue => 'Continue';
+
+  @override
+  String get consentContinueWithout => 'Continue without';
+
+  @override
+  String get consentFootnote =>
+      'The app works in full either way. Nothing here is needed to see the programme, your ticket or your sessions.';
+
+  @override
+  String get leadSharingTitle => 'Share my details with stands';
+
+  @override
+  String get leadSharingSubtitle =>
+      'A stand that scans your ticket gets your name, title, company and email.';
+
+  @override
+  String get leadSharingFromTicket =>
+      'You answered this when you bought your ticket, so it cannot be changed here. Ask at the help desk if you want it changed.';
+
+  @override
+  String get leadSharingNotAsked => 'You have not answered this yet.';
 }

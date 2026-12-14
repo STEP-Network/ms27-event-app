@@ -26,9 +26,10 @@ void main() {
     expect(find.text('Privacy policy'), findsOneWidget);
     expect(find.text('Reminders and messages'), findsOneWidget);
     expect(find.textContaining('Your phone will ask next'), findsOneWidget);
-    // The privacy question itself still sits on the same screen, so the three
-    // decisions are made together rather than scattered.
-    expect(find.text('Show me in the attendee list'), findsOneWidget);
+    // The attendee-list question moved to the consent screen before this one
+    // (2026-12-14). Showing it twice would let the same answer be given in two
+    // places with two different timestamps.
+    expect(find.text('Show me in the attendee list'), findsNothing);
   });
 
   testWidgets('an organiser can reword the notice and the link without a release', (tester) async {

@@ -17,6 +17,12 @@ part 'cached_profile_repository.g.dart';
 const _kvKey = 'profile';
 const sessionKvKey = 'auth_session';
 
+/// The wording the consent screen shows. Bump it when the texts change in a
+/// way that alters what is being agreed to, and add the new value to
+/// `CONSENT_VERSIONS` in the portal, which refuses anything it does not know
+/// rather than storing free text.
+const kConsentVersion = '2026-12-a';
+
 /// Profile and preferences in the `kv` table, synced through the outbox: profile
 /// fields → `PATCH /me` (tag `profile:save`), reminders → `PUT /me/prefs`
 /// (`prefs:save`), finishing setup → `POST /me/onboarding/complete`
@@ -54,6 +60,34 @@ class CachedProfileRepository implements ProfileRepository {
 
   @override
   Future<void> update(Profile Function(Profile) change) async => save(change(await current()));
+
+  @override
+  Future<void> answerConsent({required bool directoryVisible, bool? leadSharing, DateTime? at}) async {
+    final before = await current();
+    final decidedAt = at ?? DateTime.now();
+    final after = before.copyWith(
+      visible: directoryVisible,
+      leadSharingConsent: leadSharing ?? before.leadSharingConsent,
+      consentAnsweredAt: decidedAt,
+      consentVersion: kConsentVersion,
+    );
+    await _db.kvSet(_kvKey, jsonEncode(after.toJson()));
+    // One patch, always enqueued even when both answers happen to match what
+    // was already stored: this is the moment a decision was taken, and the
+    // record of it is the point. The server clamps the timestamp and keeps
+    // the wording version it knows.
+    await _outbox.enqueue(
+      method: 'PATCH',
+      path: '/me',
+      body: {
+        'directoryVisible': directoryVisible,
+        'leadSharingConsent': ?leadSharing,
+        'consentDecidedAt': decidedAt.toUtc().toIso8601String(),
+        'consentVersion': kConsentVersion,
+      },
+      tag: 'profile:consent',
+    );
+  }
 
   @override
   Future<void> refresh() async {
@@ -94,7 +128,16 @@ class CachedProfileRepository implements ProfileRepository {
     final pending = await _db.outboxDao.pendingCountFor('profile') + await _db.outboxDao.pendingCountFor('prefs');
     final merged = pending > 0
         ? local.copyWith(onboarded: local.onboarded || me.profile.onboarded)
-        : me.profile.copyWith(kitLanguage: local.kitLanguage, leadsAllowed: local.leadsAllowed, onboarded: local.onboarded || me.profile.onboarded);
+        : me.profile.copyWith(
+            kitLanguage: local.kitLanguage,
+            leadsAllowed: local.leadsAllowed,
+            onboarded: local.onboarded || me.profile.onboarded,
+            // An answer given on this device stands even if the patch has not
+            // landed yet; the server's copy only ever adds one.
+            consentAnsweredAt: me.profile.consentAnsweredAt ?? local.consentAnsweredAt,
+            leadSharingConsent: me.profile.leadSharingConsent ?? local.leadSharingConsent,
+            consentVersion: me.profile.consentVersion ?? local.consentVersion,
+          );
     await _db.kvSet(_kvKey, jsonEncode(merged.toJson()));
     await _db.kvSet(sessionKvKey, jsonEncode(me.session.toJson()));
   }

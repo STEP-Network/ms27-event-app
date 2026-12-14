@@ -94,6 +94,9 @@ void main() {
 
     expect(find.text('Share my details with stands I visit'), findsNothing);
     expect(find.text('Allow this'), findsOneWidget);
+    // And the intro counts the questions actually on screen.
+    expect(find.textContaining('One thing is yours to decide'), findsOneWidget);
+    expect(find.textContaining('Two things'), findsNothing);
 
     await tester.tap(find.text('Allow this'));
     await tester.pumpAndSettle();

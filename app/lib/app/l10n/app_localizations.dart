@@ -3655,6 +3655,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Who you cannot see, and who cannot see you.'**
   String get safetyBlockedListSub;
+
+  /// No description provided for @consentIntroOne.
+  ///
+  /// In en, this message translates to:
+  /// **'One thing is yours to decide. It is off until you turn it on, and you can change it any time under More → Settings.'**
+  String get consentIntroOne;
 }
 
 class _AppLocalizationsDelegate

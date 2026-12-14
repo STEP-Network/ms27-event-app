@@ -94,6 +94,10 @@
       "en": "Two things are yours to decide. Both are off until you turn them on, and you can change them any time under More → Settings.",
       "da": "To ting er dine at bestemme. Begge er slået fra, indtil du selv slår dem til, og du kan ændre dem når som helst under Mere → Indstillinger."
     },
+    "introOne": {
+      "en": "One thing is yours to decide. It is off until you turn it on, and you can change it any time under More → Settings.",
+      "da": "Én ting er din at bestemme. Den er slået fra, indtil du selv slår den til, og du kan ændre den når som helst under Mere → Indstillinger."
+    },
     "directory": {
       "en": "Your name, title, company and photo are shown to the other attendees, so they can find you and ask for a meeting.",
       "da": "Dit navn, din titel, dit firma og dit billede vises for de andre deltagere, så de kan finde dig og foreslå et møde."

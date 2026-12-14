@@ -54,6 +54,7 @@ would otherwise need a release when the venue changes.
 | `legal.notice` | Setup screen, above the button, and Settings | Your name and company come from your ticket. Nothing is shared with sponsors unless you have said yes — at ticket purchase or here in the app. |
 | `legal.policyLink` | The tappable link under that notice | Privacy policy |
 | `consent.intro` | The consent screen (step 2 of 3), under the heading | Two things are yours to decide. Both are off until you turn them on, and you can change them any time under More → Settings. |
+| `consent.introOne` | The same line when the ticket already answered the lead question, so only one switch is shown | One thing is yours to decide. It is off until you turn it on, and you can change it any time under More → Settings. |
 | `consent.directory` | Under "Show me in the attendee list", on the consent screen and in Settings | Your name, title, company and photo are shown to the other attendees, so they can find you and ask for a meeting. |
 | `consent.leads` | Under "Share my details with stands I visit", same two places | When a stand scans your ticket they get your name, title, company and email. Turning it off later stops new stands; it does not take back what a stand already has. |
 | `consent.footnote` | The line under the two switches | The app works in full either way. Nothing here is needed to see the programme, your ticket or your sessions. |

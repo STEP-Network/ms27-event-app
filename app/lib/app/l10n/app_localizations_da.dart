@@ -2141,4 +2141,8 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get safetyBlockedListSub =>
       'Hvem du ikke kan se, og hvem der ikke kan se dig.';
+
+  @override
+  String get consentIntroOne =>
+      'Én ting er din at bestemme. Den er slået fra, indtil du selv slår den til, og du kan ændre den når som helst under Mere → Indstillinger.';
 }

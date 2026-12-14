@@ -80,7 +80,13 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen> {
                 Text(l10n.consentTitle, style: MsText.display.copyWith(color: Colors.white)),
                 const SizedBox(height: 8),
                 Text(
-                  ref.watch(appTextProvider('consent.intro', l10n.consentIntro)),
+                  // One question or two, depending on whether the ticket
+                  // already answered: "Two things are yours to decide" over a
+                  // single switch is the kind of small lie that makes the rest
+                  // of the screen less believable.
+                  askLeads
+                      ? ref.watch(appTextProvider('consent.intro', l10n.consentIntro))
+                      : ref.watch(appTextProvider('consent.introOne', l10n.consentIntroOne)),
                   style: MsText.body.copyWith(color: const Color(0xD9FFFFFF)),
                 ),
                 const SizedBox(height: 20),

@@ -72,6 +72,13 @@ Pladser findes kun på masterclasses. Antallet kommer fra rummets størrelse, al
 blot i deres eget program. Vil I alligevel have et loft på en breakout, skriver I bare et tal i
 feltet Capacity, så begynder appen at vise pladser og venteliste.
 
+Breakout-blokkene er 13:15–13:35, 13:40–14:00, 14:05–14:25 og 14:30–14:50. Flytter I en breakout til
+en anden scene eller et andet tidspunkt i portalen, følger appen med inden for et minut.
+
+**Én ting når endnu ikke frem:** en breakout eller masterclass kan nu have op til fire talere, men
+appen viser kun den første. De ekstra talere gemmes et sted appen ikke læser endnu. Det er på
+listen, og indtil da kan I skrive de øvrige navne i beskrivelsen, som vises fuldt ud.
+
 ## 4. Det kræver en ny version af appen
 
 Listen er kort, og den handler om struktur, ikke om indhold:
@@ -107,6 +114,12 @@ også se hvilke stande der har scannet hende.
 
 Deling med sponsorer bliver ikke besluttet i appen. Det sker ved billetkøbet i
 ConferenceManager, og appen viser kun hvad der blev svaret.
+
+**Vigtigt lige nu:** CEC fjernede spørgsmålene om foto og deling fra tilmeldingsformularen den 30.
+november. Alle der har tilmeldt sig siden, har altså hverken sagt ja eller nej, og systemet
+behandler i dag et manglende svar som et nej. I praksis betyder det, at en udstiller der scanner
+dem ved standen, kun får et billetnummer og ingen kontaktoplysninger. Det skal afklares med CEC og
+juristen, inden vi er på den anden side af dørene, og det er en beslutning, ikke en fejl i koden.
 
 ## 7. Det mangler stadig rigtigt indhold
 

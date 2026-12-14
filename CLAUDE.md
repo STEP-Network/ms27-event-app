@@ -41,7 +41,12 @@ The prototype is a frozen reference artefact, not a codebase to evolve. Don't re
 
 - "The app has no hard-coded content." Every content area in spec 5.0 must be editable in the partner-portal admin and reach the app without a store release.
 - EU data residency is required (GDPR). Clients never call ConferenceManager directly; only the backend does.
-- Lead-sharing consent comes from ConferenceManager at ticket purchase, not an in-app toggle.
+- Lead-sharing consent may come from either side. ConferenceManager's checkbox at ticket purchase
+  governs when it holds a real yes or no; CEC removed the question on 30 November 2026, so for
+  everybody who registered since, the app's own consent screen asks instead. One function decides
+  which answer governs (`lib/app/domain/lead-consent.ts` in the portal) and nothing is shared when
+  neither side has answered. KRAVSPEC §4.11, §4.22 and §7.4 still say "not a toggle in the app" and
+  are superseded — see §12.
 - The sponsored-push daily cap is enforced across all sponsors combined, not per sponsor.
 - Offline is mandatory for the QR ticket, My Program, the program, and practical info.
 - UI is English-first with Danish as the required second locale. Danish in the artefacts is placeholder data or the DA share-kit variant, not the default language.

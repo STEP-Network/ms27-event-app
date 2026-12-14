@@ -208,7 +208,7 @@ target iOS 16.
 | Data | Linked to user | Tracking | Purpose |
 |---|---|---|---|
 | Email address | yes | no | App functionality (ticket binding, sign-in code, contact exchange) |
-| Name | yes | no | App functionality (profile, attendee list, leads with consent) |
+| Name | yes | no | App functionality (profile, attendee list, leads where consent was given — at purchase or in the app) |
 | Photos or videos (profile photo, user content) | yes | no | App functionality |
 | Device ID (push token / device record) | yes | no | App functionality (push delivery, one active device per ticket) |
 | Product interaction (strip impressions/taps, screen counts, aggregated per minute) | no | no | Analytics, app functionality |
@@ -219,8 +219,10 @@ No data is used for tracking; no third-party advertising SDKs; no data brokers.
 
 - Collects: email, name, photos (user-provided), device or other IDs, app interactions. Encrypted in
   transit (HTTPS only). Users can request deletion in-app (Settings → Delete my account) and by
-  email. Data is not shared with third parties except exhibitors the attendee consented to at ticket
-  purchase (lead sharing, logged and visible under Settings → Shared with).
+  email. Data is not shared with third parties except exhibitors the attendee has consented to share
+  with — **either at ticket purchase or in the app** (the consent screen on first run, and the switch
+  under Settings → Shared with, which also lists every stand that holds details). Changed 2026-12-14:
+  until then the answer could only come from ConferenceManager, and the declaration said so.
 - Not collected: location, contacts, financial info, health, messages outside the in-app meeting chat
   (which is stored on the organiser's server), browsing history, installed apps.
 - Security practices: data encrypted in transit, deletion available, independent review no.

@@ -179,7 +179,7 @@ After ticket binding, a second onboarding step asks for interests and privacy ch
 
 - **I work at** (single choice): Advertiser, Agency, Media, Tech / adtech, Other. This drives the directory filters in Meet. If the ticket purchase in ConferenceManager already asks for company type, pre-fill it from there.
 - Interest list (multi-select): Programmatic, Retail media, Data & measurement, AI, Creative & brand, TV & streaming, Publishing, Effectiveness, Audio & podcasts, Out of home. Sessions and attendees carry interest tags maintained in the admin panel.
-- Toggle: "Show me in the attendee list" (directory visibility). Exhibitor lead sharing is **not** a toggle in the app: consent is given (or not) at ticket purchase in ConferenceManager, as part of the billetbetingelser and the separate opt-in.
+- Toggle: "Show me in the attendee list" (directory visibility). **Superseded 2026-12-14 — see §12 "Where lead-sharing consent is asked".** This said exhibitor lead sharing is *not* a toggle in the app, because consent is given at ticket purchase as part of the billetbetingelser. CEC removed that question from the registration form on 30 November 2026, so the app now asks it too — on a consent screen before this one, and only where the ticket has no answer.
 - **Done when:** company type drives the Meet filters, chosen interests drive the "For you" filter and suggestions, and the visibility toggle is respected everywhere (directory, suggestions, exports).
 
 ### 4.12 Recommendations ("For you")
@@ -256,7 +256,7 @@ A slim, rotating partner strip sits at the top of the app, just below the status
 ### 4.22 Exhibitor lead scanning (Exhibitor role)
 
 - Exhibitor staff sign in with an exhibitor account and get a "Scan leads" screen: scan an attendee's ticket QR to capture a lead.
-- If the attendee gave lead-sharing consent at ticket purchase (ConferenceManager), the lead includes name, title, company and email; if not, the scan only records the ticket number and the exhibitor sees that the attendee hasn't shared details. There is no in-app toggle.
+- If the attendee consented to lead sharing, the lead includes name, title, company and email; if not, the scan only records the ticket number and the exhibitor sees that the attendee hasn't shared details. **Superseded in one respect 2026-12-14 (see §12):** the consent may now come from the app as well as from ticket purchase, and "nobody has asked yet" is a third state distinct from a refusal — nothing is shared in either case, but the admin and the attendee are shown which it is.
 - Staff can add a note and a rating (hot/warm/cold) to each lead. Leads export as CSV from the sponsor portal.
 - Attendees can see which stands received their details (Settings and privacy, "Shared with") and get an inbox note for each share.
 - **Done when:** no contact data is shared without the attendee's opt-in, each stand only sees its own leads, and the attendee's "Shared with" list matches what exhibitors received.
@@ -434,7 +434,7 @@ ConferenceManager is STEP/CEC's ticketing platform and has a confirmed API for a
 
 ### 7.4 Consent
 
-- Respect the consent flags captured at ticket purchase (the billetbetingelser / markedsføringssamtykke model): directory visibility and data sharing are opt-in, and the app must honour them end to end (section 10).
+- Respect the consent flags captured at ticket purchase (the billetbetingelser / markedsføringssamtykke model): directory visibility and data sharing are opt-in, and the app must honour them end to end (section 10). **Amended 2026-12-14 (§12):** where the purchase captured no flag, the app asks and records the answer itself, with the moment and the wording, so art. 7(1) can be satisfied either way.
 - **Done when:** an attendee who didn't consent to directory sharing never appears in it, in app or export.
 
 *API specifics — endpoints, auth, rate limits, webhook vs. polling — to be filled in from ConferenceManager's API docs during build.*
@@ -573,7 +573,12 @@ Things to settle with the developer and CEC before or early in the build:
 
 - **ConferenceManager API specifics** — endpoints, auth, rate limits, webhook vs. polling for the directory, and whether check-in writes back to CM or stays app-side and reconciles.
 - **Auth model** — is binding a ticket enough, or do attendees also set a password / use a magic link? Affects re-login on a new device.
-- **Directory opt-in default** — visible by default with opt-out, or hidden by default with opt-in? Legal and the billetbetingelser decide this.
+- **Directory opt-in default** — visible by default with opt-out, or hidden by default with opt-in? Legal and the billetbetingelser decide this. *(Built hidden-until-opted-in, and since 2026-12-14 the question is put explicitly on a consent screen at first run rather than left as a skippable switch. The default itself still wants legal's signature.)*
+- **Where lead-sharing consent is asked (opened 2026-12-14).** §4.11, §4.22 and §7.4 all state that lead sharing is decided at ticket purchase and is deliberately *not* an in-app toggle. CEC removed the two consent checkboxes (sharing, photo) from the summit registration form on 30 November 2026, so every ticket bought since carries no answer at all — and code that read a missing answer as a refusal would hand exhibitors a list of ticket numbers with no way to follow up. The app therefore now asks on its own consent screen, but **only where the ticket is silent**: a real yes or no from the purchase still governs and is not asked again. Three consequences need signing off before launch, by whoever owns the billetbetingelser:
+  1. the wording the app shows becomes part of what the attendee agreed to (it is editable in the admin, and versioned, so a changed meaning has to bump `CONSENT_VERSIONS`);
+  2. consent given in the app can be withdrawn in the app, which the purchase-time consent could not — art. 7(3) leaves no choice there, and it changes what "you agreed when you bought your ticket" means in practice;
+  3. withdrawal stops the next scan only. The lead snapshot is copied at scan time so a sponsor keeps what it lawfully received, and the "Shared with" screen says so.
+  Settled separately when CEC's API exposes their new consent design: the two answers then need reconciling rather than competing, which is why one function already decides which governs.
 - **Meetings scheduling depth** — just request/accept with a note, or real time-slot booking against the agenda? v1 could stay light.
 - **Lead scanning commercials** — included in Main/Premium Expo packages, or a paid add-on for Small Expo?
 - **Speaker feedback** — how long the rating window stays open, and whether speakers see comments verbatim or summarised.

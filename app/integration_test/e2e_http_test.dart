@@ -319,15 +319,29 @@ void main() {
       isTrue,
       reason: 'nothing is pre-ticked (GDPR art. 4(11); CJEU Planet49)',
     );
-    final allowBoth = find.widgetWithText(MsButton, 'Allow both');
-    await tester.dragUntilVisible(allowBoth, find.byType(ListView).last, const Offset(0, -200));
+    // "Allow both" when the ticket said nothing about lead sharing, "Allow
+    // this" when the purchase already answered it and only the attendee-list
+    // question is left. Which one depends on the fixture ticket, so take
+    // whichever is on screen.
+    final askedAboutLeads = find.widgetWithText(MsButton, 'Allow both').evaluate().isNotEmpty;
+    expect(
+      tester.widgetList<MsToggle>(consentToggles).length,
+      askedAboutLeads ? 2 : 1,
+      reason: 'the lead question appears exactly when the ticket has no answer',
+    );
+    final allow = find.widgetWithText(MsButton, askedAboutLeads ? 'Allow both' : 'Allow this');
+    await tester.dragUntilVisible(allow, find.byType(ListView).last, const Offset(0, -200));
     await _settle(tester, 3);
-    await tester.tap(allowBoth);
+    await tester.tap(allow);
     await _waitFor(tester, find.byType(SetupScreen));
     await _drained(tester, db, reason: 'PATCH /me with the consent answers');
     final consented = (((await me.json('GET', '/me'))['account'])! as Map).cast<String, Object?>();
     expect(consented['directoryVisible'], isTrue);
-    expect(consented['leadSharingConsent'], isTrue, reason: 'the app answered where the ticket was silent');
+    if (askedAboutLeads) {
+      expect(consented['leadSharingConsent'], isTrue, reason: 'the app answered where the ticket was silent');
+    } else {
+      expect(consented['leadSharingConsent'], isNull, reason: 'a purchase-time answer is not overwritten from the app');
+    }
     expect(consented['consentAnsweredAt'], isNotNull, reason: 'art. 7(1): the organisers must be able to show when');
     expect(consented['consentVersion'], isNotNull, reason: 'and which wording was on screen');
     await _settle(tester, 5);

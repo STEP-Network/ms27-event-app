@@ -152,6 +152,39 @@ void main() {
       expect(p.samePatchAs(p.copyWith(showPhoto: false)), isFalse, reason: 'per-field visibility reaches the server');
     });
 
+    test('the consent record comes back from /me, so a re-login is not asked again', () {
+      final answered = Profile.fromAccount({
+        ...account,
+        'consentAnsweredAt': '2027-01-28T08:12:00.000Z',
+        'consentVersion': '2026-12-a',
+        'leadSharingConsent': true,
+      });
+      expect(answered.consentAnsweredAt, DateTime.utc(2027, 1, 28, 8, 12));
+      expect(answered.consentVersion, '2026-12-a');
+      expect(answered.leadSharingConsent, isTrue);
+
+      // Nobody has answered: all three stay null, and "not asked" keeps being
+      // a different thing from "said no".
+      final unasked = Profile.fromAccount(account);
+      expect(unasked.consentAnsweredAt, isNull);
+      expect(unasked.leadSharingConsent, isNull);
+      expect(Profile.fromAccount({...account, 'leadSharingConsent': false}).leadSharingConsent, isFalse);
+    });
+
+    test('the lead-consent source rides on the ticket, and only "ticket" closes the question', () {
+      AuthSession withSource(String? source) => AuthSession.fromApi(
+        account,
+        ticket: {'qrPayload': 'MS27|6f1a2b3c|MZXW6YTBOI2DKNRW', 'shareConsent': false, 'leadConsentSource': ?source},
+      );
+      expect(withSource('ticket').leadConsentFromTicket, isTrue);
+      expect(withSource('app').leadConsentFromTicket, isFalse);
+      expect(withSource('unanswered').leadConsentFromTicket, isFalse);
+      // An older server, or no ticket at all: askable, because the one thing
+      // that must never happen is sharing on an answer nobody gave.
+      expect(withSource(null).leadConsentFromTicket, isFalse);
+      expect(AuthSession.fromApi(account).leadConsentFromTicket, isFalse);
+    });
+
     test('AuthSession.fromApi reads ticket, role, company and features from /me; ticket number from the QR', () {
       final s = AuthSession.fromApi(
         account,

@@ -58,7 +58,11 @@ abstract class Profile with _$Profile {
       remindersOn: prefs == null || prefs['reminders'] != false,
       onboarded: onboarded,
       leadSharingConsent: account['leadSharingConsent'] as bool?,
-      consentAnsweredAt: DateTime.tryParse((account['directoryConsentAt'] as String?) ?? ''),
+      // `consentAnsweredAt` is the server's name for the directory stamp: the
+      // answer every account is asked, and so the one that says whether the
+      // consent screen has been through at all. Reading the wrong key here
+      // meant a re-login asked again, which the stamp exists to prevent.
+      consentAnsweredAt: DateTime.tryParse((account['consentAnsweredAt'] as String?) ?? ''),
       consentVersion: account['consentVersion'] as String?,
       kitLanguage: (account['locale'] as String?) ?? 'en',
     );

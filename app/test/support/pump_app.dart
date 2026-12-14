@@ -35,6 +35,7 @@ import 'package:ms27_app/features/profile/domain/profile_repository.dart';
 import 'package:ms27_app/features/program/data/cached_program_repository.dart';
 import 'package:ms27_app/features/program/presentation/program_cards.dart';
 import 'package:ms27_app/features/ratings/data/rating_repository.dart';
+import 'package:ms27_app/features/safety/data/safety_repository.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart' show Override;
 import 'package:timezone/data/latest_all.dart' as tzdata;
 
@@ -143,6 +144,8 @@ List<Override> screenOverrides({
   LeadRepository? leadRepo,
   NotificationPrefsRepository? prefsRepo,
   ProfileRepository? profileRepo,
+  SafetyRepository? safetyRepo,
+  List<BlockedPerson> blocked = const [],
   AuthSession? session,
   /// The app's own language setting, which is what `appText` keys off; pass
   /// `pumpScreen(locale:)` alongside it to move the ARB strings too.
@@ -187,6 +190,8 @@ List<Override> screenOverrides({
     if (inboxRepo != null) inboxRepositoryProvider.overrideWithValue(inboxRepo),
     profileProvider.overrideWith((_) => Stream.value(profile)),
     if (profileRepo != null) profileRepositoryProvider.overrideWithValue(profileRepo),
+    if (safetyRepo != null) safetyRepositoryProvider.overrideWithValue(safetyRepo),
+    blockedPeopleProvider.overrideWith((_) => Stream.value(blocked)),
     if (session != null) authSessionProvider.overrideWith((_) => Stream.value(session)),
     uiLanguageCodeProvider.overrideWithValue(language),
     eventClockProvider.overrideWithValue(clock),

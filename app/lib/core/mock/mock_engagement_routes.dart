@@ -153,6 +153,37 @@ extension MockEngagementRoutes on MockServer {
       // ---- shared with ----
       case 'GET me/shared-with':
         return MockResponse(200, {'companies': [for (final c in sharedWith) Map.of(c)]});
+
+      // ---- report and block (2026-12-14) ----
+      // The answers carry nothing a subject could be shown: an id, or ok.
+      case 'POST reports':
+        final subjectId = (body['subjectId'] as String?) ?? '';
+        if (subjectId.isEmpty || subjectId == MockServer.mockAccountId) return MockServer._error(400, ApiErrorCodes.validationFailed);
+        if (_person(subjectId) == null) return MockServer._error(404, 'not_found');
+        reportsFiled.add(Map.of(body));
+        return MockResponse(201, {'id': 'report-${reportsFiled.length}'});
+      case 'GET me/blocks':
+        return MockResponse(200, {
+          'blocked': [
+            for (final id in blockedIds)
+              if (_person(id) case final p?)
+                {'accountId': p.id, 'displayName': p.name, 'company': p.company, 'blockedAt': clockNow().toUtc().toIso8601String()},
+          ],
+        });
+      case 'POST me/blocks':
+        final id = (body['accountId'] as String?) ?? '';
+        if (id.isEmpty || id == MockServer.mockAccountId) return MockServer._error(400, ApiErrorCodes.validationFailed);
+        if (_person(id) == null) return MockServer._error(404, 'not_found');
+        if (!blockedIds.contains(id)) blockedIds.add(id);
+        // A block means no contact: whatever the two had arranged goes, the
+        // same way the server cancels it.
+        for (final m in meetings) {
+          if (m.isOpen && m.otherOf(MockServer.mockAccountId) == id) m.status = MeetingStatus.cancelled;
+        }
+        return const MockResponse(200, {'ok': true});
+      case 'DELETE me/blocks/:id':
+        blockedIds.remove(seg[2]);
+        return const MockResponse(200, {'ok': true});
     }
     return MockServer._error(404, 'not_found', 'No mock route for $key');
   }

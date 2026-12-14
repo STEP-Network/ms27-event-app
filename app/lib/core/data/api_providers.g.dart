@@ -703,3 +703,44 @@ final class SharedWithApiProvider
 }
 
 String _$sharedWithApiHash() => r'2d09adfd3d449e0ab960d9353cfc98e397fc376a';
+
+@ProviderFor(safetyApi)
+final safetyApiProvider = SafetyApiProvider._();
+
+final class SafetyApiProvider
+    extends $FunctionalProvider<SafetyApi, SafetyApi, SafetyApi>
+    with $Provider<SafetyApi> {
+  SafetyApiProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'safetyApiProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$safetyApiHash();
+
+  @$internal
+  @override
+  $ProviderElement<SafetyApi> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  SafetyApi create(Ref ref) {
+    return safetyApi(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(SafetyApi value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<SafetyApi>(value),
+    );
+  }
+}
+
+String _$safetyApiHash() => r'ecbf81c2d509b76f5a48b3db12a336bf2823f47f';

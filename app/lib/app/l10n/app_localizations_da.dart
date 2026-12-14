@@ -2112,4 +2112,29 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get leadSharingNotAsked => 'Det har du ikke taget stilling til endnu.';
+
+  @override
+  String get safetyReasonLabel => 'Hvad er der sket?';
+
+  @override
+  String get safetyNoteLabel => 'Fortæl arrangørerne mere';
+
+  @override
+  String get safetyPickReason => 'Vælg først, hvad der er sket.';
+
+  @override
+  String get safetyBlockCta => 'Blokér';
+
+  @override
+  String safetyBlockedSince(String date) {
+    return 'Blokeret $date';
+  }
+
+  @override
+  String get safetyBlockedListNote =>
+      'De kan heller ikke se dig, og de får det ikke at vide. Fjerner du blokeringen, kommer de tilbage på deltagerlisten.';
+
+  @override
+  String get safetyQueued =>
+      'Sendt videre. Den afsendes, så snart du er online.';
 }

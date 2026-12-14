@@ -63,3 +63,27 @@ abstract class SharedWithApi {
   /// `GET /me/shared-with`.
   Future<List<SharedCompany>> fetchSharedWith();
 }
+
+/// Reporting and blocking another attendee (2026-12-14).
+///
+/// No read of anything a subject could be shown: filing a report answers with
+/// an id, blocking answers ok, and the only list is my own blocks.
+abstract class SafetyApi {
+  /// `POST /reports {subjectId, reason, note?, messageId?, questionId?}` → 201.
+  Future<void> report({
+    required String subjectId,
+    required ReportReason reason,
+    String? note,
+    String? messageId,
+    String? questionId,
+  });
+
+  /// `GET /me/blocks` — people I have blocked, never people who blocked me.
+  Future<List<BlockedPerson>> fetchBlocks();
+
+  /// `POST /me/blocks {accountId}` (idempotent; cancels anything open between us).
+  Future<void> block(String accountId);
+
+  /// `DELETE /me/blocks/{accountId}` (idempotent).
+  Future<void> unblock(String accountId);
+}

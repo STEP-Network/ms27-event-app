@@ -38,6 +38,25 @@ class SocialDao extends DatabaseAccessor<AppDatabase> with _$SocialDaoMixin {
     await upsertPeople(people);
   });
 
+  /// Everything this device holds about one person, gone (2026-12-14).
+  ///
+  /// What a block means is "no contact", and on the device that has to include
+  /// the traces: the directory row, the meetings (the server cancels them too),
+  /// the chat thread, the contact card and any recommendation. Leaving the
+  /// chat behind would mean blocking somebody and still reading them.
+  ///
+  /// Called before the `POST /me/blocks` leaves the outbox, so the person
+  /// disappears from the attendee list at once rather than on the next sync.
+  Future<void> forgetPerson(String id) => transaction(() async {
+    await (delete(chatMessages)..where((t) => t.meetingId.isInQuery(selectOnly(meetings)
+      ..addColumns([meetings.id])
+      ..where(meetings.personId.equals(id))))).go();
+    await (delete(meetings)..where((t) => t.personId.equals(id))).go();
+    await (delete(contacts)..where((t) => t.personId.equals(id))).go();
+    await (delete(recommendations)..where((t) => t.personId.equals(id))).go();
+    await (delete(attendees)..where((t) => t.id.equals(id))).go();
+  });
+
   static Person _person(AttendeeRow r) => Person(
     id: r.id,
     name: r.name,

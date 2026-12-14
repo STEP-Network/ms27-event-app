@@ -79,6 +79,9 @@ CheckinApi checkinApi(Ref ref) => HttpCheckinApi(ref.watch(dioProvider));
 @Riverpod(keepAlive: true)
 SharedWithApi sharedWithApi(Ref ref) => HttpSharedWithApi(ref.watch(dioProvider));
 
+@Riverpod(keepAlive: true)
+SafetyApi safetyApi(Ref ref) => HttpSafetyApi(ref.watch(dioProvider));
+
 /// Provider overrides that swap the HTTP seam for the in-memory mock server.
 /// `BACKEND=http` returns an empty list, so the defaults above apply.
 List<Override> backendOverrides(String backend) {
@@ -102,5 +105,6 @@ List<Override> backendOverrides(String backend) {
     leadApiProvider.overrideWith((ref) => MockLeadApi(ref.watch(mockServerProvider))),
     checkinApiProvider.overrideWith((ref) => MockCheckinApi(ref.watch(mockServerProvider))),
     sharedWithApiProvider.overrideWith((ref) => MockSharedWithApi(ref.watch(mockServerProvider))),
+    safetyApiProvider.overrideWith((ref) => MockSafetyApi(ref.watch(mockServerProvider))),
   ];
 }

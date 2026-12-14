@@ -26,6 +26,7 @@ import '../features/partners/presentation/partners_screen.dart';
 import '../features/profile/presentation/profile_screen.dart';
 import '../features/program/presentation/program_screen.dart';
 import '../features/program/presentation/session_screen.dart';
+import '../features/safety/presentation/blocked_screen.dart';
 import '../features/ticket/presentation/ticket_screen.dart';
 import '../features/venue/presentation/venue_map_screen.dart';
 import 'env.dart';
@@ -53,6 +54,7 @@ abstract final class Routes {
   static const info = '$more/info';
   static const inbox = '$more/inbox';
   static const settings = '$more/settings';
+  static const blocked = '$more/blocked';
   static const leads = '$more/leads';
   static const checkin = '$more/checkin';
   static const update = '/update';
@@ -162,6 +164,7 @@ GoRouter router(Ref ref) {
                   GoRoute(path: 'checkin', builder: (_, _) => const CheckinScreen()),
                   _metRoute(),
                   GoRoute(path: 'settings', builder: (_, _) => const SettingsScreen()),
+                  GoRoute(path: 'blocked', builder: (_, _) => const BlockedScreen()),
                 ],
               ),
             ],

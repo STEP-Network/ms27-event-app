@@ -50,7 +50,7 @@ class MsChip extends StatelessWidget {
     if (!enabled) fg = const Color(0xFFB0ACC2);
     final child = Container(
       constraints: const BoxConstraints(minHeight: 34),
-      padding: const EdgeInsets.symmetric(horizontal: 13),
+      padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 6),
       decoration: BoxDecoration(
         color: bg,
         borderRadius: BorderRadius.circular(MsRadius.chip),
@@ -63,11 +63,18 @@ class MsChip extends StatelessWidget {
             IconTheme(data: IconThemeData(color: fg, size: 16), child: leading!),
             const SizedBox(width: 6),
           ],
-          Text(
-            label,
-            style: MsText.chip.copyWith(
-              color: textColor ?? fg,
-              decoration: enabled ? null : TextDecoration.lineThrough,
+          // Flexible, so a label that is wider than the row it sits in wraps
+          // to a second line instead of overflowing (2026-12-14). It only
+          // happens to long labels — the report reasons, and any chip at 200 %
+          // text — and the chip's only height constraint is a minimum, so
+          // growing is free.
+          Flexible(
+            child: Text(
+              label,
+              style: MsText.chip.copyWith(
+                color: textColor ?? fg,
+                decoration: enabled ? null : TextDecoration.lineThrough,
+              ),
             ),
           ),
         ],

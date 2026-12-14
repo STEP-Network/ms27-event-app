@@ -153,6 +153,11 @@ class MockServer {
   final List<Map<String, Object?>> leads = [];
   final Map<String, DateTime> checkedIn = {};
   final List<Map<String, Object?>> sharedWith = [];
+  /// Reports filed in this session, and who I have blocked. The reports list
+  /// is write-only from the app's side — there is nothing to read back, by
+  /// design — and exists here only so a drive can assert one was filed.
+  final List<Map<String, Object?>> reportsFiled = [];
+  final List<String> blockedIds = [];
   String role = 'attendee';
 
   /// Personal state of the one mock account.
@@ -295,6 +300,8 @@ class MockServer {
     leads.clear();
     checkedIn.clear();
     sharedWith.clear();
+    reportsFiled.clear();
+    blockedIds.clear();
     codeAttempts.clear();
     codesIssued.clear();
     _idempotent.clear();
@@ -376,7 +383,7 @@ class MockServer {
           seg[0] == 'leads' && i == 1 && seg[1] != 'scan' ||
           seg[0] == 'meetings' && i == 1 && seg[1] != 'availability' ||
           seg[0] == 'contacts' && i == 1 && seg[1] != 'scan' ||
-          seg[0] == 'me' && seg.length > 2 && i == 2 && (seg[1] == 'agenda' || seg[1] == 'devices') ||
+          seg[0] == 'me' && seg.length > 2 && i == 2 && (seg[1] == 'agenda' || seg[1] == 'devices' || seg[1] == 'blocks') ||
           seg[0] == 'content' && i == 1 && seg[1] != 'manifest';
       out.add(isId ? ':id' : seg[i]);
     }

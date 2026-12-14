@@ -2104,4 +2104,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get leadSharingNotAsked => 'You have not answered this yet.';
+
+  @override
+  String get safetyReasonLabel => 'What happened?';
+
+  @override
+  String get safetyNoteLabel => 'Tell the organisers more';
+
+  @override
+  String get safetyPickReason => 'Choose what happened first.';
+
+  @override
+  String get safetyBlockCta => 'Block';
+
+  @override
+  String safetyBlockedSince(String date) {
+    return 'Blocked $date';
+  }
+
+  @override
+  String get safetyBlockedListNote =>
+      'They cannot see you either, and they are not told. Unblocking brings them back to the attendee list.';
+
+  @override
+  String get safetyQueued => 'Filed. It is sent as soon as you are online.';
 }

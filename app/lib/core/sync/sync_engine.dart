@@ -18,6 +18,7 @@ import '../../features/nps/data/nps_repository.dart';
 import '../../features/profile/data/cached_profile_repository.dart';
 import '../../features/program/data/cached_program_repository.dart';
 import '../../features/ratings/data/rating_repository.dart';
+import '../../features/safety/data/safety_repository.dart';
 import '../clock/event_config.dart';
 import '../data/api_exception.dart';
 import '../data/api_providers.dart';
@@ -248,9 +249,9 @@ class SyncEngine {
   }
 
   /// Directory, contacts, suggestions, meeting locations, then the phase-4
-  /// personal state (ratings, NPS, notification prefs + shared-with, leads for
-  /// exhibitor staff): each on its own so one unpublished endpoint never
-  /// blocks the rest.
+  /// personal state (ratings, NPS, notification prefs + shared-with, blocked
+  /// people, leads for exhibitor staff): each on its own so one unpublished
+  /// endpoint never blocks the rest.
   Future<void> _refreshSocial() async {
     final session = await _ref.read(authRepositoryProvider).currentSession();
     for (final step in [
@@ -261,6 +262,10 @@ class SyncEngine {
       _ref.read(ratingRepositoryProvider).refresh,
       _ref.read(npsRepositoryProvider).refresh,
       _ref.read(notificationPrefsRepositoryProvider).refresh,
+      // Blocked people: the directory refresh above already leaves them out
+      // (the server hides a blocked pair both ways), so this only keeps the
+      // Settings list right on a device that did not do the blocking.
+      _ref.read(safetyRepositoryProvider).refresh,
       if (session?.feature('leads') == true) _ref.read(leadRepositoryProvider).refresh,
     ]) {
       try {

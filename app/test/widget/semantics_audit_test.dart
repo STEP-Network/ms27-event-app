@@ -14,6 +14,7 @@ import 'package:ms27_app/features/more/presentation/settings_account.dart';
 import 'package:ms27_app/features/more/presentation/settings_screen.dart';
 import 'package:ms27_app/features/program/presentation/program_screen.dart';
 import 'package:ms27_app/features/program/presentation/session_screen.dart';
+import 'package:ms27_app/features/safety/presentation/blocked_screen.dart';
 import 'package:ms27_app/features/ticket/presentation/ticket_screen.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart' show Override;
@@ -42,6 +43,9 @@ void main() {
       availability: {'mc2': const MasterclassAvailability(sessionId: 'mc2', capacity: 49, bookedByOthers: 37)},
       people: testPeople,
       profile: const Profile(name: 'Ulrik Kristensen', company: 'STEP Network', onboarded: true, interests: ['data']),
+      // So the Blocked people screen has a row — and therefore an Unblock
+      // button — for the audit to look at.
+      blocked: [BlockedPerson(accountId: 'p1', name: 'Mette Holm', company: 'DR', blockedAt: DateTime(2027))],
     ),
     authSessionProvider.overrideWith((_) => Stream.value(session)),
     currentLocationProvider.overrideWith(_ProgramLocation.new),
@@ -55,6 +59,7 @@ void main() {
     'Ticket': () => const TicketScreen(),
     'Meet': () => const MeetScreen(),
     'Settings': () => const SettingsScreen(),
+    'Blocked people': () => const BlockedScreen(),
   };
 
   late SharedPreferences prefs;

@@ -117,3 +117,32 @@ class HttpSharedWithApi implements SharedWithApi {
     return [for (final j in (body['companies'] as List?) ?? const []) SharedCompany.fromJson((j! as Map).cast<String, Object?>())];
   });
 }
+
+class HttpSafetyApi implements SafetyApi {
+  HttpSafetyApi(this.dio);
+  final Dio dio;
+
+  @override
+  Future<void> report({required String subjectId, required ReportReason reason, String? note, String? messageId, String? questionId}) => guard(() async {
+    await dio.post<Object?>(
+      '/reports',
+      data: {'subjectId': subjectId, 'reason': reason.apiName, 'note': ?note, 'messageId': ?messageId, 'questionId': ?questionId},
+    );
+  });
+
+  @override
+  Future<List<BlockedPerson>> fetchBlocks() => guard(() async {
+    final body = bodyOf(await dio.get<Object?>('/me/blocks'));
+    return [for (final j in (body['blocked'] as List?) ?? const []) BlockedPerson.fromJson((j! as Map).cast<String, Object?>())];
+  });
+
+  @override
+  Future<void> block(String accountId) => guard(() async {
+    await dio.post<Object?>('/me/blocks', data: {'accountId': accountId});
+  });
+
+  @override
+  Future<void> unblock(String accountId) => guard(() async {
+    await dio.delete<Object?>('/me/blocks/$accountId');
+  });
+}

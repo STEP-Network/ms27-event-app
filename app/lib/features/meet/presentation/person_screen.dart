@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -12,6 +14,7 @@ import '../../../core/widgets/widgets.dart';
 import '../../contacts/data/cached_contact_repository.dart';
 import '../../content/data/cached_content_repository.dart';
 import '../../profile/data/cached_profile_repository.dart';
+import '../../safety/presentation/report_sheet.dart';
 import '../data/cached_directory_repository.dart';
 import '../data/cached_meeting_repository.dart';
 import 'meeting_actions.dart';
@@ -58,7 +61,16 @@ class PersonScreen extends ConsumerWidget {
         child: ListView(
           padding: EdgeInsets.only(bottom: context.scrollBottomInset),
           children: [
-            const BackHeader(),
+            // Report or block sits in the header's trailing slot, which keeps
+            // the 42 px spacer accounting right and puts it where a person
+            // looks for it — not buried under the meeting buttons.
+            BackHeader(
+              trailing: MsIconButton(
+                icon: const MsIcon('alert'),
+                label: l10n.safetyAction,
+                onPressed: () => unawaited(showReportSheet(context, person: p)),
+              ),
+            ),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
               child: Column(

@@ -2,11 +2,14 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/l10n/locale_setting.dart';
+import '../../../app/router.dart';
 import '../../../app/theme/ms_colors.dart';
 import '../../../app/theme/ms_text.dart';
+import '../../../app/theme/ms_theme.dart';
 import '../../../app/theme/theme_mode_provider.dart';
 import '../../../core/models/models.dart';
 import '../../../core/sync/sync_engine.dart';
@@ -162,6 +165,32 @@ class SettingsScreen extends ConsumerWidget {
                             padding: const EdgeInsets.only(bottom: 10),
                             child: Text(l10n.fieldsHiddenNote, style: MsText.small.copyWith(color: c.dim)),
                           ),
+                      ],
+                    ),
+                  ),
+                  // Blocked people sits under Privacy, next to the switches,
+                  // because that is where somebody looks for "who can reach
+                  // me" — not under Account, which is about this account.
+                  const SizedBox(height: 10),
+                  MsCard(
+                    radius: MsRadius.tile,
+                    padding: const EdgeInsets.all(14),
+                    onTap: () => context.push(Routes.blocked),
+                    semanticLabel: l10n.safetyBlockedListTitle,
+                    child: Row(
+                      children: [
+                        MsAvatar(color: c.surf2, child: MsIcon('alert', color: c.tx)),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(l10n.safetyBlockedListTitle, style: MsText.bold15.copyWith(color: c.tx)),
+                              Text(l10n.safetyBody, style: MsText.small.copyWith(color: c.dim)),
+                            ],
+                          ),
+                        ),
+                        MsIcon('next', color: c.dim),
                       ],
                     ),
                   ),

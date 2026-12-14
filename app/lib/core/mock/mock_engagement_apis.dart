@@ -115,3 +115,29 @@ class MockSharedWithApi implements SharedWithApi {
     return [for (final j in (body['companies'] as List?) ?? const []) SharedCompany.fromJson((j! as Map).cast<String, Object?>())];
   }
 }
+
+class MockSafetyApi implements SafetyApi {
+  MockSafetyApi(this._server);
+  final MockServer _server;
+
+  @override
+  Future<void> report({required String subjectId, required ReportReason reason, String? note, String? messageId, String? questionId}) async {
+    await _call(_server, 'POST', '/reports', {'subjectId': subjectId, 'reason': reason.apiName, 'note': ?note, 'messageId': ?messageId, 'questionId': ?questionId});
+  }
+
+  @override
+  Future<List<BlockedPerson>> fetchBlocks() async {
+    final body = await _call(_server, 'GET', '/me/blocks');
+    return [for (final j in (body['blocked'] as List?) ?? const []) BlockedPerson.fromJson((j! as Map).cast<String, Object?>())];
+  }
+
+  @override
+  Future<void> block(String accountId) async {
+    await _call(_server, 'POST', '/me/blocks', {'accountId': accountId});
+  }
+
+  @override
+  Future<void> unblock(String accountId) async {
+    await _call(_server, 'DELETE', '/me/blocks/$accountId');
+  }
+}

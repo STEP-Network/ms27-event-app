@@ -891,5 +891,12 @@
   "leadSharingTitle": "Del mine oplysninger med stande",
   "leadSharingSubtitle": "En stand, der scanner din billet, får dit navn, din titel, dit firma og din mail.",
   "leadSharingFromTicket": "Det svarede du på, da du købte din billet, så det kan ikke ændres her. Spørg i informationen, hvis du vil have det ændret.",
-  "leadSharingNotAsked": "Det har du ikke taget stilling til endnu."
+  "leadSharingNotAsked": "Det har du ikke taget stilling til endnu.",
+  "safetyReasonLabel": "Hvad er der sket?",
+  "safetyNoteLabel": "Fortæl arrangørerne mere",
+  "safetyPickReason": "Vælg først, hvad der er sket.",
+  "safetyBlockCta": "Blokér",
+  "safetyBlockedSince": "Blokeret {date}",
+  "safetyBlockedListNote": "De kan heller ikke se dig, og de får det ikke at vide. Fjerner du blokeringen, kommer de tilbage på deltagerlisten.",
+  "safetyQueued": "Sendt videre. Den afsendes, så snart du er online."
 }

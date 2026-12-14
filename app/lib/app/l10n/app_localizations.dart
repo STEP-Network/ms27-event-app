@@ -3607,6 +3607,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You have not answered this yet.'**
   String get leadSharingNotAsked;
+
+  /// No description provided for @safetyReasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened?'**
+  String get safetyReasonLabel;
+
+  /// No description provided for @safetyNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell the organisers more'**
+  String get safetyNoteLabel;
+
+  /// No description provided for @safetyPickReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what happened first.'**
+  String get safetyPickReason;
+
+  /// No description provided for @safetyBlockCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Block'**
+  String get safetyBlockCta;
+
+  /// No description provided for @safetyBlockedSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked {date}'**
+  String safetyBlockedSince(String date);
+
+  /// No description provided for @safetyBlockedListNote.
+  ///
+  /// In en, this message translates to:
+  /// **'They cannot see you either, and they are not told. Unblocking brings them back to the attendee list.'**
+  String get safetyBlockedListNote;
+
+  /// No description provided for @safetyQueued.
+  ///
+  /// In en, this message translates to:
+  /// **'Filed. It is sent as soon as you are online.'**
+  String get safetyQueued;
 }
 
 class _AppLocalizationsDelegate

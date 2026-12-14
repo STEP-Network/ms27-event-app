@@ -24,6 +24,13 @@ abstract final class EventFormat {
   static String dateLong(String locale) =>
       _cap(DateFormat(_da(locale) ? "EEEE 'den' d. MMMM yyyy" : 'EEEE d MMMM yyyy', locale).format(EventDate.midnight));
 
+  /// "28 Jan 2027" / "28. jan. 2027" for an instant that is not necessarily on
+  /// the event day — a block made last week, say. Everything else in the app
+  /// is about one day and formats from [EventDate.midnight]; this one takes
+  /// the instant it is given.
+  static String dateOf(DateTime instant, String locale) =>
+      DateFormat(_da(locale) ? 'd. MMM yyyy' : 'd MMM yyyy', locale).format(inEventZone(instant));
+
   /// "09:28" on the event clock. Always `HH:mm`: the programme's own times are
   /// written that way, so the Danish CLDR "09.28" would look inconsistent.
   static String time(DateTime instant, String locale) => DateFormat('HH:mm', locale).format(inEventZone(instant));

@@ -1283,5 +1283,19 @@
   "leadSharingTitle": "Share my details with stands",
   "leadSharingSubtitle": "A stand that scans your ticket gets your name, title, company and email.",
   "leadSharingFromTicket": "You answered this when you bought your ticket, so it cannot be changed here. Ask at the help desk if you want it changed.",
-  "leadSharingNotAsked": "You have not answered this yet."
+  "leadSharingNotAsked": "You have not answered this yet.",
+  "safetyReasonLabel": "What happened?",
+  "safetyNoteLabel": "Tell the organisers more",
+  "safetyPickReason": "Choose what happened first.",
+  "safetyBlockCta": "Block",
+  "safetyBlockedSince": "Blocked {date}",
+  "@safetyBlockedSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "safetyBlockedListNote": "They cannot see you either, and they are not told. Unblocking brings them back to the attendee list.",
+  "safetyQueued": "Filed. It is sent as soon as you are online."
 }

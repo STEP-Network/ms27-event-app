@@ -85,8 +85,12 @@ class BlockedScreen extends ConsumerWidget {
                         ],
                       ),
                     ),
-                  const SizedBox(height: 10),
-                  Text(l10n.safetyBlockedListNote, style: MsText.small.copyWith(color: c.dim)),
+                  // Only with somebody in the list: explaining what unblocking
+                  // does to an empty screen is noise.
+                  if (blocked.isNotEmpty) ...[
+                    const SizedBox(height: 10),
+                    Text(l10n.safetyBlockedListNote, style: MsText.small.copyWith(color: c.dim)),
+                  ],
                 ],
               ),
             ),

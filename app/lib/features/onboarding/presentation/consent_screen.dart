@@ -118,11 +118,14 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen> {
                   ref.watch(appTextProvider('consent.footnote', l10n.consentFootnote)),
                   style: MsText.small.copyWith(color: const Color(0xB3FFFFFF)),
                 ),
+                const SizedBox(height: 6),
                 Align(
                   alignment: Alignment.centerLeft,
                   child: MsButton.ghost(
                     label: ref.watch(appTextProvider('legal.policyLink', l10n.legalPolicyLink)),
                     onHero: true,
+                    small: true,
+                    expand: false,
                     onPressed: () => unawaited(openPrivacyPolicy(ref)),
                   ),
                 ),

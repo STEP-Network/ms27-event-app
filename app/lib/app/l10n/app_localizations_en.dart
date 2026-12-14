@@ -2128,4 +2128,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get safetyQueued => 'Filed. It is sent as soon as you are online.';
+
+  @override
+  String get safetyBlockedListSub =>
+      'Who you cannot see, and who cannot see you.';
 }

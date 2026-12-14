@@ -1297,5 +1297,6 @@
     }
   },
   "safetyBlockedListNote": "They cannot see you either, and they are not told. Unblocking brings them back to the attendee list.",
-  "safetyQueued": "Filed. It is sent as soon as you are online."
+  "safetyQueued": "Filed. It is sent as soon as you are online.",
+  "safetyBlockedListSub": "Who you cannot see, and who cannot see you."
 }

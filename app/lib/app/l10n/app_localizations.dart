@@ -3649,6 +3649,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Filed. It is sent as soon as you are online.'**
   String get safetyQueued;
+
+  /// No description provided for @safetyBlockedListSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Who you cannot see, and who cannot see you.'**
+  String get safetyBlockedListSub;
 }
 
 class _AppLocalizationsDelegate

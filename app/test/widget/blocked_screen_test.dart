@@ -27,7 +27,8 @@ void main() {
 
     expect(find.text('Blocked people'), findsOneWidget);
     expect(find.text('You have not blocked anyone.'), findsOneWidget);
-    expect(find.textContaining('they are not told'), findsOneWidget);
+    // No explanation of unblocking on a screen with nothing to unblock.
+    expect(find.textContaining('they are not told'), findsNothing);
   });
 
   testWidgets('a blocked person shows with their company and when, and can be unblocked', (tester) async {
@@ -37,6 +38,7 @@ void main() {
     expect(find.text('Mette Holm'), findsOneWidget);
     expect(find.textContaining('DR'), findsOneWidget);
     expect(find.textContaining('20 Jan 2027'), findsOneWidget);
+    expect(find.textContaining('they are not told'), findsOneWidget);
 
     await tester.tap(find.text('Unblock'));
     await tester.pumpAndSettle();

@@ -2137,4 +2137,8 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get safetyQueued =>
       'Sendt videre. Den afsendes, så snart du er online.';
+
+  @override
+  String get safetyBlockedListSub =>
+      'Hvem du ikke kan se, og hvem der ikke kan se dig.';
 }

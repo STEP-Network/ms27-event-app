@@ -186,7 +186,7 @@ class SettingsScreen extends ConsumerWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(l10n.safetyBlockedListTitle, style: MsText.bold15.copyWith(color: c.tx)),
-                              Text(l10n.safetyBody, style: MsText.small.copyWith(color: c.dim)),
+                              Text(l10n.safetyBlockedListSub, style: MsText.small.copyWith(color: c.dim)),
                             ],
                           ),
                         ),

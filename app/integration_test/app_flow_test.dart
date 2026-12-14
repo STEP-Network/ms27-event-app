@@ -53,6 +53,8 @@ import 'package:ms27_app/features/program/presentation/program_screen.dart';
 import 'package:ms27_app/features/program/presentation/session_screen.dart';
 import 'package:ms27_app/features/ratings/presentation/rate_sheet.dart';
 import 'package:ms27_app/features/ratings/presentation/rating_block.dart';
+import 'package:ms27_app/features/safety/presentation/blocked_screen.dart';
+import 'package:ms27_app/features/safety/presentation/report_sheet.dart';
 import 'package:ms27_app/features/ticket/presentation/ticket_screen.dart';
 import 'package:ms27_app/features/venue/presentation/venue_map_screen.dart';
 
@@ -323,6 +325,36 @@ void main() {
     await tester.drag(find.byType(ListView).first, const Offset(0, -700));
     await _settle(tester, 5);
     await _shot(binding, 'app-settings-notifications');
+
+    // Privacy: the attendee-list switches, the lead-sharing switch with its
+    // note, and the way into Blocked people (2026-12-14).
+    await tester.drag(find.byType(ListView).first, const Offset(0, -900));
+    await _settle(tester, 5);
+    await _shot(binding, 'app-settings-privacy');
+    final blocked = find.text('Blocked people');
+    await tester.dragUntilVisible(blocked, find.byType(ListView).first, const Offset(0, -200));
+    await _settle(tester, 3);
+    await tester.tap(blocked);
+    await _waitFor(tester, find.byType(BlockedScreen));
+    await _settle(tester, 5);
+    await _shot(binding, 'app-blocked');
+    router.go(Routes.meet);
+    await _waitFor(tester, find.byType(MeetScreen));
+    await _settle(tester, 5);
+
+    // Report or block, from somebody's profile.
+    unawaited(router.push(Routes.person(mock.people[1].id)));
+    await _waitFor(tester, find.byType(PersonScreen));
+    await _settle(tester, 5);
+    await tester.tap(find.bySemanticsLabel('Report or block'));
+    await _waitFor(tester, find.byType(ReportSheet));
+    await _settle(tester, 5);
+    await _shot(binding, 'app-report');
+    await tester.tap(find.text('Harassment or abuse'));
+    await _settle(tester, 3);
+    await _shot(binding, 'app-report-reason');
+    Navigator.of(rootNavigatorKey.currentContext!, rootNavigator: true).pop();
+    await _settle(tester, 5);
 
     // Exhibitor staff: "I'm exhibitor staff / organiser" → email → code → Leads.
     await _staffLogin(tester, container, 'stand@adform.com');

@@ -17,7 +17,7 @@ og der bliver kun læst, aldrig skrevet tilbage.
 |---|---|
 | Navn, mail, firma, stilling | Deltagerens profil bliver udfyldt ved første login |
 | Billetkategori og status | Kun aktive billetter kan logge ind |
-| Samtykke til deling | Afgør om en udstiller må scanne personen som lead |
+| Samtykke til deling | Afgør om en udstiller må scanne personen som lead — men kun hvis feltet har et svar; se afsnit 6 |
 | Samtykke til foto og markedsføring | Gemmes, så I kan dokumentere det |
 | Allergier | Vises kun i portalen, aldrig i appen |
 | Deres egen check-in | Vises ved siden af appens check-in, så begge tal kan ses |
@@ -39,6 +39,7 @@ til ConferenceManager. Hvis CEC også scanner i deres system, viser portalen beg
 | Praktisk info: døre, garderobe, wifi, mad, kontakt | **Content**, Practical info |
 | Faste tekster i appen, for eksempel tomme skærme og onboarding | **Content**, App texts |
 | Teksten om databrug på første skærm, og linket til privatlivspolitikken | **Content**, App texts og Event config |
+| Ordlyden på samtykkeskærmen (`consent.*`) | **Content**, App texts — ret gerne en stavefejl, men ændrer I hvad der siges ja til, skal samtykkeversionen også rettes; se afsnit 6 |
 | Lister: interesser, brancher, bedømmelsesord, hurtige svar | **Content**, Lists |
 | Eventdato, dørene åbner, mødetider | **Content**, Event config |
 | Hvilke funktioner er tændt | **Content**, Feature flags |
@@ -47,6 +48,7 @@ til ConferenceManager. Hvis CEC også scanner i deres system, viser portalen beg
 | Deltagere, roller, sletning | **Attendees** |
 | Q&A og afstemninger under sessionerne | **Live** |
 | Bedømmelser, NPS og talerrapporter | **Feedback** |
+| Anmeldelser fra deltagere | **Moderation** |
 
 En ændring virker sådan: I gemmer i portalen, appen spørger serveren hvert minut om der er noget
 nyt, og henter kun det der er ændret. Regn med mellem tyve og firs sekunder, og med det samme hvis
@@ -102,24 +104,70 @@ minut, og ingen skal ind i koden.
 
 ## 6. Hvad deltageren selv tager stilling til
 
-Ved første åbning: om hun vil vises på deltagerlisten. Den står som **fra**, så
-listen og møderne er tomme indtil folk selv slår det til. Derfor står der også
-på samme skærm hvad appen bruger data til, med link til privatlivspolitikken,
-og en forklaring på hvad notifikationer bruges til, inden telefonen spørger om
-lov. Alle tre beslutninger er samlet på én skærm med vilje.
+Første gang appen åbnes, er der tre trin: find din billet, **hvad du deler**, og
+gør den til din. Midterste trin er en samtykkeskærm, og den er sin egen skærm
+med vilje — et samtykke skal være en handling for sig, ikke noget den samme
+tryk gør i forbifarten.
 
-Senere, under Indstillinger: om titel, firma og billede skal vises, hvilke
-notifikationer hun vil have, sprog og tema, og sletning af kontoen. Hun kan
+To spørgsmål, begge slået **fra** fra start:
+
+- **Vis mig i deltagerlisten.** Navn, titel, firma og billede vises for de andre
+  deltagere. Er den slået fra, er hun ikke i listen, og ingen kan foreslå et møde.
+- **Del mine oplysninger med stande jeg besøger.** Den vises kun, hvis billetten
+  ikke allerede har svaret — se nedenfor.
+
+To knapper i samme størrelse, **Tillad begge** og **Fortsæt uden**. Appen virker
+fuldt ud uanset hvad der vælges; intet på den skærm er nødvendigt for at se
+programmet, billetten eller sine sessioner. Det er ikke pænhed, det er det der
+gør samtykket gyldigt: et samtykke er kun frivilligt, hvis et nej ikke koster
+noget. Og uanset hvad hun svarer, gemmes svaret med tidspunktet og den ordlyd
+der stod på skærmen — det er den dokumentation databeskyttelsesforordningens
+artikel 7 beder om, og den kan trækkes frem i portalen under Attendees.
+
+Begge svar kan ændres bagefter under **Indstillinger → Privatliv**, lige så let
+som de blev givet. Slår hun delingen fra, stopper det nye stande; det henter
+ikke tilbage, hvad en stand allerede har fået — det står også på skærmen.
+
+Samme sted: om titel, firma og billede skal vises, hvilke notifikationer hun
+vil have, sprog og tema, hvem hun har blokeret, og sletning af kontoen. Hun kan
 også se hvilke stande der har scannet hende.
 
-Deling med sponsorer bliver ikke besluttet i appen. Det sker ved billetkøbet i
-ConferenceManager, og appen viser kun hvad der blev svaret.
+**Hvorfor appen nu også spørger om deling.** CEC fjernede spørgsmålene om foto
+og deling fra tilmeldingsformularen den 30. november. Alle der har tilmeldt sig
+siden, har hverken sagt ja eller nej — og koden læste indtil for nylig et
+manglende svar som et nej. I praksis ville en udstiller, der scannede dem ved
+standen, kun have fået et billetnummer og ingen kontaktoplysninger.
 
-**Vigtigt lige nu:** CEC fjernede spørgsmålene om foto og deling fra tilmeldingsformularen den 30.
-november. Alle der har tilmeldt sig siden, har altså hverken sagt ja eller nej, og systemet
-behandler i dag et manglende svar som et nej. I praksis betyder det, at en udstiller der scanner
-dem ved standen, kun får et billetnummer og ingen kontaktoplysninger. Det skal afklares med CEC og
-juristen, inden vi er på den anden side af dørene, og det er en beslutning, ikke en fejl i koden.
+Nu gælder: har billetten et rigtigt ja eller nej, står det, og appen spørger
+ikke igen. Er billetten tavs, spørger appen. Har ingen spurgt, deles der intet —
+og portalen viser **ikke spurgt** i stedet for et tomt felt, så et tomt udtræk
+ikke bliver læst som tusind afvisninger.
+
+Tre ting skal stadig godkendes af den, der ejer billetbetingelserne, og de står
+i KRAVSPEC §12: at appens ordlyd bliver en del af det, deltageren siger ja til;
+at et samtykke givet i appen også kan trækkes tilbage i appen; og at en
+tilbagetrækning kun gælder fremadrettet.
+
+## 6b. Anmeld og blokér
+
+Appen har chat mellem to deltagere, spørgsmål alle i salen kan se, og fri tekst
+i mødeanmodninger. Derfor kan man nu anmelde og blokere en anden deltager — fra
+hendes profil, fra chatten, og ved at holde fingeren på en besked for at anmelde
+netop den besked. Apples retningslinje 1.2 kræver begge dele; med tusind
+mennesker i én hal er det under alle omstændigheder det rigtige at have.
+
+- **At blokere** er gensidigt i virkning: bagefter kan ingen af de to se, møde,
+  skrive til eller scanne den anden, og aftalte møder bliver aflyst. Den anden
+  får en helt almindelig aflysning at se og får aldrig at vide, at en blokering
+  er årsagen.
+- **At anmelde** går til arrangørerne og ingen andre steder. Den anmeldte får
+  det aldrig at vide — ingen besked, ingen notifikation, intet i appen.
+- I portalen ligger køen under **App → Moderation**: ældste ubehandlede først,
+  med hvem, hvorfor, deltagerens egne ord og den anmeldte besked eller det
+  anmeldte spørgsmål. Man kan markere som behandlet eller afvist, og skjule et
+  anmeldt spørgsmål. Ved siden af står to tal: hvor mange anmeldelser der er om
+  personen, og hvor mange der har blokeret hende — det sidste er det samme
+  signal uden en klage bundet til sig.
 
 ## 7. Det mangler stadig rigtigt indhold
 

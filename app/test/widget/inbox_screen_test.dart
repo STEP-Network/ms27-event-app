@@ -35,6 +35,16 @@ void main() {
       expect(inboxTargetFor(InboxItem(id: 'o', kind: InboxKind.organiser, title: '', body: '', createdAt: day), branch: Routes.more), isA<InboxStay>());
     });
 
+    test('with chat cut, a chat row goes to the person instead', () {
+      final chat = InboxItem(id: 'c', kind: InboxKind.chat, title: '', body: '', createdAt: day, personId: 'p4', deepLink: 'ms27://meet/chat/p4');
+      expect(
+        inboxTargetFor(chat, branch: Routes.program, chatEnabled: false),
+        isA<InboxGo>().having((t) => t.location, 'location', '/meet/person/p4'),
+        reason: 'spec §11 cut order #2 — the row must not lead into a closed route',
+      );
+      expect(inboxTargetFor(chat, branch: Routes.program), isA<InboxGo>().having((t) => t.location, 'location', '/meet/chat/p4'));
+    });
+
     test('API rows parse the deep link into the person / session', () {
       final chat = InboxItem.fromApiJson({'id': 'x', 'kind': 'chat', 'title': 'Line', 'body': 'hi', 'deepLink': 'ms27://meet/chat/p4', 'pushId': null, 'readAt': null, 'createdAt': '2027-01-28T12:00:00Z'});
       expect(chat.personId, 'p4');

@@ -45,6 +45,14 @@ void main() {
       expect(featureFlagValue(const {}, 'unknown'), isFalse);
       expect(featureFlagValue(const {'strip': 'yes'}, 'strip'), isTrue, reason: 'non-bool ignored');
     });
+
+    test('material the organiser published is not hidden by a missing document', () {
+      // The release time is enforced server-side; these flags are the kill
+      // switch, so an unsynced device must not hide a released recording.
+      expect(featureFlagValue(null, 'slides'), isTrue);
+      expect(featureFlagValue(null, 'recordings'), isTrue);
+      expect(featureFlagValue(const {'slides': false}, 'slides'), isFalse, reason: 'the switch still switches');
+    });
   });
 
   group('prefs diff', () {

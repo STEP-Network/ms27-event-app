@@ -8,6 +8,7 @@ import '../features/agenda/presentation/my_day_screen.dart';
 import '../features/auth/data/auth_repository_impl.dart';
 import '../features/checkin/presentation/checkin_screen.dart';
 import '../features/contacts/presentation/people_i_met_screen.dart';
+import '../features/content/data/cached_content_repository.dart';
 import '../features/content/presentation/forced_update_screen.dart';
 import '../features/dev/gallery_screen.dart';
 import '../features/inbox/presentation/inbox_screen.dart';
@@ -96,6 +97,11 @@ GoRouter router(Ref ref) {
       if (!gate.consentAnswered) return path == Routes.consent ? null : Routes.consent;
       if (!gate.onboarded) return path == Routes.setup ? null : Routes.setup;
       if (path == Routes.onboard || path == Routes.consent || path == Routes.setup) return Routes.program;
+      // Spec §11 lists 1:1 chat as the second thing to cut under timeline
+      // pressure, "feature flags, no code change". Hiding the Message button is
+      // not enough: an inbox row, a push payload and an `ms27://` link all
+      // arrive here instead. Closing the route closes every door at once.
+      if (chatRouteBlocked(state.uri, chatEnabled: ref.read(featureFlagProvider('chat')))) return Routes.meet;
       return null;
     },
     onException: (_, state, router) => router.go(Routes.program),
@@ -122,7 +128,11 @@ GoRouter router(Ref ref) {
               GoRoute(
                 path: Routes.day,
                 builder: (_, _) => const MyDayScreen(),
-                routes: [..._sessionRoutes(), _personRoute(), _mapRoute()],
+                // `_chatRoute()` because the person screen lives here too, and
+                // its Message button pushes into the branch it was opened from
+                // (`meeting_actions._branch`). Without it, Message from My day
+                // hit no route and `onException` threw the user to /program.
+                routes: [..._sessionRoutes(), _personRoute(), _chatRoute(), _mapRoute()],
               ),
             ],
           ),
@@ -140,11 +150,7 @@ GoRouter router(Ref ref) {
               GoRoute(
                 path: Routes.meet,
                 builder: (_, _) => const MeetScreen(),
-                routes: [
-                  _personRoute(),
-                  GoRoute(path: 'chat/:id', builder: (_, s) => ChatScreen(id: s.pathParameters['id']!)),
-                  _metRoute(),
-                ],
+                routes: [_personRoute(), _chatRoute(), _metRoute()],
               ),
             ],
           ),
@@ -175,11 +181,25 @@ GoRouter router(Ref ref) {
   );
 }
 
+/// Whether this navigation is into 1:1 chat while `feature_flags.chat` is off.
+///
+/// Chat hangs off `/meet` and `/day` as `<branch>/chat/:id`, and it is reached
+/// four ways: the Message button, an inbox row, a push payload and an `ms27://`
+/// link. The flag has to answer for all four, so the rule lives here and the
+/// redirect is its only caller.
+bool chatRouteBlocked(Uri uri, {required bool chatEnabled}) {
+  if (chatEnabled) return false;
+  final s = uri.pathSegments;
+  return s.length >= 2 && s[1] == 'chat';
+}
+
 List<GoRoute> _sessionRoutes() => [
   GoRoute(path: 'session/:id', builder: (_, s) => SessionScreen(id: s.pathParameters['id']!)),
 ];
 
 GoRoute _personRoute() => GoRoute(path: 'person/:id', builder: (_, s) => PersonScreen(id: s.pathParameters['id']!));
+
+GoRoute _chatRoute() => GoRoute(path: 'chat/:id', builder: (_, s) => ChatScreen(id: s.pathParameters['id']!));
 
 GoRoute _metRoute() => GoRoute(path: 'met', builder: (_, _) => const PeopleIMetScreen());
 

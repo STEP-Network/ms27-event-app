@@ -11,8 +11,13 @@ const featureFlagDefaults = <String, bool>{
   'polls': true,
   'leads': true,
   'kitAi': false,
-  'slides': false,
-  'recordings': false,
+  // Published `true` by the seed, and the release time is enforced on the
+  // server — `serialize.ts` sends `slidesUrl`/`recordingUrl` as null until the
+  // session has ended. Defaulting these to false therefore hid material the
+  // organiser HAD published, on any device that could not reach the document.
+  // The flag is the organiser's kill switch, not the release gate.
+  'slides': true,
+  'recordings': true,
   'wallet': false,
 };
 

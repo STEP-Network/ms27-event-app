@@ -11,6 +11,7 @@ import '../../../core/clock/clock_providers.dart';
 import '../../../core/deeplinks/payload_router.dart';
 import '../../../core/models/models.dart';
 import '../../../core/widgets/widgets.dart';
+import '../../content/data/cached_content_repository.dart';
 import '../../content/presentation/app_text.dart';
 import '../../meet/data/cached_directory_repository.dart';
 import '../../meet/data/cached_meeting_repository.dart';
@@ -50,12 +51,15 @@ class InboxStay extends InboxTarget {
   const InboxStay();
 }
 
-InboxTarget inboxTargetFor(InboxItem item, {required String branch}) {
+/// [chatEnabled] follows `feature_flags.chat`. The router closes the chat route
+/// when it is off, so a stale row would land on Meet rather than break — but
+/// the person screen is the better answer, and it keeps the two in step.
+InboxTarget inboxTargetFor(InboxItem item, {required String branch, bool chatEnabled = true}) {
   if (item.kind == InboxKind.rate) return InboxRate(item.sessionId);
   if (item.kind == InboxKind.nps) return const InboxNps();
   if (item.kind == InboxKind.lead) return const InboxGo(Routes.settings);
   if (item.sessionId != null) return InboxPush(Routes.session(item.sessionId!, branch: branch));
-  if (item.kind == InboxKind.chat && item.personId != null) return InboxGo(Routes.chat(item.personId!));
+  if (item.kind == InboxKind.chat && item.personId != null && chatEnabled) return InboxGo(Routes.chat(item.personId!));
   if (item.personId != null) return InboxGo(Routes.person(item.personId!));
   final link = item.deepLink == null ? null : PayloadRouter.resolveLink(item.deepLink!);
   if (link != null && link != Routes.inbox && !link.endsWith('/inbox')) return InboxGo(link);
@@ -87,7 +91,7 @@ class InboxScreen extends ConsumerWidget {
       if (item.pushId != null) repo.pushOpened(item.pushId!);
       final first = GoRouterState.of(context).uri.pathSegments.firstOrNull;
       final branch = first == null || first.isEmpty ? Routes.more : '/$first';
-      switch (inboxTargetFor(item, branch: branch)) {
+      switch (inboxTargetFor(item, branch: branch, chatEnabled: ref.read(featureFlagProvider('chat')))) {
         case InboxGo(:final location):
           context.go(location);
         case InboxPush(:final location):

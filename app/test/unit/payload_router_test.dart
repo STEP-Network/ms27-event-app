@@ -1,7 +1,25 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ms27_app/app/router.dart';
 import 'package:ms27_app/core/deeplinks/payload_router.dart';
 
 void main() {
+  group('the chat cut (spec §11, cut order #2)', () {
+    test('closes every branch that carries chat, and only chat', () {
+      for (final path in ['/meet/chat/p4', '/day/chat/p4']) {
+        expect(chatRouteBlocked(Uri.parse(path), chatEnabled: false), isTrue, reason: path);
+        expect(chatRouteBlocked(Uri.parse(path), chatEnabled: true), isFalse, reason: path);
+      }
+      // A push payload and a deep link land on the same paths, so one rule covers them.
+      expect(chatRouteBlocked(Uri.parse(PayloadRouter.resolveLink('ms27://meet/chat/p4')!), chatEnabled: false), isTrue);
+    });
+
+    test('leaves everything else alone', () {
+      for (final path in ['/meet', '/meet/person/p4', '/meet/met', '/program', '/day', '/more/settings', '/more/inbox', '/chat']) {
+        expect(chatRouteBlocked(Uri.parse(path), chatEnabled: false), isFalse, reason: path);
+      }
+    });
+  });
+
   test('maps the documented links to in-app routes', () {
     expect(PayloadRouter.resolveLink('ms27://program/session/m3'), '/program/session/m3');
     expect(PayloadRouter.resolveLink('ms27://meet/person/p2'), '/meet/person/p2');

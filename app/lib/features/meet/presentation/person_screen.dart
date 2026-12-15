@@ -31,6 +31,7 @@ class PersonScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final c = context.ms;
     final person = ref.watch(peopleByIdProvider)[id];
+    final chatEnabled = ref.watch(featureFlagProvider('chat'));
     if (person == null) {
       ref.watch(_personFetchProvider(id));
       return Scaffold(
@@ -98,7 +99,7 @@ class PersonScreen extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _MeetingBlock(person: p, meeting: meeting, actions: actions),
+                  _MeetingBlock(person: p, meeting: meeting, actions: actions, chatEnabled: chatEnabled),
                   const SizedBox(height: 12),
                   if (contact != null)
                     Padding(
@@ -133,10 +134,13 @@ final _personFetchProvider = FutureProvider.autoDispose.family<void, String>((re
 });
 
 class _MeetingBlock extends StatelessWidget {
-  const _MeetingBlock({required this.person, required this.meeting, required this.actions});
+  const _MeetingBlock({required this.person, required this.meeting, required this.actions, required this.chatEnabled});
   final Person person;
   final Meeting? meeting;
   final MeetingActions actions;
+  /// §11's cut order can switch 1:1 chat off; the route is closed in
+  /// `router.dart`, so the button has to go too rather than lead nowhere.
+  final bool chatEnabled;
 
   @override
   Widget build(BuildContext context) {
@@ -158,7 +162,8 @@ class _MeetingBlock extends StatelessWidget {
               spacing: 8,
               runSpacing: 8,
               children: [
-                MsButton.small(label: l10n.message, icon: const MsIcon('chat', size: 16), onPressed: () => actions.openChat(context, person)),
+                if (chatEnabled)
+                  MsButton.small(label: l10n.message, icon: const MsIcon('chat', size: 16), onPressed: () => actions.openChat(context, person)),
                 MsButton.small(label: l10n.cancelMeeting, variant: MsButtonVariant.ghost, onPressed: () => actions.cancel(m)),
               ],
             ),

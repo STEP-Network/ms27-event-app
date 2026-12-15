@@ -173,13 +173,22 @@ mennesker i én hal er det under alle omstændigheder det rigtige at have.
 
 Disse står med pladsholdere og skal udfyldes inden vi går i luften:
 
-- Telefonnummeret til helpdesken i praktisk info.
-- Dansk oversættelse af programtekster og lister. De står på engelsk i begge sprog lige nu.
+- Telefonnummeret til helpdesken i praktisk info. Det står som `+45 12 34 56 78` og er et trykbart
+  telefonlink, så en deltager kan komme til at ringe til et opdigtet nummer.
+- Dansk oversættelse af listerne og indholdsdokumenterne. Appens egne tekster og det rigtige
+  program **er** oversat; det er de seedede lister, der står på engelsk i begge sprog.
 - Lokaleplanen tegnet op efter den endelige plan fra CEC og The Hangar.
+- Mødelokaler under **Meetings**. Listen er tom, og indtil der står ét lokale, kan ingen bede om
+  et møde.
 - Sponsorlogoer i både en lys og en mørk udgave, plus standnumre.
-- Demo-programmet fra udviklingen skal slettes med knappen nederst under **From the shop**, før
-  rigtige sessioner lægges ind.
+- Oplægstitler. De findes ikke på Monday-tavlen, så appen viser talerens navn som titel, præcis
+  som hjemmesiden gør. Kommer der rigtige titler, skrives de ind under **Programme**.
+- **De solgte masterclasses og breakouts skal udgives.** De oprettes som kladder, og en kladde er
+  usynlig — lige nu er der ingen udgivet masterclass, så fanen er tom for en deltager.
+
+Demo-programmet fra udviklingen er fjernet (15. december 2026), så knappen nederst under
+**From the shop** har ikke mere at gøre.
 
 Det tekniske overblik, altså API, database og hvilke filer der gør hvad, står i portalens
 `docs/attendee-app.md`. Hvad der skal til for at komme i App Store og Google Play, står i
-`docs/go-live.md` ved siden af denne fil.
+`docs/klar-til-launch.md` ved siden af denne fil.

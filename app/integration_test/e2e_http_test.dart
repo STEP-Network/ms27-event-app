@@ -95,6 +95,8 @@ const _code = String.fromEnvironment('E2E_CODE');
 const _secondEmail = String.fromEnvironment('E2E_SECOND_EMAIL');
 const _secondCode = String.fromEnvironment('E2E_SECOND_CODE');
 const _endedSessionId = String.fromEnvironment('E2E_ENDED_SESSION_ID');
+const _talkId = String.fromEnvironment('E2E_TALK_ID');
+const _masterclassId = String.fromEnvironment('E2E_MASTERCLASS_ID');
 const _codeUrl = String.fromEnvironment('E2E_CODE_URL');
 const _fixturePrefix = 'ZZ-TEST';
 
@@ -377,20 +379,36 @@ void main() {
     expect(meAccount['workType'], lists.workTypes.first.id);
     expect((meAccount['interests']! as List).cast<String>(), [lists.interests[0].id, lists.interests[1].id]);
 
-    // ---- 3. Programme from the API: the 24 seeded sessions (+ the ZZ-TEST fixture) ----
+    // ---- 3. Programme from the API: this drive's own fixtures ----
+    // It used to assert `seeded.length == 24` against the demo programme. The
+    // demo sessions were removed on 2026-12-15 and the real programme is
+    // maintained in the portal, so a count is no longer a fact about anything
+    // — and an empty list made the `every(...)` below pass vacuously. The
+    // drive now asserts on the three rows app-e2e-fixtures.ts creates for it.
     await _waitUntil(tester, () async => (container.read(sessionsProvider).value ?? const []).isNotEmpty, reason: 'programme');
     final sessions = container.read(sessionsProvider).value!;
-    final seeded = sessions.where((s) => !s.title.startsWith(_fixturePrefix)).toList();
-    expect(seeded.length, 24, reason: 'GET /program sessions');
-    expect(sessions.any((s) => s.id == _endedSessionId), isTrue, reason: 'the ZZ-TEST-E2E session is published');
-    expect(seeded.every((s) => s.title.isNotEmpty && s.endsAt.isAfter(s.startsAt)), isTrue);
+    final fixtures = sessions.where((s) => s.title.startsWith(_fixturePrefix)).toList();
+    // One at a time rather than a set literal: the three ids are
+    // `String.fromEnvironment` constants, so a set of them reads as duplicates
+    // to the analyzer when the drive is analysed without its dart-defines.
+    for (final id in <String>[_endedSessionId, _talkId, _masterclassId]) {
+      expect(fixtures.any((s) => s.id == id), isTrue, reason: 'GET /program carries the fixture $id');
+    }
+    expect(fixtures, hasLength(3), reason: 'exactly this drive\'s own fixtures, nothing left behind');
+    expect(fixtures.every((s) => s.title.isNotEmpty && s.endsAt.isAfter(s.startsAt)), isTrue);
+    // Whatever else is published must still be coherent: a real programme is
+    // the normal case now, and an empty one is worth failing on.
+    expect(sessions.length, greaterThanOrEqualTo(fixtures.length), reason: 'GET /program sessions');
+    expect(sessions.every((s) => s.title.isNotEmpty && s.endsAt.isAfter(s.startsAt)), isTrue);
     await _settle(tester, 10);
     await _shot(binding, 'e2e-program');
 
     // ---- 4. Add a main-stage session ----
     // Only upcoming sessions can be added (the dev clock sits at 09:28 on event day).
     final now = container.read(eventNowProvider);
-    final talk = seeded.firstWhere((s) => s.kind == SessionKind.main && s.capacity == null && s.startsAt.isAfter(now));
+    final talk = fixtures.firstWhere((s) => s.id == _talkId);
+    expect(talk.startsAt.isAfter(now), isTrue, reason: 'the fixture talk must still be upcoming on the drive clock');
+    expect(talk.capacity, isNull, reason: 'a main-stage talk is added, not booked');
     unawaited(router.push(Routes.session(talk.id)));
     await _waitFor(tester, find.byType(SessionScreen));
     await _waitFor(tester, find.widgetWithText(MsButton, l10n.addToMyDay));
@@ -404,7 +422,10 @@ void main() {
     await _settle(tester, 5);
 
     // ---- 5. Book a masterclass and watch the availability move ----
-    final masterclass = seeded.where((s) => s.isMasterclass && s.startsAt.isAfter(now) && (s.capacity ?? 0) - (s.baseBooked ?? 0) > 0).reduce((a, b) => (a.capacity! - a.baseBooked!) >= (b.capacity! - b.baseBooked!) ? a : b);
+    final masterclass = fixtures.firstWhere((s) => s.id == _masterclassId);
+    expect(masterclass.isMasterclass, isTrue);
+    expect(masterclass.startsAt.isAfter(now), isTrue, reason: 'the fixture masterclass must still be bookable');
+    expect((masterclass.capacity ?? 0) - (masterclass.baseBooked ?? 0), greaterThan(0), reason: 'free seats');
     final before = await me.json('GET', '/sessions/${masterclass.id}/availability');
     expect(before['myStatus'], isNull);
     unawaited(router.push(Routes.session(masterclass.id)));

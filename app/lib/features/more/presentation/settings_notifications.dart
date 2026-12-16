@@ -8,7 +8,6 @@ import '../../../app/theme/ms_text.dart';
 import '../../../core/logic/event_format.dart';
 import '../../../core/models/models.dart';
 import '../../../core/widgets/widgets.dart';
-import '../../auth/data/auth_repository_impl.dart';
 import '../../profile/data/cached_profile_repository.dart';
 import '../data/notification_prefs_repository.dart';
 import '../domain/prefs_diff.dart';

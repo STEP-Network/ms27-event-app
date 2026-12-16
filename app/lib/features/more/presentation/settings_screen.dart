@@ -35,7 +35,6 @@ class SettingsScreen extends ConsumerWidget {
     final profile = ref.watch(profileProvider).value ?? const Profile();
     final lists = ref.watch(eventListsProvider).value ?? const EventLists();
     final repo = ref.read(profileRepositoryProvider);
-    final toast = ref.read(toastControllerProvider.notifier);
     final bottom = context.scrollBottomInset;
 
     Widget h2(String text) => Padding(

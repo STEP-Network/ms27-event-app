@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ms27_app/app/l10n/app_localizations_en.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:ms27_app/app/l10n/app_localizations_en.dart';
 import 'package:ms27_app/core/models/models.dart';
 import 'package:ms27_app/core/widgets/widgets.dart';
 import 'package:ms27_app/features/content/presentation/app_text.dart';

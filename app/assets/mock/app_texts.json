@@ -91,24 +91,20 @@
   },
   "consent": {
     "intro": {
-      "en": "Two things are yours to decide. Both are off until you turn them on, and you can change them any time under More → Settings.",
-      "da": "To ting er dine at bestemme. Begge er slået fra, indtil du selv slår dem til, og du kan ændre dem når som helst under Mere → Indstillinger."
-    },
-    "introOne": {
-      "en": "One thing is yours to decide. It is off until you turn it on, and you can change it any time under More → Settings.",
-      "da": "Én ting er din at bestemme. Den er slået fra, indtil du selv slår den til, og du kan ændre den når som helst under Mere → Indstillinger."
+      "en": "Your ticket terms cover what the other attendees can see. Your contact details are a separate matter, and they stay yours.",
+      "da": "Dine billetbetingelser dækker, hvad de andre deltagere kan se. Dine kontaktoplysninger er en anden sag, og de forbliver dine."
     },
     "directory": {
-      "en": "Your name, title, company and photo are shown to the other attendees, so they can find you and ask for a meeting.",
-      "da": "Dit navn, din titel, dit firma og dit billede vises for de andre deltagere, så de kan finde dig og foreslå et møde."
+      "en": "Every attendee is in the attendee list with their name, title and company, so you can find each other and ask for a meeting.",
+      "da": "Alle deltagere står på deltagerlisten med navn, titel og firma, så I kan finde hinanden og foreslå et møde."
     },
     "leads": {
-      "en": "When a stand scans your ticket they get your name, title, company and email. Turning it off later stops new stands; it does not take back what a stand already has.",
-      "da": "Når en stand scanner din billet, får de dit navn, din titel, dit firma og din mail. Slår du det fra senere, stopper det nye stande, men det henter ikke tilbage, hvad en stand allerede har."
+      "en": "Your email address is not. A stand that scans your badge asks you first, right here on your phone, and nothing leaves until you say yes to that stand. Accepting a meeting shares it with that one person.",
+      "da": "Din mailadresse gør ikke. En stand, der scanner dit badge, spørger dig først, her på din telefon, og intet bliver sendt, før du siger ja til netop den stand. Takker du ja til et møde, deles den med den ene person."
     },
     "footnote": {
-      "en": "The app works in full either way. Nothing here is needed to see the programme, your ticket or your sessions.",
-      "da": "Appen virker fuldt ud uanset hvad. Intet her er nødvendigt for at se programmet, din billet eller dine sessioner."
+      "en": "You can see who holds your details, and when you agreed, under More → Settings.",
+      "da": "Du kan se hvem der har dine oplysninger, og hvornår du sagde ja, under Mere → Indstillinger."
     }
   }
 }

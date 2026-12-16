@@ -75,13 +75,11 @@ class _MeetScreenState extends ConsumerState<MeetScreen> {
                 padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
                 child: MsCard(
                   padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-                  child: Row(
-                    children: [
-                      Expanded(child: Text(l10n.hiddenWarning, style: MsText.small.copyWith(color: c.mut))),
-                      const SizedBox(width: 10),
-                      TextButton(onPressed: () => context.go(Routes.settings), child: Text(l10n.change, style: MsText.style(size: 13, weight: 700, color: c.accent))),
-                    ],
-                  ),
+                  // No "Change" any more (2026-12-16). Being in the attendee
+                  // list is not hers to switch off, so being OUT of it means
+                  // an organiser took her out — and sending her to a Settings
+                  // screen with no such control would be a dead end.
+                  child: Text(l10n.hiddenWarning, style: MsText.small.copyWith(color: c.mut)),
                 ),
               ),
             if (suggestions.isNotEmpty) ...[

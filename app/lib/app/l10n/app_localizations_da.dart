@@ -169,7 +169,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String get toastVisible => 'Du er synlig for deltagere';
 
   @override
-  String get toastHidden => 'Du er skjult i deltagerlisten';
+  String get toastHidden => 'Du står ikke på deltagerlisten';
 
   @override
   String get programTitle => 'Program';
@@ -793,7 +793,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get sharedWithNote =>
-      'Stande får kun dine oplysninger, hvis du har sagt ja — da du købte din billet, eller med knappen ovenfor. Slår du den fra, stopper det nye stande, men det henter ikke tilbage, hvad en stand allerede har. Udstillere behandler dine oplysninger efter deres egen privatlivspolitik.';
+      'En stand får kun dine oplysninger, når du siger ja til netop den stand i appen. Et ja kan ikke fortrydes bagefter — udstillere behandler dine oplysninger efter deres egen privatlivspolitik.';
 
   @override
   String get account => 'Konto';
@@ -1133,7 +1133,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get hiddenWarning =>
-      'Du er skjult. Andre kan ikke finde dig eller anmode om møder.';
+      'Arrangørerne har taget dig ud af deltagerlisten. Spørg ved informationen, hvis det er en fejl.';
 
   @override
   String get suggestedForYou => 'Foreslået til dig';
@@ -2066,38 +2066,19 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get consentIntro =>
-      'To ting er dine at bestemme. Begge er slået fra, indtil du selv slår dem til, og du kan ændre dem når som helst under Mere → Indstillinger.';
-
-  @override
-  String get consentDirectoryTitle => 'Vis mig i deltagerlisten';
+      'Dine billetbetingelser dækker, hvad de andre deltagere kan se. Dine kontaktoplysninger er en anden sag, og de forbliver dine.';
 
   @override
   String get consentDirectoryBody =>
-      'Dit navn, din titel, dit firma og dit billede vises for de andre deltagere, så de kan finde dig og foreslå et møde.';
-
-  @override
-  String get consentLeadsTitle =>
-      'Del mine oplysninger med stande, jeg besøger';
+      'Alle deltagere står på deltagerlisten med navn, titel og firma, så I kan finde hinanden og foreslå et møde.';
 
   @override
   String get consentLeadsBody =>
-      'Når en stand scanner din billet, får de dit navn, din titel, dit firma og din mail. Slår du det fra senere, stopper det nye stande, men det henter ikke tilbage, hvad en stand allerede har.';
-
-  @override
-  String get consentAllowAll => 'Tillad begge';
-
-  @override
-  String get consentAllowOne => 'Tillad dette';
-
-  @override
-  String get consentContinue => 'Fortsæt';
-
-  @override
-  String get consentContinueWithout => 'Fortsæt uden';
+      'Din mailadresse gør ikke. En stand, der scanner dit badge, spørger dig først, her på din telefon, og intet bliver sendt, før du siger ja til netop den stand. Takker du ja til et møde, deles den med den ene person.';
 
   @override
   String get consentFootnote =>
-      'Appen virker fuldt ud uanset hvad. Intet her er nødvendigt for at se programmet, din billet eller dine sessioner.';
+      'Du kan se hvem der har dine oplysninger, og hvornår du sagde ja, under Mere → Indstillinger.';
 
   @override
   String get leadSharingTitle => 'Del mine oplysninger med stande';
@@ -2141,10 +2122,6 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get safetyBlockedListSub =>
       'Hvem du ikke kan se, og hvem der ikke kan se dig.';
-
-  @override
-  String get consentIntroOne =>
-      'Én ting er din at bestemme. Den er slået fra, indtil du selv slår den til, og du kan ændre den når som helst under Mere → Indstillinger.';
 
   @override
   String get consentAcknowledge => 'Forstået';

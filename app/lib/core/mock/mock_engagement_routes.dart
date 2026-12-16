@@ -327,6 +327,34 @@ extension MockEngagementRoutes on MockServer {
     };
   }
 
+  /// A pending request from the demo stand, for the scripted run-through.
+  ///
+  /// Creates the row the same way a real scan does — pending, no fields —
+  /// so the scripted demo walks the path a real attendee walks rather than
+  /// announcing a share that never happened.
+  String scriptedLead() {
+    final now = DateTime.now().toUtc().toIso8601String();
+    final id = 'lead-scripted';
+    if (!leads.any((l) => l['id'] == id)) {
+      leads.insert(0, {
+        'id': id,
+        'ticketId': 'ticket-ulrik',
+        'attendeeId': MockServer.mockAccountId,
+        'decision': 'pending',
+        'decidedAt': null,
+        'consentGranted': false,
+        'sharedFields': null,
+        'companyName': _MockRoutes.mockCompany['name'],
+        'note': null,
+        'rating': null,
+        'scannedBy': null,
+        'scannedAt': now,
+        'updatedAt': now,
+      });
+    }
+    return id;
+  }
+
   /// Sample check-in QR for a seeded person (dev "tap to simulate" lists).
   String sampleQrFor(Person p) => 'MS27|${(0x1000 + people.indexOf(p)).toRadixString(16).padLeft(5, '0')}|MOCKMOCKMOCKMOCK';
 

@@ -39,8 +39,6 @@ void main() {
   test('every consent sentence is the same in the binary and in the document', () {
     expect(text('consent.intro', 'en'), en.consentIntro);
     expect(text('consent.intro', 'da'), da.consentIntro);
-    expect(text('consent.introOne', 'en'), en.consentIntroOne);
-    expect(text('consent.introOne', 'da'), da.consentIntroOne);
     expect(text('consent.directory', 'en'), en.consentDirectoryBody);
     expect(text('consent.directory', 'da'), da.consentDirectoryBody);
     expect(text('consent.leads', 'en'), en.consentLeadsBody);

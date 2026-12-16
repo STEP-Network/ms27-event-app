@@ -18,11 +18,14 @@ part 'cached_profile_repository.g.dart';
 const _kvKey = 'profile';
 const sessionKvKey = 'auth_session';
 
-/// The wording the consent screen shows. Bump it when the texts change in a
-/// way that alters what is being agreed to, and add the new value to
+/// The wording the notice screen shows. Bump it when the texts change in a
+/// way that alters WHAT SHE IS TOLD, and add the new value to
 /// `CONSENT_VERSIONS` in the portal, which refuses anything it does not know
 /// rather than storing free text.
-const kConsentVersion = '2026-12-a';
+///
+/// `2026-12-b` is the notice of 2026-12-16 — four statements where there
+/// were two questions, and an email address that no longer leaves on a scan.
+const kConsentVersion = '2026-12-b';
 
 /// Profile and preferences in the `kv` table, synced through the outbox: profile
 /// fields → `PATCH /me` (tag `profile:save`), reminders → `PUT /me/prefs`

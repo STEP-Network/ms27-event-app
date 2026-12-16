@@ -138,15 +138,19 @@ void main() {
       final hidden = Profile.fromAccount({...account, 'fieldVisibility': {'title': false, 'photo': false}});
       expect((hidden.showTitle, hidden.showCompany, hidden.showPhoto), (false, true, false), reason: 'an absent key counts as shown');
       expect(Profile.fromAccount({...account, 'fieldVisibility': 'nope'}).showTitle, isTrue);
+      // No `directoryVisible` (2026-12-16): the server ignores it, because
+      // being in the attendee list is covered by the ticket terms and taking
+      // somebody out is an organiser action. Sending it only kept a dead
+      // value travelling on every profile save.
       expect(p.toPatchBody(), {
         'displayName': 'Maria Andersen',
         'title': 'Head of Product',
         'company': 'STEP Network',
         'workType': 'pub',
         'interests': ['data'],
-        'directoryVisible': false,
         'fieldVisibility': {'title': true, 'company': true, 'photo': true},
       });
+      expect(p.samePatchAs(p.copyWith(visible: true)), isTrue, reason: 'it no longer reaches the server, so it cannot trigger a patch');
       expect(p.samePatchAs(p.copyWith(remindersOn: true)), isTrue);
       expect(p.samePatchAs(p.copyWith(interests: ['prog'])), isFalse);
       expect(p.samePatchAs(p.copyWith(showPhoto: false)), isFalse, reason: 'per-field visibility reaches the server');
@@ -169,20 +173,6 @@ void main() {
       expect(unasked.consentAnsweredAt, isNull);
       expect(unasked.leadSharingConsent, isNull);
       expect(Profile.fromAccount({...account, 'leadSharingConsent': false}).leadSharingConsent, isFalse);
-    });
-
-    test('the lead-consent source rides on the ticket, and only "ticket" closes the question', () {
-      AuthSession withSource(String? source) => AuthSession.fromApi(
-        account,
-        ticket: {'qrPayload': 'MS27|6f1a2b3c|MZXW6YTBOI2DKNRW', 'shareConsent': false, 'leadConsentSource': ?source},
-      );
-      expect(withSource('ticket').leadConsentFromTicket, isTrue);
-      expect(withSource('app').leadConsentFromTicket, isFalse);
-      expect(withSource('unanswered').leadConsentFromTicket, isFalse);
-      // An older server, or no ticket at all: askable, because the one thing
-      // that must never happen is sharing on an answer nobody gave.
-      expect(withSource(null).leadConsentFromTicket, isFalse);
-      expect(AuthSession.fromApi(account).leadConsentFromTicket, isFalse);
     });
 
     test('AuthSession.fromApi reads ticket, role, company and features from /me; ticket number from the QR', () {

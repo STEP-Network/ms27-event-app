@@ -61,21 +61,20 @@ class NotificationsSection extends ConsumerWidget {
   }
 }
 
-/// vSettings "Shared with": the lead-sharing answer itself, then the stands
-/// that hold my details after a consented scan (`GET /me/shared-with`), then
-/// the note.
+/// vSettings "Shared with": the stands that hold my details, and when I
+/// agreed (`GET /me/shared-with`).
 ///
-/// The switch is here because withdrawing has to be as easy as giving (GDPR
-/// art. 7(3)), and since 2026-12-14 the app is where most people are asked —
-/// CEC dropped the question from the registration form, so the ticket is
-/// silent for everybody who signed up after 30 November. Where the purchase
-/// DID answer, the row is read-only and says so: overwriting a decision taken
-/// under the ticket terms is not ours to do from a settings screen.
+/// The standing switch that used to head this section left on 2026-12-16. A
+/// yes given here, weeks before the event and to nobody in particular, was
+/// never a yes to the stand actually asking — so a stand now asks at the
+/// moment it scans, and she answers that stand on her own phone
+/// (More → Requests). Art. 7(3) is served there rather than here: the thing
+/// she can still withdraw is a request she has not answered.
 ///
-/// What it does not do is retract anything. The lead snapshot is copied at
-/// scan time, so a stand keeps what it lawfully received; turning the switch
-/// off stops the next scan and nothing more, and the note says that in both
-/// languages rather than leaving it to be discovered.
+/// What this screen is for is the part she can act on afterwards: seeing who
+/// holds her details and when she said yes. It retracts nothing, and the
+/// note says so — the snapshot is taken at approval, and a sponsor keeps
+/// what it lawfully received.
 class SharedWithSection extends ConsumerWidget {
   const SharedWithSection({super.key});
 

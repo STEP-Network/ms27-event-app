@@ -383,7 +383,7 @@ abstract class AppLocalizations {
   /// No description provided for @toastHidden.
   ///
   /// In en, this message translates to:
-  /// **'You\'re hidden from the attendee list'**
+  /// **'You\'re not in the attendee list'**
   String get toastHidden;
 
   /// No description provided for @programTitle.
@@ -1409,7 +1409,7 @@ abstract class AppLocalizations {
   /// No description provided for @sharedWithNote.
   ///
   /// In en, this message translates to:
-  /// **'Stands get your details only when you have said yes — when you bought your ticket, or with the switch above. Switching it off stops new stands; it does not take back what a stand already has. Exhibitors handle your details under their own privacy policy.'**
+  /// **'A stand gets your details only when you say yes to that stand, in the app. Saying yes cannot be undone afterwards — exhibitors handle your details under their own privacy policy.'**
   String get sharedWithNote;
 
   /// No description provided for @account.
@@ -1979,7 +1979,7 @@ abstract class AppLocalizations {
   /// No description provided for @hiddenWarning.
   ///
   /// In en, this message translates to:
-  /// **'You\'re hidden. Others can\'t find you or request meetings.'**
+  /// **'The organisers have taken you out of the attendee list. Ask at the help desk if that is wrong.'**
   String get hiddenWarning;
 
   /// No description provided for @suggestedForYou.
@@ -3527,61 +3527,25 @@ abstract class AppLocalizations {
   /// No description provided for @consentIntro.
   ///
   /// In en, this message translates to:
-  /// **'Two things are yours to decide. Both are off until you turn them on, and you can change them any time under More → Settings.'**
+  /// **'Your ticket terms cover what the other attendees can see. Your contact details are a separate matter, and they stay yours.'**
   String get consentIntro;
-
-  /// No description provided for @consentDirectoryTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Show me in the attendee list'**
-  String get consentDirectoryTitle;
 
   /// No description provided for @consentDirectoryBody.
   ///
   /// In en, this message translates to:
-  /// **'Your name, title, company and photo are shown to the other attendees, so they can find you and ask for a meeting.'**
+  /// **'Every attendee is in the attendee list with their name, title and company, so you can find each other and ask for a meeting.'**
   String get consentDirectoryBody;
-
-  /// No description provided for @consentLeadsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Share my details with stands I visit'**
-  String get consentLeadsTitle;
 
   /// No description provided for @consentLeadsBody.
   ///
   /// In en, this message translates to:
-  /// **'When a stand scans your ticket they get your name, title, company and email. Turning it off later stops new stands; it does not take back what a stand already has.'**
+  /// **'Your email address is not. A stand that scans your badge asks you first, right here on your phone, and nothing leaves until you say yes to that stand. Accepting a meeting shares it with that one person.'**
   String get consentLeadsBody;
-
-  /// No description provided for @consentAllowAll.
-  ///
-  /// In en, this message translates to:
-  /// **'Allow both'**
-  String get consentAllowAll;
-
-  /// No description provided for @consentAllowOne.
-  ///
-  /// In en, this message translates to:
-  /// **'Allow this'**
-  String get consentAllowOne;
-
-  /// No description provided for @consentContinue.
-  ///
-  /// In en, this message translates to:
-  /// **'Continue'**
-  String get consentContinue;
-
-  /// No description provided for @consentContinueWithout.
-  ///
-  /// In en, this message translates to:
-  /// **'Continue without'**
-  String get consentContinueWithout;
 
   /// No description provided for @consentFootnote.
   ///
   /// In en, this message translates to:
-  /// **'The app works in full either way. Nothing here is needed to see the programme, your ticket or your sessions.'**
+  /// **'You can see who holds your details, and when you agreed, under More → Settings.'**
   String get consentFootnote;
 
   /// No description provided for @leadSharingTitle.
@@ -3655,12 +3619,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Who you cannot see, and who cannot see you.'**
   String get safetyBlockedListSub;
-
-  /// No description provided for @consentIntroOne.
-  ///
-  /// In en, this message translates to:
-  /// **'One thing is yours to decide. It is off until you turn it on, and you can change it any time under More → Settings.'**
-  String get consentIntroOne;
 
   /// The single button on the data-notice screen (step 2 of 3).
   ///

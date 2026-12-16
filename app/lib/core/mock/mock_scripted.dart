@@ -26,17 +26,21 @@ extension MockScripted on MockServer {
         title: 'Meet Adform at the expo',
       );
     });
+    // A stand scans the badge and ASKS (2026-12-16). It used to announce
+    // that the details had already gone, off a standing yes; now the demo
+    // walks the same path a real attendee does, so the request shows up in
+    // the inbox and in the bar and nothing is shared until it is answered.
     _after(const Duration(seconds: 40), () {
-      if (!profile.leadsAllowed || !scriptedSent.add('lead1')) return;
-      _recordSharedWith();
+      if (!scriptedSent.add('lead1')) return;
+      final id = scriptedLead();
       _push(
         InboxItem(
           id: 'lead1',
           kind: InboxKind.lead,
-          title: 'Contact shared with Adform',
-          body: 'The Adform stand scanned your ticket and received your name, title, company and email.',
+          title: 'Adform would like your details',
+          body: 'They scanned your badge at their stand. Tap to share your name, title, company and email — or say no.',
           createdAt: DateTime.now(),
-          deepLink: 'ms27://more/settings',
+          deepLink: 'ms27://more/requests?lead=$id',
         ),
         banner: false,
       );

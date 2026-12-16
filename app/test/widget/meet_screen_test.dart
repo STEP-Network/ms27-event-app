@@ -28,7 +28,7 @@ void main() {
     expect(find.textContaining("You're hidden"), findsNothing);
   });
 
-  testWidgets('hidden profile shows the warning; interests bring suggestions without speakers or open meetings', (tester) async {
+  testWidgets('an organiser-hidden profile is told so; interests bring suggestions without speakers or open meetings', (tester) async {
     await pumpScreen(
       tester,
       const MeetScreen(),
@@ -39,8 +39,10 @@ void main() {
         profile: const Profile(name: 'Ulrik', onboarded: true, visible: false, interests: ['data', 'retail']),
       ),
     );
-    expect(find.textContaining("You're hidden"), findsOneWidget);
-    expect(find.text('Change'), findsOneWidget);
+    // Out of the list means an organiser took her out — it is not a switch
+    // she can flip, so there is nothing to send her to (2026-12-16).
+    expect(find.textContaining('taken you out of the attendee list'), findsOneWidget);
+    expect(find.text('Change'), findsNothing);
     expect(find.text('Suggested for you'), findsOneWidget);
     // p1 (data) is suggested; p9 has an open meeting and p3 is a speaker.
     expect(find.text('Data & measurement'), findsOneWidget);

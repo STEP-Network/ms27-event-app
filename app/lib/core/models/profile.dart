@@ -80,7 +80,10 @@ abstract class Profile with _$Profile {
     'company': company.isEmpty ? null : company,
     'workType': workType.isEmpty ? null : workType,
     'interests': interests,
-    'directoryVisible': visible,
+    // `directoryVisible` is deliberately absent (2026-12-16). Being in the
+    // attendee list is covered by the ticket terms and taking somebody out
+    // is an organiser action, so the server ignores the field — sending it
+    // anyway only kept a dead value travelling on every profile save.
     'fieldVisibility': {'title': showTitle, 'company': showCompany, 'photo': showPhoto},
   };
 
@@ -91,7 +94,6 @@ abstract class Profile with _$Profile {
       title == other.title &&
       company == other.company &&
       workType == other.workType &&
-      visible == other.visible &&
       showTitle == other.showTitle &&
       showCompany == other.showCompany &&
       showPhoto == other.showPhoto &&
@@ -141,11 +143,6 @@ abstract class AuthSession with _$AuthSession {
       features: {for (final e in (features ?? const {}).entries) e.key as String: e.value == true},
     );
   }
-
-  /// True when the purchase settled lead sharing, so the app must not ask and
-  /// Settings shows the answer as read-only. A missing source (an older
-  /// server, or no ticket at all) counts as askable.
-  bool get leadConsentFromTicket => leadConsentSource == 'ticket';
 
   /// `features.leads` / `features.checkin` from `GET /me` (role-gated screens).
   bool feature(String key) => features[key] ?? false;

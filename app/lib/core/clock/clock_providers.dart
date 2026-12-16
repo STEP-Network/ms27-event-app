@@ -72,8 +72,9 @@ String nowLabel(Ref ref) {
 /// True from midnight after the event day (post-event states: NPS prompt,
 /// recordings, "after the event" copy). Moves with `event_config.eventDate`.
 ///
-/// `keepAlive`: the push service listens to it for the end-of-day NPS prompt
-/// and is itself kept alive, so an autoDispose one would be torn down and
-/// rebuilt around a listener that is meant to outlive every screen.
-@Riverpod(keepAlive: true)
+/// Deliberately NOT `keepAlive`: it watches `eventNow`, which watches the
+/// ticking `now` stream, and an immortal provider here would keep that timer
+/// running for the life of the process. The one keepAlive caller takes the
+/// lint exemption at its own call site instead (`push_service.dart`).
+@riverpod
 bool isAfterEvent(Ref ref) => !ref.watch(eventNowProvider).isBefore(ref.watch(eventConfigProvider).endOfDay);

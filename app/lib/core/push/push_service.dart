@@ -121,6 +121,13 @@ void mockPushBridge(Ref ref) {
     if (gate?.inApp == true) server.startScripted();
   }, fireImmediately: true);
   // End of the day on the dev clock: the NPS prompt the server would push.
+  //
+  // `isAfterEvent` stays autoDispose on purpose — it watches the ticking
+  // clock, and an immortal one would hold that timer open for the life of
+  // the process. Listening to it from here is the exception the lint cannot
+  // see: this bridge exists only in the mock backend, it has no state of its
+  // own to lose, and the listener is what the scripted demo hangs on.
+  // ignore: only_use_keep_alive_inside_keep_alive
   ref.listen(isAfterEventProvider, (_, after) {
     if (after && ref.read(appGateProvider)?.inApp == true) server.sendNpsPrompt();
   });

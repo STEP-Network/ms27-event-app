@@ -193,4 +193,5 @@ Demo-programmet fra udviklingen er fjernet (15. december 2026), så knappen nede
 
 Det tekniske overblik, altså API, database og hvilke filer der gør hvad, står i portalens
 `docs/attendee-app.md`. Hvad der skal til for at komme i App Store og Google Play, står i
-`docs/klar-til-launch.md` ved siden af denne fil.
+`docs/klar-til-launch.md` ved siden af denne fil. Hvad I trykker på, på selve dagen, står i
+`docs/beredskab-eventdagen.md`.

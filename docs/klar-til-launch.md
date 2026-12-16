@@ -1,268 +1,270 @@
 # Klar til TestFlight og produktion
 
-Arbejdsdokument. Skrevet 15. december 2026 og afløser `docs/go-live.md`, som var fra
-26. oktober og forkert fem steder. Alt herunder er **målt**, ikke hentet fra et
-dokument — hvor noget ikke kan måles, står der hvordan vi finder ud af det.
+Arbejdsdokument. Opdateret **16. december 2026**. Alt herunder er målt, ikke
+hentet fra et dokument — hvor noget ikke kan måles, står der hvordan vi finder
+ud af det.
 
-**Eventet er torsdag 28. januar 2027.** Indsendelse til butikkerne bør ske midt i
-januar, fordi Apple og Google kan bruge dage på en gennemgang, og en afvisning
-koster en runde mere. Det giver cirka **fire uger** fra i dag.
+**Eventet er torsdag 28. januar 2027.** Indsendelse til butikkerne bør ske midt
+i januar, fordi Apple og Google kan bruge dage på en gennemgang, og en afvisning
+koster en runde mere. Det giver cirka **fire uger**.
+
+Ved siden af denne fil: `beredskab-eventdagen.md` (hvad du trykker på, på
+dagen) og `indhold-og-datakilder.md` (hvem retter hvad, og hvor).
 
 ---
 
-## 1. Hvad der virker i dag
+## 1. Hvad virker i dag
 
 | Tjek | Resultat |
 |---|---|
-| Appens tests | **417 grønne** |
+| Appens tests | **421 grønne** |
 | Appens kodeanalyse | ren |
-| Portalens tests | **647 grønne** |
+| Portalens tests | **658 grønne** |
 | Portalens typetjek | rent |
-| Kravspecen, deltagerdelen (§4) | 21 af 25 krav opfyldt med tests bag |
-| Kravspecen, admindelen (§5) | 7 af 10 krav opfyldt |
+| Ende-til-ende på simulatoren mod udviklingsdatabasen | **grøn, 2 min 38 s, 23 skærmbilleder** |
+| Link-revision over hele portalen | 1 kendt, allerede eksisterende fejl |
+| Kravspecen §4 / §5 | 21 af 25 og 7 af 10 opfyldt med tests bag |
 
-De fire halve krav i §4 mangler tre steder **indhold**, ikke kode: lokaleplanen
-(§4.8) og helpdesk-nummeret (§4.19).
+Ende-til-ende-kørslen går hele vejen: find billet → samtykke → opsætning →
+program → tilføj → book plads → Min dag → billet → mød en anden → anmod om møde
+→ accepter → chat → gem kontakt → bedøm → log ud → log ind igen.
 
-Dansk er ikke et problem i appen: **593 af 593 tekster er oversat**, og de 31, der
-står ens, er ord som "ok", "live" og "Masterclass". Programmet er oversat der,
-hvor oversættelse betyder noget — de ni titler, der står ens, er talernes navne.
-Det, der mangler dansk, er de seedede lister og indholdsdokumenter i databasen.
+**På udviklingsdatabasen ligger nu det rigtige program**: 27 sessioner, alle
+udgivet, med rigtige tider, talere, billeder og bio. De to rigtige oplægstitler,
+der er landet på hjemmesiden — Karen Nelson-Field og Alistair Dent — er med, og
+deres abstracts også.
 
-## 2. De tre ting der ikke kan vente
+## 2. Tre fejl rettet i dag, som hver især ville have kostet en TestFlight-dag
 
-### 2.1 Få koden væk fra denne ene computer ✅ (portalen) / ❌ (appen)
+**Appens produktionsadresse manglede `www`.** `mediasummit.io` sender et 308
+videre til `www.mediasummit.io`, og Dart følger det på en hentning men ikke på
+en indsendelse. Programmet ville altså være læst fint, mens login, tilmelding,
+booking, møder, beskeder, lead-scanning og bedømmelser alle fejlede. Det ville
+have lignet "API'et er i stykker". Rettet fire steder mere og spærret med to
+tests.
 
-Portalens gren lå **158 commits** foran sin kopi på GitHub, hvis seneste var fra
-16. oktober. Alt siden da lå ét sted. **Det er sendt op nu, og repoet er privat**
-(både siden og API'et svarer 404 til en anonym bruger).
+**Hvert eneste talerbillede pegede på en filsti på telefonen.** Hjemmesiden
+gemmer dem som `/speakers/navn.jpg`, og appens billedindlæser læser en indledende
+skråstreg som "en fil på denne telefon". Ni talere, ingen fejlmeddelelse, bare
+ingen ansigter.
 
-**Appen har stadig ingen sikkerhedskopi overhovedet.** `MS27-event-app` har ingen
-GitHub-forbindelse — hele produktet, 398 kodefiler, findes på denne disk alene.
-Det skal løses. Du bestemmer hvordan: et privat GitHub-repo under STEP-Network,
-eller noget helt andet.
+**Partnerbjælken kunne ikke slukkes.** Samme fejltype som chat-flaget i går:
+kontakten fandtes, intet læste den. Trak en sponsor sig på dagen, var der ingen
+anden udvej end en ny version i App Store.
 
-→ **Tjek samtidig i Vercel:** om der er bygget en preview-version af grenen, og om
-`DATABASE_URL` på "Preview"-miljøet peger på produktionsdatabasen. Gør den det,
-kan en preview-version nå rigtige data.
+## 3. Og én, der ville have ødelagt produktionssætningen
 
-### 2.2 Start Apple-tilmeldingen i dag ❌
+Det her er dagens vigtigste fund, og det står i Drizzles egen kildekode:
 
-Apple Developer Program som **organisation** koster 99 USD om året og tager **2
-dage til 2 uger**, fordi det kræver et D-U-N-S-nummer først. Det er den eneste
-post på hele listen med uafvendelig ventetid, og **intet på iOS kan testes før
-den er på plads** — ikke én signeret bygning.
+```js
+if (!lastDbMigration || Number(lastDbMigration.created_at) < migration.folderMillis)
+```
 
-Google Play Console (organisation, 25 USD én gang, dage til 2 uger) kan vente en
-smule, men ikke meget.
+En databaseændring køres **kun**, hvis dens tidsstempel er nyere end den
+nyeste, der allerede er registreret. Da filerne blev omnummereret den 14.
+december, flyttede filnavnene sig, men tidsstemplerne gjorde ikke — **otte af
+dem står nu ældre end en fil med et lavere nummer.**
 
-### 2.3 Privatlivspolitikken dækker ikke appen ❌
+Hvad det allerede har kostet: på udviklingsdatabasen blev tre ændringer aldrig
+kørt, og portalens Inventory-side har svaret med en serverfejl lige siden, mens
+værktøjet hver gang meldte "gennemført". Jeg kørte det i dag, og det meldte
+"gennemført" igen.
 
-Siden **findes og er live** — `mediasummit.io/privatlivs-og-cookiepolitik` svarer
-200, og appen linker allerede til den fra samtykkeskærmen. Det punkt kan streges
-fra den gamle liste.
+Hvad det ville have kostet på produktionen: **syv af de tolv ventende ændringer
+ville være sprunget over i stilhed** — heriblandt de to, der opretter tabellerne
+som de fem sidste bagefter ændrer i. Enten var kørslen stoppet halvvejs, eller
+også var databasen endt i en tilstand, API'et ikke kan betjene, med en grøn log.
 
-Men teksten handler kun om nyhedsbrevet og hjemmesiden. Den nævner ikke med ét
-ord: appen, ConferenceManager, notifikationer, deltagerlisten, deling med stande,
-profilbilleder, chatten, hvor længe noget gemmes, eller hvem der er dataansvarlig
-for appens behandling.
+Rettet: `scripts/app-migrate.ts` afgør hvad der mangler ud fra **indholdets
+fingeraftryk** i stedet for tidsstemplet, kører i tørkørsel som standard, og
+siger højt hvor mange af dem det gamle værktøj ville have sprunget over. De tre
+manglende er kørt på udviklingsdatabasen, og serverfejlen er væk.
 
-Det er to problemer på én gang: oplysningspligten i artikel 13, og at begge
-butikker får netop det link og tjekker, at det dækker det, I har erklæret. **Jeg
-kan skrive udkastet til afsnittet om appen** — hvad der indsamles, hvorfor, hvor
-længe og hvem der er ansvarlig. Det skal derefter godkendes af den, der ejer
-billetbetingelserne.
+## 4. De tre ting, der ikke kan vente
+
+### 4.1 Appen har stadig ingen sikkerhedskopi ❌
+
+Portalens kode ligger sikkert på GitHub i et privat repo (bekræftet: 404 til en
+anonym bruger). **`MS27-event-app` har stadig ingen GitHub-forbindelse** — hele
+produktet, knap 400 kodefiler, findes på denne ene disk. Det kræver, at du
+opretter et privat repo; jeg kan ikke gøre det alene. Byggekontrollen ligger
+klar i repoet og begynder at virke den dag forbindelsen findes.
+
+### 4.2 Apple-tilmeldingen ❌
+
+Apple Developer Program som organisation: 99 USD/år, **2 dage til 2 uger**,
+kræver et D-U-N-S-nummer først. Det er den eneste post med uafvendelig
+ventetid, og **intet på iOS kan testes før den er på plads.** Google Play
+Console (25 USD, dage til 2 uger) kan vente en smule.
+
+### 4.3 Privatlivspolitikken dækker ikke appen ❌
+
+Siden findes og er live, og appen linker allerede til den. Men teksten handler
+kun om nyhedsbrevet og hjemmesiden: den nævner ikke appen, ConferenceManager,
+notifikationer, deltagerlisten, deling med stande, profilbilleder, chatten,
+opbevaringstid eller hvem der er dataansvarlig for appens behandling.
+
+To problemer i ét: oplysningspligten i artikel 13, og at begge butikker får
+netop det link og tjekker, at det dækker det, I har erklæret. **Jeg kan skrive
+udkastet** — det skal derefter godkendes af den, der ejer billetbetingelserne.
 
 ---
 
-## 3. Kun dig — før en TestFlight-bygning
+## 5. Kun dig — før en TestFlight-bygning
 
-- [ ] **Apple Developer Program**, organisation. Se 2.2.
+- [ ] **Apple Developer Program**, organisation (4.2).
 - [ ] **App ID** for `dk.stepnetwork.ms27App` med **Push Notifications** slået til.
-- [ ] **App Store Connect-post** oprettet: navn, sprog, kategori, SKU.
-- [ ] **APNs-nøgle (.p8)** og dens nøgle-id. Apple viser filen én gang. Gem den.
+- [ ] **App Store Connect-post**: navn, sprog, kategori, SKU.
+- [ ] **APNs-nøgle (.p8)** og dens nøgle-id. Apple viser filen én gang.
 - [ ] **De fire CM-variabler i Vercel** (Production og Preview):
-      `CM_ADMIN_API_URL`, `CM_REST_API_URL`, `CM_API_USERNAME`, `CM_API_PASSWORD`.
-      Uden dem kan ingen rigtig deltager logge ind — testerne ser en tom app.
-- [ ] **To hemmeligheder genereret én gang** og aldrig skiftet bagefter:
-      `APP_SESSION_PEPPER` og `APP_TICKET_QR_SECRET` (mindst 32 tegn).
-      Skifter du den sidste efter lancering, holder alle billet-QR-koder op med
-      at virke på de telefoner, de allerede ligger på.
-- [ ] **`PORTAL_EMAIL_MODE=live`.** Standardværdien er `dev`, som sender hver
-      eneste login-kode til én postkasse.
-- [ ] **Beslut datacenter-spørgsmålet.** Både databasen og API'et kører i `iad1`
-      (USA). Kravspecen §10 kræver EU. Det er en juridisk beslutning, og den
-      bliver dyrere at træffe, når der ligger rigtige deltagerdata.
-- [ ] **Godkend privatlivsmærkaterne** til App Store. De er allerede skrevet
-      (`app/README.md`); du skal læse dem igennem og stå inde for dem.
+      `CM_ADMIN_API_URL`, `CM_REST_API_URL`, `CM_API_USERNAME`,
+      `CM_API_PASSWORD`. Uden dem kan ingen rigtig deltager logge ind.
+      Du kan nu se det udefra: `/api/v1/health` svarer med `cm.configured`.
+- [ ] **To hemmeligheder genereret én gang** og aldrig skiftet:
+      `APP_SESSION_PEPPER` og `APP_TICKET_QR_SECRET` (mindst 32 tegn). Skifter
+      du den sidste efter lancering, holder alle billet-QR-koder op med at virke.
+- [ ] **`PORTAL_EMAIL_MODE=live`.** Standarden `dev` sender hver eneste
+      login-kode til én postkasse.
+- [ ] **Beslut datacenter-spørgsmålet.** Database og API kører i `iad1` (USA);
+      kravspecen §10 kræver EU. Juridisk beslutning, og den bliver dyrere at
+      træffe, når der ligger rigtige deltagerdata. Står nu som det eneste
+      uafklarede punkt i kravspecens §12 om hosting.
+- [ ] **Godkend privatlivsmærkaterne** til App Store (`app/README.md`).
+- [ ] **Vælg en adresse og en sekscifret kode** til Apples anmelder. Mekanikken
+      er bygget: adressen i `APP_DEMO_EMAILS`, koden i `APP_DEMO_CODE`, ingen
+      postkasse. `/api/v1/health` viser `demoSignIn`, så ingen glemmer at slukke
+      den igen.
 
-**Afgjort 15. december:** anmelderen logger ind med en **fast demokode**, ikke en
-postkasse. Den er bygget nu (se 5.1) — du skal bare vælge en adresse og en
-sekscifret kode, når tiden kommer.
-
-## 4. Kun dig — før en offentlig udgivelse
+## 6. Kun dig — før en offentlig udgivelse
 
 - [ ] **Google Play Console**, organisation.
-- [ ] **Play-post oprettet og Play App Signing slået til.** Opret
-      upload-nøglen og gem den et sted, der overlever en død computer.
+- [ ] **Play-post og Play App Signing.** Opret upload-nøglen og gem den et sted,
+      der overlever en død computer.
 - [ ] **En supportkontakt** — mail eller side.
-- [ ] **Butikstekster**: kort og lang beskrivelse samt søgeord, **på både engelsk
-      og dansk** (begge sprog ligger i appen, så begge sider bør findes).
-- [ ] **Aldersvurdering** på begge butikker, og Googles "Data safety"-formular
-      underskrevet.
-- [ ] **Firebase-projekt** under STEPs Google-konto, Android-appen registreret med
-      `dk.stepnetwork.ms27_app`, og service-konto-nøglen hentet. Kun til
-      Android-notifikationer; iOS taler direkte med Apple.
-- [ ] **Beslut om der skal være fejlrapportering** (Sentry). Der er ingen i dag —
-      hverken i appen eller i API'et. At udgive uden er et valg, men det bør være
-      et bevidst valg.
+- [ ] **Butikstekster**: kort og lang beskrivelse og søgeord, på engelsk **og**
+      dansk.
+- [ ] **Aldersvurdering** på begge butikker, og Googles "Data safety" underskrevet.
+- [ ] **Firebase-projekt** under STEPs Google-konto; Android-appen registreret
+      som `dk.stepnetwork.ms27_app`; service-konto-nøglen hentet. Kun til
+      Android-notifikationer — iOS taler direkte med Apple.
+- [ ] **Beslut om der skal være fejlrapportering** (Sentry). Der er ingen i dag,
+      hverken i appen eller API'et. At udgive uden er et valg, men bør være et
+      bevidst et.
 
-## 5. Mig — kode og konfiguration
+## 7. Mig — hvad der er lavet i dag
 
-### 5.1 Lavet i dag
+- De tre fejl i afsnit 2 og migrationsfælden i afsnit 3.
+- **Det rigtige program ind i appen** på udviklingsdatabasen: rigtige titler
+  hvor de findes, abstracts, billeder, bio — og de 10 solgte kladder udgivet, så
+  Masterclass-fanen ikke er tom, når du prøver appen. Sporet `pm` hedder nu
+  "Insights, Growth & Innovation" i appen, som på hjemmesiden.
+- **Ende-til-ende-testen er grøn igen.** Den fejlede på to ting, der begge var
+  rigtige fejl: fixtur-scriptet fortalte aldrig appen, at det havde oprettet
+  noget, og en efterladt blokering fra en tidligere manuel test gjorde to
+  testdeltagere usynlige for hinanden for altid.
+- **Byggekontrol i begge repoer.** Der var ingen, fire uger før en fast dato, og
+  portalens typetjek kan ikke fejle en bygning (den indstilling er slået fra med
+  vilje). Kontrollerne kræver ingen hemmeligheder.
+- **Link-revisionen fejlede kun på 404 og lod en serverfejl passere.** Nu fejler
+  den på alt fra 400 og op — det var sådan Inventory-fejlen blev fundet — og den
+  gennemgår nu appens 20 adminsider, som intet nogensinde havde hentet.
+- **`/health` fortæller nu om ConferenceManager**, `.env.example` er komplet, og
+  `cm-setup.ts` nægter at køre: dens adresse har aldrig eksisteret, og en kørsel
+  ville have omstillet den rigtige ConferenceManager-konto til at sende
+  tilmeldinger ind i en 404.
+- **Beredskabsplanen** til eventdagen er skrevet (`beredskab-eventdagen.md`), og
+  hver handling i den er efterprøvet mod koden.
+- **Dokumentationen passer med koden igen.** 57 steder henviste til
+  databaseændringer med numre, der i dag peger på andre filer; `CLAUDE.md`
+  modsagde sig selv om hvilket sprog appen er skrevet i; kravspecen sagde React
+  Native tre steder; `app/README.md` tilbød Apples anmelder en kode, der ikke
+  findes i en butiksbygning. `KRAVSPEC.pdf` er slettet — den var fra 8. oktober
+  og modsagde Markdown-filen.
 
-- **Chat kan slukkes fra portalen igen.** Kravspec §11 nævner 1:1-chat som det
-  andet, der skæres, "feature flags, no code change" — men intet læste flaget.
-  Rammer man tiden i januar, var det blevet en kodeændring og en ny indsendelse.
-  Nu sidder låsen på ruten, så den også dækker et notifikations-tryk og et dybt
-  link, ikke kun knappen.
-- **En fejl fundet undervejs:** trykkede man "Besked" på en person, man var gået
-  ind på fra Min dag, fandtes ruten ikke, og man blev smidt ud i programmet.
-- **Slides og optagelser blev skjult, selv når de var udgivet** — standardværdien
-  i appen var "fra", mens serveren udgiver "til". Udgivelsestidspunktet styres
-  alligevel på serveren, så flaget er en nødbremse, ikke en port.
-- **Samtykket kan nu fremvises.** Registreringen har virket siden 24. november,
-  men ingen læste den tilbage: den var ikke i deltagerens eget dataudtræk, der var
-  ingen adminvisning, og en kontosletning slukkede synligheden helt uden et spor.
-  Det er den halvdel af artikel 7 der tæller. Samtykkebeviset har nu også sin egen
-  opbevaringsregel — tre år efter eventet, mens driftslogfilerne ryger efter ét.
-- **Apples anmelder kan logge ind uden en postkasse.** En fast kode, der kun
-  virker for de adresser, du sætter på listen. Alt andet er uændret: udløb,
-  engangsbrug, fem forsøg og hastighedsgrænsen gælder stadig. `/api/v1/health`
-  viser `demoSignIn`, så ingen behøver huske, at den stadig er tændt.
-- **Den røde ende-til-ende-test er rettet.** Den talte 24 demosessioner, der ikke
-  findes mere. Værre endnu: en af dens kontroller gik igennem på en **tom** liste
-  og ville have meldt grønt over ingenting. Den hviler nu på sine egne data.
+## 8. Mig — hvad der er tilbage
 
-### 5.2 Tilbage, og det største først
-
-- [ ] **Læg API-grenen sammen med `main` og udgiv den.** Dette er den hårde
-      blokering: `mediasummit.io/api/v1/health` svarer med hjemmesidens HTML, ikke
-      JSON — **API'et findes ikke i produktion**. En TestFlight-bygning peger
-      derhen, så testerne ville få en tom app. Grenen er 100 commits foran og 3
-      bagud, **uden én overlappende fil**, så sammenlægningen er næsten
-      konfliktfri. (Den gamle liste sagde 61 commits. Det var forkert.)
-- [ ] **Kør migrationerne 0035–0046 på produktionsdatabasen** — tolv stykker, alle
-      kun tilføjende. Se afsnit 7: tallet skal bekræftes, ikke tros.
-- [ ] **Skift `aps-environment` til `production`.** Én linje, men den skal ske
-      *sammen med* `APNS_ENV=production` på serveren, og den ødelægger
-      notifikationer på en telefon i kabel — så det er det allersidste før den
-      første upload.
-- [ ] **`FCM_MODE=live` og `APNS_MODE=live`.** Begge står på `dry`, som melder
+- [ ] **Læg API-grenen sammen med `main` og udgiv den.** Den hårde blokering:
+      `mediasummit.io/api/v1/health` svarer stadig med hjemmesidens HTML, så
+      **API'et findes ikke i produktion**, og en TestFlight-bygning peger derhen.
+      Grenen er konfliktfri mod `main` (efterprøvet).
+- [ ] **Kør de ventende migrationer på produktionen** — med det nye værktøj, ikke
+      med `drizzle-kit`. Se afsnit 3 og afsnit 9.
+- [ ] **Skift `aps-environment` til `production`**, sammen med
+      `APNS_ENV=production`. Allersidst før første upload: det ødelægger
+      notifikationer på en telefon i kabel.
+- [ ] **`FCM_MODE=live` og `APNS_MODE=live`.** Begge står på `dry` og melder
       notifikationer sendt, mens intet forlader serveren.
 - [ ] **Opret `android/key.properties`.** Indtil den findes, signerer
-      `flutter build appbundle --release` **med fejlnøglen** og skriver kun en
-      advarsel. Play afviser filen ved upload.
-- [ ] **Afgør app-id'et endeligt.** `build.gradle.kts:32` kalder stadig
-      Android-id'et en pladsholder, mens `go-live.md` kaldte det permanent. Den
-      første upload til en af butikkerne fryser det for altid.
-- [ ] **Hæv versionsnummeret** før hver upload. Det står stadig på `1.0.0+1`, og
-      App Store Connect afviser et nummer, der er brugt før.
-- [ ] **Firebase-værdierne ind i `app/env/prod.json`**, når projektet findes. Uden
-      dem registrerer Android slet ingen notifikationer — og appen **fejler
-      stille**, uden en eneste fejlmeddelelse.
-- [ ] **Tjek signeringen på det første arkiv.** Projektet har ingen eksplicit
-      signeringsindstilling og arver `iPhone Developer`; et distributionsarkiv vil
-      have `Apple Distribution`.
-- [ ] **Skærmbilleder** til begge butikker, når det rigtige program er inde.
-      Værktøjet findes; billederne gør ikke. Google mangler desuden et
-      **1024×500 forsidegrafik** og et 512×512 ikon, som intet værktøj laver, og
-      som ikke står på nogen gammel tjekliste.
-- [ ] **Svar for Firebase i Apples spørgsmål om tredjeparts-SDK'er**, eller fjern
-      Firebase fra iOS-bygningen. Koden er med i iPhone-appen, selv om den aldrig
-      bruges der.
-- [ ] **Overvej `USE_EXACT_ALARM` i stedet for `SCHEDULE_EXACT_ALARM`.** Google
-      kigger ekstra på den sidste.
+      udgivelsesbygningen med fejlnøglen og skriver kun en advarsel.
+- [ ] **Hæv versionsnummeret** før hver upload (`1.0.0+1` i dag).
+- [ ] **Firebase-værdierne ind i `app/env/prod.json`**, når projektet findes.
+- [ ] **Tjek signeringen på det første arkiv** — projektet arver
+      `iPhone Developer`; et distributionsarkiv vil have `Apple Distribution`.
+- [ ] **Skærmbilleder** til begge butikker, og Googles 1024×500 forsidegrafik og
+      512×512 ikon, som intet værktøj laver.
+- [ ] **Svar for Firebase** i Apples spørgsmål om tredjeparts-SDK'er, eller fjern
+      Firebase fra iOS-bygningen.
 
-### 5.3 Ting jeg ville tage, hvis der bliver tid
+## 9. Indhold — fra dem der planlægger eventet
 
-- [ ] **§5.3: en afvist sponsorbesked siger det ikke til sponsoren.** Begrundelsen
-      kan læses, hvis sponsoren selv logger ind. Der sendes ingen mail.
-- [ ] **§5.5: en arrangør kan ikke aflyse et møde** eller skjule en chatbesked.
-      Eneste vej er at slette hele kontoen.
-- [ ] **Intet overvåger noget.** Ingen fejlrapportering, ingen oppetidsovervågning,
-      ingen vagtplan, og ingen `runbook-event-day.md`. `/api/v1/health` er godt
-      bygget og ingen kigger på det.
-- [ ] **Belastningstesten findes ikke.** Spidsbelastningen når dørene åbner er
-      aldrig simuleret. Og Neons "skrue ned til nul" skal slås fra inden januar,
-      ellers rammer den første forespørgsel om morgenen en kold start.
-- [ ] **`flutter test` fra rodmappen skriver "Test directory not found" og
-      afslutter med kode 0.** Kører en automatisk bygning den fra det forkerte
-      sted, melder den en grøn testkørsel, der aldrig fandt sted.
+Intet herunder kræver en ny app-version.
 
-## 6. Indhold — fra dem der planlægger eventet
-
-Intet herunder kræver en ny app-version. En rettelse i portalen er ude hos
-deltagerne på under et minut.
-
-- [ ] **Udgiv de solgte masterclasses og breakouts.** De oprettes automatisk som
-      **kladder**, og en kladde er usynlig. Lige nu er der **ingen udgivet
-      masterclass**, så fanen Masterclass er tom for en deltager. Nogen skal
-      trykke udgiv.
-- [ ] **Oplægstitler.** De findes ikke på Monday-tavlen, så appen viser talerens
-      navn som titel, præcis som hjemmesiden. **To rigtige titler er netop landet**
-      på hjemmesiden — Karen Nelson-Field og Alistair Dent, sidstnævnte med både
-      billede og bio. De skal hentes ind i appen (se afsnit 8).
-- [ ] **Jakob Ellemann-Jensen mangler stadig en bio.** De otte andre har.
+- [ ] **Jakob Ellemann-Jensen mangler en bio.** De ti andre har. (Billeder: 11 af 11.)
+- [ ] **Oplægstitler.** To af ni findes. De kommer ind i appen, når de står på
+      hjemmesiden — ikke ved at skrive dem i portalen, se nedenfor.
 - [ ] **Lokaleplanen** tegnet op efter den endelige plan fra CEC og The Hangar.
-- [ ] **Mødelokaler.** `meeting_locations` er tom, og **indtil der står ét lokale,
-      kan ingen bede om et møde.**
-- [ ] **Sponsorlogoer** i en lys og en mørk udgave, plus standnumre.
-- [ ] **Det rigtige helpdesk-nummer.** Der står `+45 12 34 56 78` i dag, og det er
-      et trykbart telefonlink — en deltager kan ringe til et opdigtet nummer.
+- [ ] **Mødelokaler** under Meetings. Listen er tom, og **indtil der står ét
+      lokale, kan ingen bede om et møde.**
+- [ ] **Sponsorlogoer** i lys og mørk udgave, plus standnumre.
+- [ ] **Det rigtige helpdesk-nummer.** `+45 12 34 56 78` i dag, og det er et
+      trykbart telefonlink.
 - [ ] **Praktisk info**: døre, garderobe, wifi, mad, kontakter.
-- [ ] **Dansk oversættelse af de seedede lister og indholdsdokumenter.** Det er
-      redaktionelt arbejde uden teknisk blokering — og det eneste punkt på listen
-      uden en ejer.
+- [ ] **Dansk oversættelse af de seedede lister.** Appens egne tekster og
+      programmet er oversat; listerne er ikke. Det eneste punkt uden en ejer.
+- [ ] **Dansk navn til sporet `pm`,** hvis "Insights, Growth & Innovation" ikke
+      skal stå på engelsk i den danske udgave. De tre andre spor er oversat.
 
-## 7. Det vi ikke ved
+**Ét forbehold om oplægstitler:** de 17 hovedscene- og pauserækker styres af en
+fil i koden, og en titel skrevet i portalen overlever ikke næste kørsel af
+importen. Den rigtige titel hører hjemme på hjemmesiden. De solgte masterclasses
+og breakouts er omvendt helt jeres — dem rører importen ikke.
 
-**Hvad produktionsdatabasen allerede har kørt.** Alle dokumenter er forkerte om
-det, inklusive den gamle `go-live.md`, fordi migrationerne blev omnummereret den
-14. december. Mit bedste bud er, at 0000–0034 er kørt og **0035–0046 mangler** —
-tolv stykker. Men Drizzle genkender en migration på **indholdets fingeraftryk**,
-ikke på filnavnet, så det eneste rigtige svar står i tabellen
-`drizzle.__drizzle_migrations` på produktionsdatabasen. **Det skal læses, før der
-køres noget** — og det gør vi sammen, fordi `DATABASE_URL` peger på produktion.
+## 10. Det vi ikke ved
 
-**Om der kører en preview-version af API-grenen i Vercel.** Se 2.1.
+**Hvad produktionsdatabasen allerede har kørt.** Det eneste rigtige svar står i
+tabellen `drizzle.__drizzle_migrations` på produktionen. Det nye værktøj kan
+læse det uden at skrive noget, men `DATABASE_URL` peger på produktion, så det
+gør vi sammen. Efter afsnit 3 er det ikke længere en formalitet: det er den
+tabel, der afgør om sætningen i produktion lykkes eller ødelægger databasen.
 
-## 8. Rækkefølge
+**Om der kører en preview-version af API-grenen i Vercel**, og om `DATABASE_URL`
+på Preview-miljøet peger på produktionsdatabasen. Det kan du se under
+Deployments og Settings → Environment Variables.
 
-**Denne uge (15.–19. december)**
-1. Appen får en sikkerhedskopi (2.1).
-2. Apple-tilmeldingen sat i gang (2.2) — ventetiden løber imens.
-3. Jeg skriver udkastet til privatlivspolitikkens app-afsnit (2.3).
-4. Vi læser `drizzle.__drizzle_migrations` på produktion sammen (7).
-5. Jeg henter de to nye oplægstitler og Alistairs billede og bio ind i appen.
+## 11. Rækkefølge
 
-**Ugen efter (22.–31. december)**
-6. API-grenen lægges sammen med `main`, migrationerne køres, API'et udgives — og
-   `mediasummit.io/api/v1/health` svarer med JSON. Alt iOS afhænger af det.
-7. Variablerne ind i Vercel (afsnit 3), inklusive de tre, der fejler stille.
-8. Indholdet lægges ind, og de solgte sessioner udgives (6).
+**Resten af denne uge**
+1. Appen får en sikkerhedskopi (4.1).
+2. Apple-tilmeldingen sat i gang (4.2) — ventetiden løber imens.
+3. Jeg skriver udkastet til privatlivspolitikkens app-afsnit (4.3).
+4. Vi læser `drizzle.__drizzle_migrations` på produktionen sammen (10).
+
+**Ugen efter**
+5. API-grenen lægges sammen med `main`, migrationerne køres med det nye værktøj,
+   API'et udgives — og `mediasummit.io/api/v1/health` svarer med JSON. Alt iOS
+   afhænger af det.
+6. Variablerne ind i Vercel (afsnit 5), inklusive de tre, der fejler stille.
+7. Indholdet lægges ind (afsnit 9).
 
 **Første uge af januar**
-9. Første signerede bygning, `aps-environment` skiftet, TestFlight internt.
-10. Skærmbilleder af det rigtige program, butikstekster, aldersvurdering.
-11. Notifikationer afprøvet på en rigtig telefon, begge platforme.
+8. Første signerede bygning, `aps-environment` skiftet, TestFlight internt.
+9. Skærmbilleder af det rigtige program, butikstekster, aldersvurdering.
+10. Notifikationer afprøvet på en rigtig telefon, begge platforme.
 
 **Midt i januar**
-12. Indsendelse, med plads til én afvisning før eventet.
+11. Indsendelse, med plads til én afvisning før eventet.
 
 ---
 
-Det tekniske overblik — API, database, og hvilke filer der gør hvad — står i
-portalens `docs/attendee-app.md`. Hvor appens indhold kommer fra, og hvem der
-retter hvad i portalen, står i `docs/indhold-og-datakilder.md` ved siden af denne
-fil.
+Det tekniske overblik — API, database, adminsider og vedligeholdelsesscripts —
+står i portalens `docs/attendee-app.md`.

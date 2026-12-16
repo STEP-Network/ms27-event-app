@@ -40,6 +40,8 @@ The prototype is a frozen reference artefact, not a codebase to evolve. Don't re
 
 - `docs/klar-til-launch.md` — the Danish working document: what is left for TestFlight and production, split into what only the owner can do and what is code. Measured, not claimed. Start here.
 - `docs/indhold-og-datakilder.md` — where each kind of content comes from and who edits it where.
+- `docs/beredskab-eventdagen.md` — the event-day runbook, in Danish: which admin page and which
+  button for each thing that can go wrong on 28 January.
 - The portal's `docs/attendee-app.md` — API, schema, admin pages, the maintenance scripts.
 
 ## Constraints Claude would otherwise miss

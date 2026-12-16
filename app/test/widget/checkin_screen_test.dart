@@ -23,7 +23,11 @@ void main() {
 
   testWidgets('first scan shows the big welcome result; a repeat is flagged in warn copy', (tester) async {
     when(() => repo.scan(qrPayload: any(named: 'qrPayload'), ticketNo: any(named: 'ticketNo'))).thenAnswer(
-      (_) async => CheckinResult(firstName: 'Jonas', lastName: 'Sørensen', company: 'Nordic Retail Group', ticketType: 'Attendee', checkedInAt: DateTime(2027, 1, 28, 8, 2)),
+      // 07:02 UTC is 08:02 in Copenhagen, which is what the screen renders:
+      // `EventFormat.time` formats in the EVENT's zone, not the device's. Written
+      // as a local `DateTime(…, 8, 2)` this passed in Denmark and failed on a UTC
+      // runner — the test was wrong, not the screen (2026-12-16).
+      (_) async => CheckinResult(firstName: 'Jonas', lastName: 'Sørensen', company: 'Nordic Retail Group', ticketType: 'Attendee', checkedInAt: DateTime.utc(2027, 1, 28, 7, 2)),
     );
     await pump(tester, 'MS27|01001|MOCKMOCKMOCKMOCK');
     await tester.pump();
@@ -39,7 +43,7 @@ void main() {
     expect(find.text('1'), findsOneWidget, reason: 'this-device counter');
 
     when(() => repo.scan(qrPayload: any(named: 'qrPayload'), ticketNo: any(named: 'ticketNo'))).thenAnswer(
-      (_) async => CheckinResult(firstName: 'Jonas', lastName: 'Sørensen', alreadyCheckedIn: true, checkedInAt: DateTime(2027, 1, 28, 8, 2)),
+      (_) async => CheckinResult(firstName: 'Jonas', lastName: 'Sørensen', alreadyCheckedIn: true, checkedInAt: DateTime.utc(2027, 1, 28, 7, 2)),
     );
     await tester.tap(find.text('Scan a ticket'));
     await tester.pumpAndSettle();

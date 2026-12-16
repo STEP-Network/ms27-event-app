@@ -70,7 +70,10 @@ void main() {
 
   testWidgets('sent request + already a contact', (tester) async {
     const m = Meeting(id: 'mt-p9', personId: 'p9', direction: MeetingDirection.outgoing, status: MeetingStatus.pending, startMin: 900, location: 'Meeting lounge A, expo floor');
-    final contact = Contact(person: testPeople.last, metAt: DateTime(2027, 1, 28, 9, 28));
+    // 08:28 UTC is 09:28 in Copenhagen, which is what the card renders.
+    // A host-local DateTime here passed in Denmark and failed on a UTC
+    // runner — the screen formats in the event's zone (2026-12-16).
+    final contact = Contact(person: testPeople.last, metAt: DateTime.utc(2027, 1, 28, 8, 28));
     await pumpScreen(
       tester,
       const PersonScreen(id: 'p9'),

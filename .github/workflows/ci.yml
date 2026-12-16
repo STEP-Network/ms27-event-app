@@ -1,9 +1,6 @@
 # Analyze and test the Flutter app, on every push and pull request.
 #
-# Written 2026-12-16. This repo has no git remote yet — the whole product,
-# nearly 400 Dart files, lives on one laptop (docs/klar-til-launch.md §2.1).
-# The workflow is committed now so it starts working the moment a private
-# remote exists, rather than being one more thing to remember afterwards.
+# Written 2026-12-16, and live since the repo got a remote the same day.
 #
 # `working-directory: app` matters: the Flutter project is a subdirectory, and
 # `flutter test` from the repo root finds no pubspec and exits 1. Pinning the
@@ -11,10 +8,19 @@
 #
 # Goldens are excluded. `app/dart_test.yaml` marks them "macOS only" because
 # they are pixel comparisons, and ubuntu runners render text differently; they
-# are run locally before a release. Everything else — 421 tests — runs here.
+# are run locally before a release. Everything else — 422 tests — runs here.
 #
 # No secrets, and none needed: generated Dart (`*.g.dart`) and the ARB output
 # are committed, so there is no build_runner or gen-l10n step.
+#
+# The Flutter version is PINNED, and that is not fussiness. `channel: stable`
+# took a newer SDK than the one this app is built and released with, where
+# `package:flutter/material.dart` is deprecated in favour of
+# `package:material_ui/material_ui.dart` — several hundred `info` lints across
+# every file, and `flutter analyze` exits non-zero on an info. CI must check
+# the same thing the developer checks; moving the whole app to a new SDK four
+# weeks before a fixed event date is its own decision, taken deliberately and
+# not by a runner picking up whatever shipped that week.
 name: CI
 
 on:
@@ -34,6 +40,8 @@ jobs:
 
       - uses: subosito/flutter-action@v2
         with:
+          # Must match the SDK the app is developed and released on.
+          flutter-version: 3.47.2
           channel: stable
           cache: true
 

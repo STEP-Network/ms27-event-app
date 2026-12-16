@@ -21,5 +21,17 @@ void main() {
         expect(stripVisibleFor(p), isFalse, reason: p);
       }
     });
+
+    test('the flag can take it down everywhere, without a release', () {
+      // The emergency brake: a sponsor pulls out on the morning, or a logo is
+      // wrong, and the organiser switches `strip` off in the portal.
+      for (final p in ['/program', '/day', '/meet', '/more', '/more/inbox']) {
+        expect(stripShown(location: p, stripEnabled: true), isTrue, reason: p);
+        expect(stripShown(location: p, stripEnabled: false), isFalse, reason: p);
+      }
+      // And it never puts the strip somewhere the route rule says it does not belong.
+      expect(stripShown(location: '/ticket', stripEnabled: true), isFalse);
+      expect(stripShown(location: '/program/session/m3', stripEnabled: true), isFalse);
+    });
   });
 }

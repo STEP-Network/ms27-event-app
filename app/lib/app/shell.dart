@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/content/data/cached_content_repository.dart';
 import '../features/inbox/data/cached_inbox_repository.dart';
 import 'shell/ms_tab_bar.dart';
 import 'shell/partner_strip.dart';
@@ -20,6 +21,16 @@ bool stripVisibleFor(String location) {
   return !const {'map', 'partners', 'kit', 'checkin'}.contains(seg.last);
 }
 
+/// Whether to paint the strip: the route rule says WHERE it belongs, the
+/// `strip` feature flag says whether it runs at all.
+///
+/// Without the flag, a sponsor pulling out or a wrong logo on the day could
+/// only be answered with a store release — the same trap `chat` was in until
+/// 2026-12-15. §11 lists the partner strip under "never cut", which is the
+/// argument for the flag being an emergency brake rather than a planned cut:
+/// it ships on, and an organiser can reach it from the portal in a minute.
+bool stripShown({required String location, required bool stripEnabled}) => stripEnabled && stripVisibleFor(location);
+
 /// Partner strip + branch navigator + tab bar around the five stateful branches.
 class AppShell extends ConsumerWidget {
   const AppShell({super.key, required this.navigationShell});
@@ -30,7 +41,7 @@ class AppShell extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.ms;
     final location = GoRouterState.of(context).uri.toString();
-    final showStrip = stripVisibleFor(location);
+    final showStrip = stripShown(location: location, stripEnabled: ref.watch(featureFlagProvider('strip')));
     final unread = ref.watch(inboxUnreadProvider).value ?? 0;
     return Scaffold(
       backgroundColor: c.app,

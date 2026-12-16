@@ -1,6 +1,6 @@
 {
   "FLAVOR": "prod",
   "BACKEND": "http",
-  "API_BASE_URL": "https://mediasummit.io/api/v1",
+  "API_BASE_URL": "https://www.mediasummit.io/api/v1",
   "EVENT_CLOCK_OVERRIDE": false
 }

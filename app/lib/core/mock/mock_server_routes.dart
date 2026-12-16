@@ -225,7 +225,9 @@ extension _MockRoutes on MockServer {
     // dropped the consent checkbox on 30 November 2026 looks like: the consent
     // screen asks, and until it does, nothing is shared (2026-12-14).
     'ticket': role == 'attendee'
-        ? {'type': 'Attendee', 'qrPayload': MockServer.mockQrPayload, 'checkedInAt': null, 'shareConsent': false, 'leadConsentSource': 'unanswered'}
+        // No `shareConsent` / `leadConsentSource` (2026-12-16): there is no
+        // standing answer to report, and the real API stopped sending them.
+        ? {'type': 'Attendee', 'qrPayload': MockServer.mockQrPayload, 'checkedInAt': null}
         : null,
     'prefs': Map.of(prefs),
     'onboardingCompleted': onboardingCompleted,

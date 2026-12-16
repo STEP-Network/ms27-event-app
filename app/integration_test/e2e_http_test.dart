@@ -333,7 +333,7 @@ void main() {
     // Everyone is in the attendee list: the terms cover name, company and
     // job title, and taking somebody out is an organiser action.
     expect(consented['directoryVisible'], isTrue);
-    expect(consented['leadSharingConsent'], isNull, reason: 'a standing yes to lead sharing no longer exists');
+    expect(consented.containsKey('leadSharingConsent'), isFalse, reason: 'a standing yes to lead sharing no longer exists — the column is gone (0049)');
     // Art. 13 leaves behind a record that she was told, and art. 5(2) asks
     // the organisers to be able to show it. This is the assertion that would
     // have caught the stamp going missing.

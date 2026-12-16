@@ -37,11 +37,11 @@ void main() {
     prefs = await SharedPreferences.getInstance();
   });
 
-  List<Override> ov(Profile profile, {String? leadConsentSource = 'app'}) => [
+  List<Override> ov(Profile profile) => [
     ...screenOverrides(
       sessions: const [],
       profile: profile,
-      session: AuthSession(accountId: 'a1', email: 'u@example.com', leadConsentSource: leadConsentSource),
+      session: const AuthSession(accountId: 'a1', email: 'u@example.com'),
     ),
     profileRepositoryProvider.overrideWithValue(repo),
     prefsProvider.overrideWithValue(prefs),

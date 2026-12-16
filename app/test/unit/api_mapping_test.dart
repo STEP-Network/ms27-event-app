@@ -156,23 +156,21 @@ void main() {
       expect(p.samePatchAs(p.copyWith(showPhoto: false)), isFalse, reason: 'per-field visibility reaches the server');
     });
 
-    test('the consent record comes back from /me, so a re-login is not asked again', () {
+    test('the notice record comes back from /me, so a reinstall is not asked again', () {
       final answered = Profile.fromAccount({
         ...account,
         'consentAnsweredAt': '2027-01-28T08:12:00.000Z',
+        // A historic version: records naming it exist, and parsing has to
+        // keep meaning the text that was actually on screen.
         'consentVersion': '2026-12-a',
-        'leadSharingConsent': true,
       });
       expect(answered.consentAnsweredAt, DateTime.utc(2027, 1, 28, 8, 12));
       expect(answered.consentVersion, '2026-12-a');
-      expect(answered.leadSharingConsent, isTrue);
 
-      // Nobody has answered: all three stay null, and "not asked" keeps being
-      // a different thing from "said no".
+      // Nobody has been told yet: the gate shows the notice.
       final unasked = Profile.fromAccount(account);
       expect(unasked.consentAnsweredAt, isNull);
-      expect(unasked.leadSharingConsent, isNull);
-      expect(Profile.fromAccount({...account, 'leadSharingConsent': false}).leadSharingConsent, isFalse);
+      expect(unasked.consentVersion, isNull);
     });
 
     test('AuthSession.fromApi reads ticket, role, company and features from /me; ticket number from the QR', () {

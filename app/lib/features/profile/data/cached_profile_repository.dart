@@ -148,7 +148,6 @@ class CachedProfileRepository implements ProfileRepository {
             // An answer given on this device stands even if the patch has not
             // landed yet; the server's copy only ever adds one.
             consentAnsweredAt: me.profile.consentAnsweredAt ?? local.consentAnsweredAt,
-            leadSharingConsent: me.profile.leadSharingConsent ?? local.leadSharingConsent,
             consentVersion: me.profile.consentVersion ?? local.consentVersion,
           );
     await _db.kvSet(_kvKey, jsonEncode(merged.toJson()));

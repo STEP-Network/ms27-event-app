@@ -28,7 +28,6 @@ abstract class Profile with _$Profile {
     /// profile fields because they are a record, not a setting: three-valued
     /// (null = nobody has asked), stamped with the device's own clock, and
     /// carrying the wording that was on screen.
-    bool? leadSharingConsent,
     DateTime? consentAnsweredAt,
     String? consentVersion,
   }) = _Profile;
@@ -57,7 +56,6 @@ abstract class Profile with _$Profile {
       showPhoto: fields['photo'] != false,
       remindersOn: prefs == null || prefs['reminders'] != false,
       onboarded: onboarded,
-      leadSharingConsent: account['leadSharingConsent'] as bool?,
       // `consentAnsweredAt` is the server's name for the directory stamp: the
       // answer every account is asked, and so the one that says whether the
       // consent screen has been through at all. Reading the wrong key here
@@ -119,7 +117,6 @@ abstract class AuthSession with _$AuthSession {
     /// Where the governing lead-sharing answer comes from: `ticket` when the
     /// purchase settled it, `app` when the consent screen did, `unanswered`
     /// when nobody has. Only the last means the app may ask (2026-12-14).
-    String? leadConsentSource,
     @Default(<String, bool>{}) Map<String, bool> features,
   }) = _AuthSession;
 
@@ -139,7 +136,6 @@ abstract class AuthSession with _$AuthSession {
       contactCode: account['contactCode'] as String?,
       companyName: company?['name'] as String?,
       standNo: company?['standNo'] as String?,
-      leadConsentSource: ticket?['leadConsentSource'] as String?,
       features: {for (final e in (features ?? const {}).entries) e.key as String: e.value == true},
     );
   }

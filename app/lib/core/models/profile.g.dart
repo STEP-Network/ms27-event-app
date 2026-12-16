@@ -23,7 +23,6 @@ _Profile _$ProfileFromJson(Map<String, dynamic> json) => _Profile(
   leadsAllowed: json['leadsAllowed'] as bool? ?? true,
   onboarded: json['onboarded'] as bool? ?? false,
   kitLanguage: json['kitLanguage'] as String? ?? 'en',
-  leadSharingConsent: json['leadSharingConsent'] as bool?,
   consentAnsweredAt: json['consentAnsweredAt'] == null
       ? null
       : DateTime.parse(json['consentAnsweredAt'] as String),
@@ -45,7 +44,6 @@ Map<String, dynamic> _$ProfileToJson(_Profile instance) => <String, dynamic>{
   'leadsAllowed': instance.leadsAllowed,
   'onboarded': instance.onboarded,
   'kitLanguage': instance.kitLanguage,
-  'leadSharingConsent': instance.leadSharingConsent,
   'consentAnsweredAt': instance.consentAnsweredAt?.toIso8601String(),
   'consentVersion': instance.consentVersion,
 };
@@ -59,7 +57,6 @@ _AuthSession _$AuthSessionFromJson(Map<String, dynamic> json) => _AuthSession(
   contactCode: json['contactCode'] as String?,
   companyName: json['companyName'] as String?,
   standNo: json['standNo'] as String?,
-  leadConsentSource: json['leadConsentSource'] as String?,
   features:
       (json['features'] as Map<String, dynamic>?)?.map(
         (k, e) => MapEntry(k, e as bool),
@@ -77,6 +74,5 @@ Map<String, dynamic> _$AuthSessionToJson(_AuthSession instance) =>
       'contactCode': instance.contactCode,
       'companyName': instance.companyName,
       'standNo': instance.standNo,
-      'leadConsentSource': instance.leadConsentSource,
       'features': instance.features,
     };

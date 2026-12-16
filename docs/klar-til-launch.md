@@ -88,8 +88,18 @@ Appen ligger nu på GitHub i **`STEP-Network/ms27-event-app`**, privat, med hele
 historikken — 91 commits. Tjekket før den blev sendt: ingen fil med en
 hemmelighed er nogensinde blevet committet, og `.gitignore` dækker `.env*`,
 `*.p8`, `*.keystore`, `key.properties` og `google-services.json`.
-Byggekontrollen (`.github/workflows/ci.yml`) begynder at køre af sig selv ved
-næste push.
+Byggekontrollen (`.github/workflows/ci.yml`) kører nu ved hvert push, og den
+er **grøn**. Den fandt tre ting, som ikke kunne ses her på maskinen:
+
+- Flutter-versionen er nu låst til 3.47.2. Uden låsen tog CI en nyere
+  udgave, hvor `package:flutter/material.dart` er markeret forældet —
+  hundredvis af advarsler i hver eneste fil.
+- **Riverpod-tjekket kører ikke i `flutter analyze` på denne maskine**, selv
+  om `CLAUDE.md` påstod det. Det kører i CI. Fire rigtige advarsler havde
+  overlevet uset; de er rettet. Tro på CI, ikke på en lokal grøn kørsel.
+- To widget-tests bestod kun i Danmark: de byggede et tidspunkt i maskinens
+  tidszone og sammenlignede med appens visning i eventets. Hele suiten
+  kører nu også grønt under `TZ=UTC`.
 
 Portalens kode ligger som før i `STEP-Network/v0-media-summit`.
 

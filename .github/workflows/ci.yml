@@ -1,0 +1,50 @@
+# Analyze and test the Flutter app, on every push and pull request.
+#
+# Written 2026-12-16. This repo has no git remote yet — the whole product,
+# nearly 400 Dart files, lives on one laptop (docs/klar-til-launch.md §2.1).
+# The workflow is committed now so it starts working the moment a private
+# remote exists, rather than being one more thing to remember afterwards.
+#
+# `working-directory: app` matters: the Flutter project is a subdirectory, and
+# `flutter test` from the repo root finds no pubspec and exits 1. Pinning the
+# directory here is the guard — a wrapper script would only move the problem.
+#
+# Goldens are excluded. `app/dart_test.yaml` marks them "macOS only" because
+# they are pixel comparisons, and ubuntu runners render text differently; they
+# are run locally before a release. Everything else — 421 tests — runs here.
+#
+# No secrets, and none needed: generated Dart (`*.g.dart`) and the ARB output
+# are committed, so there is no build_runner or gen-l10n step.
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - run: flutter --version
+
+      - run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Tests
+        # --reporter expanded so the run is readable in the log, and so a suite
+        # that silently found nothing to run is visible rather than green.
+        run: flutter test --exclude-tags golden --reporter expanded

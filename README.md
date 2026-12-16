@@ -22,8 +22,8 @@ Content in the design (attendee names, session titles, times, counts) is placeho
 
 - Font: Raleway (Google Fonts).
 - Summit Blue `#1E5AC8` (Main Stage), Summit Cyan `#009FE3` (breakouts), Summit Pink `#F8C9DF` (masterclasses), Award Green `#A7E0D0` (meetings), Summit Purple `#A069B4`.
-- App background `#120F2B`, card surface `#1C1840`. Hero gradient: `#1E5AC8 → #5B4DB8 → #A069B4`.
+- App background `#120F2B`, card surface `#1C1840` — **the superseded v0.1 palette.** The app ships the prototype's: light `#F2F6FD` / `#FFFFFF`, dark `#0D1530` / `#16214A` (`app/lib/app/theme/ms_colors.dart`). Hero gradient: `#1E5AC8 → #5B4DB8 → #A069B4`.
 
 ## Start here
 
-Read section 11 (build phases) and section 12 (open decisions) first — the ConferenceManager API spike and the auth model are the first things to settle.
+For where the project actually stands, read `docs/klar-til-launch.md` (what is left before the stores) and `docs/indhold-og-datakilder.md` (who edits what, and where). `KRAVSPEC.md` §12 is the list of what is still genuinely undecided — the ConferenceManager integration and the auth model named here were settled long ago.

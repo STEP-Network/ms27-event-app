@@ -31,11 +31,16 @@ The prototype is a frozen reference artefact, not a codebase to evolve. Don't re
 
 ## Working with the spec
 
-- `KRAVSPEC.md` is the spec (written in English despite the Danish filename). Read sections 11 (build phases, cut order) and 12 (open decisions) before anything else.
-- `KRAVSPEC.pdf` is a generated copy of the Markdown. No regeneration step is recorded, so any edit to the `.md` leaves the PDF stale. Say so explicitly whenever you change the Markdown.
-- Each feature in section 4 has a "Done when:" block. Treat those as the acceptance criteria when assessing or planning work.
-- The tech stack (React Native via Expo, Node/TypeScript, PostgreSQL) is a suggestion flagged "developer's call to confirm" and reopened in section 12. Don't present it as decided.
-- The existing partner portal's stack (`mediasummit.io/partner-portal`) is unknown and is the biggest open question; the admin and sponsor portal are new sections of that portal, not standalone apps.
+- `KRAVSPEC.md` is the spec (written in English despite the Danish filename), and it is the ONLY copy — the generated `KRAVSPEC.pdf` was deleted on 2026-12-16 because it dated from 8 October, predated every December decision, and there is no regeneration step.
+- Each feature in section 4 has a "Done when:" block. Treat those as the acceptance criteria when assessing or planning work — but read §12 first: several of them have been superseded by a later decision recorded there, and §4 carries inline notes where that has happened.
+- **The stack question in §12 is closed.** The app is **Flutter** (iOS 16+, Android minSdk 24), not React Native/Expo; the API is a Hono router inside a Next.js catch-all at `/api/v1`, Drizzle on Neon Postgres, on Vercel. The partner portal is that same Next.js app, and the admin and sponsor screens are new sections inside it (`/partner-portal/admin/app/*`) rather than standalone apps.
+- What is still genuinely open in §12: **EU data residency** (database and functions are in `iad1`, against §10), the directory opt-in default's legal signature, the three lead-consent sign-offs, the recordings access question, and the commercial ones.
+
+## Where the current state is written down
+
+- `docs/klar-til-launch.md` — the Danish working document: what is left for TestFlight and production, split into what only the owner can do and what is code. Measured, not claimed. Start here.
+- `docs/indhold-og-datakilder.md` — where each kind of content comes from and who edits it where.
+- The portal's `docs/attendee-app.md` — API, schema, admin pages, the maintenance scripts.
 
 ## Constraints Claude would otherwise miss
 
@@ -45,8 +50,15 @@ The prototype is a frozen reference artefact, not a codebase to evolve. Don't re
   governs when it holds a real yes or no; CEC removed the question on 30 November 2026, so for
   everybody who registered since, the app's own consent screen asks instead. One function decides
   which answer governs (`lib/app/domain/lead-consent.ts` in the portal) and nothing is shared when
-  neither side has answered. KRAVSPEC §4.11, §4.22 and §7.4 still say "not a toggle in the app" and
-  are superseded — see §12.
+  neither side has answered. KRAVSPEC §4.11, §4.22 and §7.4 each carry an inline supersession note
+  pointing at §12; §12 holds the governing rule.
+- **The consent screen is a hard gate**, step 2 of 3 between finding the ticket and "Make it yours".
+  Nothing is pre-ticked, both answers are equally easy, and the app works in full after a refusal —
+  that last part is what makes the consent valid, not politeness.
+- **Feature flags are read, and that is load-bearing.** `chat` gates the route (so an inbox row, a
+  push payload and an `ms27://` link are all covered), `strip` can take the partner bar down without
+  a release, and `slides`/`recordings` default to **true** because the release time is enforced on
+  the server. §11's cut order is only real while this stays true — don't un-wire one.
 - The sponsored-push daily cap is enforced across all sponsors combined, not per sponsor.
 - Offline is mandatory for the QR ticket, My Program, the program, and practical info.
 - UI is English-first with Danish as the required second locale. Danish in the artefacts is placeholder data or the DA share-kit variant, not the default language.

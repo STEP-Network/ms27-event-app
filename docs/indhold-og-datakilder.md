@@ -6,7 +6,8 @@ version af appen, og I skal ikke vente på en udvikler.
 
 Portalen ligger på mediasummit.io/partner-portal/admin. Alt nedenstående står under **App**, hvor
 fanerne hedder Overview, Programme, From the shop, Masterclasses, Attendees, Tickets & CM, Content,
-Check-in, Pushes, Live, Feedback, Leads, Partners, Meetings og Venue. Fanerne er på engelsk.
+Check-in, Pushes, Live, Feedback, Leads, Partners, Meetings, Venue og Moderation — seksten i alt.
+Fanerne er på engelsk.
 
 ## 1. Det kommer fra ConferenceManager
 
@@ -77,9 +78,10 @@ feltet Capacity, så begynder appen at vise pladser og venteliste.
 Breakout-blokkene er 13:15–13:35, 13:40–14:00, 14:05–14:25 og 14:30–14:50. Flytter I en breakout til
 en anden scene eller et andet tidspunkt i portalen, følger appen med inden for et minut.
 
-**Én ting når endnu ikke frem:** en breakout eller masterclass kan nu have op til fire talere, men
-appen viser kun den første. De ekstra talere gemmes et sted appen ikke læser endnu. Det er på
-listen, og indtil da kan I skrive de øvrige navne i beskrivelsen, som vises fuldt ud.
+**Om flere talere på én session:** appen læser dem alle og skriver deres navne sammen på linjen
+under titlen. Det er kun selve sessionssiden, der stadig viser ét billede og én bio — den førstes.
+Og har nogen skrevet talerlinjen i hånden i portalen, er det den, der vises, uanset hvem der ellers
+er knyttet til sessionen.
 
 ## 4. Det kræver en ny version af appen
 

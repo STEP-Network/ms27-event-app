@@ -29,7 +29,11 @@ android {
     }
 
     defaultConfig {
-        // Placeholder id (plan D5); the final id is fixed before Firebase + first TestFlight.
+        // Android applicationId. The Firebase Android app is registered under exactly
+// this string, and the first upload to Play freezes it permanently
+// (docs/klar-til-launch.md §4). iOS carries dk.stepnetwork.ms27App — one
+// character apart, because Android package names conventionally avoid capitals,
+// and APNS_TOPIC must track the iOS one.
         applicationId = "dk.stepnetwork.ms27_app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.

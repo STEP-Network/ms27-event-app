@@ -4,7 +4,7 @@
 Publishing a new version bumps the content manifest, every running app picks it
 up on its next sync tick, and the new wording appears without a store release.
 
-The four `consent.*` keys are a special case: they are the wording of a legal
+The five `consent.*` keys are a special case: they are the wording of a legal
 consent, so changing what they *mean* is not a copy edit. Fix a typo or a
 clumsy sentence freely; if the change alters what the attendee is agreeing to,
 the consent version has to be bumped as well (`kConsentVersion` in the app and
@@ -15,7 +15,9 @@ It covers the strings most likely to need a last-minute change: the first screen
 a new attendee sees, the empty states people hit before the data arrives, the
 instruction on the ticket pass, the two "not published yet" notes, and the two
 programme notes that name real places ("1st floor", "a room like Charlie") and
-would otherwise need a release when the venue changes.
+would otherwise need a release when the venue changes — and the wording of the
+**consent screen**, which is the most consequential thing in the document,
+because it is what the attendee is agreeing to.
 
 ## How a value is read
 

@@ -87,7 +87,7 @@ semantics node on the six main screens has a name; chips/segments expose selecti
 each time the test prints `SHOT <name>` (`simctl` on iOS, `adb exec-out screencap` on Android).
 
 ```sh
-# full happy path (bind → setup → programme → ticket → social → engagement → staff screens)
+# full happy path (bind → consent → setup → programme → ticket → social → report/block → engagement → staff screens)
 tool/drive_shots.sh <ios-udid> /tmp/shots
 # the same on the Android emulator
 flutter emulators --launch webadview && tool/drive_shots.sh emulator-5554 /tmp/shots-android
@@ -130,7 +130,7 @@ over a local file server (`E2E_HANDOFF_PORT`, default 3301, `--dart-define=E2E_C
 which case that sign-in goes through the repository rather than the email step.
 
 The flow (screenshots `e2e-*.png` and `drive.log` in the out dir): onboard by email + code → setup
-(work type, interests, visible on) → programme from the API (24 sessions) → add a session → book a
+(work type, interests, visible on) → programme from the API (its own three fixture sessions, plus whatever the real programme holds) → add a session → book a
 masterclass (`/availability` moves) → My day → Ticket (server QR payload) → Meet lists the second
 account (signed in by the test with `POST /auth/verify`, opted in via `PATCH /me`) → meeting request
 (slot + the fixture location) → accepted from the second session → chat both ways → contact scan with
@@ -192,14 +192,18 @@ target iOS 16.
 | Apple Developer team: bundle id, Push capability, provisioning, **APNs Auth Key (.p8)** + Key ID + Team ID, App Store Connect record | user | iOS push (`ApnsPushTransport`, APNs direct — no Firebase on iOS), signed archives, TestFlight, Wallet pass later |
 | Google Play Console: app record, Play App Signing, upload keystore (`key.properties`) | user | Internal testing track, store listing |
 | Sentry DSN (or decision against it) | user | `sentry_flutter` is not added until a project exists |
-| Final `applicationId` / bundle identifier (today `dk.stepnetwork.ms27_app`) | user + Firebase | Must be fixed before the Firebase Android app is created and before the APNs topic is set |
+| Final `applicationId` / bundle identifier (today `dk.stepnetwork.ms27_app` on Android, `dk.stepnetwork.ms27App` on iOS — two strings, because Android package names conventionally avoid capitals) | user + Firebase | Register the Firebase Android app under the **underscore** form; `APNS_TOPIC` must match the **capital-A** iOS one, and already defaults to it. The first upload to either store freezes its id permanently. |
 
 ## Store checklist
 
-- [ ] Final ids above; bump `version`.
+- [ ] Final ids above; bump `version` before **every** upload — App Store Connect refuses a build number it has seen, and there is no CI doing it for you (`pubspec.yaml` is still `1.0.0+1`).
+- [ ] **`aps-environment` → `production`** in `ios/Runner/Runner.entitlements` (it is `development`), *together with* `APNS_ENV=production` on the server. Do it last: a development build with `production` cannot receive push on a cable-attached phone.
+- [ ] **`android/key.properties`** created from `key.properties.example`. Until it exists, `flutter build appbundle --release` signs with the **debug key** and only logs a warning; Play rejects the upload.
+- [ ] **`FCM_MODE=live` and `APNS_MODE=live`** on the server. Both default to `dry`, which marks pushes delivered while nothing leaves.
+- [ ] Google Play also needs a **1024×500 feature graphic** and a 512×512 icon. Nothing in `tool/` generates either.
 - [ ] Icons / splash regenerated after any brand change (`tool/make_brand_assets.dart`).
 - [ ] Screenshots: run the drive flows on an iPhone 6.7″ and a 6.1″ simulator and on a Pixel-class emulator (`tool/drive_shots.sh`), light and dark.
-- [ ] Review notes: demo account (any email + code `123456` against the mock; a seeded attendee against the portal), the staff logins for Leads and Door scan, and that the camera is only used for QR scanning.
+- [ ] Review notes: **the demo sign-in needs no mailbox.** Put the reviewer's address in the server's `APP_DEMO_EMAILS` and set `APP_DEMO_CODE` to a six-digit code; that address then signs in with that code and nothing is emailed. Everything else is unchanged — expiry, single use, the five-attempt lockout, the rate limiter — and `GET /api/v1/health` reports `demoSignIn` greater than zero for as long as the bypass is armed, so unset `APP_DEMO_CODE` once review is through. (`123456` is `MockServer.validCode` and reaches nothing in a store build.) Also mention the staff logins for Leads and Door scan, and that the camera is only used for QR scanning.
 - [ ] Age rating: none of the sensitive categories; business event app.
 - [ ] Privacy policy URL on mediasummit.io.
 

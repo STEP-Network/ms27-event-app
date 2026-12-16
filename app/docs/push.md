@@ -147,7 +147,7 @@ grows FID direct-send.
 
 **Apple (iOS / APNs)** — needs the Apple Developer Program enrolment:
 
-1. Fix the final bundle id (today `dk.stepnetwork.ms27_app`, `APNS_TOPIC` default `dk.stepnetwork.ms27App`).
+1. Confirm the iOS bundle id — today `dk.stepnetwork.ms27App` in `project.pbxproj`, which `APNS_TOPIC` already defaults to, so the two match. (Android's `applicationId` is the separate `dk.stepnetwork.ms27_app`; the Firebase Android app is registered under that one.)
 2. App ID with the **Push Notifications** capability; create an **APNs Auth Key (.p8)** and note the Key ID and
    the Team ID (the pbxproj says `34V7ZTDQ66`).
 3. API environment: `APNS_KEY_P8_B64`, `APNS_KEY_ID`, `APNS_TEAM_ID`, `APNS_TOPIC`, `APNS_ENV=sandbox`,

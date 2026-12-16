@@ -31,7 +31,7 @@ A custom-built native event app for Media Summit '27, downloadable from the Appl
 
 ```mermaid
 flowchart TB
-    A["Attendee app<br/>iOS + Android (React Native)"]
+    A["Attendee app<br/>iOS + Android (Flutter)"]
     B["Organiser admin<br/>mediasummit.io/partner-portal/admin"]
     C["Sponsor portal<br/>mediasummit.io/partner-portal"]
     API["Backend API<br/>REST / JSON, auth, business logic"]
@@ -49,12 +49,12 @@ flowchart TB
 
 All three clients talk to a single backend API over HTTPS; the backend owns all business logic and is the only thing that touches the database, the push service and ConferenceManager. Clients never call ConferenceManager directly.
 
-**Suggested stack** (developer's call to confirm):
+**Stack, as built** (settled during the build; this section was a suggestion until 2026-12-16):
 
-- **App:** React Native via Expo — handles push, QR scanning and over-the-air updates.
+- **App:** **Flutter** (Dart), iOS 16+ / Android minSdk 24. Riverpod, go_router, Drift for the offline cache, an outbox for writes. Not React Native: chosen on the developer's own strengths, which is what §12 left open.
 - **Admin & sponsor portals:** extend the existing partner portal on mediasummit.io (same logins, same sponsor accounts). New app modules are added as sections there, not built as standalone web apps.
-- **Backend:** a single API service (Node/TypeScript pairs naturally with a React Native team, but any stack is fine).
-- **Database:** PostgreSQL.
+- **Backend:** a Hono router mounted in a Next.js catch-all at `/api/v1`, inside the partner-portal app — one typed router for ~66 endpoints with shared middleware, deploying as an ordinary Next route.
+- **Database:** PostgreSQL on Neon, the portal's own, with the app's tables in schema `app`. **Hosted in `iad1` (US), which still contradicts §10's EU requirement — see §12.**
 - **Push:** Firebase Cloud Messaging (Android) + APNs (iOS), orchestrated server-side.
 - **Hosting:** any managed platform; keep data in the EU for GDPR (see section 10).
 
@@ -96,7 +96,7 @@ First launch binds the device to a ticket via ConferenceManager (section 7), the
 - Attendee enters the ticket reference / email used at purchase, or scans a code from their confirmation.
 - On success, the app stores a session token; the ticket is now bound to this account.
 - A ticket can be bound to one active account at a time; re-binding on a new device invalidates the old session.
-- **Done when:** a valid ticket binds and lands on the home screen; an invalid or already-bound ticket shows a clear error.
+- **Done when:** a valid ticket binds and lands on the **consent screen** (step 2 of 3), and once that is answered on "Make it yours", then home; an invalid or already-bound ticket shows a clear error. *(The consent step was added 2026-12-14 — see §12. It cannot be skipped: the programme is unreachable until it is answered.)*
 
 ### 4.2 My Ticket — QR check-in (Design 03)
 
@@ -151,7 +151,7 @@ Browse who's there; the backbone of meetings.
 - Lists attendees who have opted in to be visible, plus all speakers.
 - Searchable by name and company; profile shows name, title, company and photo (fields sourced from ConferenceManager / profile edits).
 - Each attendee controls their own visibility and which fields show.
-- **Done when:** opted-in attendees appear and are searchable; opted-out attendees never appear.
+- **Done when:** opted-in attendees appear and are searchable; opted-out attendees never appear; and **neither party of a block** appears to, is suggested to, or can be messaged, met or scanned by the other. *(Report and block were added 2026-12-14 for App Review guideline 1.2 — not in the original spec.)*
 
 ### 4.8 Venue map (Design 12)
 
@@ -443,7 +443,7 @@ ConferenceManager is STEP/CEC's ticketing platform and has a confirmed API for a
 
 Push is shared infrastructure used by meetings, masterclass confirmations, organiser broadcasts and the sponsor ad product. The backend owns sending; clients just register device tokens.
 
-- **Transport:** Firebase Cloud Messaging (Android) + APNs (iOS), via Expo's push service.
+- **Transport:** Firebase Cloud Messaging (Android, `firebase_messaging` → `firebase-admin`) and **APNs directly** on iOS (a native `MethodChannel`, a `.p8` auth key, `node:http2` server-side). No third-party push relay, and no Firebase code in the iPhone app.
 - **Device registration:** on login the app registers its push token against the attendee account; tokens refresh and stale ones are pruned.
 - **Message types:** transactional (meeting request, masterclass confirmation), organiser broadcast, and sponsored. Each carries a type and an optional deep link into the app.
 - **In-app inbox:** every push is also persisted so attendees can revisit messages (4.10).
@@ -556,7 +556,7 @@ The diagram covers the core v1.0 entities; the v1.1 additions above hang off Att
 
 The hard deadline is **28 January 2027**, but the real ceiling is **app store review** — both Apple and Google can take days, and rejections cost a resubmission cycle. Treat **mid-January** as the submission target, which means feature-complete and in testing by **early January**.
 
-A workable phasing from now (October 2026):
+The phasing planned in October 2026. Phases 1–4 are complete; as of 16 December 2026 we are in phase 5, and phase 6 is the live one:
 
 1. **Foundation (Oct):** backend skeleton, auth, ConferenceManager integration spike to confirm endpoints, data model, app shell with navigation.
 2. **Core attendee app (late Oct–Nov):** ticket binding, My Ticket/QR, program, My Program, masterclass signup. This is the must-ship core.
@@ -565,26 +565,26 @@ A workable phasing from now (October 2026):
 5. **Hardening & content (Dec–early Jan):** real program data loaded, push at scale tested, offline tested, accessibility and localisation pass, TestFlight / internal testing.
 6. **Submit & buffer (mid-Jan):** app store submission with time for a rejection-and-resubmit cycle before the event.
 
-If timeline pressure hits, cut in this order: AI-written post texts, 1:1 chat, slides/recordings (can arrive in a post-event update), then live Q&A and polls. Ratings with speaker feedback, reminders, lead scanning, the partner rotation and the ticket/QR, program and masterclass core should not be cut. Note that ratings, NPS and recordings mostly matter after the event, so they can ship in an update released during or just after the event day, as long as the backend is ready.
+If timeline pressure hits, cut in this order: AI-written post texts, 1:1 chat, slides/recordings (can arrive in a post-event update), then live Q&A and polls. **All of these are live feature flags** in `content/feature_flags` (`kitAi`, `chat`, `slides`, `recordings`, `qa`, `polls`, plus `strip` as an emergency brake), read by the app and switchable from the portal in about a minute — no code change, no resubmission. That was only made true on 2026-12-15, when `chat` and `strip` turned out to have no reader at all. Ratings with speaker feedback, reminders, lead scanning, the partner rotation and the ticket/QR, program and masterclass core should not be cut. Note that ratings, NPS and recordings mostly matter after the event, so they can ship in an update released during or just after the event day, as long as the backend is ready.
 
 ## 12. Open decisions for handover
 
 Things to settle with the developer and CEC before or early in the build:
 
 - **ConferenceManager API specifics** — endpoints, auth, rate limits, webhook vs. polling for the directory, and whether check-in writes back to CM or stays app-side and reconciles.
-- **Auth model** — is binding a ticket enough, or do attendees also set a password / use a magic link? Affects re-login on a new device.
+- **Auth model** — *settled.* Ticket binding plus a six-digit one-time code by email; no password. The code is hashed with a server pepper, single use, five attempts, rate-limited per IP and per address. One active device per ticket: re-binding revokes the old session and tells the old phone. App Review signs in with a fixed code for the addresses in `APP_DEMO_EMAILS` and no mailbox (2026-12-15).
 - **Directory opt-in default** — visible by default with opt-out, or hidden by default with opt-in? Legal and the billetbetingelser decide this. *(Built hidden-until-opted-in, and since 2026-12-14 the question is put explicitly on a consent screen at first run rather than left as a skippable switch. The default itself still wants legal's signature.)*
 - **Where lead-sharing consent is asked (opened 2026-12-14).** §4.11, §4.22 and §7.4 all state that lead sharing is decided at ticket purchase and is deliberately *not* an in-app toggle. CEC removed the two consent checkboxes (sharing, photo) from the summit registration form on 30 November 2026, so every ticket bought since carries no answer at all — and code that read a missing answer as a refusal would hand exhibitors a list of ticket numbers with no way to follow up. The app therefore now asks on its own consent screen, but **only where the ticket is silent**: a real yes or no from the purchase still governs and is not asked again. Three consequences need signing off before launch, by whoever owns the billetbetingelser:
   1. the wording the app shows becomes part of what the attendee agreed to (it is editable in the admin, and versioned, so a changed meaning has to bump `CONSENT_VERSIONS`);
   2. consent given in the app can be withdrawn in the app, which the purchase-time consent could not — art. 7(3) leaves no choice there, and it changes what "you agreed when you bought your ticket" means in practice;
   3. withdrawal stops the next scan only. The lead snapshot is copied at scan time so a sponsor keeps what it lawfully received, and the "Shared with" screen says so.
   Settled separately when CEC's API exposes their new consent design: the two answers then need reconciling rather than competing, which is why one function already decides which governs.
-- **Meetings scheduling depth** — just request/accept with a note, or real time-slot booking against the agenda? v1 could stay light.
+- **Meetings scheduling depth** — *settled: the full version shipped.* Real slot booking against `event_config.meetingHours`, mutual availability from both agendas, a manual time, locations with table counts and an exclusion constraint so a table cannot be double-booked, accept / decline / propose another time, and chat once a meeting is accepted.
 - **Lead scanning commercials** — included in Main/Premium Expo packages, or a paid add-on for Small Expo?
 - **Speaker feedback** — how long the rating window stays open, and whether speakers see comments verbatim or summarised.
 - **Recordings** — which sessions are recorded, and are recordings public or ticket-holders only?
-- **Partner portal integration** — what the existing mediasummit.io partner portal is built on (stack, hosting, database, auth), and whether the app backend extends it directly or sits beside it as a separate API that the portal writes to. This decides how the admin modules in 5.0 are built and should be settled in the first week.
+- **Partner portal integration** — *settled.* Next.js App Router, Drizzle, Neon, Vercel. The app backend **extends the portal directly**: the same database with the app's tables in schema `app`, the API as a route inside the same deployment, and the admin modules of §5.0 as sections at `/partner-portal/admin/app/*`.
 - **Sponsored-push commercials** — price per push or per campaign, how many sponsors get portal access, and the daily cap value.
-- **Backend stack & hosting** — developer's choice, but confirm EU residency.
-- **Native tech confirmation** — React Native assumed; developer confirms vs. their own strengths.
-- **Final visual design** — the prototype sets flows and direction; final screens may be refined in Claude Design before build.
+- **Backend stack & hosting** — stack settled (above). **EU residency is not**: the Neon database and the Vercel functions both run in `iad1` (US), deliberately, so the API sits next to the database. §10 requires EU. This is a legal decision, it is a launch gate, and it gets harder once real attendee data exists.
+- **Native tech confirmation** — *settled: Flutter*, not React Native. This is the confirmation §2 left to the developer.
+- **Final visual design** — *overtaken by the build.* The app is the design; the prototype remains the behavioural reference. The live design work is now the admin dashboard.

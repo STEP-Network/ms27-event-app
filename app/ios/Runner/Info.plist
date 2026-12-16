@@ -35,7 +35,7 @@
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>
 			<key>CFBundleURLName</key>
-			<string>io.mediasummit.app</string>
+			<string>dk.stepnetwork.ms27App</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>ms27</string>

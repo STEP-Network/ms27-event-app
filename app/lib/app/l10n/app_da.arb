@@ -902,5 +902,58 @@
   "safetyBlockedListSub": "Hvem du ikke kan se, og hvem der ikke kan se dig.",
   "consentIntroOne": "Én ting er din at bestemme. Den er slået fra, indtil du selv slår den til, og du kan ændre den når som helst under Mere → Indstillinger.",
   "consentAcknowledge": "Forstået",
-  "leadSharingPerScan": "En stand, der scanner dit badge, spørger dig først — her på din telefon. Intet deles, før du siger ja til netop den stand."
+  "leadSharingPerScan": "En stand, der scanner dit badge, spørger dig først — her på din telefon. Intet deles, før du siger ja til netop den stand.",
+  "leadRequestsTitle": "Forespørgsler",
+  "leadRequestsIntro": "Stande du har besøgt, som har scannet dit badge. Intet deles, før du svarer.",
+  "leadRequestsEmpty": "Ingen stand venter på svar.",
+  "leadRequestsEmptyBody": "Når du besøger en stand, og de scanner dit badge, dukker deres forespørgsel op her.",
+  "leadRequestTitle": "Vil du dele dine oplysninger?",
+  "leadRequestBody": "{company} scannede dit badge ved standen. De har dit billetnummer og intet andet, før du bestemmer dig.",
+  "@leadRequestBody": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "leadRequestWhatTheyGet": "Det får de",
+  "leadRequestFinal": "Dit svar er endeligt for den her stand. Siger du ja, kan du ikke fortryde bagefter.",
+  "leadRequestApprove": "Ja, del dem",
+  "leadRequestDecline": "Nej tak",
+  "leadRequestShared": "Delt med {company}",
+  "@leadRequestShared": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "leadRequestRefused": "Ikke delt",
+  "leadRequestOffline": "Gemt. Det sendes, når du har signal igen.",
+  "leadRequestScannedAt": "Scannet kl. {time}",
+  "@leadRequestScannedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "leadRequestBannerOne": "{company} vil gerne have dine oplysninger",
+  "@leadRequestBannerOne": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "leadRequestBannerMany": "{count} stande vil gerne have dine oplysninger",
+  "@leadRequestBannerMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "leadRequestBannerAction": "Svar",
+  "leadRequestFieldEmail": "Mail"
 }

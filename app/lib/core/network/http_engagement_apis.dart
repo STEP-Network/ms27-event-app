@@ -116,6 +116,12 @@ class HttpSharedWithApi implements SharedWithApi {
     final body = bodyOf(await dio.get<Object?>('/me/shared-with'));
     return [for (final j in (body['companies'] as List?) ?? const []) SharedCompany.fromJson((j! as Map).cast<String, Object?>())];
   });
+
+  @override
+  Future<List<LeadRequest>> fetchLeadRequests() => guard(() async {
+    final body = bodyOf(await dio.get<Object?>('/me/leads'));
+    return [for (final j in (body['leads'] as List?) ?? const []) LeadRequest.fromJson((j! as Map).cast<String, Object?>())];
+  });
 }
 
 class HttpSafetyApi implements SafetyApi {

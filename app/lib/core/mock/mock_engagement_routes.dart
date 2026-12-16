@@ -103,12 +103,18 @@ extension MockEngagementRoutes on MockServer {
           existing['updatedAt'] = now;
           return MockResponse(200, Map.of(existing));
         }
+        // A scan asks; it shares nothing (2026-12-16). The row is created
+        // pending and `sharedFields` stays null until she answers on her own
+        // phone, which is `POST /me/leads/:id/decision` below.
         final lead = {
           'id': 'lead-${leads.length + 1}-${DateTime.now().millisecondsSinceEpoch}',
           'ticketId': t.id,
           'attendeeId': t.accountId,
-          'consentGranted': t.consent,
-          'sharedFields': t.consent ? t.shared : null,
+          'decision': 'pending',
+          'decidedAt': null,
+          'consentGranted': false,
+          'sharedFields': null,
+          'companyName': _MockRoutes.mockCompany['name'],
           'note': body['note'],
           'rating': body['rating'],
           'scannedBy': MockServer.mockAccountId,
@@ -116,11 +122,59 @@ extension MockEngagementRoutes on MockServer {
           'updatedAt': now,
         };
         leads.insert(0, lead);
-        if (t.consent && t.mine) _recordSharedWith();
+        // Only my own badge produces a prompt I can answer in this build.
+        if (t.mine) {
+          inbox.insert(
+            0,
+            InboxItem(
+              id: 'inbox-lead-${lead['id']}',
+              kind: InboxKind.lead,
+              title: '${_MockRoutes.mockCompany['name']} would like your details',
+              body: 'They scanned your badge at their stand. Tap to share your name, title, company and email — or say no.',
+              deepLink: 'ms27://more/requests?lead=${lead['id']}',
+              createdAt: DateTime.now(),
+            ),
+          );
+        }
         return MockResponse(201, Map.of(lead));
       case 'GET leads':
         if (role != 'exhibitor_staff') return MockServer._error(403, ApiErrorCodes.forbidden);
         return MockResponse(200, {'leads': [for (final l in leads) Map.of(l)]});
+      // Her side of the same table: the stands waiting for an answer.
+      case 'GET me/leads':
+        return MockResponse(200, {
+          'leads': [
+            for (final l in leads)
+              if (l['decision'] == 'pending' && l['attendeeId'] == MockServer.mockAccountId)
+                {
+                  'id': l['id'],
+                  'companyId': _MockRoutes.mockCompany['id'],
+                  'companyName': l['companyName'] ?? _MockRoutes.mockCompany['name'],
+                  'scannedAt': l['scannedAt'],
+                  'willShare': {'name': profile.name, 'title': profile.title, 'company': profile.company, 'email': session?.email ?? 'ulrik@stepnetwork.dk'},
+                },
+          ],
+        });
+      case 'POST me/leads/:id/decision':
+        final mine = leads.where((l) => l['id'] == seg[2] && l['attendeeId'] == MockServer.mockAccountId).firstOrNull;
+        // A lead id must not be a way to release somebody else's address, so
+        // "not mine" is a 404 here exactly as it is on the server.
+        if (mine == null) return MockServer._error(404, ApiErrorCodes.notFound, 'Lead');
+        final approve = body['approve'] == true;
+        if (mine['decision'] != 'pending') {
+          if ((mine['decision'] == 'approved') != approve) return MockServer._error(409, ApiErrorCodes.alreadyDecided, 'This scan has already been answered');
+          return MockResponse(200, {'id': mine['id'], 'decision': mine['decision'], 'decidedAt': mine['decidedAt']});
+        }
+        final at = (body['decidedAt'] as String?) ?? DateTime.now().toUtc().toIso8601String();
+        mine['decision'] = approve ? 'approved' : 'declined';
+        mine['consentGranted'] = approve;
+        mine['decidedAt'] = at;
+        mine['updatedAt'] = at;
+        if (approve) {
+          mine['sharedFields'] = {'name': profile.name, 'title': profile.title, 'company': profile.company, 'email': session?.email ?? 'ulrik@stepnetwork.dk'};
+          _recordSharedWith();
+        }
+        return MockResponse(200, {'id': mine['id'], 'decision': mine['decision'], 'decidedAt': at});
       case 'PATCH leads/:id':
         if (role != 'exhibitor_staff') return MockServer._error(403, ApiErrorCodes.forbidden);
         final lead = leads.where((l) => l['id'] == seg[1]).firstOrNull;

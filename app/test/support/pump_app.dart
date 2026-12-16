@@ -21,6 +21,7 @@ import 'package:ms27_app/features/content/data/cached_content_repository.dart';
 import 'package:ms27_app/features/inbox/data/cached_inbox_repository.dart';
 import 'package:ms27_app/features/inbox/domain/inbox_repository.dart';
 import 'package:ms27_app/features/leads/data/lead_repository.dart';
+import 'package:ms27_app/features/leads/data/lead_request_repository.dart';
 import 'package:ms27_app/features/live/data/qa_repository.dart';
 import 'package:ms27_app/features/meet/data/cached_directory_repository.dart';
 import 'package:ms27_app/features/meet/data/cached_meeting_repository.dart';
@@ -145,6 +146,7 @@ List<Override> screenOverrides({
   NotificationPrefsRepository? prefsRepo,
   ProfileRepository? profileRepo,
   SafetyRepository? safetyRepo,
+  LeadRequestRepository? leadRequestRepo,
   List<BlockedPerson> blocked = const [],
   AuthSession? session,
   /// The app's own language setting, which is what `appText` keys off; pass
@@ -191,6 +193,7 @@ List<Override> screenOverrides({
     profileProvider.overrideWith((_) => Stream.value(profile)),
     if (profileRepo != null) profileRepositoryProvider.overrideWithValue(profileRepo),
     if (safetyRepo != null) safetyRepositoryProvider.overrideWithValue(safetyRepo),
+    if (leadRequestRepo != null) leadRequestRepositoryProvider.overrideWithValue(leadRequestRepo),
     blockedPeopleProvider.overrideWith((_) => Stream.value(blocked)),
     if (session != null) authSessionProvider.overrideWith((_) => Stream.value(session)),
     uiLanguageCodeProvider.overrideWithValue(language),

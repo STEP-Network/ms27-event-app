@@ -8,6 +8,7 @@
 /// - `ms27://meet/met` → `/meet/met`
 /// - `ms27://more/map?loc=<loc>` → `/more/map?loc=<loc>`
 /// - `ms27://more/inbox` / `more/settings` / `more/met`
+/// - `ms27://more/requests?lead=<id>` → `/more/requests?lead=<id>`
 /// - `ms27://<tab>` → `/<tab>` for the five tab roots
 ///
 /// Contact QR codes (`ms27://c/<code>`) are not routes: [contactCode] reads them.
@@ -36,6 +37,13 @@ abstract final class PayloadRouter {
         return '/$tab';
       case 2 when tab == 'more' && (segments[1] == 'inbox' || segments[1] == 'settings' || segments[1] == 'met'):
         return '/more/${segments[1]}';
+      // A stand asking for her details. The id is optional: without it the
+      // link still lands on the list, which is the right place to be when
+      // the request has already been answered on another device.
+      case 2 when tab == 'more' && segments[1] == 'requests':
+        final lead = uri.queryParameters['lead'];
+        if (lead == null || !_id.hasMatch(lead)) return '/more/requests';
+        return '/more/requests?lead=${Uri.encodeQueryComponent(lead)}';
       case 2 when tab == 'meet' && segments[1] == 'met':
         return '/meet/met';
       case 2 when tab == 'more' && segments[1] == 'map':
@@ -73,4 +81,7 @@ abstract final class PayloadRouter {
   static String mapLink(String loc) => '$scheme://more/map?loc=${Uri.encodeQueryComponent(loc)}';
 
   static String sessionLink(String id) => '$scheme://program/session/$id';
+
+  /// `ms27://more/requests?lead=<id>` — what the lead prompt carries.
+  static String leadRequestLink(String leadId) => '$scheme://more/requests?lead=${Uri.encodeQueryComponent(leadId)}';
 }

@@ -105,7 +105,7 @@ void main() {
   });
 
   group('leads + check-in by role', () {
-    test('attendees are refused; staff scan, consent, repeat 200, patch, csv, shared-with', () async {
+    test('attendees are refused; staff scan asks, she answers, repeat 200, patch, csv, shared-with', () async {
       expect((await server.handle('POST', '/leads/scan', {'qrPayload': MockServer.mockQrPayload})).status, 403);
       await server.handle('POST', '/auth/staff/verify', {'email': 'stand@adform.com', 'code': MockServer.validCode});
       final me = (await server.handle('GET', '/me', null)).body;
@@ -114,18 +114,22 @@ void main() {
       expect((me['company']! as Map)['name'], 'Adform');
 
       expect(code(await server.handle('POST', '/leads/scan', {'qrPayload': 'hello'})), 'ticket_not_found');
-      final consented = await server.handle('POST', '/leads/scan', {'qrPayload': server.sampleQrFor(server.people[1])});
-      expect(consented.status, 201);
-      expect(consented.body['consentGranted'], isTrue);
-      expect((consented.body['sharedFields']! as Map)['email'], isNotEmpty);
-      final silent = await server.handle('POST', '/leads/scan', {'qrPayload': server.sampleQrFor(server.people[2])});
-      expect(silent.body['consentGranted'], isFalse);
-      expect(silent.body['sharedFields'], isNull);
+      // A scan asks and shares nothing (2026-12-16). It used to answer with
+      // the attendee's email in the same response, off a consent she gave at
+      // a checkout weeks earlier.
+      final scanned = await server.handle('POST', '/leads/scan', {'qrPayload': server.sampleQrFor(server.people[1])});
+      expect(scanned.status, 201);
+      expect(scanned.body['decision'], 'pending');
+      expect(scanned.body['consentGranted'], isFalse);
+      expect(scanned.body['sharedFields'], isNull);
+      final other = await server.handle('POST', '/leads/scan', {'qrPayload': server.sampleQrFor(server.people[2])});
+      expect(other.body['decision'], 'pending');
+      expect(other.body['sharedFields'], isNull);
       final repeat = await server.handle('POST', '/leads/scan', {'qrPayload': server.sampleQrFor(server.people[1]), 'rating': 'hot'});
       expect(repeat.status, 200);
       expect(repeat.body['rating'], 'hot');
-      expect(repeat.body['scannedAt'], consented.body['scannedAt']);
-      final patched = await server.handle('PATCH', '/leads/${consented.body['id']}', {'note': 'Call Monday', 'rating': null});
+      expect(repeat.body['scannedAt'], scanned.body['scannedAt']);
+      final patched = await server.handle('PATCH', '/leads/${scanned.body['id']}', {'note': 'Call Monday', 'rating': null});
       expect(patched.body['note'], 'Call Monday');
       expect(patched.body['rating'], isNull);
       expect((await server.handle('PATCH', '/leads/nope', {'note': 'x'})).status, 404);
@@ -134,11 +138,29 @@ void main() {
       expect(csv, startsWith('﻿"scannedAt";"consent"'));
       expect(csv, contains('\r\n'));
 
-      // My own ticket scanned with consent → "Shared with" gains the stand.
+      // My own badge: the scan asks me, the request shows up on my side, and
+      // only my yes puts the stand in "Shared with".
       final mine = await server.handle('POST', '/leads/scan', {'qrPayload': MockServer.mockQrPayload});
-      expect(mine.body['consentGranted'], isTrue);
+      expect(mine.body['consentGranted'], isFalse);
+      expect((await server.handle('GET', '/me/shared-with', null)).body['companies'], isEmpty);
+
+      final waiting = (await server.handle('GET', '/me/leads', null)).body['leads']! as List;
+      expect(waiting.length, 1);
+      expect((waiting.single as Map)['companyName'], 'Adform');
+      expect(((waiting.single as Map)['willShare']! as Map)['email'], isNotEmpty);
+
+      // Somebody else's lead id is a 404, not a 403: which ids exist is not
+      // the caller's business.
+      expect((await server.handle('POST', '/me/leads/${scanned.body['id']}/decision', {'approve': true})).status, 404);
+
+      final decided = await server.handle('POST', '/me/leads/${mine.body['id']}/decision', {'approve': true});
+      expect(decided.body['decision'], 'approved');
+      expect((await server.handle('GET', '/me/leads', null)).body['leads'], isEmpty);
       final shared = (await server.handle('GET', '/me/shared-with', null)).body['companies']! as List;
       expect((shared.single as Map)['name'], 'Adform');
+      // Repeating the same answer is fine; flipping it is not.
+      expect((await server.handle('POST', '/me/leads/${mine.body['id']}/decision', {'approve': true})).status, 200);
+      expect(code(await server.handle('POST', '/me/leads/${mine.body['id']}/decision', {'approve': false})), 'already_decided');
 
       expect((await server.handle('POST', '/checkin/scan', {'qrPayload': MockServer.mockQrPayload})).status, 403);
     });

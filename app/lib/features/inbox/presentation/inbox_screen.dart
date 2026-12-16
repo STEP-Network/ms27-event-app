@@ -57,7 +57,14 @@ class InboxStay extends InboxTarget {
 InboxTarget inboxTargetFor(InboxItem item, {required String branch, bool chatEnabled = true}) {
   if (item.kind == InboxKind.rate) return InboxRate(item.sessionId);
   if (item.kind == InboxKind.nps) return const InboxNps();
-  if (item.kind == InboxKind.lead) return const InboxGo(Routes.settings);
+  // A stand asking for her details goes to the request, not to Settings
+  // (2026-12-16). It pointed at Settings while the answer was a standing
+  // switch there; that switch is gone, so the row led nowhere useful —
+  // which made the scan unanswerable from the one place it was announced.
+  if (item.kind == InboxKind.lead) {
+    final target = item.deepLink == null ? null : PayloadRouter.resolveLink(item.deepLink!);
+    return InboxGo(target ?? Routes.requests);
+  }
   if (item.sessionId != null) return InboxPush(Routes.session(item.sessionId!, branch: branch));
   if (item.kind == InboxKind.chat && item.personId != null && chatEnabled) return InboxGo(Routes.chat(item.personId!));
   if (item.personId != null) return InboxGo(Routes.person(item.personId!));

@@ -22,12 +22,34 @@ class LeadSharedFields {
   String get roleLine => [title, company].whereType<String>().where((s) => s.isNotEmpty).join(', ');
 }
 
+/// Where a scan stands with the attendee (2026-12-16).
+///
+/// Three values, not a boolean, because `pending` is the one the stand most
+/// needs and the one `consentGranted: false` cannot express: she has not
+/// refused, she has not answered yet. Telling the stand "no" there sends
+/// them away when the right move is to ask her to look at her phone.
+enum LeadDecision {
+  pending,
+  approved,
+  declined;
+
+  static LeadDecision parse(Object? raw) => switch (raw) {
+    'approved' => LeadDecision.approved,
+    'declined' => LeadDecision.declined,
+    _ => LeadDecision.pending,
+  };
+
+  String get apiName => name;
+}
+
 /// `Lead`. [pending] is local (note / rating edit waiting in the outbox).
 class Lead {
   const Lead({
     required this.id,
     required this.ticketId,
     this.attendeeId,
+    this.decision = LeadDecision.pending,
+    this.decidedAt,
     this.consentGranted = false,
     this.sharedFields,
     this.note,
@@ -41,6 +63,8 @@ class Lead {
     id: j['id']! as String,
     ticketId: (j['ticketId'] as String?) ?? '',
     attendeeId: j['attendeeId'] as String?,
+    decision: LeadDecision.parse(j['decision']),
+    decidedAt: DateTime.tryParse((j['decidedAt'] as String?) ?? '')?.toLocal(),
     consentGranted: j['consentGranted'] == true,
     sharedFields: j['sharedFields'] is Map ? LeadSharedFields.fromJson((j['sharedFields']! as Map).cast<String, Object?>()) : null,
     note: j['note'] as String?,
@@ -53,6 +77,8 @@ class Lead {
   final String id;
   final String ticketId;
   final String? attendeeId;
+  final LeadDecision decision;
+  final DateTime? decidedAt;
   final bool consentGranted;
   final LeadSharedFields? sharedFields;
   final String? note;
@@ -71,6 +97,8 @@ class Lead {
     'id': id,
     'ticketId': ticketId,
     'attendeeId': attendeeId,
+    'decision': decision.apiName,
+    'decidedAt': decidedAt?.toUtc().toIso8601String(),
     'consentGranted': consentGranted,
     'sharedFields': sharedFields?.toJson(),
     'note': note,
@@ -84,6 +112,8 @@ class Lead {
     id: id,
     ticketId: ticketId,
     attendeeId: attendeeId,
+    decision: decision,
+    decidedAt: decidedAt,
     consentGranted: consentGranted,
     sharedFields: sharedFields,
     note: note == null ? this.note : note(),
@@ -175,4 +205,42 @@ class SharedCompany {
   final String? standNo;
 
   Map<String, Object?> toJson() => {'id': id, 'name': name, 'sharedAt': sharedAt.toUtc().toIso8601String(), 'standNo': ?standNo};
+}
+
+/// A stand that has scanned her badge and is waiting for an answer
+/// (2026-12-16).
+///
+/// The scan shares nothing. This is the request, and [willShare] is exactly
+/// what approving would release — computed by the server from her profile as
+/// it stands right now, so what the sheet promises is what the stand gets.
+class LeadRequest {
+  const LeadRequest({
+    required this.id,
+    required this.companyId,
+    required this.companyName,
+    required this.scannedAt,
+    required this.willShare,
+  });
+
+  factory LeadRequest.fromJson(Map<String, Object?> j) => LeadRequest(
+    id: (j['id'] as String?) ?? '',
+    companyId: (j['companyId'] as String?) ?? '',
+    companyName: (j['companyName'] as String?) ?? '',
+    scannedAt: DateTime.tryParse((j['scannedAt'] as String?) ?? '')?.toLocal() ?? DateTime.now(),
+    willShare: LeadSharedFields.fromJson(((j['willShare'] as Map?) ?? const {}).cast<String, Object?>()),
+  );
+
+  final String id;
+  final String companyId;
+  final String companyName;
+  final DateTime scannedAt;
+  final LeadSharedFields willShare;
+
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'companyId': companyId,
+    'companyName': companyName,
+    'scannedAt': scannedAt.toUtc().toIso8601String(),
+    'willShare': willShare.toJson(),
+  };
 }

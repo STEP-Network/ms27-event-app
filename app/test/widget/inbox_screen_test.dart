@@ -30,7 +30,22 @@ void main() {
         isA<InboxGo>().having((t) => t.location, 'location', '/meet/chat/p4'),
       );
       expect(inboxTargetFor(InboxItem(id: 'r', kind: InboxKind.rate, title: '', body: '', createdAt: day, sessionId: 'm3'), branch: Routes.program), isA<InboxRate>().having((t) => t.sessionId, 'sessionId', 'm3'));
-      expect(inboxTargetFor(InboxItem(id: 'l', kind: InboxKind.lead, title: '', body: '', createdAt: day, deepLink: 'ms27://more/settings'), branch: Routes.program), isA<InboxGo>().having((t) => t.location, 'location', '/more/settings'));
+      // A stand asking for her details goes to the request (2026-12-16). It
+      // used to go to Settings, where a standing lead switch lived; that
+      // switch is gone, so the row announcing the scan led nowhere useful.
+      expect(
+        inboxTargetFor(
+          InboxItem(id: 'l', kind: InboxKind.lead, title: '', body: '', createdAt: day, deepLink: 'ms27://more/requests?lead=lead-9'),
+          branch: Routes.program,
+        ),
+        isA<InboxGo>().having((t) => t.location, 'location', '/more/requests?lead=lead-9'),
+      );
+      // And an older row whose link the app cannot parse still lands on the
+      // list rather than on a dead end.
+      expect(
+        inboxTargetFor(InboxItem(id: 'l2', kind: InboxKind.lead, title: '', body: '', createdAt: day, deepLink: 'ms27://leads/lead-9'), branch: Routes.program),
+        isA<InboxGo>().having((t) => t.location, 'location', Routes.requests),
+      );
       expect(inboxTargetFor(items[0], branch: Routes.more), isA<InboxStay>());
       expect(inboxTargetFor(InboxItem(id: 'o', kind: InboxKind.organiser, title: '', body: '', createdAt: day), branch: Routes.more), isA<InboxStay>());
     });

@@ -62,6 +62,13 @@ abstract class CheckinApi {
 abstract class SharedWithApi {
   /// `GET /me/shared-with`.
   Future<List<SharedCompany>> fetchSharedWith();
+
+  /// `GET /me/leads` — stands that scanned me and are waiting for an answer.
+  ///
+  /// Polled on open rather than relying on the push: notifications may be
+  /// off, the hall may have no signal, and a request she never sees is a
+  /// request that never gets answered.
+  Future<List<LeadRequest>> fetchLeadRequests();
 }
 
 /// Reporting and blocking another attendee (2026-12-14).

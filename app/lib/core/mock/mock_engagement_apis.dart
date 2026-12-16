@@ -114,6 +114,12 @@ class MockSharedWithApi implements SharedWithApi {
     final body = await _call(_server, 'GET', '/me/shared-with');
     return [for (final j in (body['companies'] as List?) ?? const []) SharedCompany.fromJson((j! as Map).cast<String, Object?>())];
   }
+
+  @override
+  Future<List<LeadRequest>> fetchLeadRequests() async {
+    final body = await _call(_server, 'GET', '/me/leads');
+    return [for (final j in (body['leads'] as List?) ?? const []) LeadRequest.fromJson((j! as Map).cast<String, Object?>())];
+  }
 }
 
 class MockSafetyApi implements SafetyApi {

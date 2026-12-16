@@ -55,7 +55,7 @@ final class CachedProfileRepositoryProvider
 }
 
 String _$cachedProfileRepositoryHash() =>
-    r'6b5359d8ef04ad8eafcaa83d39f3bfd4bf755a03';
+    r'8dacdb072906e5cf735d935093db9d7cfd500505';
 
 @ProviderFor(profileRepository)
 final profileRepositoryProvider = ProfileRepositoryProvider._();

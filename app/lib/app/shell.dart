@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../features/content/data/cached_content_repository.dart';
 import '../features/inbox/data/cached_inbox_repository.dart';
+import '../features/leads/data/lead_request_repository.dart';
+import 'shell/lead_request_bar.dart';
 import 'shell/ms_tab_bar.dart';
 import 'shell/partner_strip.dart';
 import 'theme/ms_colors.dart';
@@ -43,6 +45,8 @@ class AppShell extends ConsumerWidget {
     final location = GoRouterState.of(context).uri.toString();
     final showStrip = stripShown(location: location, stripEnabled: ref.watch(featureFlagProvider('strip')));
     final unread = ref.watch(inboxUnreadProvider).value ?? 0;
+    final waiting = ref.watch(leadRequestsProvider).value ?? const [];
+    final showBar = waiting.isNotEmpty && leadRequestBarVisibleFor(location);
     return Scaffold(
       backgroundColor: c.app,
       extendBody: true,
@@ -53,10 +57,17 @@ class AppShell extends ConsumerWidget {
               padding: EdgeInsets.only(top: MediaQuery.paddingOf(context).top),
               child: const PartnerStrip(),
             ),
+          // Only when something is actually waiting: an empty bar must not
+          // claim the top inset, or every screen below it loses its padding.
+          if (showBar)
+            Padding(
+              padding: EdgeInsets.only(top: showStrip ? 0 : MediaQuery.paddingOf(context).top),
+              child: const LeadRequestBar(),
+            ),
           Expanded(
             child: MediaQuery.removePadding(
               context: context,
-              removeTop: showStrip,
+              removeTop: showStrip || showBar,
               child: navigationShell,
             ),
           ),

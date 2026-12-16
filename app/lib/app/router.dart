@@ -14,6 +14,7 @@ import '../features/dev/gallery_screen.dart';
 import '../features/inbox/presentation/inbox_screen.dart';
 import '../features/info/presentation/practical_info_screen.dart';
 import '../features/kit/presentation/kit_screen.dart';
+import '../features/leads/presentation/lead_requests_screen.dart';
 import '../features/leads/presentation/leads_screen.dart';
 import '../features/meet/presentation/chat_screen.dart';
 import '../features/meet/presentation/meet_screen.dart';
@@ -57,6 +58,8 @@ abstract final class Routes {
   static const settings = '$more/settings';
   static const blocked = '$more/blocked';
   static const leads = '$more/leads';
+  /// Her side of a lead scan: the stands waiting for an answer.
+  static const requests = '$more/requests';
   static const checkin = '$more/checkin';
   static const update = '/update';
   static const met = '$meet/met';
@@ -167,6 +170,12 @@ GoRouter router(Ref ref) {
                   GoRoute(path: 'profile', builder: (_, _) => const ProfileScreen()),
                   GoRoute(path: 'kit', builder: (_, _) => const KitScreen()),
                   GoRoute(path: 'leads', builder: (_, _) => const LeadsScreen()),
+                  // `?lead=<id>` names one request to open on arrival; the
+                  // screen falls back to the list when it is already answered.
+                  GoRoute(
+                    path: 'requests',
+                    builder: (_, state) => LeadRequestsScreen(openLeadId: state.uri.queryParameters['lead']),
+                  ),
                   GoRoute(path: 'checkin', builder: (_, _) => const CheckinScreen()),
                   _metRoute(),
                   GoRoute(path: 'settings', builder: (_, _) => const SettingsScreen()),

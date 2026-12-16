@@ -383,7 +383,7 @@ class MockServer {
           seg[0] == 'leads' && i == 1 && seg[1] != 'scan' ||
           seg[0] == 'meetings' && i == 1 && seg[1] != 'availability' ||
           seg[0] == 'contacts' && i == 1 && seg[1] != 'scan' ||
-          seg[0] == 'me' && seg.length > 2 && i == 2 && (seg[1] == 'agenda' || seg[1] == 'devices' || seg[1] == 'blocks') ||
+          seg[0] == 'me' && seg.length > 2 && i == 2 && (seg[1] == 'agenda' || seg[1] == 'devices' || seg[1] == 'blocks' || seg[1] == 'leads') ||
           seg[0] == 'content' && i == 1 && seg[1] != 'manifest';
       out.add(isId ? ':id' : seg[i]);
     }

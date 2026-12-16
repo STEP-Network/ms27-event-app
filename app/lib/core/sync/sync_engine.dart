@@ -11,6 +11,7 @@ import '../../features/contacts/data/cached_contact_repository.dart';
 import '../../features/content/data/cached_content_repository.dart';
 import '../../features/inbox/data/cached_inbox_repository.dart';
 import '../../features/leads/data/lead_repository.dart';
+import '../../features/leads/data/lead_request_repository.dart';
 import '../../features/meet/data/cached_directory_repository.dart';
 import '../../features/meet/data/cached_meeting_repository.dart';
 import '../../features/more/data/notification_prefs_repository.dart';
@@ -266,6 +267,12 @@ class SyncEngine {
       // (the server hides a blocked pair both ways), so this only keeps the
       // Settings list right on a device that did not do the blocking.
       _ref.read(safetyRepositoryProvider).refresh,
+      // Stands waiting for her answer. Pulled on every tick, not only when a
+      // push arrives: notifications may be off and the hall's wifi may have
+      // swallowed the one that was sent, and an unanswered request leaves a
+      // stand waiting for something that will never come. Every attendee,
+      // not only exhibitor staff — this is her side of the table.
+      _ref.read(leadRequestRepositoryProvider).refresh,
       if (session?.feature('leads') == true) _ref.read(leadRepositoryProvider).refresh,
     ]) {
       try {

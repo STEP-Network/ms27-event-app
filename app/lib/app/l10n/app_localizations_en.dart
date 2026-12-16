@@ -2143,4 +2143,72 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get leadSharingPerScan =>
       'A stand that scans your badge asks you first, right here on your phone. Nothing leaves until you say yes to that stand.';
+
+  @override
+  String get leadRequestsTitle => 'Requests';
+
+  @override
+  String get leadRequestsIntro =>
+      'Stands you visited that have scanned your badge. Nothing is shared until you answer.';
+
+  @override
+  String get leadRequestsEmpty => 'No stand is waiting for an answer.';
+
+  @override
+  String get leadRequestsEmptyBody =>
+      'When you visit a stand and they scan your badge, their request appears here.';
+
+  @override
+  String get leadRequestTitle => 'Share your details?';
+
+  @override
+  String leadRequestBody(String company) {
+    return '$company scanned your badge at their stand. They have your ticket number and nothing else until you decide.';
+  }
+
+  @override
+  String get leadRequestWhatTheyGet => 'What they would get';
+
+  @override
+  String get leadRequestFinal =>
+      'Your answer is final for this stand. If you say yes, you cannot take it back afterwards.';
+
+  @override
+  String get leadRequestApprove => 'Yes, share';
+
+  @override
+  String get leadRequestDecline => 'No thanks';
+
+  @override
+  String leadRequestShared(String company) {
+    return 'Shared with $company';
+  }
+
+  @override
+  String get leadRequestRefused => 'Not shared';
+
+  @override
+  String get leadRequestOffline =>
+      'Saved. It is sent when you have signal again.';
+
+  @override
+  String leadRequestScannedAt(String time) {
+    return 'Scanned at $time';
+  }
+
+  @override
+  String leadRequestBannerOne(String company) {
+    return '$company would like your details';
+  }
+
+  @override
+  String leadRequestBannerMany(int count) {
+    return '$count stands would like your details';
+  }
+
+  @override
+  String get leadRequestBannerAction => 'Answer';
+
+  @override
+  String get leadRequestFieldEmail => 'Email';
 }

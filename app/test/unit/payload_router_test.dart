@@ -61,4 +61,33 @@ void main() {
     expect(PayloadRouter.resolveLink(PayloadRouter.mapLink('Main Stage')), '/more/map?loc=Main+Stage');
     expect(PayloadRouter.resolveLink(PayloadRouter.sessionLink('mc6')), '/program/session/mc6');
   });
+
+  group('a stand asking for her details (2026-12-16)', () {
+    test('routes to the request list, carrying the lead id', () {
+      expect(
+        PayloadRouter.resolveLink('ms27://more/requests?lead=abc123'),
+        '/more/requests?lead=abc123',
+      );
+    });
+
+    test('without an id it still lands on the list', () {
+      // Which is the right place when the request has already been answered
+      // on another device: the sheet would be a dead end, the list is not.
+      expect(PayloadRouter.resolveLink('ms27://more/requests'), '/more/requests');
+    });
+
+    test('a junk id is dropped rather than passed through', () {
+      expect(PayloadRouter.resolveLink('ms27://more/requests?lead=../../x'), '/more/requests');
+    });
+
+    test('the link builder and the parser agree', () {
+      expect(PayloadRouter.resolveLink(PayloadRouter.leadRequestLink('lead-7')), '/more/requests?lead=lead-7');
+    });
+
+    test('the old shape the server first sent resolves to nothing', () {
+      // `ms27://leads/<id>` is outside the grammar — which is how the first
+      // version of this notification ended up pointing at Settings.
+      expect(PayloadRouter.resolveLink('ms27://leads/abc123'), isNull);
+    });
+  });
 }

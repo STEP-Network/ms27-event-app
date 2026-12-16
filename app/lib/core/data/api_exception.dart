@@ -53,6 +53,11 @@ abstract final class ApiErrorCodes {
   static const alreadyVoted = 'already_voted';
   static const consentMissing = 'consent_missing';
 
+  /// She has already answered this stand, and the answer cannot be flipped:
+  /// approving would release what a refusal withheld, and refusing would not
+  /// take back what the sponsor already lawfully holds.
+  static const alreadyDecided = 'already_decided';
+
   /// Scan path: the ticket is bound to another active device.
   static const rebindVerificationRequired = 'rebind_verification_required';
 

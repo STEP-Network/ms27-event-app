@@ -2152,4 +2152,71 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get leadSharingPerScan =>
       'En stand, der scanner dit badge, spørger dig først — her på din telefon. Intet deles, før du siger ja til netop den stand.';
+
+  @override
+  String get leadRequestsTitle => 'Forespørgsler';
+
+  @override
+  String get leadRequestsIntro =>
+      'Stande du har besøgt, som har scannet dit badge. Intet deles, før du svarer.';
+
+  @override
+  String get leadRequestsEmpty => 'Ingen stand venter på svar.';
+
+  @override
+  String get leadRequestsEmptyBody =>
+      'Når du besøger en stand, og de scanner dit badge, dukker deres forespørgsel op her.';
+
+  @override
+  String get leadRequestTitle => 'Vil du dele dine oplysninger?';
+
+  @override
+  String leadRequestBody(String company) {
+    return '$company scannede dit badge ved standen. De har dit billetnummer og intet andet, før du bestemmer dig.';
+  }
+
+  @override
+  String get leadRequestWhatTheyGet => 'Det får de';
+
+  @override
+  String get leadRequestFinal =>
+      'Dit svar er endeligt for den her stand. Siger du ja, kan du ikke fortryde bagefter.';
+
+  @override
+  String get leadRequestApprove => 'Ja, del dem';
+
+  @override
+  String get leadRequestDecline => 'Nej tak';
+
+  @override
+  String leadRequestShared(String company) {
+    return 'Delt med $company';
+  }
+
+  @override
+  String get leadRequestRefused => 'Ikke delt';
+
+  @override
+  String get leadRequestOffline => 'Gemt. Det sendes, når du har signal igen.';
+
+  @override
+  String leadRequestScannedAt(String time) {
+    return 'Scannet kl. $time';
+  }
+
+  @override
+  String leadRequestBannerOne(String company) {
+    return '$company vil gerne have dine oplysninger';
+  }
+
+  @override
+  String leadRequestBannerMany(int count) {
+    return '$count stande vil gerne have dine oplysninger';
+  }
+
+  @override
+  String get leadRequestBannerAction => 'Svar';
+
+  @override
+  String get leadRequestFieldEmail => 'Mail';
 }

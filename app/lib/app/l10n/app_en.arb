@@ -1307,5 +1307,58 @@
   "leadSharingPerScan": "A stand that scans your badge asks you first, right here on your phone. Nothing leaves until you say yes to that stand.",
   "@leadSharingPerScan": {
     "description": "Settings → Privacy, above the list of stands: explains that consent is asked per scan."
-  }
+  },
+  "leadRequestsTitle": "Requests",
+  "leadRequestsIntro": "Stands you visited that have scanned your badge. Nothing is shared until you answer.",
+  "leadRequestsEmpty": "No stand is waiting for an answer.",
+  "leadRequestsEmptyBody": "When you visit a stand and they scan your badge, their request appears here.",
+  "leadRequestTitle": "Share your details?",
+  "leadRequestBody": "{company} scanned your badge at their stand. They have your ticket number and nothing else until you decide.",
+  "@leadRequestBody": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "leadRequestWhatTheyGet": "What they would get",
+  "leadRequestFinal": "Your answer is final for this stand. If you say yes, you cannot take it back afterwards.",
+  "leadRequestApprove": "Yes, share",
+  "leadRequestDecline": "No thanks",
+  "leadRequestShared": "Shared with {company}",
+  "@leadRequestShared": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "leadRequestRefused": "Not shared",
+  "leadRequestOffline": "Saved. It is sent when you have signal again.",
+  "leadRequestScannedAt": "Scanned at {time}",
+  "@leadRequestScannedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "leadRequestBannerOne": "{company} would like your details",
+  "@leadRequestBannerOne": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "leadRequestBannerMany": "{count} stands would like your details",
+  "@leadRequestBannerMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "leadRequestBannerAction": "Answer",
+  "leadRequestFieldEmail": "Email"
 }

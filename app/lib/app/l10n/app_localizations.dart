@@ -3673,6 +3673,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A stand that scans your badge asks you first, right here on your phone. Nothing leaves until you say yes to that stand.'**
   String get leadSharingPerScan;
+
+  /// No description provided for @leadRequestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests'**
+  String get leadRequestsTitle;
+
+  /// No description provided for @leadRequestsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Stands you visited that have scanned your badge. Nothing is shared until you answer.'**
+  String get leadRequestsIntro;
+
+  /// No description provided for @leadRequestsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No stand is waiting for an answer.'**
+  String get leadRequestsEmpty;
+
+  /// No description provided for @leadRequestsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When you visit a stand and they scan your badge, their request appears here.'**
+  String get leadRequestsEmptyBody;
+
+  /// No description provided for @leadRequestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your details?'**
+  String get leadRequestTitle;
+
+  /// No description provided for @leadRequestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{company} scanned your badge at their stand. They have your ticket number and nothing else until you decide.'**
+  String leadRequestBody(String company);
+
+  /// No description provided for @leadRequestWhatTheyGet.
+  ///
+  /// In en, this message translates to:
+  /// **'What they would get'**
+  String get leadRequestWhatTheyGet;
+
+  /// No description provided for @leadRequestFinal.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer is final for this stand. If you say yes, you cannot take it back afterwards.'**
+  String get leadRequestFinal;
+
+  /// No description provided for @leadRequestApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, share'**
+  String get leadRequestApprove;
+
+  /// No description provided for @leadRequestDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'No thanks'**
+  String get leadRequestDecline;
+
+  /// No description provided for @leadRequestShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared with {company}'**
+  String leadRequestShared(String company);
+
+  /// No description provided for @leadRequestRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Not shared'**
+  String get leadRequestRefused;
+
+  /// No description provided for @leadRequestOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. It is sent when you have signal again.'**
+  String get leadRequestOffline;
+
+  /// No description provided for @leadRequestScannedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanned at {time}'**
+  String leadRequestScannedAt(String time);
+
+  /// No description provided for @leadRequestBannerOne.
+  ///
+  /// In en, this message translates to:
+  /// **'{company} would like your details'**
+  String leadRequestBannerOne(String company);
+
+  /// No description provided for @leadRequestBannerMany.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} stands would like your details'**
+  String leadRequestBannerMany(int count);
+
+  /// No description provided for @leadRequestBannerAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer'**
+  String get leadRequestBannerAction;
+
+  /// No description provided for @leadRequestFieldEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get leadRequestFieldEmail;
 }
 
 class _AppLocalizationsDelegate

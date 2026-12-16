@@ -3215,7 +3215,7 @@ abstract class AppLocalizations {
   /// No description provided for @leadSavedNoDetails.
   ///
   /// In en, this message translates to:
-  /// **'Scan saved'**
+  /// **'Asked her'**
   String get leadSavedNoDetails;
 
   /// No description provided for @leadTicketRef.
@@ -3781,6 +3781,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Email'**
   String get leadRequestFieldEmail;
+
+  /// No description provided for @leadPending.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ve asked her. She decides on her own phone — her details appear here if she says yes.'**
+  String get leadPending;
+
+  /// No description provided for @leadPendingShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for her'**
+  String get leadPendingShort;
+
+  /// No description provided for @leadDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'She chose not to share her details. The scan still counts.'**
+  String get leadDeclined;
+
+  /// No description provided for @leadDeclinedShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get leadDeclinedShort;
+
+  /// No description provided for @leadNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'She hasn\'t opened the app yet, so there was nobody to ask. Scan her again once she has.'**
+  String get leadNoAccount;
+
+  /// No description provided for @leadNoAccountShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in the app yet'**
+  String get leadNoAccountShort;
+
+  /// No description provided for @leadsCountPending.
+  ///
+  /// In en, this message translates to:
+  /// **'{total} scanned · {shared} shared · {waiting} waiting'**
+  String leadsCountPending(int total, int shared, int waiting);
 }
 
 class _AppLocalizationsDelegate

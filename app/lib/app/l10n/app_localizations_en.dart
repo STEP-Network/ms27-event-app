@@ -1880,7 +1880,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get leadSaved => 'Lead saved';
 
   @override
-  String get leadSavedNoDetails => 'Scan saved';
+  String get leadSavedNoDetails => 'Asked her';
 
   @override
   String leadTicketRef(String ref) {
@@ -2211,4 +2211,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get leadRequestFieldEmail => 'Email';
+
+  @override
+  String get leadPending =>
+      'We\'ve asked her. She decides on her own phone — her details appear here if she says yes.';
+
+  @override
+  String get leadPendingShort => 'Waiting for her';
+
+  @override
+  String get leadDeclined =>
+      'She chose not to share her details. The scan still counts.';
+
+  @override
+  String get leadDeclinedShort => 'Declined';
+
+  @override
+  String get leadNoAccount =>
+      'She hasn\'t opened the app yet, so there was nobody to ask. Scan her again once she has.';
+
+  @override
+  String get leadNoAccountShort => 'Not in the app yet';
+
+  @override
+  String leadsCountPending(int total, int shared, int waiting) {
+    return '$total scanned · $shared shared · $waiting waiting';
+  }
 }

@@ -91,7 +91,21 @@ class _LeadResultCardState extends State<LeadResultCard> {
                     ] else
                       Padding(
                         padding: const EdgeInsets.only(top: 2),
-                        child: Text(l10n.leadNoConsent, style: MsText.small.copyWith(color: c.mut)),
+                        // Three states, not two (2026-12-16). Telling the
+                        // stand "hasn't shared their details" the instant
+                        // they scan reads as a refusal, and sends them away
+                        // when the right move is to ask her to look at her
+                        // phone — or, if she has no app yet, to scan her
+                        // again once she has.
+                        child: Text(
+                          switch (lead.decision) {
+                            LeadDecision.declined => l10n.leadDeclined,
+                            LeadDecision.approved => l10n.leadNoConsent,
+                            LeadDecision.pending when lead.attendeeId == null => l10n.leadNoAccount,
+                            LeadDecision.pending => l10n.leadPending,
+                          },
+                          style: MsText.small.copyWith(color: c.mut),
+                        ),
                       ),
                     const SizedBox(height: 2),
                     Text(l10n.leadScannedAt(time), style: MsText.small.copyWith(color: c.dim)),

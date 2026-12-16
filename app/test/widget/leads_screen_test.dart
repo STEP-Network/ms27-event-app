@@ -16,12 +16,21 @@ void main() {
   final consented = Lead(
     id: 'lead-1',
     ticketId: '6f1a2b3c-0000-4000-8000-000000000000',
+    decision: LeadDecision.approved,
     consentGranted: true,
     sharedFields: const LeadSharedFields(name: 'Mette Holm', title: 'Head of Media', company: 'Carat', email: 'mette@carat.example'),
     rating: 'hot',
     scannedAt: DateTime(2027, 1, 28, 9, 12),
   );
-  final silent = Lead(id: 'lead-2', ticketId: 'abcdef12-1111-4000-8000-000000000000', scannedAt: DateTime(2027, 1, 28, 9, 15));
+  // Scanned, asked, and still waiting — the state a boolean could not hold.
+  final waiting = Lead(
+    id: 'lead-2',
+    ticketId: 'abcdef12-1111-4000-8000-000000000000',
+    attendeeId: 'a2',
+    scannedAt: DateTime(2027, 1, 28, 9, 15),
+  );
+  // Scanned somebody who has not installed the app: nobody to ask.
+  final unreachable = Lead(id: 'lead-3', ticketId: 'cccccc33-2222-4000-8000-000000000000', scannedAt: DateTime(2027, 1, 28, 9, 20));
   late _LeadRepo repo;
 
   setUp(() {
@@ -29,18 +38,24 @@ void main() {
     when(() => repo.update(any(), note: any(named: 'note'), rating: any(named: 'rating'))).thenAnswer((_) async {});
   });
 
-  testWidgets('empty state, then consented and non-consented rows with search', (tester) async {
+  testWidgets('empty state, then shared and waiting rows with search', (tester) async {
     await pumpScreen(tester, const LeadsScreen(), overrides: screenOverrides(sessions: const [], leadRepo: repo));
     expect(find.text('No leads yet'), findsOneWidget);
     expect(find.text('Export CSV'), findsNothing);
 
-    await pumpScreen(tester, const LeadsScreen(), overrides: screenOverrides(sessions: const [], leadRepo: repo, leads: [consented, silent]));
+    await pumpScreen(tester, const LeadsScreen(), overrides: screenOverrides(sessions: const [], leadRepo: repo, leads: [consented, waiting, unreachable]));
     expect(find.text('Export CSV'), findsOneWidget);
-    expect(find.text('2 scanned, 1 shared details'), findsOneWidget);
+    // The count says how many are still out, because that is the number the
+    // stand can still do something about.
+    expect(find.text('3 scanned · 1 shared · 2 waiting'), findsOneWidget);
     expect(find.text('Mette Holm'), findsOneWidget);
     expect(find.text('Head of Media, Carat'), findsOneWidget);
     expect(find.text('Ticket MS27-ABCDEF12'), findsOneWidget);
-    expect(find.text("Hasn't shared details"), findsOneWidget);
+    // Not "hasn't shared details": she has not been asked and refused, she
+    // has not answered yet, and the two call for different behaviour at the
+    // stand.
+    expect(find.text('Waiting for her'), findsOneWidget);
+    expect(find.text('Not in the app yet'), findsOneWidget);
     expect(find.text('Hot'), findsOneWidget);
 
     await tester.enterText(find.byType(TextField), 'carat');
@@ -50,11 +65,11 @@ void main() {
   });
 
   testWidgets('expanding a row shows the result card; rating chip and note patch through the repository', (tester) async {
-    await pumpScreen(tester, const LeadsScreen(), overrides: screenOverrides(sessions: const [], leadRepo: repo, leads: [silent]));
+    await pumpScreen(tester, const LeadsScreen(), overrides: screenOverrides(sessions: const [], leadRepo: repo, leads: [waiting]));
     await tester.tap(find.text('Ticket MS27-ABCDEF12'));
     await tester.pump();
     expect(find.byType(LeadResultCard), findsOneWidget);
-    expect(find.text("This attendee hasn't shared their details. The scan counts, but no contact data was passed on."), findsOneWidget);
+    expect(find.textContaining('She decides on her own phone'), findsOneWidget);
     await tester.tap(find.text('Warm'));
     await tester.pump();
     verify(() => repo.update('lead-2', rating: any(named: 'rating'))).called(1);

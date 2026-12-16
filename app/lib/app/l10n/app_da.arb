@@ -788,7 +788,7 @@
   "leadScanHint": "QR-koden under Billet-fanen. Oplysninger deles kun, hvis de sagde ja ved billetkøbet.",
   "simulateMyTicket": "Min billet",
   "leadSaved": "Lead gemt",
-  "leadSavedNoDetails": "Scanning gemt",
+  "leadSavedNoDetails": "Spurgt",
   "leadTicketRef": "Billet {ref}",
   "@leadTicketRef": {
     "placeholders": {
@@ -955,5 +955,25 @@
     }
   },
   "leadRequestBannerAction": "Svar",
-  "leadRequestFieldEmail": "Mail"
+  "leadRequestFieldEmail": "Mail",
+  "leadPending": "Vi har spurgt hende. Hun bestemmer på sin egen telefon — hendes oplysninger dukker op her, hvis hun siger ja.",
+  "leadPendingShort": "Venter på hende",
+  "leadDeclined": "Hun valgte ikke at dele sine oplysninger. Scanningen tæller stadig.",
+  "leadDeclinedShort": "Sagde nej",
+  "leadNoAccount": "Hun har ikke åbnet appen endnu, så der var ingen at spørge. Scan hende igen, når hun har.",
+  "leadNoAccountShort": "Ikke i appen endnu",
+  "leadsCountPending": "{total} scannet · {shared} delt · {waiting} venter",
+  "@leadsCountPending": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "shared": {
+        "type": "int"
+      },
+      "waiting": {
+        "type": "int"
+      }
+    }
+  }
 }

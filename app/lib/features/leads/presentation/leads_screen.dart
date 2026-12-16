@@ -100,6 +100,7 @@ class _LeadsScreenState extends ConsumerState<LeadsScreen> {
     final locale = ref.watch(uiLanguageCodeProvider);
     final session = ref.watch(authSessionProvider).value;
     final consented = all.where((l) => l.consentGranted).length;
+    final waiting = all.where((l) => l.decision == LeadDecision.pending).length;
 
     return Scaffold(
       body: SafeArea(
@@ -146,7 +147,7 @@ class _LeadsScreenState extends ConsumerState<LeadsScreen> {
                       Text(l10n.leadsToday, style: MsText.h2.copyWith(color: c.tx)),
                       const SizedBox(width: 8),
                       if (all.isNotEmpty)
-                        Flexible(child: Text(l10n.leadsCount(all.length, consented), overflow: TextOverflow.ellipsis, style: MsText.style(size: 12.5, weight: 600, color: c.dim))),
+                        Flexible(child: Text(l10n.leadsCountPending(all.length, consented, waiting), overflow: TextOverflow.ellipsis, style: MsText.style(size: 12.5, weight: 600, color: c.dim))),
                     ],
                   ),
                   const SizedBox(height: 10),
@@ -221,7 +222,14 @@ class _LeadRow extends StatelessWidget {
               children: [
                 Text(lead.consentGranted ? lead.displayName : l10n.leadTicketRef(lead.ticketRef), style: MsText.bold14.copyWith(color: c.tx)),
                 Text(
-                  lead.consentGranted && f != null && f.roleLine.isNotEmpty ? f.roleLine : l10n.leadNoConsentShort,
+                  lead.consentGranted && f != null && f.roleLine.isNotEmpty
+                      ? f.roleLine
+                      : switch (lead.decision) {
+                          LeadDecision.declined => l10n.leadDeclinedShort,
+                          LeadDecision.approved => l10n.leadNoConsentShort,
+                          LeadDecision.pending when lead.attendeeId == null => l10n.leadNoAccountShort,
+                          LeadDecision.pending => l10n.leadPendingShort,
+                        },
                   style: MsText.small.copyWith(color: c.dim),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,

@@ -334,7 +334,7 @@ extension MockEngagementRoutes on MockServer {
   /// announcing a share that never happened.
   String scriptedLead() {
     final now = DateTime.now().toUtc().toIso8601String();
-    final id = 'lead-scripted';
+    const id = 'lead-scripted';
     if (!leads.any((l) => l['id'] == id)) {
       leads.insert(0, {
         'id': id,

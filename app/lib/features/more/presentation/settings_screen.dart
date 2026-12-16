@@ -120,28 +120,23 @@ class SettingsScreen extends ConsumerWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        // Through `answerConsent`, not a plain save: this is
-                        // the same decision the consent screen records, so
-                        // changing it here has to carry the same evidence —
-                        // this device's clock and the wording that was shown.
-                        MsToggleRow(
-                          key: const ValueKey('visible'),
-                          title: l10n.visibleTitle,
-                          subtitle: l10n.visibleSubtitle,
-                          value: profile.visible,
-                          onChanged: (v) {
-                            repo.answerConsent(directoryVisible: v);
-                            toast.show(v ? l10n.toastVisible : l10n.toastHidden);
-                          },
-                        ),
-                        // §4.7: what the directory card shows. Nothing to choose
-                        // while the profile is hidden from the list altogether.
+                        // The "show me in the attendee list" switch left on
+                        // 2026-12-16. Being listed under name, company and
+                        // job title is covered by the ticket terms, which
+                        // cannot be declined and still buy a ticket, so it
+                        // was never hers to turn off — and offering a switch
+                        // that the server ignores is worse than offering
+                        // none. Somebody who genuinely must be taken out
+                        // asks the organisers, who can do it in the portal.
+                        //
+                        // What stays is what her card SHOWS, which is a
+                        // different question and still hers. No `enabled:`
+                        // gate now: there is nothing to be hidden from.
                         MsToggleRow(
                           key: const ValueKey('fieldTitle'),
                           title: l10n.fieldTitleTitle,
                           subtitle: l10n.fieldTitleSubtitle,
                           value: profile.showTitle,
-                          enabled: profile.visible,
                           onChanged: (v) => repo.update((p) => p.copyWith(showTitle: v)),
                         ),
                         MsToggleRow(
@@ -149,7 +144,6 @@ class SettingsScreen extends ConsumerWidget {
                           title: l10n.fieldCompanyTitle,
                           subtitle: l10n.fieldCompanySubtitle,
                           value: profile.showCompany,
-                          enabled: profile.visible,
                           onChanged: (v) => repo.update((p) => p.copyWith(showCompany: v)),
                         ),
                         MsToggleRow(
@@ -157,14 +151,8 @@ class SettingsScreen extends ConsumerWidget {
                           title: l10n.fieldPhotoTitle,
                           subtitle: l10n.fieldPhotoSubtitle,
                           value: profile.showPhoto,
-                          enabled: profile.visible,
                           onChanged: (v) => repo.update((p) => p.copyWith(showPhoto: v)),
                         ),
-                        if (!profile.visible)
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 10),
-                            child: Text(l10n.fieldsHiddenNote, style: MsText.small.copyWith(color: c.dim)),
-                          ),
                       ],
                     ),
                   ),

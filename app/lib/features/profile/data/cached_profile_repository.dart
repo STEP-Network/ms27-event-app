@@ -67,26 +67,24 @@ class CachedProfileRepository implements ProfileRepository {
   Future<void> update(Profile Function(Profile) change) async => save(change(await current()));
 
   @override
-  Future<void> answerConsent({required bool directoryVisible, bool? leadSharing, DateTime? at}) async {
+  /// Records that she has been shown the data notice (2026-12-16).
+  ///
+  /// It used to carry two answers. It carries none: the ticket terms settle
+  /// the attendee list, and sharing an address with a stand is decided when
+  /// a stand asks. What is left is art. 13 — being told — and the stamp is
+  /// the evidence that she was.
+  @override
+  Future<void> answerConsent({DateTime? at}) async {
     final before = await current();
     final decidedAt = at ?? DateTime.now();
-    final after = before.copyWith(
-      visible: directoryVisible,
-      leadSharingConsent: leadSharing ?? before.leadSharingConsent,
-      consentAnsweredAt: decidedAt,
-      consentVersion: kConsentVersion,
-    );
-    await _db.kvSet(_kvKey, jsonEncode(after.toJson()));
-    // One patch, always enqueued even when both answers happen to match what
-    // was already stored: this is the moment a decision was taken, and the
-    // record of it is the point. The server clamps the timestamp and keeps
-    // the wording version it knows.
+    await _db.kvSet(_kvKey, jsonEncode(before.copyWith(consentAnsweredAt: decidedAt, consentVersion: kConsentVersion).toJson()));
+    // Always enqueued, even on a second pass: this is the moment she was
+    // told, and the record of it is the point. The server clamps the
+    // timestamp and keeps the wording version it knows.
     await _outbox.enqueue(
       method: 'PATCH',
       path: '/me',
       body: {
-        'directoryVisible': directoryVisible,
-        'leadSharingConsent': ?leadSharing,
         'consentDecidedAt': decidedAt.toUtc().toIso8601String(),
         'consentVersion': kConsentVersion,
       },

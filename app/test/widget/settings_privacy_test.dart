@@ -31,7 +31,7 @@ void main() {
   setUp(() async {
     repo = _Repo();
     when(() => repo.update(any())).thenAnswer((_) async {});
-    when(() => repo.answerConsent(directoryVisible: any(named: 'directoryVisible'), leadSharing: any(named: 'leadSharing'), at: any(named: 'at')))
+    when(() => repo.answerConsent(at: any(named: 'at')))
         .thenAnswer((_) async {});
     SharedPreferences.setMockInitialValues({});
     prefs = await SharedPreferences.getInstance();
@@ -72,68 +72,19 @@ void main() {
     expect(change(me).showTitle, isTrue, reason: 'one switch at a time');
   });
 
-  testWidgets('hidden from the list: the field switches are disabled and explained', (tester) async {
-    await pumpScreen(tester, const SettingsScreen(), overrides: ov(me.copyWith(visible: false)));
+  // Removed 2026-12-16: "hidden from the list" no longer exists. Being
+  // listed under name, company and job title is covered by the ticket terms,
+  // so there is no switch to turn off and nothing for the field switches to
+  // be disabled by.
 
-    expect(find.text('You are hidden from the attendee list, so these make no difference until you switch it back on.'), findsOne);
-    for (final key in const ['fieldTitle', 'fieldCompany', 'fieldPhoto']) {
-      expect(rowFor(tester, key).enabled, isFalse, reason: key);
-    }
+  /**
+   * The art. 7(3) group that stood here tested withdrawing two consents that
+   * are no longer given: the attendee-list switch and the standing
+   * "stands may have my details" toggle. Withdrawal still matters, but it
+   * now belongs where the consent is given — a stand's request is answered
+   * per scan, and an accepted meeting is what releases an address.
+   */
 
-    await tester.tap(find.descendant(of: find.byKey(const ValueKey('fieldTitle')), matching: find.byType(MsToggle)));
-    await tester.pump();
-    verifyNever(() => repo.update(any()));
-  });
-
-  group('withdrawing a consent is as easy as giving it (art. 7(3))', () {
-    testWidgets('the attendee-list switch records a decision, not just a setting', (tester) async {
-      await pumpScreen(tester, const SettingsScreen(), overrides: ov(me));
-
-      await tester.tap(find.descendant(of: find.byKey(const ValueKey('visible')), matching: find.byType(MsToggle)));
-      await tester.pump();
-
-      verify(() => repo.answerConsent(directoryVisible: false)).called(1);
-      verifyNever(() => repo.update(any()));
-    });
-
-    testWidgets('lead sharing can be switched off here, and the note says what that does not undo', (tester) async {
-      await pumpScreen(tester, const SettingsScreen(), overrides: ov(me.copyWith(leadSharingConsent: true)));
-
-      expect(rowFor(tester, 'leadSharing').value, isTrue);
-      expect(rowFor(tester, 'leadSharing').enabled, isTrue);
-      expect(find.textContaining('it does not take back what a stand already has'), findsOne);
-
-      await tester.tap(find.descendant(of: find.byKey(const ValueKey('leadSharing')), matching: find.byType(MsToggle)));
-      await tester.pump();
-      verify(() => repo.answerConsent(directoryVisible: true, leadSharing: false)).called(1);
-    });
-
-    testWidgets('an answer given at ticket purchase is shown, not editable', (tester) async {
-      await pumpScreen(
-        tester,
-        const SettingsScreen(),
-        overrides: ov(me.copyWith(leadSharingConsent: null), leadConsentSource: 'ticket'),
-      );
-
-      expect(rowFor(tester, 'leadSharing').enabled, isFalse);
-      expect(find.textContaining('You answered this when you bought your ticket'), findsOne);
-
-      await tester.tap(find.descendant(of: find.byKey(const ValueKey('leadSharing')), matching: find.byType(MsToggle)));
-      await tester.pump();
-      verifyNever(() => repo.answerConsent(directoryVisible: any(named: 'directoryVisible'), leadSharing: any(named: 'leadSharing'), at: any(named: 'at')));
-    });
-
-    testWidgets('"not asked" reads as not asked, never as a refusal', (tester) async {
-      await pumpScreen(
-        tester,
-        const SettingsScreen(),
-        overrides: ov(me.copyWith(leadSharingConsent: null), leadConsentSource: 'unanswered'),
-      );
-
-      expect(rowFor(tester, 'leadSharing').value, isFalse, reason: 'nothing is shared until an answer exists');
-      expect(find.text('You have not answered this yet.'), findsOne);
-    });
-  });
 
   group('the patch payload', () {
     late AppDatabase db;
@@ -167,41 +118,31 @@ void main() {
               ).captured.single
               as Map<String, Object?>;
       expect(body['fieldVisibility'], {'title': true, 'company': false, 'photo': true});
-      expect(body['directoryVisible'], isTrue, reason: 'the directory toggle is untouched');
     });
 
-    test('answering the consent queues its own patch, with the moment and the wording', () async {
+    test('being shown the notice queues its own patch, with the moment and the wording', () async {
       await saving.save(me);
       clearInteractions(outbox);
 
       final at = DateTime(2027, 1, 28, 8, 12);
-      await saving.answerConsent(directoryVisible: true, leadSharing: false, at: at);
+      await saving.answerConsent(at: at);
 
       final body =
           verify(
                 () => outbox.enqueue(method: 'PATCH', path: '/me', body: captureAny(named: 'body'), tag: 'profile:consent'),
               ).captured.single
               as Map<String, Object?>;
-      expect(body['directoryVisible'], isTrue);
-      expect(body['leadSharingConsent'], isFalse, reason: 'a recorded no, not an absent key');
+      // No answers any more — the patch exists to record that she was shown
+      // the notice, which is what art. 13 leaves behind (2026-12-16).
+      expect(body.containsKey('directoryVisible'), isFalse);
+      expect(body.containsKey('leadSharingConsent'), isFalse);
       expect(body['consentDecidedAt'], at.toUtc().toIso8601String());
       expect(body['consentVersion'], kConsentVersion);
     });
 
-    test('a consent the app was not asked to give is left alone', () async {
-      await saving.save(me.copyWith(leadSharingConsent: true));
-      clearInteractions(outbox);
-
-      await saving.answerConsent(directoryVisible: false);
-
-      final body =
-          verify(
-                () => outbox.enqueue(method: 'PATCH', path: '/me', body: captureAny(named: 'body'), tag: 'profile:consent'),
-              ).captured.single
-              as Map<String, Object?>;
-      expect(body.containsKey('leadSharingConsent'), isFalse, reason: 'null must not overwrite a purchase-time answer');
-      expect((await saving.current()).leadSharingConsent, isTrue);
-    });
+    // Removed 2026-12-16: "a consent the app was not asked to give is left
+    // alone" guarded `leadSharingConsent: null` against overwriting a
+    // purchase-time answer. The app no longer sends either field.
 
     test('nothing is queued when no patched field changed', () async {
       await saving.save(me);

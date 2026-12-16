@@ -1299,5 +1299,13 @@
   "safetyBlockedListNote": "They cannot see you either, and they are not told. Unblocking brings them back to the attendee list.",
   "safetyQueued": "Filed. It is sent as soon as you are online.",
   "safetyBlockedListSub": "Who you cannot see, and who cannot see you.",
-  "consentIntroOne": "One thing is yours to decide. It is off until you turn it on, and you can change it any time under More → Settings."
+  "consentIntroOne": "One thing is yours to decide. It is off until you turn it on, and you can change it any time under More → Settings.",
+  "consentAcknowledge": "Got it",
+  "@consentAcknowledge": {
+    "description": "The single button on the data-notice screen (step 2 of 3)."
+  },
+  "leadSharingPerScan": "A stand that scans your badge asks you first, right here on your phone. Nothing leaves until you say yes to that stand.",
+  "@leadSharingPerScan": {
+    "description": "Settings → Privacy, above the list of stands: explains that consent is asked per scan."
+  }
 }

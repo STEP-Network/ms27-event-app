@@ -86,41 +86,18 @@ class SharedWithSection extends ConsumerWidget {
     final c = context.ms;
     final companies = ref.watch(sharedWithProvider).value ?? const <SharedCompany>[];
     final locale = ref.watch(uiLanguageCodeProvider);
-    final profile = ref.watch(profileProvider).value ?? const Profile();
-    final repo = ref.read(profileRepositoryProvider);
-    final fromTicket = ref.watch(authSessionProvider).value?.leadConsentFromTicket ?? false;
+    // The standing "stands may have my details" switch left on 2026-12-16.
+    // A yes given here, weeks before the event and to nobody in particular,
+    // is not a yes to the stand actually asking — so a stand now asks, and
+    // she answers that stand. What remains on this screen is the list of who
+    // she has already said yes to, which is the part she can act on.
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        MsCard(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              MsToggleRow(
-                key: const ValueKey('leadSharing'),
-                title: l10n.leadSharingTitle,
-                subtitle: l10n.leadSharingSubtitle,
-                value: profile.leadSharingConsent ?? false,
-                enabled: !fromTicket,
-                onChanged: (v) => repo.answerConsent(directoryVisible: profile.visible, leadSharing: v),
-              ),
-              if (fromTicket)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
-                  child: Text(l10n.leadSharingFromTicket, style: MsText.small.copyWith(color: c.dim)),
-                )
-              // "Not asked" is not "no": an organiser reading an empty export
-              // and an attendee reading this row should see the same thing.
-              else if (profile.leadSharingConsent == null)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
-                  child: Text(l10n.leadSharingNotAsked, style: MsText.small.copyWith(color: c.dim)),
-                ),
-            ],
-          ),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: Text(l10n.leadSharingPerScan, style: MsText.small.copyWith(color: c.dim)),
         ),
-        const SizedBox(height: 10),
         if (companies.isEmpty)
           MsCard(child: Text(l10n.sharedWithEmpty, style: MsText.body.copyWith(color: c.mut)))
         else

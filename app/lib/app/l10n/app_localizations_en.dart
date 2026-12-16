@@ -2136,4 +2136,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get consentIntroOne =>
       'One thing is yours to decide. It is off until you turn it on, and you can change it any time under More → Settings.';
+
+  @override
+  String get consentAcknowledge => 'Got it';
+
+  @override
+  String get leadSharingPerScan =>
+      'A stand that scans your badge asks you first, right here on your phone. Nothing leaves until you say yes to that stand.';
 }

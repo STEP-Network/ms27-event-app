@@ -16,7 +16,10 @@ abstract class ProfileRepository {
   /// wording that was on screen. [leadSharing] is null when the question was
   /// not put — the purchase had already answered it — and a null must not be
   /// read as a refusal.
-  Future<void> answerConsent({required bool directoryVisible, bool? leadSharing, DateTime? at});
+  /// Records that she was shown the data notice. No answers: since
+  /// 2026-12-16 the ticket terms settle the attendee list, and an address is
+  /// released when a stand asks or a meeting is accepted.
+  Future<void> answerConsent({DateTime? at});
 
   /// Pulls `GET /me`; local edits still in the outbox win over the server copy.
   Future<void> refresh();

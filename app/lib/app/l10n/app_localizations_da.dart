@@ -2145,4 +2145,11 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get consentIntroOne =>
       'Én ting er din at bestemme. Den er slået fra, indtil du selv slår den til, og du kan ændre den når som helst under Mere → Indstillinger.';
+
+  @override
+  String get consentAcknowledge => 'Forstået';
+
+  @override
+  String get leadSharingPerScan =>
+      'En stand, der scanner dit badge, spørger dig først — her på din telefon. Intet deles, før du siger ja til netop den stand.';
 }

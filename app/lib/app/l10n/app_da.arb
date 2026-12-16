@@ -900,5 +900,7 @@
   "safetyBlockedListNote": "De kan heller ikke se dig, og de får det ikke at vide. Fjerner du blokeringen, kommer de tilbage på deltagerlisten.",
   "safetyQueued": "Sendt videre. Den afsendes, så snart du er online.",
   "safetyBlockedListSub": "Hvem du ikke kan se, og hvem der ikke kan se dig.",
-  "consentIntroOne": "Én ting er din at bestemme. Den er slået fra, indtil du selv slår den til, og du kan ændre den når som helst under Mere → Indstillinger."
+  "consentIntroOne": "Én ting er din at bestemme. Den er slået fra, indtil du selv slår den til, og du kan ændre den når som helst under Mere → Indstillinger.",
+  "consentAcknowledge": "Forstået",
+  "leadSharingPerScan": "En stand, der scanner dit badge, spørger dig først — her på din telefon. Intet deles, før du siger ja til netop den stand."
 }

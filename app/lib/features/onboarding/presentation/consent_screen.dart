@@ -7,30 +7,32 @@ import '../../../app/l10n/app_localizations.dart';
 import '../../../app/theme/ms_colors.dart';
 import '../../../app/theme/ms_text.dart';
 import '../../../core/widgets/widgets.dart';
-import '../../auth/data/auth_repository_impl.dart';
 import '../../content/presentation/app_text.dart';
 import '../../content/presentation/privacy_policy.dart';
 import '../../profile/data/cached_profile_repository.dart';
 
-/// Step 2 of 3: the two things an attendee decides for herself (2026-12-14).
+/// Step 2 of 3: what the app does with her data — a notice, not a consent
+/// screen (rewritten 2026-12-16).
 ///
-/// Its own screen, between finding the ticket and "Make it yours", because a
-/// consent has to be an act of its own — on the setup screen the same tap
-/// would have saved an interest and granted a permission at once.
+/// It asked two questions until today, and it should not have. The legal
+/// position turned out to be that every ticket buyer must accept the terms
+/// to buy at all, and those terms cover name, company and job title. So
+/// there was nothing here for her to decide: the attendee list is not her
+/// choice to make, and sharing her email with a stand is a decision that
+/// belongs to the moment a stand asks for it, not to a screen she sees once
+/// before she has met anybody.
 ///
-/// The rules it has to satisfy are the GDPR's, not ours. Both switches start
-/// OFF and nothing is pre-ticked (art. 4(11), and *Planet49* on what a tick
-/// has to be); the two buttons are the same size, so refusing is no harder
-/// than agreeing; the app is complete either way, which is what makes the
-/// consent freely given; and whichever way it goes the answer is recorded
-/// with the moment and the wording, because art. 7(1) asks the organisers to
-/// be able to demonstrate it afterwards. Withdrawing it is Settings →
-/// Privacy, and no harder than this screen.
+/// What survives is the duty to inform (art. 13), which applies whatever the
+/// legal basis is, and which the old screen only did in passing. So: plain
+/// sentences about what is shared and what is not, the privacy policy a tap
+/// away, and one button.
 ///
-/// The second switch appears only when the ticket has no answer. CEC removed
-/// the question from the registration form on 30 November, so for everybody
-/// who signed up since, this is where it gets asked; for everybody before,
-/// the purchase settled it and asking twice would be its own kind of wrong.
+/// The step stays in the gate rather than being deleted. A notice nobody can
+/// skip past is the only kind that has been read, `AppGate.consentAnswered`
+/// already records that she got here, and the record of having been told is
+/// the thing art. 13 leaves behind. The two decisions she DOES make now live
+/// where they mean something: a stand's request arrives as its own prompt,
+/// and accepting a meeting is what hands over an address.
 class ConsentScreen extends ConsumerStatefulWidget {
   const ConsentScreen({super.key});
 
@@ -39,28 +41,20 @@ class ConsentScreen extends ConsumerStatefulWidget {
 }
 
 class _ConsentScreenState extends ConsumerState<ConsentScreen> {
-  bool _directory = false;
-  bool _leads = false;
   bool _saving = false;
 
-  Future<void> _answer({required bool directory, required bool leads, required bool askLeads}) async {
+  Future<void> _acknowledge() async {
     if (_saving) return;
     setState(() => _saving = true);
-    final repo = ref.read(profileRepositoryProvider);
-    // The device's own clock: the patch may sit in the outbox for hours, and
-    // the record should say when she decided, not when the server heard.
-    await repo.answerConsent(directoryVisible: directory, leadSharing: askLeads ? leads : null, at: DateTime.now());
+    // Still through `answerConsent`, and still with the device's own clock:
+    // the patch may sit in the outbox for hours, and what is recorded is when
+    // she was told, not when the server happened to hear about it.
+    await ref.read(profileRepositoryProvider).answerConsent(at: DateTime.now());
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final c = context.ms;
-    // No source from an older server, or no ticket at all, counts as askable:
-    // the one thing that must never happen is sharing on an answer nobody gave.
-    final askLeads = !(ref.watch(authSessionProvider).value?.leadConsentFromTicket ?? false);
-    final anyOn = _directory || (askLeads && _leads);
-    final allLabel = askLeads ? l10n.consentAllowAll : l10n.consentAllowOne;
 
     return Scaffold(
       body: Stack(
@@ -80,44 +74,18 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen> {
                 Text(l10n.consentTitle, style: MsText.display.copyWith(color: Colors.white)),
                 const SizedBox(height: 8),
                 Text(
-                  // One question or two, depending on whether the ticket
-                  // already answered: "Two things are yours to decide" over a
-                  // single switch is the kind of small lie that makes the rest
-                  // of the screen less believable.
-                  askLeads
-                      ? ref.watch(appTextProvider('consent.intro', l10n.consentIntro))
-                      : ref.watch(appTextProvider('consent.introOne', l10n.consentIntroOne)),
+                  ref.watch(appTextProvider('consent.intro', l10n.consentIntro)),
                   style: MsText.body.copyWith(color: const Color(0xD9FFFFFF)),
                 ),
                 const SizedBox(height: 20),
-                MsCard(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-                  child: DefaultTextStyle(
-                    style: MsText.body.copyWith(color: c.tx),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        MsToggleRow(
-                          key: const ValueKey('consentDirectory'),
-                          title: l10n.consentDirectoryTitle,
-                          subtitle: ref.watch(appTextProvider('consent.directory', l10n.consentDirectoryBody)),
-                          value: _directory,
-                          onChanged: _saving ? (_) {} : (v) => setState(() => _directory = v),
-                        ),
-                        if (askLeads)
-                          Container(
-                            decoration: BoxDecoration(border: Border(top: BorderSide(color: c.line))),
-                            child: MsToggleRow(
-                              key: const ValueKey('consentLeads'),
-                              title: l10n.consentLeadsTitle,
-                              subtitle: ref.watch(appTextProvider('consent.leads', l10n.consentLeadsBody)),
-                              value: _leads,
-                              onChanged: _saving ? (_) {} : (v) => setState(() => _leads = v),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
+                // Two plain statements rather than two switches: the first is
+                // what the ticket terms already settled, the second is the
+                // promise that nothing else leaves without her say-so.
+                _NoticeCard(
+                  lines: [
+                    ref.watch(appTextProvider('consent.directory', l10n.consentDirectoryBody)),
+                    ref.watch(appTextProvider('consent.leads', l10n.consentLeadsBody)),
+                  ],
                 ),
                 const SizedBox(height: 16),
                 Text(
@@ -136,32 +104,42 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen> {
                   ),
                 ),
                 const SizedBox(height: 14),
-                // Equal size, equal prominence: the refusal is not a quieter
-                // link under the accept, which is the usual way a consent
-                // screen stops being freely given.
-                Row(
-                  children: [
-                    Expanded(
-                      child: MsButton(
-                        label: allLabel,
-                        onHero: true,
-                        onPressed: _saving ? null : () => _answer(directory: true, leads: true, askLeads: askLeads),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: MsButton.ghost(
-                        label: anyOn ? l10n.consentContinue : l10n.consentContinueWithout,
-                        onHero: true,
-                        onPressed: _saving ? null : () => _answer(directory: _directory, leads: _leads, askLeads: askLeads),
-                      ),
-                    ),
-                  ],
+                MsButton(
+                  key: const ValueKey('consentAcknowledge'),
+                  label: l10n.consentAcknowledge,
+                  onHero: true,
+                  onPressed: _saving ? null : _acknowledge,
                 ),
               ],
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _NoticeCard extends StatelessWidget {
+  const _NoticeCard({required this.lines});
+
+  final List<String> lines;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.ms;
+    return MsCard(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      child: DefaultTextStyle(
+        style: MsText.body.copyWith(color: c.tx),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (final (i, line) in lines.indexed) ...[
+              if (i > 0) Padding(padding: const EdgeInsets.symmetric(vertical: 12), child: Divider(height: 1, color: c.line)),
+              Text(line),
+            ],
+          ],
+        ),
       ),
     );
   }

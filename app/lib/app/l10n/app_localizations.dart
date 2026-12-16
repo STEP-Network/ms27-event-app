@@ -3661,6 +3661,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'One thing is yours to decide. It is off until you turn it on, and you can change it any time under More → Settings.'**
   String get consentIntroOne;
+
+  /// The single button on the data-notice screen (step 2 of 3).
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get consentAcknowledge;
+
+  /// Settings → Privacy, above the list of stands: explains that consent is asked per scan.
+  ///
+  /// In en, this message translates to:
+  /// **'A stand that scans your badge asks you first, right here on your phone. Nothing leaves until you say yes to that stand.'**
+  String get leadSharingPerScan;
 }
 
 class _AppLocalizationsDelegate

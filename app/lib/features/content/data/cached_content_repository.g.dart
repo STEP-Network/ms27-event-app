@@ -345,18 +345,38 @@ final class FeatureFlagsDocProvider
 
 String _$featureFlagsDocHash() => r'2e4610b1f56d6c791b3b29d9207ae2e97e85b58e';
 
+/// `keepAlive`, because the router's redirect reads it on every navigation
+/// and the router itself is kept alive (2026-12-16). An autoDispose provider
+/// read from a keepAlive one is what `only_use_keep_alive_inside_keep_alive`
+/// warns about, and the warning is right: a flag that decides whether a route
+/// exists should not be rebuilt from scratch on each read. It is a map lookup
+/// over a document that is already cached.
+
 @ProviderFor(featureFlag)
 final featureFlagProvider = FeatureFlagFamily._();
 
+/// `keepAlive`, because the router's redirect reads it on every navigation
+/// and the router itself is kept alive (2026-12-16). An autoDispose provider
+/// read from a keepAlive one is what `only_use_keep_alive_inside_keep_alive`
+/// warns about, and the warning is right: a flag that decides whether a route
+/// exists should not be rebuilt from scratch on each read. It is a map lookup
+/// over a document that is already cached.
+
 final class FeatureFlagProvider extends $FunctionalProvider<bool, bool, bool>
     with $Provider<bool> {
+  /// `keepAlive`, because the router's redirect reads it on every navigation
+  /// and the router itself is kept alive (2026-12-16). An autoDispose provider
+  /// read from a keepAlive one is what `only_use_keep_alive_inside_keep_alive`
+  /// warns about, and the warning is right: a flag that decides whether a route
+  /// exists should not be rebuilt from scratch on each read. It is a map lookup
+  /// over a document that is already cached.
   FeatureFlagProvider._({
     required FeatureFlagFamily super.from,
     required String super.argument,
   }) : super(
          retry: null,
          name: r'featureFlagProvider',
-         isAutoDispose: true,
+         isAutoDispose: false,
          dependencies: null,
          $allTransitiveDependencies: null,
        );
@@ -401,7 +421,14 @@ final class FeatureFlagProvider extends $FunctionalProvider<bool, bool, bool>
   }
 }
 
-String _$featureFlagHash() => r'edea96b750ad644bea3af11a3490dfdd6b987030';
+String _$featureFlagHash() => r'bb42e8424c4f87f3292011efd66d438d8d087853';
+
+/// `keepAlive`, because the router's redirect reads it on every navigation
+/// and the router itself is kept alive (2026-12-16). An autoDispose provider
+/// read from a keepAlive one is what `only_use_keep_alive_inside_keep_alive`
+/// warns about, and the warning is right: a flag that decides whether a route
+/// exists should not be rebuilt from scratch on each read. It is a map lookup
+/// over a document that is already cached.
 
 final class FeatureFlagFamily extends $Family
     with $FunctionalFamilyOverride<bool, String> {
@@ -411,8 +438,15 @@ final class FeatureFlagFamily extends $Family
         name: r'featureFlagProvider',
         dependencies: null,
         $allTransitiveDependencies: null,
-        isAutoDispose: true,
+        isAutoDispose: false,
       );
+
+  /// `keepAlive`, because the router's redirect reads it on every navigation
+  /// and the router itself is kept alive (2026-12-16). An autoDispose provider
+  /// read from a keepAlive one is what `only_use_keep_alive_inside_keep_alive`
+  /// warns about, and the warning is right: a flag that decides whether a route
+  /// exists should not be rebuilt from scratch on each read. It is a map lookup
+  /// over a document that is already cached.
 
   FeatureFlagProvider call(String key) =>
       FeatureFlagProvider._(argument: key, from: this);

@@ -149,7 +149,13 @@ Stream<KitTemplates?> kitTemplates(Ref ref) => ref.watch(contentRepositoryProvid
 @Riverpod(keepAlive: true)
 Stream<Map<String, Object?>?> featureFlagsDoc(Ref ref) => ref.watch(contentRepositoryProvider).watchDoc(ContentKeys.featureFlags);
 
-@riverpod
+/// `keepAlive`, because the router's redirect reads it on every navigation
+/// and the router itself is kept alive (2026-12-16). An autoDispose provider
+/// read from a keepAlive one is what `only_use_keep_alive_inside_keep_alive`
+/// warns about, and the warning is right: a flag that decides whether a route
+/// exists should not be rebuilt from scratch on each read. It is a map lookup
+/// over a document that is already cached.
+@Riverpod(keepAlive: true)
 bool featureFlag(Ref ref, String key) => featureFlagValue(ref.watch(featureFlagsDocProvider).value, key);
 
 /// `content/event_config` (reminder lead, meeting hours…).

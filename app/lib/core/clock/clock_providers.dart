@@ -71,5 +71,9 @@ String nowLabel(Ref ref) {
 
 /// True from midnight after the event day (post-event states: NPS prompt,
 /// recordings, "after the event" copy). Moves with `event_config.eventDate`.
-@riverpod
+///
+/// `keepAlive`: the push service listens to it for the end-of-day NPS prompt
+/// and is itself kept alive, so an autoDispose one would be torn down and
+/// rebuilt around a listener that is meant to outlive every screen.
+@Riverpod(keepAlive: true)
 bool isAfterEvent(Ref ref) => !ref.watch(eventNowProvider).isBefore(ref.watch(eventConfigProvider).endOfDay);

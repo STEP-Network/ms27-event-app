@@ -256,24 +256,36 @@ String _$nowLabelHash() => r'a91c3960768b5b14a232e65063571dc8df27baea';
 
 /// True from midnight after the event day (post-event states: NPS prompt,
 /// recordings, "after the event" copy). Moves with `event_config.eventDate`.
+///
+/// `keepAlive`: the push service listens to it for the end-of-day NPS prompt
+/// and is itself kept alive, so an autoDispose one would be torn down and
+/// rebuilt around a listener that is meant to outlive every screen.
 
 @ProviderFor(isAfterEvent)
 final isAfterEventProvider = IsAfterEventProvider._();
 
 /// True from midnight after the event day (post-event states: NPS prompt,
 /// recordings, "after the event" copy). Moves with `event_config.eventDate`.
+///
+/// `keepAlive`: the push service listens to it for the end-of-day NPS prompt
+/// and is itself kept alive, so an autoDispose one would be torn down and
+/// rebuilt around a listener that is meant to outlive every screen.
 
 final class IsAfterEventProvider extends $FunctionalProvider<bool, bool, bool>
     with $Provider<bool> {
   /// True from midnight after the event day (post-event states: NPS prompt,
   /// recordings, "after the event" copy). Moves with `event_config.eventDate`.
+  ///
+  /// `keepAlive`: the push service listens to it for the end-of-day NPS prompt
+  /// and is itself kept alive, so an autoDispose one would be torn down and
+  /// rebuilt around a listener that is meant to outlive every screen.
   IsAfterEventProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
         name: r'isAfterEventProvider',
-        isAutoDispose: true,
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -300,4 +312,4 @@ final class IsAfterEventProvider extends $FunctionalProvider<bool, bool, bool>
   }
 }
 
-String _$isAfterEventHash() => r'c0d092f80194ed9b9b35ae7305952151fb177a00';
+String _$isAfterEventHash() => r'73d84eb186f53fb5c907895b0ad8f9c2a389f5e0';

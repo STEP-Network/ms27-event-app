@@ -20,7 +20,6 @@ _Profile _$ProfileFromJson(Map<String, dynamic> json) => _Profile(
   showCompany: json['showCompany'] as bool? ?? true,
   showPhoto: json['showPhoto'] as bool? ?? true,
   remindersOn: json['remindersOn'] as bool? ?? true,
-  leadsAllowed: json['leadsAllowed'] as bool? ?? true,
   onboarded: json['onboarded'] as bool? ?? false,
   kitLanguage: json['kitLanguage'] as String? ?? 'en',
   consentAnsweredAt: json['consentAnsweredAt'] == null
@@ -41,7 +40,6 @@ Map<String, dynamic> _$ProfileToJson(_Profile instance) => <String, dynamic>{
   'showCompany': instance.showCompany,
   'showPhoto': instance.showPhoto,
   'remindersOn': instance.remindersOn,
-  'leadsAllowed': instance.leadsAllowed,
   'onboarded': instance.onboarded,
   'kitLanguage': instance.kitLanguage,
   'consentAnsweredAt': instance.consentAnsweredAt?.toIso8601String(),

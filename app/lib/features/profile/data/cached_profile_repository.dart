@@ -143,7 +143,6 @@ class CachedProfileRepository implements ProfileRepository {
         ? local.copyWith(onboarded: local.onboarded || me.profile.onboarded)
         : me.profile.copyWith(
             kitLanguage: local.kitLanguage,
-            leadsAllowed: local.leadsAllowed,
             onboarded: local.onboarded || me.profile.onboarded,
             // An answer given on this device stands even if the patch has not
             // landed yet; the server's copy only ever adds one.

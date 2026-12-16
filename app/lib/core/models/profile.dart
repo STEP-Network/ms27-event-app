@@ -21,7 +21,6 @@ abstract class Profile with _$Profile {
     @Default(true) bool showCompany,
     @Default(true) bool showPhoto,
     @Default(true) bool remindersOn,
-    @Default(true) bool leadsAllowed,
     @Default(false) bool onboarded,
     @Default('en') String kitLanguage,
     /// The consent screen's own answers (2026-12-14), kept apart from the

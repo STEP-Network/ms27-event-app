@@ -1,13 +1,3 @@
-// ignore_for_file: only_use_keep_alive_inside_keep_alive
-//
-// `mockPushBridge` is keepAlive and listens to `isAfterEvent`, which is
-// autoDispose because it watches the ticking clock — making THAT immortal
-// would hold a timer open for the life of the process, which is worse than
-// the lint it would silence. The bridge exists only in the mock backend
-// (`if (!Env.isMock) return`), has no state of its own to lose, and the
-// listener is what the scripted demo hangs on. A line-level `// ignore:`
-// is not honoured here: riverpod_lint reports this diagnostic twice, and
-// only one of the two paths respects it.
 import 'dart:async';
 import 'dart:ui' show Locale;
 
@@ -130,14 +120,10 @@ void mockPushBridge(Ref ref) {
   ref.listen(appGateProvider, (_, gate) {
     if (gate?.inApp == true) server.startScripted();
   }, fireImmediately: true);
-  // End of the day on the dev clock: the NPS prompt the server would push.
-  //
-  // `isAfterEvent` stays autoDispose on purpose — it watches the ticking
-  // clock, and an immortal one would hold that timer open for the life of
-  // the process. Listening to it from here is the exception the lint cannot
-  // see: this bridge exists only in the mock backend, it has no state of its
-  // own to lose, and the listener is what the scripted demo hangs on.
-  ref.listen(isAfterEventProvider, (_, after) {
-    if (after && ref.read(appGateProvider)?.inApp == true) server.sendNpsPrompt();
-  });
+  // The end-of-day NPS prompt used to be watched from here, off
+  // `isAfterEvent`. It moved to `AppShell` (2026-12-16): this provider is
+  // keepAlive and that one is not — it watches the ticking clock, and making
+  // THAT immortal to satisfy the lint would hold a timer open for the life
+  // of the process. The shell is a better home anyway: it exists exactly
+  // when the app is in use, which is exactly when the scripted demo runs.
 }

@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../core/clock/clock_providers.dart';
+import '../core/mock/mock_server.dart';
 import '../features/content/data/cached_content_repository.dart';
 import '../features/inbox/data/cached_inbox_repository.dart';
 import '../features/leads/data/lead_request_repository.dart';
+import 'env.dart';
 import 'shell/lead_request_bar.dart';
 import 'shell/ms_tab_bar.dart';
 import 'shell/partner_strip.dart';
@@ -44,6 +47,15 @@ class AppShell extends ConsumerWidget {
     final c = context.ms;
     final location = GoRouterState.of(context).uri.toString();
     final showStrip = stripShown(location: location, stripEnabled: ref.watch(featureFlagProvider('strip')));
+    // Mock builds only: the end-of-day NPS prompt the real server would push.
+    // It lives here rather than in `mockPushBridge` because `isAfterEvent`
+    // watches the ticking clock and must stay autoDispose, and the bridge is
+    // keepAlive. A widget is the right place to watch a clock from.
+    if (Env.isMock) {
+      ref.listen(isAfterEventProvider, (_, after) {
+        if (after) ref.read(mockServerProvider).sendNpsPrompt();
+      });
+    }
     final unread = ref.watch(inboxUnreadProvider).value ?? 0;
     final waiting = ref.watch(leadRequestsProvider).value ?? const [];
     final showBar = waiting.isNotEmpty && leadRequestBarVisibleFor(location);

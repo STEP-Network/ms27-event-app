@@ -82,13 +82,16 @@ manglende er kørt på udviklingsdatabasen, og serverfejlen er væk.
 
 ## 4. De tre ting, der ikke kan vente
 
-### 4.1 Appen har stadig ingen sikkerhedskopi ❌
+### 4.1 Appen har en sikkerhedskopi ✅ *(16. december)*
 
-Portalens kode ligger sikkert på GitHub i et privat repo (bekræftet: 404 til en
-anonym bruger). **`MS27-event-app` har stadig ingen GitHub-forbindelse** — hele
-produktet, knap 400 kodefiler, findes på denne ene disk. Det kræver, at du
-opretter et privat repo; jeg kan ikke gøre det alene. Byggekontrollen ligger
-klar i repoet og begynder at virke den dag forbindelsen findes.
+Appen ligger nu på GitHub i **`STEP-Network/ms27-event-app`**, privat, med hele
+historikken — 91 commits. Tjekket før den blev sendt: ingen fil med en
+hemmelighed er nogensinde blevet committet, og `.gitignore` dækker `.env*`,
+`*.p8`, `*.keystore`, `key.properties` og `google-services.json`.
+Byggekontrollen (`.github/workflows/ci.yml`) begynder at køre af sig selv ved
+næste push.
+
+Portalens kode ligger som før i `STEP-Network/v0-media-summit`.
 
 ### 4.2 Apple-tilmeldingen ❌
 

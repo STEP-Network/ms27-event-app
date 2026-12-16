@@ -4,20 +4,26 @@
 Publishing a new version bumps the content manifest, every running app picks it
 up on its next sync tick, and the new wording appears without a store release.
 
-The five `consent.*` keys are a special case: they are the wording of a legal
-consent, so changing what they *mean* is not a copy edit. Fix a typo or a
-clumsy sentence freely; if the change alters what the attendee is agreeing to,
-the consent version has to be bumped as well (`kConsentVersion` in the app and
-`CONSENT_VERSIONS` in the portal), or the stored record will name a wording
-nobody saw.
+The four `consent.*` keys are a special case: they are the wording of a legal
+notice (GDPR art. 13 — the duty to inform), so changing what they *mean* is
+not a copy edit. Fix a typo or a clumsy sentence freely; if the change alters
+**what the attendee is being told**, the version has to be bumped as well
+(`kConsentVersion` in the app and `CONSENT_VERSIONS` in the portal), or the
+stored record will name a wording nobody saw.
+
+They stopped being a consent on 2026-12-16: the ticket terms, which nobody can
+decline and still buy a ticket, cover name, company and job title, and a
+contact detail is released per stand at the moment that stand asks. The
+versioning discipline survives the change, because the record still has to say
+which text was on screen.
 
 It covers the strings most likely to need a last-minute change: the first screens
 a new attendee sees, the empty states people hit before the data arrives, the
 instruction on the ticket pass, the two "not published yet" notes, and the two
 programme notes that name real places ("1st floor", "a room like Charlie") and
 would otherwise need a release when the venue changes — and the wording of the
-**consent screen**, which is the most consequential thing in the document,
-because it is what the attendee is agreeing to.
+**data notice**, which is the most consequential thing in the document,
+because it is what the attendee is told about her own data.
 
 ## How a value is read
 
@@ -55,11 +61,10 @@ because it is what the attendee is agreeing to.
 | `map.noFloors` | Venue map before a floor plan is published | The venue map arrives with the final floor plan. |
 | `legal.notice` | Setup screen, above the button, and Settings | Your name and company come from your ticket. Nothing is shared with sponsors unless you have said yes — at ticket purchase or here in the app. |
 | `legal.policyLink` | The tappable link under that notice | Privacy policy |
-| `consent.intro` | The consent screen (step 2 of 3), under the heading | Two things are yours to decide. Both are off until you turn them on, and you can change them any time under More → Settings. |
-| `consent.introOne` | The same line when the ticket already answered the lead question, so only one switch is shown | One thing is yours to decide. It is off until you turn it on, and you can change it any time under More → Settings. |
-| `consent.directory` | Under "Show me in the attendee list", on the consent screen and in Settings | Your name, title, company and photo are shown to the other attendees, so they can find you and ask for a meeting. |
-| `consent.leads` | Under "Share my details with stands I visit", same two places | When a stand scans your ticket they get your name, title, company and email. Turning it off later stops new stands; it does not take back what a stand already has. |
-| `consent.footnote` | The line under the two switches | The app works in full either way. Nothing here is needed to see the programme, your ticket or your sessions. |
+| `consent.intro` | The data notice (step 2 of 3), under the heading | Your ticket terms cover what the other attendees can see. Your contact details are a separate matter, and they stay yours. |
+| `consent.directory` | First statement on the notice card | Every attendee is in the attendee list with their name, title and company, so you can find each other and ask for a meeting. |
+| `consent.leads` | Second statement on the notice card | Your email address is not. A stand that scans your badge asks you first, right here on your phone, and nothing leaves until you say yes to that stand. Accepting a meeting shares it with that one person. |
+| `consent.footnote` | The line under the card | You can see who holds your details, and when you agreed, under More → Settings. |
 
 ## Example
 

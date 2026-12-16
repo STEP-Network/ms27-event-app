@@ -34,7 +34,7 @@ The prototype is a frozen reference artefact, not a codebase to evolve. Don't re
 - `KRAVSPEC.md` is the spec (written in English despite the Danish filename), and it is the ONLY copy — the generated `KRAVSPEC.pdf` was deleted on 2026-12-16 because it dated from 8 October, predated every December decision, and there is no regeneration step.
 - Each feature in section 4 has a "Done when:" block. Treat those as the acceptance criteria when assessing or planning work — but read §12 first: several of them have been superseded by a later decision recorded there, and §4 carries inline notes where that has happened.
 - **The stack question in §12 is closed.** The app is **Flutter** (iOS 16+, Android minSdk 24), not React Native/Expo; the API is a Hono router inside a Next.js catch-all at `/api/v1`, Drizzle on Neon Postgres, on Vercel. The partner portal is that same Next.js app, and the admin and sponsor screens are new sections inside it (`/partner-portal/admin/app/*`) rather than standalone apps.
-- What is still genuinely open in §12: **EU data residency** (database and functions are in `iad1`, against §10), the directory opt-in default's legal signature, the three lead-consent sign-offs, the recordings access question, and the commercial ones.
+- What is still genuinely open in §12: **EU data residency** (database and functions are in `iad1`, against §10), the exact notice wording, whether a declined scan may be re-asked later in the day, the recordings access question, and the commercial ones.
 
 ## Where the current state is written down
 
@@ -48,15 +48,21 @@ The prototype is a frozen reference artefact, not a codebase to evolve. Don't re
 
 - "The app has no hard-coded content." Every content area in spec 5.0 must be editable in the partner-portal admin and reach the app without a store release.
 - EU data residency is required (GDPR). Clients never call ConferenceManager directly; only the backend does.
-- Lead-sharing consent may come from either side. ConferenceManager's checkbox at ticket purchase
-  governs when it holds a real yes or no; CEC removed the question on 30 November 2026, so for
-  everybody who registered since, the app's own consent screen asks instead. One function decides
-  which answer governs (`lib/app/domain/lead-consent.ts` in the portal) and nothing is shared when
-  neither side has answered. KRAVSPEC §4.11, §4.22 and §7.4 each carry an inline supersession note
-  pointing at §12; §12 holds the governing rule.
-- **The consent screen is a hard gate**, step 2 of 3 between finding the ticket and "Make it yours".
-  Nothing is pre-ticked, both answers are equally easy, and the app works in full after a refusal —
-  that last part is what makes the consent valid, not politeness.
+- **A stand gets nothing until the attendee approves that stand** (2026-12-16). Every ticket buyer
+  must accept the terms to buy at all, and those terms cover name, company and job title — so the
+  attendee list is not opt-in and everybody is in it. A contact detail is different: a scan creates
+  a PENDING lead and asks her on her own phone (More → Requests), and `shared_fields` is written
+  only when she approves, in the same transaction as the decision. A decline is final for that
+  stand. The one exception that reopens a request is a re-scan of somebody who had no account when
+  she was first scanned. Accepting a meeting is the other place an address is released.
+  There is no standing lead-sharing answer anywhere: `accounts.lead_sharing_consent` and
+  `domain/lead-consent.ts` were dropped in migration 0049.
+- **`accounts.directory_visible` is an ORGANISER suppression, not her choice.** A `false` means a
+  deleted account or somebody taken out by hand. Don't present it as a consent.
+- **Step 2 of 3 is a notice, not a consent screen.** It informs (GDPR art. 13) and has one button.
+  It is still a hard gate, because a notice nobody can skip is the only kind that has been read, and
+  `PATCH /me` records when she was shown it and which wording — written once and never moved, since
+  the patch rides an offline outbox that may deliver twice.
 - **Feature flags are read, and that is load-bearing.** `chat` gates the route (so an inbox row, a
   push payload and an `ms27://` link are all covered), `strip` can take the partner bar down without
   a release, and `slides`/`recordings` default to **true** because the release time is enforced on

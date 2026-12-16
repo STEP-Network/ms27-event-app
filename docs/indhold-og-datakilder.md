@@ -106,49 +106,80 @@ minut, og ingen skal ind i koden.
 
 ## 6. Hvad deltageren selv tager stilling til
 
+*Skrevet om 16. december 2026, efter at den juridiske afklaring kom.*
+
 Første gang appen åbnes, er der tre trin: find din billet, **hvad du deler**, og
-gør den til din. Midterste trin er en samtykkeskærm, og den er sin egen skærm
-med vilje — et samtykke skal være en handling for sig, ikke noget den samme
-tryk gør i forbifarten.
+gør den til din. Midtertrinnet er en **oplysningsskærm** — ikke en
+samtykkeskærm. Den stiller ingen spørgsmål og har én knap.
 
-To spørgsmål, begge slået **fra** fra start:
+**Hvorfor der ikke bliver spurgt.** Alle der køber en billet, skal acceptere
+betingelserne for overhovedet at kunne købe, og de betingelser dækker **navn,
+firma og stilling**. Så deltagerlisten er ikke deltagerens valg — det ville
+være et skinvalg at præsentere den som ét. Det, der kræver hendes eget ja, er
+**kontaktoplysningerne**, og det ja hører til det øjeblik, nogen beder om dem.
 
-- **Vis mig i deltagerlisten.** Navn, titel, firma og billede vises for de andre
-  deltagere. Er den slået fra, er hun ikke i listen, og ingen kan foreslå et møde.
-- **Del mine oplysninger med stande jeg besøger.** Den vises kun, hvis billetten
-  ikke allerede har svaret — se nedenfor.
+Skærmen siger derfor fire ting, og de kan rettes i portalen under
+**Content → App texts** (nøglerne `consent.*`):
 
-To knapper i samme størrelse, **Tillad begge** og **Fortsæt uden**. Appen virker
-fuldt ud uanset hvad der vælges; intet på den skærm er nødvendigt for at se
-programmet, billetten eller sine sessioner. Det er ikke pænhed, det er det der
-gør samtykket gyldigt: et samtykke er kun frivilligt, hvis et nej ikke koster
-noget. Og uanset hvad hun svarer, gemmes svaret med tidspunktet og den ordlyd
-der stod på skærmen — det er den dokumentation databeskyttelsesforordningens
-artikel 7 beder om, og den kan trækkes frem i portalen under Attendees.
+- Billetbetingelserne dækker, hvad de andre deltagere kan se.
+- Alle deltagere står på deltagerlisten med navn, titel og firma.
+- Mailadressen gør ikke. En stand, der scanner badget, **spørger først**, og
+  intet sendes, før hun siger ja til netop den stand.
+- Hun kan altid se, hvem der har hendes oplysninger, og hvornår hun sagde ja.
 
-Begge svar kan ændres bagefter under **Indstillinger → Privatliv**, lige så let
-som de blev givet. Slår hun delingen fra, stopper det nye stande; det henter
-ikke tilbage, hvad en stand allerede har fået — det står også på skærmen.
+**Ændrer I meningen i de tekster — ikke bare formuleringen — skal
+samtykkeversionen også rettes.** Ellers peger den gemte kvittering på en
+ordlyd, ingen har set. Det er den eneste faldgrube på den skærm.
 
-Samme sted: om titel, firma og billede skal vises, hvilke notifikationer hun
-vil have, sprog og tema, hvem hun har blokeret, og sletning af kontoen. Hun kan
-også se hvilke stande der har scannet hende.
+Når hun trykker **Forstået**, gemmes tidspunktet og hvilken ordlyd hun så. Det
+er den dokumentation, databeskyttelsesforordningens artikel 13 beder om, og den
+kan trækkes frem i portalen under Attendees. Den skrives én gang og flytter sig
+aldrig — svaret kan ligge timer i appens kø, hvis hun står et sted uden signal.
 
-**Hvorfor appen nu også spørger om deling.** CEC fjernede spørgsmålene om foto
-og deling fra tilmeldingsformularen den 30. november. Alle der har tilmeldt sig
-siden, har hverken sagt ja eller nej — og koden læste indtil for nylig et
-manglende svar som et nej. I praksis ville en udstiller, der scannede dem ved
-standen, kun have fået et billetnummer og ingen kontaktoplysninger.
+### Hvad der sker, når en stand scanner hende
 
-Nu gælder: har billetten et rigtigt ja eller nej, står det, og appen spørger
-ikke igen. Er billetten tavs, spørger appen. Har ingen spurgt, deles der intet —
-og portalen viser **ikke spurgt** i stedet for et tomt felt, så et tomt udtræk
-ikke bliver læst som tusind afvisninger.
+Scanningen **deler ingenting**. Den opretter en forespørgsel, og standen har
+hendes billetnummer og intet andet.
 
-Tre ting skal stadig godkendes af den, der ejer billetbetingelserne, og de står
-i KRAVSPEC §12: at appens ordlyd bliver en del af det, deltageren siger ja til;
-at et samtykke givet i appen også kan trækkes tilbage i appen; og at en
-tilbagetrækning kun gælder fremadrettet.
+1. Hendes telefon spørger: *"X vil gerne have dine oplysninger."* Beskeden
+   ligger i indbakken, og der står en bjælke øverst i appen, indtil hun svarer
+   — for en notifikation kan være slået fra eller forsvinde i en travl hal.
+2. Hun åbner **Mere → Forespørgsler**, ser præcis hvilke felter standen ville
+   få, og trykker **Ja, del dem** eller **Nej tak**. De to knapper er lige
+   store.
+3. Først dér kopieres navn, titel, firma og mail over til standen.
+
+**Et svar er endeligt for den stand.** Et nej bliver ikke spurgt om igen, og et
+ja kan ikke fortrydes — standen har lovligt fået oplysningerne. Det står på
+skærmen, før hun trykker.
+
+Én undtagelse: har hun ikke installeret appen, da hun blev scannet, er der
+ingen at spørge. Scanner standen hende igen, efter hun har hentet appen, bliver
+hun spurgt da.
+
+**Det andet sted en mailadresse bliver delt** er, når hun takker ja til et
+møde. Så får de to hinandens.
+
+### I portalen
+
+Under **Leads** står der tre tilstande, ikke to: *delt*, *venter* og *sagde
+nej*. Forskellen betyder noget på dagen — "venter" er den eneste, nogen kan
+gøre noget ved, nemlig bede hende kigge på telefonen.
+
+På en deltagers egen side står listen over de stande, der har scannet hende, og
+hvad hun svarede hver enkelt. Der er ikke længere ét felt der hedder "share
+consent": det kunne ikke beskrive en beslutning, hun tager én stand ad gangen.
+
+**"In the list"** på deltagerlisten er ikke hendes valg. Står der nej, er
+kontoen slettet eller taget ud i hånden af en arrangør.
+
+Under **Indstillinger → Privatliv** i appen: om titel, firma og billede skal
+vises, hvilke notifikationer hun vil have, sprog og tema, hvem hun har
+blokeret, sletning af kontoen, og listen over hvem der har hendes oplysninger.
+
+To ting mangler stadig en underskrift fra den, der ejer billetbetingelserne, og
+de står i KRAVSPEC §12: den præcise ordlyd på oplysningsskærmen, og om en stand
+må spørge igen senere på dagen, hvis hun først sagde nej.
 
 ## 6b. Anmeld og blokér
 

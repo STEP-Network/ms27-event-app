@@ -34,6 +34,8 @@ import 'package:ms27_app/features/contacts/presentation/people_i_met_screen.dart
 import 'package:ms27_app/features/content/data/cached_content_repository.dart';
 import 'package:ms27_app/features/inbox/data/cached_inbox_repository.dart';
 import 'package:ms27_app/features/inbox/presentation/inbox_screen.dart';
+import 'package:ms27_app/features/leads/data/lead_request_repository.dart';
+import 'package:ms27_app/features/leads/presentation/lead_requests_screen.dart';
 import 'package:ms27_app/features/meet/data/cached_directory_repository.dart';
 import 'package:ms27_app/features/meet/data/cached_meeting_repository.dart';
 import 'package:ms27_app/features/meet/data/chat_repository_impl.dart';
@@ -310,41 +312,32 @@ void main() {
     await _settle(tester, 5);
     await _shot(binding, 'e2e-consent');
 
-    // ---- 1b. Consent: nothing pre-ticked, and no way past without answering ----
-    // The gate, not a nicety: a fresh account cannot reach the programme until
-    // the question has been put and answered (2026-12-14).
-    expect(find.byType(ProgramScreen), findsNothing, reason: 'the consent screen stands in front of the app');
-    final consentToggles = find.descendant(of: find.byType(ConsentScreen), matching: find.byType(MsToggle));
-    await _waitFor(tester, consentToggles);
+    // ---- 1b. The notice: nothing to answer, and no way past without it ----
+    // Still a gate, for a different reason (2026-12-16). It asked two
+    // questions until today; the ticket terms turned out to settle both, so
+    // what is left is art. 13 — the duty to inform — and a notice nobody can
+    // skip is the only kind that has been read.
+    expect(find.byType(ProgramScreen), findsNothing, reason: 'the notice stands in front of the app');
     expect(
-      tester.widgetList<MsToggle>(consentToggles).every((t) => !t.value),
-      isTrue,
-      reason: 'nothing is pre-ticked (GDPR art. 4(11); CJEU Planet49)',
+      find.descendant(of: find.byType(ConsentScreen), matching: find.byType(MsToggle)),
+      findsNothing,
+      reason: 'there is nothing here for her to decide any more',
     );
-    // "Allow both" when the ticket said nothing about lead sharing, "Allow
-    // this" when the purchase already answered it and only the attendee-list
-    // question is left. Which one depends on the fixture ticket, so take
-    // whichever is on screen.
-    final askedAboutLeads = find.widgetWithText(MsButton, 'Allow both').evaluate().isNotEmpty;
-    expect(
-      tester.widgetList<MsToggle>(consentToggles).length,
-      askedAboutLeads ? 2 : 1,
-      reason: 'the lead question appears exactly when the ticket has no answer',
-    );
-    final allow = find.widgetWithText(MsButton, askedAboutLeads ? 'Allow both' : 'Allow this');
-    await tester.dragUntilVisible(allow, find.byType(ListView).last, const Offset(0, -200));
+    final ack = find.byKey(const ValueKey('consentAcknowledge'));
+    await tester.dragUntilVisible(ack, find.byType(ListView).last, const Offset(0, -200));
     await _settle(tester, 3);
-    await tester.tap(allow);
+    await tester.tap(ack);
     await _waitFor(tester, find.byType(SetupScreen));
-    await _drained(tester, db, reason: 'PATCH /me with the consent answers');
+    await _drained(tester, db, reason: 'PATCH /me with the notice acknowledgement');
     final consented = (((await me.json('GET', '/me'))['account'])! as Map).cast<String, Object?>();
+    // Everyone is in the attendee list: the terms cover name, company and
+    // job title, and taking somebody out is an organiser action.
     expect(consented['directoryVisible'], isTrue);
-    if (askedAboutLeads) {
-      expect(consented['leadSharingConsent'], isTrue, reason: 'the app answered where the ticket was silent');
-    } else {
-      expect(consented['leadSharingConsent'], isNull, reason: 'a purchase-time answer is not overwritten from the app');
-    }
-    expect(consented['consentAnsweredAt'], isNotNull, reason: 'art. 7(1): the organisers must be able to show when');
+    expect(consented['leadSharingConsent'], isNull, reason: 'a standing yes to lead sharing no longer exists');
+    // Art. 13 leaves behind a record that she was told, and art. 5(2) asks
+    // the organisers to be able to show it. This is the assertion that would
+    // have caught the stamp going missing.
+    expect(consented['consentAnsweredAt'], isNotNull, reason: 'the organisers must be able to show when she was told');
     expect(consented['consentVersion'], isNotNull, reason: 'and which wording was on screen');
     await _settle(tester, 5);
     await _shot(binding, 'e2e-setup');
@@ -463,9 +456,11 @@ void main() {
     await _settle(tester, 5);
     await _shot(binding, 'e2e-ticket');
 
-    // ---- 8. The second account signs in on its own device and opts into the directory ----
+    // ---- 8. The second account signs in on its own device, and is listed ----
+    // No opt-in step any more (2026-12-16): binding a ticket puts her in the
+    // attendee list, because the terms cover name, company and job title.
+    // The PATCH that used to be here would be a no-op the server ignores.
     final second = await _signInSecond();
-    await second.api.json('PATCH', '/me', body: {'directoryVisible': true});
     await container.read(directoryRepositoryProvider).refresh();
     router.go(Routes.meet);
     await _waitFor(tester, find.byType(MeetScreen));
@@ -576,6 +571,48 @@ void main() {
     await _waitFor(tester, find.byType(InboxScreen));
     await _settle(tester, 8);
     await _shot(binding, 'e2e-inbox');
+
+    // ---- 13b. A stand asked, and she answers on her own phone ----
+    // The fixture planted a pending request, because the other half of this
+    // is an exhibitor scanning a badge and the drive is one person. What is
+    // proved here is the half that was missing until 2026-12-16: she can see
+    // it without a notification, and her yes is what releases the address.
+    await container.read(leadRequestRepositoryProvider).refresh();
+    await _settle(tester, 5);
+    final waiting = container.read(leadRequestsProvider).value ?? const <LeadRequest>[];
+    expect(waiting, hasLength(1), reason: 'GET /me/leads shows the stand waiting');
+    final stand = waiting.first;
+
+    // Nothing has reached the stand yet.
+    final beforeYes = (await me.json('GET', '/me/shared-with'))['companies']! as List;
+    expect(beforeYes.any((c) => (c! as Map)['id'] == stand.companyId), isFalse, reason: 'a scan shares nothing on its own');
+
+    // The bar is the path that works with notifications switched off.
+    router.go(Routes.program);
+    await _waitFor(tester, find.byType(ProgramScreen));
+    await _settle(tester, 5);
+    await _waitFor(tester, find.byKey(const ValueKey('leadRequestBar')));
+    await _shot(binding, 'e2e-lead-bar');
+    await tester.tap(find.byKey(const ValueKey('leadRequestBar')));
+    await _waitFor(tester, find.byType(LeadRequestsScreen));
+    await _settle(tester, 5);
+    await tester.tap(find.byKey(ValueKey('leadRequest-${stand.id}')));
+    await _settle(tester, 5);
+    // The stand is named and every field it would get is on screen, which is
+    // what makes the yes an informed one.
+    expect(find.text(stand.companyName), findsWidgets);
+    expect(find.text(stand.willShare.email), findsOneWidget);
+    await _shot(binding, 'e2e-lead-request');
+    await tester.tap(find.byKey(const ValueKey('leadRequestApprove')));
+    await _settle(tester, 5);
+    await _drained(tester, db, reason: 'POST /me/leads/{id}/decision');
+
+    final afterYes = (await me.json('GET', '/me/shared-with'))['companies']! as List;
+    expect(afterYes.any((c) => (c! as Map)['id'] == stand.companyId), isTrue, reason: 'her yes is what releases the address');
+    await container.read(leadRequestRepositoryProvider).refresh();
+    await _settle(tester, 3);
+    expect(container.read(leadRequestsProvider).value, isEmpty, reason: 'and the request leaves her list');
+    expect(find.byKey(const ValueKey('leadRequestBar')), findsNothing);
 
     // ---- 14. Rating of the ended ZZ-TEST-E2E session ----
     await container.read(agendaRepositoryProvider).add(_endedSessionId);

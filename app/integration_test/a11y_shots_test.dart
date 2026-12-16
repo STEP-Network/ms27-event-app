@@ -76,11 +76,13 @@ void main() {
     await _waitFor(tester, find.byType(ConsentScreen));
     await _settle(tester, 5);
     await _shot(binding, 'a11y-consent');
-    // At 200 % the two buttons sit below the fold, as on setup below.
+    // At 200 % the button and the policy link sit below the fold, as on
+    // setup below. Worth a shot of its own: this screen is a legal notice,
+    // so somebody reading at 200 % has to be able to reach the whole of it.
     await tester.drag(find.byType(Scrollable).first, const Offset(0, -2000));
     await _settle(tester, 5);
     await _shot(binding, 'a11y-consent-bottom');
-    await tester.tap(find.widgetWithText(MsButton, 'Allow both'));
+    await tester.tap(find.byKey(const ValueKey('consentAcknowledge')));
     await _waitFor(tester, find.byType(SetupScreen));
     await _settle(tester, 5);
     await _shot(binding, 'a11y-setup');

@@ -453,16 +453,19 @@ Future<void> _staffLogin(WidgetTester tester, ProviderContainer container, Strin
   await _settle(tester, 10);
 }
 
-/// Answers the consent screen, which now stands between the code and setup
-/// (2026-12-14). "Allow both" so the rest of the drive sees a visible profile;
-/// the refusal path has its own widget test.
+/// Acknowledges the data notice, which stands between the code and setup.
+///
+/// It was a consent screen with two switches until 2026-12-16; there is
+/// nothing to answer now, only one button, because the ticket terms settle
+/// what the other attendees can see and an address is released at the stand
+/// that asks for it.
 Future<void> _finishConsent(WidgetTester tester) async {
   await _waitFor(tester, find.byType(ConsentScreen));
   await _settle(tester, 5);
-  final allow = find.widgetWithText(MsButton, 'Allow both');
-  await tester.dragUntilVisible(allow, find.byType(ListView).last, const Offset(0, -200));
+  final ack = find.byKey(const ValueKey('consentAcknowledge'));
+  await tester.dragUntilVisible(ack, find.byType(ListView).last, const Offset(0, -200));
   await _settle(tester, 3);
-  await tester.tap(allow);
+  await tester.tap(ack);
 }
 
 /// Taps the setup screen's call to action.

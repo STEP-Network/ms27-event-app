@@ -106,10 +106,11 @@ void main() {
     await tester.enterText(find.byType(TextField).first, MockServer.validCode);
     await _waitFor(tester, find.byType(ConsentScreen));
     await _settle(tester, 5);
-    final allow = find.widgetWithText(MsButton, 'Allow both');
-    await tester.dragUntilVisible(allow, find.byType(ListView).last, const Offset(0, -200));
+    // One button since 2026-12-16: the screen informs, it does not ask.
+    final ack = find.byKey(const ValueKey('consentAcknowledge'));
+    await tester.dragUntilVisible(ack, find.byType(ListView).last, const Offset(0, -200));
     await _settle(tester, 3);
-    await tester.tap(allow);
+    await tester.tap(ack);
     await _waitFor(tester, find.byType(SetupScreen));
     await tester.tap(find.byType(MsButton).last);
     await _waitFor(tester, find.byType(ProgramScreen));

@@ -258,8 +258,8 @@ A slim, rotating partner strip sits at the top of the app, just below the status
 - Exhibitor staff sign in with an exhibitor account and get a "Scan leads" screen: scan an attendee's ticket QR to capture a lead.
 - **Superseded 2026-12-16 (see §12): a scan asks, it does not share.** It creates a PENDING lead carrying the ticket reference and nothing else, and pushes a prompt to the attendee's own phone. Name, title, company and email are copied only when she approves that stand, in the same transaction as the decision. A decline is final for that stand; a re-scan reopens the request only when the first scan found no account to ask. The exhibitor sees three states — shared, waiting, declined — because telling a stand "no" the moment they scan somebody who has simply not looked at her phone is worse than saying nothing.
 - Staff can add a note and a rating (hot/warm/cold) to each lead. Leads export as CSV from the sponsor portal.
-- Attendees can see which stands received their details (Settings and privacy, "Shared with") and get an inbox note for each share.
-- **Done when:** no contact data reaches a stand without that stand's own approval, each stand only sees its own leads, and the attendee's "Shared with" list matches what exhibitors received and says when she agreed.
+- Attendees get an inbox note and an in-app banner for each REQUEST, and answer it under More → Requests; they can see which stands hold their details, and when they agreed, under Settings and privacy, "Shared with".
+- **Done when:** no contact data reaches a stand until the attendee has approved that particular stand, each stand only sees its own leads, and the attendee's "Shared with" list matches what exhibitors received and says when she agreed.
 
 ### 4.23 Profile and LinkedIn share kit
 

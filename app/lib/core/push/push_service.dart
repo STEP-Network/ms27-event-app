@@ -1,3 +1,13 @@
+// ignore_for_file: only_use_keep_alive_inside_keep_alive
+//
+// `mockPushBridge` is keepAlive and listens to `isAfterEvent`, which is
+// autoDispose because it watches the ticking clock — making THAT immortal
+// would hold a timer open for the life of the process, which is worse than
+// the lint it would silence. The bridge exists only in the mock backend
+// (`if (!Env.isMock) return`), has no state of its own to lose, and the
+// listener is what the scripted demo hangs on. A line-level `// ignore:`
+// is not honoured here: riverpod_lint reports this diagnostic twice, and
+// only one of the two paths respects it.
 import 'dart:async';
 import 'dart:ui' show Locale;
 
@@ -127,7 +137,6 @@ void mockPushBridge(Ref ref) {
   // the process. Listening to it from here is the exception the lint cannot
   // see: this bridge exists only in the mock backend, it has no state of its
   // own to lose, and the listener is what the scripted demo hangs on.
-  // ignore: only_use_keep_alive_inside_keep_alive
   ref.listen(isAfterEventProvider, (_, after) {
     if (after && ref.read(appGateProvider)?.inApp == true) server.sendNpsPrompt();
   });

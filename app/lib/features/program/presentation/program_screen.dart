@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../app/env.dart';
 import '../../../app/l10n/app_localizations.dart';
 import '../../../app/l10n/locale_setting.dart';
 import '../../../app/router.dart';
@@ -141,14 +142,26 @@ class _ProgramScreenState extends ConsumerState<ProgramScreen> {
                 ),
               ],
             ),
+          // "Sample programme. Event clock: … Change it under More." — a dev
+          // note, and the only prototype string in the app that was not
+          // gated (2026-12-17). Every sibling here carries a condition, and
+          // the other prototype labels sit behind `Env.showDevTools`; this
+          // one shipped, so a release build told a paying attendee the
+          // programme was a sample and sent them to a clock control that
+          // `showDevTools` had already removed.
+          //
+          // The padding stays unconditionally: it carries `bottomInset`, and
+          // without it the last session sits under the tab bar.
           SliverPadding(
-            padding: EdgeInsets.fromLTRB(20, 26, 20, bottomInset),
+            padding: EdgeInsets.fromLTRB(20, Env.showDevTools ? 26 : 0, 20, bottomInset),
             sliver: SliverToBoxAdapter(
-              child: Text(
-                l10n.programDemoNote(afterEvent ? l10n.afterTheEvent : nowLabel),
-                textAlign: TextAlign.center,
-                style: MsText.style(size: 11.5, weight: 400, height: 1.5, color: c.dim),
-              ),
+              child: Env.showDevTools
+                  ? Text(
+                      l10n.programDemoNote(afterEvent ? l10n.afterTheEvent : nowLabel),
+                      textAlign: TextAlign.center,
+                      style: MsText.style(size: 11.5, weight: 400, height: 1.5, color: c.dim),
+                    )
+                  : const SizedBox.shrink(),
             ),
           ),
         ],

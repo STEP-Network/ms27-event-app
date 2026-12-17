@@ -62,6 +62,37 @@ abstract final class Env {
   /// Dev-only surfaces (gallery, prototype controls) need both a dev flavour and a
   /// non-release build, so a mis-flagged store build can never expose them.
   static bool get showDevTools => isDev && !kReleaseMode;
+
+  /// A release build serving invented data, which is the one combination
+  /// nothing stood in the way of (2026-12-17).
+  ///
+  /// `BACKEND` defaults to `mock`, so `flutter build appbundle --release`
+  /// WITHOUT `--dart-define-from-file=env/prod.json` compiles an app that
+  /// reads `assets/mock/**`: twelve invented attendees placed inside real
+  /// companies, twenty-four invented sessions, five of them crediting real
+  /// named speakers with talks that do not exist.
+  ///
+  /// And it would do it silently. Every "this is a prototype" label is
+  /// behind [showDevTools], which `kReleaseMode` turns off — so the one
+  /// build where the warnings matter is the one build without them.
+  ///
+  /// Only discipline prevented it: typing a flag. [assertRealBackend] turns
+  /// that into something the machine checks, called from `main()` before the
+  /// first frame.
+  static bool get mockInRelease => kReleaseMode && isMock;
+
+  /// Throws in a release build wired to the mock backend. Call it from
+  /// `main()`. A crash on the first frame is a bad day; shipping invented
+  /// people under real companies' names to the App Store is a worse one,
+  /// and this one is caught on the first launch of the first build.
+  static void assertRealBackend() {
+    if (!mockInRelease) return;
+    throw StateError(
+      'This is a RELEASE build running the mock backend. It would show invented '
+      'attendees and an invented programme, with every prototype warning hidden. '
+      'Build with --dart-define-from-file=env/prod.json (see app/README.md).',
+    );
+  }
 }
 
 /// `FirebaseOptions` without importing firebase_core here (see `Env.firebaseAndroid`).

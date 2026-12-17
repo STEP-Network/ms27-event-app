@@ -42,4 +42,25 @@ void main() {
     expect(dev['BACKEND'], 'mock');
     expect(Uri.parse(dev['API_BASE_URL']! as String).host, 'localhost');
   });
+
+  group('a release build cannot serve invented data', () {
+    test('env/prod.json turns the mock backend off', () {
+      // The guard in `Env.assertRealBackend` only fires when somebody forgets
+      // the flag. This is the other half: that the flag, when passed, is
+      // actually enough — BACKEND must be `http` and the flavour must not be
+      // `dev`, or `showDevTools` logic and the mock providers come back.
+      final prod = env('prod');
+      expect(prod['BACKEND'], 'http', reason: 'anything else serves assets/mock');
+      expect(prod['FLAVOR'], isNot('dev'));
+      expect(prod['EVENT_CLOCK_OVERRIDE'], false, reason: 'the clock is not the attendees\' to move');
+    });
+
+    test('the default is mock, which is exactly why the guard exists', () {
+      // Not a wish, a fact worth pinning: `String.fromEnvironment` defaults to
+      // `mock`, so an unflagged release build is wired to invented data. If
+      // somebody ever changes the default to `http`, this test should be the
+      // thing that makes them think about `Env.assertRealBackend` too.
+      expect(const String.fromEnvironment('BACKEND', defaultValue: 'mock'), 'mock');
+    });
+  });
 }

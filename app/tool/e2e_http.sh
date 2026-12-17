@@ -119,10 +119,15 @@ FIX=$(cd "$PORTAL_DIR" && pnpm exec tsx scripts/app-e2e-fixtures.ts create --res
 SESSION_ID=$(printf '%s' "$FIX" | sed -E 's/.*"sessionId":"([^"]+)".*/\1/')
 TALK_ID=$(printf '%s' "$FIX" | sed -E 's/.*"talkId":"([^"]+)".*/\1/')
 MASTERCLASS_ID=$(printf '%s' "$FIX" | sed -E 's/.*"masterclassId":"([^"]+)".*/\1/')
+# Her own check-in QR, so the drive can scan it AS the stand (2026-12-17). The
+# fixture used to plant the pending lead row itself; now it only makes the
+# stand and promotes the second account to its staff, and the scan is a real
+# `POST /leads/scan`.
+QR_PAYLOAD=$(printf '%s' "$FIX" | sed -E 's/.*"qrPayload":"([^"]+)".*/\1/')
 echo "e2e: fixtures $FIX"
 
 MS27_DRIVE_TARGET=integration_test/e2e_http_test.dart MS27_PLATFORM=$PLATFORM \
-  MS27_DRIVE_ARGS="--dart-define=BACKEND=http --dart-define=API_BASE_URL=$E2E_API_BASE_URL --dart-define=E2E_CODE_URL=$CODE_URL --dart-define=E2E_EMAIL=$E2E_EMAIL --dart-define=E2E_SECOND_EMAIL=$E2E_SECOND_EMAIL --dart-define=E2E_ENDED_SESSION_ID=$SESSION_ID --dart-define=E2E_TALK_ID=$TALK_ID --dart-define=E2E_MASTERCLASS_ID=$MASTERCLASS_ID ${MS27_DRIVE_ARGS:-}" \
+  MS27_DRIVE_ARGS="--dart-define=BACKEND=http --dart-define=API_BASE_URL=$E2E_API_BASE_URL --dart-define=E2E_CODE_URL=$CODE_URL --dart-define=E2E_EMAIL=$E2E_EMAIL --dart-define=E2E_SECOND_EMAIL=$E2E_SECOND_EMAIL --dart-define=E2E_ENDED_SESSION_ID=$SESSION_ID --dart-define=E2E_TALK_ID=$TALK_ID --dart-define=E2E_MASTERCLASS_ID=$MASTERCLASS_ID --dart-define=E2E_SCAN_QR=$QR_PAYLOAD ${MS27_DRIVE_ARGS:-}" \
   "$HERE/tool/drive_shots.sh" "$DEV" "$OUT"
 RC=$?
 [[ $RC == 0 ]] && echo "e2e: PASSED" || echo "e2e: FAILED (see $OUT/drive.log)"

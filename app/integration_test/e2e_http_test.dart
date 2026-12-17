@@ -96,6 +96,8 @@ const _email = String.fromEnvironment('E2E_EMAIL');
 const _code = String.fromEnvironment('E2E_CODE');
 const _secondEmail = String.fromEnvironment('E2E_SECOND_EMAIL');
 const _secondCode = String.fromEnvironment('E2E_SECOND_CODE');
+/// Her check-in QR, handed over by the fixture so the stand can really scan it.
+const _scanQr = String.fromEnvironment('E2E_SCAN_QR');
 const _endedSessionId = String.fromEnvironment('E2E_ENDED_SESSION_ID');
 const _talkId = String.fromEnvironment('E2E_TALK_ID');
 const _masterclassId = String.fromEnvironment('E2E_MASTERCLASS_ID');
@@ -572,11 +574,24 @@ void main() {
     await _settle(tester, 8);
     await _shot(binding, 'e2e-inbox');
 
-    // ---- 13b. A stand asked, and she answers on her own phone ----
-    // The fixture planted a pending request, because the other half of this
-    // is an exhibitor scanning a badge and the drive is one person. What is
-    // proved here is the half that was missing until 2026-12-16: she can see
-    // it without a notification, and her yes is what releases the address.
+    // ---- 13b. A stand scans her badge, and she answers on her own phone ----
+    /**
+     * Both halves now (2026-12-17).
+     *
+     * The fixture used to plant the pending row, so no account in the whole
+     * drive ever held `exhibitor_staff` and `POST /leads/scan` — where every
+     * lead in the app begins, and the only place that role is enforced — was
+     * never called here at all. The fixture now makes the stand and promotes
+     * the SECOND account to its staff; the scan below is the real request,
+     * made with that account's own token against her real check-in QR.
+     */
+    expect(_scanQr, isNotEmpty, reason: 'the fixture must hand over her check-in QR');
+    final scanned = await second.api.json('POST', '/leads/scan', body: {'qrPayload': _scanQr}, idempotent: true, expect: [201]);
+    expect(scanned['decision'], 'pending', reason: 'a scan asks the attendee; it does not take');
+    expect(scanned['consentGranted'], false);
+    expect(scanned['sharedFields'], isNull, reason: 'and it carries nothing of hers until she says yes');
+    debugPrint('E2E SCAN ${scanned['id']} → ${scanned['decision']}');
+
     await container.read(leadRequestRepositoryProvider).refresh();
     await _settle(tester, 5);
     final waiting = container.read(leadRequestsProvider).value ?? const <LeadRequest>[];

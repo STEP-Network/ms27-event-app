@@ -113,7 +113,9 @@ LOG="$OUT/drive.log"; : > "$LOG"
 ) &
 WATCH_PID=$!
 
-FIX=$(cd "$PORTAL_DIR" && pnpm exec tsx scripts/app-e2e-fixtures.ts create --reset-account "$E2E_EMAIL") || { echo "e2e: fixture creation failed" >&2; exit 1; }
+# Both emails: `create` now mints the two demo tickets the drive signs in
+# with, rather than assuming a seed left them lying about (2026-12-17).
+FIX=$(cd "$PORTAL_DIR" && pnpm exec tsx scripts/app-e2e-fixtures.ts create --reset-account "$E2E_EMAIL" --second-email "$E2E_SECOND_EMAIL") || { echo "e2e: fixture creation failed" >&2; exit 1; }
 SESSION_ID=$(printf '%s' "$FIX" | sed -E 's/.*"sessionId":"([^"]+)".*/\1/')
 TALK_ID=$(printf '%s' "$FIX" | sed -E 's/.*"talkId":"([^"]+)".*/\1/')
 MASTERCLASS_ID=$(printf '%s' "$FIX" | sed -E 's/.*"masterclassId":"([^"]+)".*/\1/')

@@ -62,9 +62,17 @@ void main() {
 
     expect(rowFor(tester, 'fieldTitle').value, isTrue);
     expect(rowFor(tester, 'fieldCompany').value, isFalse);
-    for (final key in const ['fieldTitle', 'fieldCompany', 'fieldPhoto']) {
+    for (final key in const ['fieldTitle', 'fieldCompany', 'fieldPhoto', 'fieldWorkType', 'fieldInterests']) {
       expect(rowFor(tester, key).enabled, isTrue, reason: key);
     }
+
+    // Two switches since 2026-12-17: her trade and her interests were
+    // published to every attendee with no way to take them back, and they
+    // are not covered by the ticket terms — she typed them into the app.
+    expect(find.text('Show what I work with'), findsOne);
+    expect(find.text('Show my interests'), findsOne);
+    expect(rowFor(tester, 'fieldWorkType').value, isTrue, reason: 'shown today, so shown by default');
+    expect(rowFor(tester, 'fieldInterests').value, isTrue);
 
     await tester.tap(find.descendant(of: find.byKey(const ValueKey('fieldPhoto')), matching: find.byType(MsToggle)));
     await tester.pump();
@@ -156,7 +164,7 @@ void main() {
                 () => outbox.enqueue(method: 'PATCH', path: '/me', body: captureAny(named: 'body'), tag: 'profile:save'),
               ).captured.single
               as Map<String, Object?>;
-      expect(body['fieldVisibility'], {'title': true, 'company': false, 'photo': true});
+      expect(body['fieldVisibility'], {'title': true, 'company': false, 'photo': true, 'workType': true, 'interests': true});
     });
 
     test('being shown the notice queues its own patch, with the moment and the wording', () async {

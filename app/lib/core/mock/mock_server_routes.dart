@@ -56,6 +56,8 @@ extension _MockRoutes on MockServer {
           showTitle: _fieldFlag(body, 'title') ?? profile.showTitle,
           showCompany: _fieldFlag(body, 'company') ?? profile.showCompany,
           showPhoto: _fieldFlag(body, 'photo') ?? profile.showPhoto,
+          showWorkType: _fieldFlag(body, 'workType') ?? profile.showWorkType,
+          showInterests: _fieldFlag(body, 'interests') ?? profile.showInterests,
         );
         return MockResponse(200, _account());
       case 'POST me/onboarding/complete':
@@ -183,7 +185,13 @@ extension _MockRoutes on MockServer {
       'workType': profile.workType.isEmpty ? null : profile.workType,
       'interests': profile.interests,
       'directoryVisible': profile.visible,
-      'fieldVisibility': {'title': profile.showTitle, 'company': profile.showCompany, 'photo': profile.showPhoto},
+      'fieldVisibility': {
+        'title': profile.showTitle,
+        'company': profile.showCompany,
+        'photo': profile.showPhoto,
+        'workType': profile.showWorkType,
+        'interests': profile.showInterests,
+      },
       'locale': 'en',
       'contactCode': MockServer.mockContactCode,
       'onboardedAt': onboardingCompleted ? DateTime.now().toUtc().toIso8601String() : null,

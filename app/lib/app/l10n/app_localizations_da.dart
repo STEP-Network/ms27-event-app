@@ -156,6 +156,20 @@ class AppLocalizationsDa extends AppLocalizations {
   String get fieldPhotoSubtitle => 'Uden det ser andre dine initialer.';
 
   @override
+  String get fieldWorkTypeTitle => 'Vis hvad jeg arbejder med';
+
+  @override
+  String get fieldWorkTypeSubtitle =>
+      'Det er også sådan andre finder dig, når de filtrerer deltagerlisten på branche.';
+
+  @override
+  String get fieldInterestsTitle => 'Vis mine interesser';
+
+  @override
+  String get fieldInterestsSubtitle =>
+      'De står på dit kort og hjælper appen med at foreslå folk, det er værd at møde.';
+
+  @override
   String get directoryObjectTitle => 'Tag mig af deltagerlisten';
 
   @override

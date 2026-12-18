@@ -152,6 +152,28 @@ class SettingsScreen extends ConsumerWidget {
                           value: profile.showPhoto,
                           onChanged: (v) => repo.update((p) => p.copyWith(showPhoto: v)),
                         ),
+                        // Two more since 2026-12-17. Title, company and
+                        // photo had switches; her trade and her interests
+                        // did not, and they were published to every
+                        // attendee all the same. The ticket text covers
+                        // name, company and title and says "ikke andre
+                        // oplysninger fra tilmeldingen" — these two are not
+                        // from the registration at all, she typed them into
+                        // the app, so they are hers to take back.
+                        MsToggleRow(
+                          key: const ValueKey('fieldWorkType'),
+                          title: l10n.fieldWorkTypeTitle,
+                          subtitle: l10n.fieldWorkTypeSubtitle,
+                          value: profile.showWorkType,
+                          onChanged: (v) => repo.update((p) => p.copyWith(showWorkType: v)),
+                        ),
+                        MsToggleRow(
+                          key: const ValueKey('fieldInterests'),
+                          title: l10n.fieldInterestsTitle,
+                          subtitle: l10n.fieldInterestsSubtitle,
+                          value: profile.showInterests,
+                          onChanged: (v) => repo.update((p) => p.copyWith(showInterests: v)),
+                        ),
                       ],
                     ),
                   ),

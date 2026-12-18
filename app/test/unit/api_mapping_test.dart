@@ -135,8 +135,10 @@ void main() {
       expect(p.remindersOn, isFalse);
       expect(p.kitLanguage, 'da');
       expect((p.showTitle, p.showCompany, p.showPhoto), (true, true, true));
-      final hidden = Profile.fromAccount({...account, 'fieldVisibility': {'title': false, 'photo': false}});
+      expect((p.showWorkType, p.showInterests), (true, true), reason: 'absent keys count as shown, as they did before the switches existed');
+      final hidden = Profile.fromAccount({...account, 'fieldVisibility': {'title': false, 'photo': false, 'interests': false}});
       expect((hidden.showTitle, hidden.showCompany, hidden.showPhoto), (false, true, false), reason: 'an absent key counts as shown');
+      expect((hidden.showWorkType, hidden.showInterests), (true, false));
       expect(Profile.fromAccount({...account, 'fieldVisibility': 'nope'}).showTitle, isTrue);
       // No `directoryVisible` (2026-12-16): the server ignores it, because
       // being in the attendee list is covered by the ticket terms and taking
@@ -148,12 +150,14 @@ void main() {
         'company': 'STEP Network',
         'workType': 'pub',
         'interests': ['data'],
-        'fieldVisibility': {'title': true, 'company': true, 'photo': true},
+        'fieldVisibility': {'title': true, 'company': true, 'photo': true, 'workType': true, 'interests': true},
       });
       expect(p.samePatchAs(p.copyWith(visible: true)), isTrue, reason: 'it no longer reaches the server, so it cannot trigger a patch');
       expect(p.samePatchAs(p.copyWith(remindersOn: true)), isTrue);
       expect(p.samePatchAs(p.copyWith(interests: ['prog'])), isFalse);
       expect(p.samePatchAs(p.copyWith(showPhoto: false)), isFalse, reason: 'per-field visibility reaches the server');
+      expect(p.samePatchAs(p.copyWith(showWorkType: false)), isFalse);
+      expect(p.samePatchAs(p.copyWith(showInterests: false)), isFalse);
     });
 
     test('the notice record comes back from /me, so a reinstall is not asked again', () {

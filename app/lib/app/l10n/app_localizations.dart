@@ -356,6 +356,30 @@ abstract class AppLocalizations {
   /// **'Without it others see your initials.'**
   String get fieldPhotoSubtitle;
 
+  /// No description provided for @fieldWorkTypeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show what I work with'**
+  String get fieldWorkTypeTitle;
+
+  /// No description provided for @fieldWorkTypeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Also how others find you when they filter the attendee list by trade.'**
+  String get fieldWorkTypeSubtitle;
+
+  /// No description provided for @fieldInterestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show my interests'**
+  String get fieldInterestsTitle;
+
+  /// No description provided for @fieldInterestsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'They appear on your card and help the app suggest people worth meeting.'**
+  String get fieldInterestsSubtitle;
+
   /// No description provided for @directoryObjectTitle.
   ///
   /// In en, this message translates to:

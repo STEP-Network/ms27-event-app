@@ -156,6 +156,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fieldPhotoSubtitle => 'Without it others see your initials.';
 
   @override
+  String get fieldWorkTypeTitle => 'Show what I work with';
+
+  @override
+  String get fieldWorkTypeSubtitle =>
+      'Also how others find you when they filter the attendee list by trade.';
+
+  @override
+  String get fieldInterestsTitle => 'Show my interests';
+
+  @override
+  String get fieldInterestsSubtitle =>
+      'They appear on your card and help the app suggest people worth meeting.';
+
+  @override
   String get directoryObjectTitle => 'Take me off the attendee list';
 
   @override

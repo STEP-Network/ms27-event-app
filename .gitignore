@@ -56,3 +56,4 @@ tools/out/
 # Personal ticket samples (contain PII) — never commit
 examples/cm-ticket-*.pdf
 examples/cm-ticket-*.png
+signing/

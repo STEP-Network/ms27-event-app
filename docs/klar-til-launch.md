@@ -135,17 +135,15 @@ Apple**. Det er ikke appen, der blokerer her; det er siden.
 
 ## 5. Kun dig — før en TestFlight-bygning
 
-- [ ] **Apple Developer Program**, organisation (4.2).
-- [ ] **App ID** for `dk.stepnetwork.ms27App` med **Push Notifications** slået til.
-- [ ] **App Store Connect-post**: navn, sprog, kategori, SKU.
-- [ ] **APNs-nøgle (.p8)** og dens nøgle-id. Apple viser filen én gang.
-- [ ] **De fire CM-variabler i Vercel** (Production og Preview):
-      `CM_ADMIN_API_URL`, `CM_REST_API_URL`, `CM_API_USERNAME`,
-      `CM_API_PASSWORD`. Uden dem kan ingen rigtig deltager logge ind.
-      Du kan nu se det udefra: `/api/v1/health` svarer med `cm.configured`.
-- [ ] **To hemmeligheder genereret én gang** og aldrig skiftet:
-      `APP_SESSION_PEPPER` og `APP_TICKET_QR_SECRET` (mindst 32 tegn). Skifter
-      du den sidste efter lancering, holder alle billet-QR-koder op med at virke.
+- [x] **Apple Developer Program** — fornyet 18. december.
+- [x] **App ID** for `dk.stepnetwork.ms27App` med Push Notifications — 18. december.
+- [x] **App Store Connect-post** oprettet — 18. december.
+- [x] **APNs-nøgle (.p8)** lavet og lagt i Vercel (`apns.usable: true` i health) — 18. december. `APNS_MODE` står stadig på `dry`, til TestFlight-builden er ude.
+- [x] **De fire CM-variabler i Vercel** — 18. december. `cm.configured: true`,
+      billetspejlet kører (131 billetter), rigtige deltagere kan logge ind.
+- [x] **De to hemmeligheder** (`APP_SESSION_PEPPER`, `APP_TICKET_QR_SECRET`) —
+      sat 18. december via `vercel-env-production.sh`. Må aldrig skiftes igen:
+      skiftes QR-hemmeligheden, dør alle billet-QR-koder.
 - [ ] **`PORTAL_EMAIL_MODE=live`.** Standarden `dev` sender hver eneste
       login-kode til én postkasse.
 - [ ] **Beslut datacenter-spørgsmålet.** Database og API kører i `iad1` (USA);

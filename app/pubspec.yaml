@@ -1,7 +1,7 @@
 name: ms27_app
 description: "Media Summit '27 attendee app (iOS + Android)."
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.0+2
 
 environment:
   sdk: ^3.13.2

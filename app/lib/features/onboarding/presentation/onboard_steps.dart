@@ -92,7 +92,15 @@ class EmailStep extends ConsumerWidget {
         const SizedBox(height: 16),
         MsButton(label: state.busy ? l10n.onboardSending : l10n.onboardSendCode, onHero: true, onPressed: state.busy ? null : onSubmit),
         const SizedBox(height: 12),
-        if (!state.staff) MsButton.ghost(label: l10n.onboardScanPrimary, icon: const MsIcon('scan'), onHero: true, onPressed: state.busy ? null : onBack),
+        // Both modes get a way back (2026-12-18). Staff mode used to hide the
+        // scan button and put NOTHING in its place, so tapping the staff link
+        // was a one-way door: the only way back to the ordinary login was
+        // killing the app. The handler was always staff-aware
+        // (onboard_screen wires onBack to flow.back, which resets staff and
+        // returns to the landing step) — only the button was missing.
+        state.staff
+            ? MsButton.ghost(label: l10n.back, onHero: true, onPressed: state.busy ? null : onBack)
+            : MsButton.ghost(label: l10n.onboardScanPrimary, icon: const MsIcon('scan'), onHero: true, onPressed: state.busy ? null : onBack),
       ],
     );
   }

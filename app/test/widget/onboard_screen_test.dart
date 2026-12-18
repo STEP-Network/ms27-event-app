@@ -42,6 +42,26 @@ void main() {
     expect(tester.widgetList<MsButton>(find.byType(MsButton)).first.label, 'Scan ticket confirmation');
   });
 
+  /// Staff mode used to be a one-way door (2026-12-18): the staff link hid
+  /// the scan button and put nothing in its place, so the only way back to
+  /// the ordinary login was killing the app. Found by the owner on the
+  /// simulator, the day the staff flow was first looked at.
+  testWidgets('staff sign-in has a way back to the ordinary login', (tester) async {
+    await pump(tester);
+    await tester.tap(find.text("I'm exhibitor staff / organiser"));
+    await tester.pumpAndSettle();
+    expect(find.text('Staff sign-in'), findsOneWidget);
+
+    await tester.tap(find.text('Back'));
+    await tester.pumpAndSettle();
+    // Back on the landing step, and staff mode is off again: the email path
+    // from here must be the ordinary ticket one, not the staff one.
+    expect(find.text('Scan ticket confirmation'), findsOneWidget);
+    await tester.tap(find.text('Find my ticket by email'));
+    await tester.pumpAndSettle();
+    expect(find.text('Staff sign-in'), findsNothing);
+  });
+
   testWidgets('email → code: validation, send, six boxes, cooldown and wrong code', (tester) async {
     await pump(tester);
     await tester.tap(find.text('Find my ticket by email'));

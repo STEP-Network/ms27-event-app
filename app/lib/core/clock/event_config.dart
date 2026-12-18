@@ -101,7 +101,7 @@ class EventConfig {
 
   /// The published policy on mediasummit.io, used until `event_config` says
   /// otherwise. Kept in sync with the seed in the portal's `lib/app/seed`.
-  static const defaultPrivacyPolicyUrl = 'https://mediasummit.io/privatlivs-og-cookiepolitik';
+  static const defaultPrivacyPolicyUrl = 'https://www.mediasummit.io/privatlivs-og-cookiepolitik';
 
   /// Shipped default, and the value used until `event_config` has synced once.
   static const defaultSyncInterval = Duration(seconds: 60);

@@ -846,6 +846,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteAccountTitle => 'Delete your account?';
 
   @override
+  String get exportMyData => 'Download my data';
+
+  @override
+  String get exportMyDataSub =>
+      'Everything the app holds about you, as a file you can keep.';
+
+  @override
+  String get exportMyDataSubject => 'My Media Summit \'27 data';
+
+  @override
+  String get exportMyDataFailed =>
+      'Could not build the file. Try again when you are online.';
+
+  @override
   String get deleteAccountBody =>
       'Your profile, agenda, meetings and messages are removed from the app right away and erased within 30 days. Your ticket stays valid.';
 
@@ -1234,6 +1248,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get otherTime => 'Other time';
 
   @override
+  String get meetingAcceptSharesEmail =>
+      'Accepting gives them your email address.';
+
+  @override
   String get decline => 'Decline';
 
   @override
@@ -1528,11 +1546,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String rateWontSeeYourName(String name) {
-    return '$name won\'t see your name.';
+    return 'Neither $name nor the organisers see your name.';
   }
 
   @override
-  String get rateTheyWontSeeYourName => 'They won\'t see your name.';
+  String get rateTheyWontSeeYourName =>
+      'Neither they nor the organisers see your name.';
 
   @override
   String get rateReportNote =>
@@ -1674,6 +1693,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get qaAskAQuestion => 'Ask a question';
+
+  @override
+  String get npsNotAnonymous =>
+      'Your answer is not anonymous — the organisers can see it is from you.';
+
+  @override
+  String get qaNotAnonymous =>
+      'The room sees the question, not your name. The organisers can see who asked.';
 
   @override
   String qaAskNamed(String name) {

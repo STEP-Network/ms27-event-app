@@ -130,6 +130,14 @@ class _NpsSheetState extends ConsumerState<NpsSheet> {
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide.none),
           ),
         ),
+        // Said plainly, because the sheet beside it offers a rating that IS
+        // anonymous and somebody who has just used that one will assume this
+        // is the same (2026-12-17). `nps_responses` is keyed by account id —
+        // one answer per person is the whole point of the measure — so it
+        // cannot be anonymised, and the honest move is to say so before she
+        // types rather than to imply otherwise by saying nothing.
+        const SizedBox(height: 8),
+        Text(l10n.npsNotAnonymous, style: MsText.small.copyWith(color: MsBrand.sheetMuted)),
         if (_warn)
           Padding(
             padding: const EdgeInsets.only(top: 10),

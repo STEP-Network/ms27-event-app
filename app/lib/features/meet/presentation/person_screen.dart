@@ -185,6 +185,13 @@ class _MeetingBlock extends StatelessWidget {
                 child: Text('"${m.note}"', style: MsText.style(size: 14, weight: 400, color: c.tx).copyWith(fontStyle: FontStyle.italic)),
               ),
             const SizedBox(height: 14),
+            // Said where the decision is made (2026-12-17). The notice at
+            // onboarding says it too, but that was weeks ago and this is the
+            // tap that actually hands the address over — `serializeMeeting`
+            // fills `otherParty.email` the moment the status turns accepted,
+            // deliberately bypassing `fieldVisibility.email`.
+            Text(l10n.meetingAcceptSharesEmail, style: MsText.small.copyWith(color: c.dim)),
+            const SizedBox(height: 10),
             Wrap(
               spacing: 8,
               runSpacing: 8,

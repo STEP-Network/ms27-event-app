@@ -85,6 +85,17 @@ void main() {
       expect(EventConfig.fromJson(const {'privacyPolicyUrl': 'http://example.dk/p'}).privacyPolicyUrl, 'http://example.dk/p');
     });
 
+    /// The compiled fallback said `mediasummit.io` while the portal seeded
+    /// `www.mediasummit.io`, under a comment claiming the two were kept in
+    /// step (2026-12-17). The apex 308-redirects to `www`, so the two
+    /// addresses were a redirect apart and the one an attendee saw depended
+    /// on whether her cache had synced yet. Same rule as `PORTAL_BASE_URL`
+    /// in the portal's env.
+    test('the shipped fallback is the www host the portal seeds, not the apex', () {
+      expect(Uri.parse(EventConfig.defaultPrivacyPolicyUrl).host, 'www.mediasummit.io');
+      expect(Uri.parse(EventConfig.defaultPrivacyPolicyUrl).scheme, 'https');
+    });
+
     test('anything that is not an absolute http(s) URL keeps the shipped address', () {
       for (final bad in [
         '',

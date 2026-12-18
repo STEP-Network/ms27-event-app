@@ -67,6 +67,12 @@ class HttpProfileApi implements ProfileApi {
   });
 
   @override
+  Future<Uint8List> exportMyData() => guard(() async {
+    final res = await dio.get<List<int>>('/me/export', options: Options(responseType: ResponseType.bytes));
+    return Uint8List.fromList(res.data ?? const []);
+  });
+
+  @override
   Future<String> uploadPhoto(Uint8List jpegBytes) => guard(() async {
     final form = FormData.fromMap({
       'file': MultipartFile.fromBytes(jpegBytes, filename: 'photo.jpg', contentType: DioMediaType('image', 'jpeg')),

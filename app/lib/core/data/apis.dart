@@ -99,6 +99,12 @@ abstract class ProfileApi {
   /// `DELETE /me` — account deletion (immediate scrub, 30-day anonymise).
   Future<void> deleteAccount();
 
+  /// `GET /me/export` — everything the app holds about her, as JSON bytes
+  /// (art. 15 access and art. 20 portability). The route has existed since
+  /// the account service was written; nothing called it until 2026-12-17,
+  /// so the right she was promised lived at an address she could not reach.
+  Future<Uint8List> exportMyData();
+
   /// `POST /me/photo` (multipart `file`, JPEG ≤ 1 MB) → the stored photo URL.
   Future<String> uploadPhoto(Uint8List jpegBytes);
 

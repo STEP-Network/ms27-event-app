@@ -847,6 +847,20 @@ class AppLocalizationsDa extends AppLocalizations {
   String get deleteAccountTitle => 'Slet din konto?';
 
   @override
+  String get exportMyData => 'Hent mine data';
+
+  @override
+  String get exportMyDataSub =>
+      'Alt hvad appen har om dig, som en fil du kan gemme.';
+
+  @override
+  String get exportMyDataSubject => 'Mine Media Summit \'27-data';
+
+  @override
+  String get exportMyDataFailed =>
+      'Filen kunne ikke laves. Prøv igen, når du er online.';
+
+  @override
   String get deleteAccountBody =>
       'Din profil, dit program, dine møder og beskeder fjernes fra appen med det samme og slettes inden 30 dage. Din billet er stadig gyldig.';
 
@@ -1238,6 +1252,10 @@ class AppLocalizationsDa extends AppLocalizations {
   String get otherTime => 'Andet tidspunkt';
 
   @override
+  String get meetingAcceptSharesEmail =>
+      'Takker du ja, får de din mailadresse.';
+
+  @override
   String get decline => 'Afvis';
 
   @override
@@ -1533,11 +1551,12 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String rateWontSeeYourName(String name) {
-    return '$name ser ikke dit navn.';
+    return 'Hverken $name eller arrangørerne ser dit navn.';
   }
 
   @override
-  String get rateTheyWontSeeYourName => 'De ser ikke dit navn.';
+  String get rateTheyWontSeeYourName =>
+      'Hverken de eller arrangørerne ser dit navn.';
 
   @override
   String get rateReportNote =>
@@ -1681,6 +1700,14 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get qaAskAQuestion => 'Stil et spørgsmål';
+
+  @override
+  String get npsNotAnonymous =>
+      'Dit svar er ikke anonymt — arrangørerne kan se, at det er fra dig.';
+
+  @override
+  String get qaNotAnonymous =>
+      'Salen ser spørgsmålet, ikke dit navn. Arrangørerne kan se, hvem der spurgte.';
 
   @override
   String qaAskNamed(String name) {

@@ -488,6 +488,10 @@
   "signOut": "Sign out",
   "deleteAccount": "Delete my account",
   "deleteAccountTitle": "Delete your account?",
+  "exportMyData": "Download my data",
+  "exportMyDataSub": "Everything the app holds about you, as a file you can keep.",
+  "exportMyDataSubject": "My Media Summit '27 data",
+  "exportMyDataFailed": "Could not build the file. Try again when you are online.",
   "deleteAccountBody": "Your profile, agenda, meetings and messages are removed from the app right away and erased within 30 days. Your ticket stays valid.",
   "deleteAccountConfirm": "Delete account",
   "deleteAccountDone": "Your account has been deleted",
@@ -713,6 +717,7 @@
   },
   "accept": "Accept",
   "otherTime": "Other time",
+  "meetingAcceptSharesEmail": "Accepting gives them your email address.",
   "decline": "Decline",
   "requestSent": "Request sent",
   "requestSentBody": "{time}, {place}. Waiting for {firstName} to reply.",
@@ -956,7 +961,7 @@
   },
   "rateFeedbackPlaceholder": "What worked, and what would make it even better?",
   "rateSendAnonymously": "Send anonymously",
-  "rateWontSeeYourName": "{name} won't see your name.",
+  "rateWontSeeYourName": "Neither {name} nor the organisers see your name.",
   "@rateWontSeeYourName": {
     "placeholders": {
       "name": {
@@ -964,7 +969,7 @@
       }
     }
   },
-  "rateTheyWontSeeYourName": "They won't see your name.",
+  "rateTheyWontSeeYourName": "Neither they nor the organisers see your name.",
   "rateReportNote": "Speakers get feedback in a report after the event. The organisers screen out anything abusive.",
   "ratePickStarFirst": "Pick a star rating first.",
   "rateSend": "Send rating",
@@ -1069,6 +1074,8 @@
   "qaYourQuestion": "Your question",
   "qaSendQuestion": "Send question",
   "qaAskAQuestion": "Ask a question",
+  "npsNotAnonymous": "Your answer is not anonymous — the organisers can see it is from you.",
+  "qaNotAnonymous": "The room sees the question, not your name. The organisers can see who asked.",
   "qaAskNamed": "Ask {name} a question",
   "@qaAskNamed": {
     "placeholders": {

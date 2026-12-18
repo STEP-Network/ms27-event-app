@@ -1502,6 +1502,30 @@ abstract class AppLocalizations {
   /// **'Delete your account?'**
   String get deleteAccountTitle;
 
+  /// No description provided for @exportMyData.
+  ///
+  /// In en, this message translates to:
+  /// **'Download my data'**
+  String get exportMyData;
+
+  /// No description provided for @exportMyDataSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything the app holds about you, as a file you can keep.'**
+  String get exportMyDataSub;
+
+  /// No description provided for @exportMyDataSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'My Media Summit \'27 data'**
+  String get exportMyDataSubject;
+
+  /// No description provided for @exportMyDataFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not build the file. Try again when you are online.'**
+  String get exportMyDataFailed;
+
   /// No description provided for @deleteAccountBody.
   ///
   /// In en, this message translates to:
@@ -2150,6 +2174,12 @@ abstract class AppLocalizations {
   /// **'Other time'**
   String get otherTime;
 
+  /// No description provided for @meetingAcceptSharesEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepting gives them your email address.'**
+  String get meetingAcceptSharesEmail;
+
   /// No description provided for @decline.
   ///
   /// In en, this message translates to:
@@ -2621,13 +2651,13 @@ abstract class AppLocalizations {
   /// No description provided for @rateWontSeeYourName.
   ///
   /// In en, this message translates to:
-  /// **'{name} won\'t see your name.'**
+  /// **'Neither {name} nor the organisers see your name.'**
   String rateWontSeeYourName(String name);
 
   /// No description provided for @rateTheyWontSeeYourName.
   ///
   /// In en, this message translates to:
-  /// **'They won\'t see your name.'**
+  /// **'Neither they nor the organisers see your name.'**
   String get rateTheyWontSeeYourName;
 
   /// No description provided for @rateReportNote.
@@ -2833,6 +2863,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ask a question'**
   String get qaAskAQuestion;
+
+  /// No description provided for @npsNotAnonymous.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer is not anonymous — the organisers can see it is from you.'**
+  String get npsNotAnonymous;
+
+  /// No description provided for @qaNotAnonymous.
+  ///
+  /// In en, this message translates to:
+  /// **'The room sees the question, not your name. The organisers can see who asked.'**
+  String get qaNotAnonymous;
 
   /// No description provided for @qaAskNamed.
   ///

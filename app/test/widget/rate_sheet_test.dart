@@ -55,7 +55,10 @@ void main() {
     expect(find.text('Attention is the new currency, 09:40'), findsOneWidget);
     expect(find.text('Tap a star'), findsOneWidget);
     expect(find.textContaining('Feedback to Karen Nelson-Field'), findsOneWidget);
-    expect(find.text("Karen won't see your name."), findsOneWidget);
+    // Both halves since 2026-12-17: the word "anonymous" used to bind the
+    // speaker report only, while the organiser's feedback table still carried
+    // the name and the e-mail address beside every comment.
+    expect(find.text('Neither Karen nor the organisers see your name.'), findsOneWidget);
 
     await tester.tap(find.text('Send rating'));
     await tester.pump();
@@ -84,7 +87,7 @@ void main() {
     expect(find.text('Update rating'), findsOneWidget);
     expect(find.text('OK'), findsOneWidget);
     expect(find.textContaining('Feedback to the hosts'), findsOneWidget);
-    expect(find.text("They won't see your name."), findsOneWidget);
+    expect(find.text('Neither they nor the organisers see your name.'), findsOneWidget);
     expect(lists.ratingTags, hasLength(3));
     // The default test lists carry no rating tags; the chip wrap is empty then.
     expect(find.byType(MsChip), findsNothing);

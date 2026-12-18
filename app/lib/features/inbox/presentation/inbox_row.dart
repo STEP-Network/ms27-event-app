@@ -100,12 +100,21 @@ class InboxRow extends StatelessWidget {
         ),
         if (pendingRequest != null)
           Padding(
-            padding: const EdgeInsets.fromLTRB(56, 0, 0, 10),
-            child: Row(
+            padding: const EdgeInsets.fromLTRB(56, 0, 16, 10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                MsButton.small(label: l10n.accept, onPressed: onAccept),
-                const SizedBox(width: 8),
-                MsButton.small(label: l10n.otherTime, variant: MsButtonVariant.ghost, onPressed: onOtherTime),
+                // The same line as the person screen: Accept is reachable
+                // from both, and it is the tap that hands over the address.
+                Text(l10n.meetingAcceptSharesEmail, style: MsText.small.copyWith(color: c.dim)),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    MsButton.small(label: l10n.accept, onPressed: onAccept),
+                    const SizedBox(width: 8),
+                    MsButton.small(label: l10n.otherTime, variant: MsButtonVariant.ghost, onPressed: onOtherTime),
+                  ],
+                ),
               ],
             ),
           ),

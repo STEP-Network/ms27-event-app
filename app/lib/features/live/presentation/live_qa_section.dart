@@ -106,6 +106,15 @@ class _LiveQaSectionState extends ConsumerState<LiveQaSection> {
           ),
           const SizedBox(height: 10),
           QuestionInput(controller: _input, hint: hint, busy: _busy, onSend: _ask),
+          // The room really does see the question without a name, and that
+          // is what everybody assumes the whole story is. It is not: the
+          // organiser's moderation list shows who asked, because somebody
+          // has to be able to act on an abusive one. Saying both halves
+          // costs a line (2026-12-17).
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(l10n.qaNotAnonymous, style: MsText.small.copyWith(color: c.dim)),
+          ),
           for (final q in questions) QuestionRow(question: q, onVote: q.mine || _busy ? null : () => _run(() => _repo.toggleVote(s.id, q))),
           const SizedBox(height: 10),
           Text(l10n.qaModeratorNote, style: MsText.small.copyWith(color: c.dim)),

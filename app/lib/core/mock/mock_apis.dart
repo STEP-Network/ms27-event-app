@@ -229,6 +229,10 @@ class MockProfileApi implements ProfileApi {
   @override
   Future<void> deleteAccount() => _call(_server, 'DELETE', '/me');
 
+  @override
+  Future<Uint8List> exportMyData() async =>
+      Uint8List.fromList(utf8.encode(jsonEncode({'note': 'mock export', 'account': _server.profile.toJson()})));
+
   /// "Stores" the photo in the app's support directory and hands the server a
   /// `file://` URL, so the preview, the kit and the mock account all agree.
   @override

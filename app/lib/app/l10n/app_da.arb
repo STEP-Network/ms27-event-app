@@ -275,6 +275,10 @@
   "signOut": "Log ud",
   "deleteAccount": "Slet min konto",
   "deleteAccountTitle": "Slet din konto?",
+  "exportMyData": "Hent mine data",
+  "exportMyDataSub": "Alt hvad appen har om dig, som en fil du kan gemme.",
+  "exportMyDataSubject": "Mine Media Summit '27-data",
+  "exportMyDataFailed": "Filen kunne ikke laves. Prøv igen, når du er online.",
   "deleteAccountBody": "Din profil, dit program, dine møder og beskeder fjernes fra appen med det samme og slettes inden 30 dage. Din billet er stadig gyldig.",
   "deleteAccountConfirm": "Slet konto",
   "deleteAccountDone": "Din konto er slettet",
@@ -479,6 +483,7 @@
   "wantsToMeetNamed": "{firstName} vil mødes",
   "accept": "Acceptér",
   "otherTime": "Andet tidspunkt",
+  "meetingAcceptSharesEmail": "Takker du ja, får de din mailadresse.",
   "decline": "Afvis",
   "requestSent": "Forespørgsel sendt",
   "requestSentBody": "{time}, {place}. Venter på svar fra {firstName}.",
@@ -571,7 +576,7 @@
   },
   "rateFeedbackPlaceholder": "Hvad virkede, og hvad ville gøre det endnu bedre?",
   "rateSendAnonymously": "Send anonymt",
-  "rateWontSeeYourName": "{name} ser ikke dit navn.",
+  "rateWontSeeYourName": "Hverken {name} eller arrangørerne ser dit navn.",
   "@rateWontSeeYourName": {
     "placeholders": {
       "name": {
@@ -579,7 +584,7 @@
       }
     }
   },
-  "rateTheyWontSeeYourName": "De ser ikke dit navn.",
+  "rateTheyWontSeeYourName": "Hverken de eller arrangørerne ser dit navn.",
   "rateReportNote": "Talerne får feedback i en rapport efter eventet. Arrangørerne frasorterer alt krænkende.",
   "ratePickStarFirst": "Vælg antal stjerner først.",
   "rateSend": "Send bedømmelse",
@@ -684,6 +689,8 @@
   "qaYourQuestion": "Dit spørgsmål",
   "qaSendQuestion": "Send spørgsmål",
   "qaAskAQuestion": "Stil et spørgsmål",
+  "npsNotAnonymous": "Dit svar er ikke anonymt — arrangørerne kan se, at det er fra dig.",
+  "qaNotAnonymous": "Salen ser spørgsmålet, ikke dit navn. Arrangørerne kan se, hvem der spurgte.",
   "qaAskNamed": "Stil {name} et spørgsmål",
   "@qaAskNamed": {
     "placeholders": {

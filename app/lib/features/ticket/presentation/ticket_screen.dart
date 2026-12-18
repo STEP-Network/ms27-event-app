@@ -99,12 +99,17 @@ class _TicketScreenState extends ConsumerState<TicketScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     const MsLogo(),
-                    Container(
-                      constraints: const BoxConstraints(minHeight: 34),
-                      padding: const EdgeInsets.symmetric(horizontal: 13),
-                      decoration: BoxDecoration(color: const Color(0x33FFFFFF), borderRadius: BorderRadius.circular(17)),
-                      alignment: Alignment.center,
-                      child: Text(l10n.ticketWorksOffline, style: MsText.chip.copyWith(color: Colors.white)),
+                    // Flexible + ellipsis: at 200% text on a 320px phone the pill
+                    // pushed past the edge (responsive sweep, 2026-12-18). The
+                    // logo keeps its size; the pill gives way.
+                    Flexible(
+                      child: Container(
+                        constraints: const BoxConstraints(minHeight: 34),
+                        padding: const EdgeInsets.symmetric(horizontal: 13),
+                        decoration: BoxDecoration(color: const Color(0x33FFFFFF), borderRadius: BorderRadius.circular(17)),
+                        alignment: Alignment.center,
+                        child: Text(l10n.ticketWorksOffline, style: MsText.chip.copyWith(color: Colors.white), maxLines: 1, overflow: TextOverflow.ellipsis),
+                      ),
                     ),
                   ],
                 ),

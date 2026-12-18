@@ -85,7 +85,11 @@ class _MeetScreenState extends ConsumerState<MeetScreen> {
             if (suggestions.isNotEmpty) ...[
               Padding(padding: const EdgeInsets.fromLTRB(20, 20, 20, 8), child: Text(l10n.suggestedForYou, style: MsText.h2.copyWith(color: c.tx))),
               SizedBox(
-                height: 168,
+                // 168 at 100% text. The card is an avatar plus ~69px of text at
+                // scale 1, so only the text's share grows with the user's text
+                // size — a fixed 168 overflowed at 1.3× and 2.0× (responsive
+                // sweep, 2026-12-18).
+                height: 99 + MediaQuery.textScalerOf(context).scale(69),
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
                   padding: const EdgeInsets.symmetric(horizontal: 20),

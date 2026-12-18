@@ -75,20 +75,18 @@ class MoreScreen extends ConsumerWidget {
                   badge: unread,
                   onTap: () => context.push(p('inbox')),
                 ),
-                GridView.count(
-                  crossAxisCount: 2,
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  mainAxisSpacing: 10,
-                  crossAxisSpacing: 10,
-                  childAspectRatio: 1.55,
-                  children: [
-                    _Tile(icon: 'info', bg: const Color(0x26009FE3), fg: c.accent, title: l10n.practicalInfo, sub: l10n.practicalInfoSub, onTap: () => context.push(p('info'))),
-                    _Tile(icon: 'map', bg: const Color(0x261E5AC8), fg: c.accent, title: l10n.venueMap, sub: l10n.venueMapSub, onTap: () => context.push(p('map'))),
-                    _Tile(icon: 'meet', bg: const Color(0x4DA7E0D0), fg: c.ok, title: l10n.peopleIMet, sub: l10n.savedCount(met), onTap: () => context.push(p('met'))),
-                    _Tile(icon: 'heart', bg: const Color(0x59F8C9DF), fg: c.warn, title: l10n.partners, sub: l10n.partnersSub, onTap: () => context.push(p('partners'))),
-                  ],
-                ),
+                // The prototype drew these as a fixed-aspect grid — exactly the
+                // shape that cannot absorb a bigger text size: the cell keeps its
+                // ratio while the two lines under the icon grow. Overflowed on
+                // every phone narrower than 390 (responsive sweep, 2026-12-18).
+                // Intrinsic-height rows keep the two-column look and let a tile
+                // be as tall as its own text.
+                ..._tileRows([
+                  _Tile(icon: 'info', bg: const Color(0x26009FE3), fg: c.accent, title: l10n.practicalInfo, sub: l10n.practicalInfoSub, onTap: () => context.push(p('info'))),
+                  _Tile(icon: 'map', bg: const Color(0x261E5AC8), fg: c.accent, title: l10n.venueMap, sub: l10n.venueMapSub, onTap: () => context.push(p('map'))),
+                  _Tile(icon: 'meet', bg: const Color(0x4DA7E0D0), fg: c.ok, title: l10n.peopleIMet, sub: l10n.savedCount(met), onTap: () => context.push(p('met'))),
+                  _Tile(icon: 'heart', bg: const Color(0x59F8C9DF), fg: c.warn, title: l10n.partners, sub: l10n.partnersSub, onTap: () => context.push(p('partners'))),
+                ]),
                 const SizedBox(height: 10),
                 if (session?.feature('leads') == true && ref.watch(featureFlagProvider('leads')))
                   _Row(
@@ -167,6 +165,23 @@ class _Row extends StatelessWidget {
   }
 }
 
+/// Two tiles per row, each row as tall as its tallest tile.
+List<Widget> _tileRows(List<Widget> tiles) => [
+  for (var i = 0; i < tiles.length; i += 2) ...[
+    if (i > 0) const SizedBox(height: 10),
+    IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(child: tiles[i]),
+          const SizedBox(width: 10),
+          Expanded(child: i + 1 < tiles.length ? tiles[i + 1] : const SizedBox.shrink()),
+        ],
+      ),
+    ),
+  ],
+];
+
 class _Tile extends StatelessWidget {
   const _Tile({required this.icon, required this.bg, required this.fg, required this.title, required this.sub, required this.onTap});
 
@@ -195,6 +210,9 @@ class _Tile extends StatelessWidget {
             alignment: Alignment.center,
             child: MsIcon(icon, color: fg),
           ),
+          // Minimum breathing room between icon and text; a taller neighbour
+          // stretches the tile and spaceBetween spreads the rest.
+          const SizedBox(height: 12),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

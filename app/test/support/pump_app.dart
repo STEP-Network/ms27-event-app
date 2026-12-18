@@ -212,10 +212,24 @@ class _DismissedKitCard extends KitCardDismissed {
 /// [locale] forces the app's UI language, for a test that checks a Danish
 /// string actually exists rather than falling through to English. Null keeps
 /// the platform default, which is what every other test wants.
-Future<void> pumpScreen(WidgetTester tester, Widget screen, {required List<Override> overrides, Locale? locale}) async {
-  ensureTimeZones();
+///
+/// [size] and [textScale] exist for the responsive sweep (2026-12-18): the
+/// defaults — the widest phone on an artificially tall canvas, at 100% text —
+/// are deliberately the one combination where nothing can overflow, which is
+/// why every screen test can assert behaviour without fighting layout. A test
+/// that wants to prove a screen SURVIVES a small phone or a large accessibility
+/// text size passes them explicitly.
+Future<void> pumpScreen(
+  WidgetTester tester,
+  Widget screen, {
+  required List<Override> overrides,
+  Locale? locale,
   // Tall phone so lazily built slivers are all on screen.
-  tester.view.physicalSize = const Size(430, 2600);
+  Size size = const Size(430, 2600),
+  double textScale = 1.0,
+}) async {
+  ensureTimeZones();
+  tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final router = GoRouter(routes: [GoRoute(path: '/', builder: (_, _) => screen)]);
@@ -236,7 +250,12 @@ Future<void> pumpScreen(WidgetTester tester, Widget screen, {required List<Overr
         supportedLocales: AppLocalizations.supportedLocales,
         locale: locale,
         routerConfig: router,
-        builder: (_, child) => MsOverlayHost(child: child!),
+        builder: (context, child) => MediaQuery(
+          // Linear, like the a11y drive's TEXT_SCALE: the sweep's findings must
+          // not depend on the platform's nonlinear curve.
+          data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(textScale)),
+          child: MsOverlayHost(child: child!),
+        ),
       ),
     ),
   );

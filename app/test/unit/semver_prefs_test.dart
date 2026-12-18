@@ -58,8 +58,8 @@ void main() {
   group('prefs diff', () {
     test('only changed known keys are sent', () {
       const before = defaultNotificationPrefs;
-      expect(prefsDiff(before, {...before, 'sponsored': false}), {'sponsored': false});
-      expect(prefsDiff(before, {...before, 'sponsored': false, 'chat': false}), {'sponsored': false, 'chat': false});
+      expect(prefsDiff(before, {...before, 'sponsored': true}), {'sponsored': true});
+      expect(prefsDiff(before, {...before, 'sponsored': true, 'chat': false}), {'sponsored': true, 'chat': false});
       expect(prefsDiff(before, before), isEmpty);
       expect(prefsDiff(before, {...before, 'bogus': false}), isEmpty);
       expect(prefsDiff(const {}, const {'meetings': true}), {'meetings': true}, reason: 'unknown before → send');
@@ -72,7 +72,14 @@ void main() {
     /// the next one is not forgotten.
     test('every key has a default, and the defaults carry no key the list does not', () {
       expect(defaultNotificationPrefs.keys.toSet(), notificationPrefKeys.toSet());
-      expect(defaultNotificationPrefs.values.every((v) => v), isTrue, reason: 'everything starts on; the attendee opts out');
+      /// Every category starts on — she opts OUT of a message she is owed —
+      /// except `sponsored`, which starts off because she opts IN to
+      /// marketing (2026-12-17). The exception is named rather than general:
+      /// a second key quietly defaulting to false would be a mute nobody
+      /// chose, which is the mirror of the bug this file guards against.
+      for (final e in defaultNotificationPrefs.entries) {
+        expect(e.value, e.key == 'sponsored' ? isFalse : isTrue, reason: '${e.key} default');
+      }
       expect(notificationPrefKeys, contains('programme'));
     });
   });

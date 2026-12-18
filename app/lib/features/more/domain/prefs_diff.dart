@@ -7,13 +7,20 @@
 /// row degrades to its default rather than breaking.
 const notificationPrefKeys = ['reminders', 'meetings', 'chat', 'broadcasts', 'sponsored', 'programme', 'ratingPrompts'];
 
-/// Defaults when the server has not answered yet: everything on.
+/// Defaults when the server has not answered yet.
+///
+/// Everything on, except `sponsored` (2026-12-17). Every other row is a mute
+/// on a message she is owed as an attendee; a partner message is marketing
+/// from a third party, and the event's ticket text says marketing needs its
+/// own consent. Guessing "on" while offline would show her a switch that
+/// claims she agreed to something nobody asked her about — and the server
+/// defaults to false too, so the guess would be wrong as well as wrong.
 const defaultNotificationPrefs = {
   'reminders': true,
   'meetings': true,
   'chat': true,
   'broadcasts': true,
-  'sponsored': true,
+  'sponsored': false,
   'programme': true,
   'ratingPrompts': true,
 };

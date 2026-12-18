@@ -722,6 +722,8 @@
   "legalPolicyLink": "Privatlivspolitik",
   "setupNotificationsTitle": "Påmindelser og beskeder",
   "setupNotificationsBody": "Vi minder dig om hver ting i dit program 10 minutter før og fortæller dig om mødeanmodninger og beskeder. Din telefon spørger om lov nu.",
+  "setupPartnerTitle": "Beskeder fra vores partnere",
+  "setupPartnerBody": "Højst et par sponsorerede beskeder om dagen, og kun hvis du siger ja. Du kan ombestemme dig under Mere → Indstillinger.",
   "safetyAction": "Anmeld eller blokér",
   "safetyTitle": "Anmeld eller blokér",
   "safetyBody": "Anmeldelser går til arrangørerne. Personen får aldrig at vide, at du har anmeldt eller blokeret.",

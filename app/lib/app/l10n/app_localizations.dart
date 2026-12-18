@@ -3020,6 +3020,18 @@ abstract class AppLocalizations {
   /// **'We\'ll remind you 10 minutes before each thing in your day, and tell you about meeting requests and messages. Your phone will ask next.'**
   String get setupNotificationsBody;
 
+  /// No description provided for @setupPartnerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages from our partners'**
+  String get setupPartnerTitle;
+
+  /// No description provided for @setupPartnerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A few sponsored messages a day at most, and only if you say yes. You can change your mind under More → Settings.'**
+  String get setupPartnerBody;
+
   /// No description provided for @safetyAction.
   ///
   /// In en, this message translates to:

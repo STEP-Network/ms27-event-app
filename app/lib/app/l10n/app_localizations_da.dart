@@ -1780,6 +1780,13 @@ class AppLocalizationsDa extends AppLocalizations {
       'Vi minder dig om hver ting i dit program 10 minutter før og fortæller dig om mødeanmodninger og beskeder. Din telefon spørger om lov nu.';
 
   @override
+  String get setupPartnerTitle => 'Beskeder fra vores partnere';
+
+  @override
+  String get setupPartnerBody =>
+      'Højst et par sponsorerede beskeder om dagen, og kun hvis du siger ja. Du kan ombestemme dig under Mere → Indstillinger.';
+
+  @override
   String get safetyAction => 'Anmeld eller blokér';
 
   @override

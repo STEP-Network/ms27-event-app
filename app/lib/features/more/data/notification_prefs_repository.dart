@@ -47,7 +47,14 @@ class NotificationPrefsRepository {
       await _profiles.update((p) => p.copyWith(remindersOn: on));
       return;
     }
-    await _outbox.enqueue(method: 'PUT', path: '/me/prefs', body: diff, tag: 'prefs:save');
+    // `sponsored` travels with the wording she agreed to (2026-12-17). It is
+    // the one key here that is a consent rather than a mute, and a consent
+    // has to be evidenced against a text: the server stores the moment and
+    // the version, refusing any version string it does not know. The other
+    // six carry nothing — muting a reminder is not a decision anyone has to
+    // account for.
+    final body = key == 'sponsored' && on ? {...diff, 'consentVersion': kConsentVersion} : diff;
+    await _outbox.enqueue(method: 'PUT', path: '/me/prefs', body: body, tag: 'prefs:save');
   }
 
   Future<void> refresh() async {

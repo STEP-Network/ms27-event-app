@@ -1771,6 +1771,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'We\'ll remind you 10 minutes before each thing in your day, and tell you about meeting requests and messages. Your phone will ask next.';
 
   @override
+  String get setupPartnerTitle => 'Messages from our partners';
+
+  @override
+  String get setupPartnerBody =>
+      'A few sponsored messages a day at most, and only if you say yes. You can change your mind under More → Settings.';
+
+  @override
   String get safetyAction => 'Report or block';
 
   @override

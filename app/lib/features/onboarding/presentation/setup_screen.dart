@@ -12,6 +12,7 @@ import '../../../core/widgets/widgets.dart';
 import '../../content/data/cached_content_repository.dart';
 import '../../content/presentation/app_text.dart';
 import '../../content/presentation/privacy_policy.dart';
+import '../../more/data/notification_prefs_repository.dart';
 import '../../profile/data/cached_profile_repository.dart';
 
 /// vSetup: "I work at", interests, and a CTA that reads "Show my program"
@@ -97,6 +98,31 @@ class SetupScreen extends ConsumerWidget {
                 // own language; cards are for things you touch.
                 h2(l10n.setupNotificationsTitle),
                 Text(l10n.setupNotificationsBody, style: MsText.body.copyWith(color: const Color(0xD9FFFFFF))),
+                const SizedBox(height: 14),
+                // The one real question on this screen (2026-12-17).
+                //
+                // Everything above is a message she is owed as an attendee —
+                // her own programme moving, a meeting request, a stand asking
+                // for her details — and the ticket terms cover those. A paid
+                // message from a partner is marketing, and the event's own
+                // ticket text says marketing needs a separate consent. So it
+                // is a switch, it starts OFF, and nothing on this screen
+                // nudges it: skipping the step leaves it off, which is the
+                // honest reading of saying nothing.
+                //
+                // Written the moment she touches it rather than on the button
+                // below, because that is when the decision is made and that is
+                // the moment the record has to name.
+                MsCard(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                  child: MsToggleRow(
+                    key: const ValueKey('setupPartnerMessages'),
+                    title: l10n.setupPartnerTitle,
+                    subtitle: l10n.setupPartnerBody,
+                    value: ref.watch(notificationPrefsProvider).value?['sponsored'] ?? false,
+                    onChanged: (on) => unawaited(ref.read(notificationPrefsRepositoryProvider).set('sponsored', on: on)),
+                  ),
+                ),
                 const SizedBox(height: 18),
                 Text(
                   ref.watch(appTextProvider('legal.notice', l10n.legalNotice)),

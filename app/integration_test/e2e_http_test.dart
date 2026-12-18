@@ -232,7 +232,13 @@ Future<void> _clearServerState(_Api me) async {
   for (final c in (contacts['contacts']! as List).cast<Map<Object?, Object?>>()) {
     await me.json('DELETE', '/contacts/${(c['person']! as Map)['id']}', expect: const [200, 204, 404]);
   }
-  await me.json('PUT', '/me/prefs', body: {'sponsored': true});
+  // Until 2026-12-17 this helper PUT `{'sponsored': true}` here — restoring
+  // what was then the default, in case an earlier run had switched it off in
+  // settings. The default flipped when partner messages became an opt-in, and
+  // the line flipped with it: from restoring the clean state to quietly
+  // GRANTING a marketing consent two seconds before the drive asserts that
+  // nobody has. Clean now means NOT consented, and the fixture's
+  // `--reset-account` puts the row there; nothing to do here.
 }
 
 /// Email → "Send code" → the code the server just minted (hand-off) → verify.
@@ -325,6 +331,11 @@ void main() {
       findsNothing,
       reason: 'there is nothing here for her to decide any more',
     );
+    // The five-sentence notice of 2026-12-17, not December 16th's four: the
+    // footnote names the data controller, and no earlier wording did. This
+    // is the line that catches a stale published app_texts document putting
+    // the old text on screen under the new version's name.
+    expect(find.textContaining('STEP A/S'), findsOneWidget, reason: 'the current notice names the controller');
     final ack = find.byKey(const ValueKey('consentAcknowledge'));
     await tester.dragUntilVisible(ack, find.byType(ListView).last, const Offset(0, -200));
     await _settle(tester, 3);
@@ -340,7 +351,7 @@ void main() {
     // the organisers to be able to show it. This is the assertion that would
     // have caught the stamp going missing.
     expect(consented['consentAnsweredAt'], isNotNull, reason: 'the organisers must be able to show when she was told');
-    expect(consented['consentVersion'], isNotNull, reason: 'and which wording was on screen');
+    expect(consented['consentVersion'], '2026-12-c', reason: 'and which wording was on screen — the current one');
     await _settle(tester, 5);
     await _shot(binding, 'e2e-setup');
 
@@ -357,11 +368,21 @@ void main() {
     await tester.tap(setupChips.at(workTypes + 1));
     await _settle(tester, 3);
     final l10n = AppLocalizations.of(rootNavigatorKey.currentContext!);
+    // ONE switch on this screen since 2026-12-17, and it is the one real
+    // question here: partner messages are marketing, so they are an opt-IN.
+    // It must start OFF — a pre-ticked consent is no consent — and this
+    // drive answers yes, so the whole consent chain is exercised: the tap,
+    // the outbox, the stamp on the server.
+    final partnerToggle = find.byKey(const ValueKey('setupPartnerMessages'));
+    await tester.ensureVisible(partnerToggle);
+    await _settle(tester, 2);
     expect(
-      find.descendant(of: find.byType(SetupScreen), matching: find.byType(MsToggle)),
-      findsNothing,
-      reason: 'the attendee-list switch lives on the consent screen now',
+      tester.widget<MsToggleRow>(partnerToggle).value,
+      isFalse,
+      reason: 'marketing starts off; nobody has said yes yet',
     );
+    await tester.tap(find.descendant(of: partnerToggle, matching: find.byType(MsToggle)));
+    await _settle(tester, 3);
     await _shot(binding, 'e2e-setup-filled');
     await tester.ensureVisible(find.byType(MsButton).last);
     await tester.tap(find.byType(MsButton).last);
@@ -373,6 +394,12 @@ void main() {
     expect(meAccount['directoryVisible'], isTrue);
     expect(meAccount['workType'], lists.workTypes.first.id);
     expect((meAccount['interests']! as List).cast<String>(), [lists.interests[0].id, lists.interests[1].id]);
+    // Her yes to partner messages, read back from the server. The moment and
+    // the wording are stamped server-side (consent-text.int.test.ts proves
+    // that); what the drive proves is the live chain from a thumb on the
+    // switch to a flag the push pipeline will honour.
+    final setupPrefs = await me.json('GET', '/me/prefs');
+    expect(setupPrefs['sponsored'], isTrue, reason: 'the opt-in she gave on setup reached the server');
 
     // ---- 3. Programme from the API: this drive's own fixtures ----
     // It used to assert `seeded.length == 24` against the demo programme. The

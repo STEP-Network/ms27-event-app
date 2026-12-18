@@ -31,10 +31,11 @@ appen sender ingen nyhedsbreve og rører ikke dét samtykke. Portrætfoto: enig,
 samtykke indhentet på dagen, hvis det bliver aktuelt; appens egen orienteringsskærm nævner
 netop, at man bliver spurgt først ved tætte optagelser.
 
-**⚠️ Handling hos os:** appens orienteringstekst er skrevet ud fra den version af
-samtykketeksten, vi har (PDF'en). **Rikke Bekker har den seneste version — den skal vi have,
-og afviger ordlyden, opdaterer vi appens tekst og hæver versionsnummeret**, hvorefter alle
-brugere automatisk får den nye at se. Mekanikken til det findes og er testet.
+Appens orienteringstekst er skrevet ud fra den samtykketekst, deltagerne accepterer ved
+billetkøbet (`Media Summit 2027_Samtykketekst.pdf`) — det er den accepterede tekst, der er
+den gældende for appen. Skulle teksten på et tidspunkt blive opdateret, opdateres appens
+orientering med, og versionsnummeret hæves, hvorefter alle brugere automatisk får den nye at
+se — mekanikken findes og er testet.
 
 ## 3. Lead-deling — eksempel vedlagt
 

@@ -11,7 +11,8 @@ Butikkerne åbner linket og tjekker, at det dækker appen.
 1. **Databehandleraftaler og SCC'er** med hosting- og databaseleverandøren skal være på
    plads — appen kører i USA (us-east-1). Overvej samtidig, om databasen skal flyttes til
    EU inden eventet; det bliver sværere, når der ligger rigtige deltagerdata.
-2. **3 års opbevaring af samtykkedokumentation** — tjek at det passer med jeres praksis.
+2. ~~3 års opbevaring af samtykkedokumentation~~ **Afgjort 18. dec af governance: 2 år,
+   automatisk sletning.** Implementeret i `retention.ts` og dækket af en test.
 3. **Taler-reglen**: en deltager, der også er udgivet taler, bliver i programmet og
    talerlisten, selv om hun beder om at stå af deltagerlisten. Bekræft formuleringen.
 4. **Leverandørlisten** skal gennemgås og suppleres.
@@ -64,7 +65,7 @@ Er du også udgivet taler, bliver du stående i programmet og talerlisten.
 
 Chat: 30 dage efter eventet · billetspejl og standscanninger: 90 dage efter eventet ·
 statistik: 90 dage · login-koder: 7 dage · mislykkede loginforsøg: 30 dage · driftslog:
-1 år · samtykkedokumentation: 3 år efter eventet · slettet konto: anonymiseres efter
+1 år · samtykkedokumentation: 2 år efter eventet (slettes automatisk) · slettet konto: anonymiseres efter
 30 dage.
 
 ### Leverandører og overførsel uden for EU/EØS
@@ -128,7 +129,7 @@ speaker, you remain in the programme and the speaker list.
 
 Chat: 30 days after the event · ticket mirror and badge scans: 90 days after the event ·
 statistics: 90 days · sign-in codes: 7 days · failed sign-in attempts: 30 days · operational
-log: 1 year · consent records: 3 years after the event · a deleted account: anonymised after
+log: 1 year · consent records: 2 years after the event (deleted automatically) · a deleted account: anonymised after
 30 days.
 
 ### Providers and transfers outside the EU/EEA

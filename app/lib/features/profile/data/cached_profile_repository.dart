@@ -107,6 +107,30 @@ class CachedProfileRepository implements ProfileRepository {
     );
   }
 
+  /// "I do not want to be on the attendee list" (art. 21).
+  ///
+  /// The list itself is not hers to decline — the ticket terms cover name,
+  /// company and job title, and there is no opt-in. What art. 21 gives her,
+  /// and what the event's ticket text promises in writing, is the right to
+  /// object afterwards. The server takes her out at once and leaves the
+  /// objection open until an organiser has told the sponsors who already
+  /// hold the list; that second half is a person picking up a phone.
+  ///
+  /// One way on purpose. An objection withdrawn by the same tap that made it
+  /// would leave those sponsors with a correction nobody asked for.
+  ///
+  /// Enqueued like everything else, so it survives a flat signal in a
+  /// basement — and the local flag moves straight away, because she has
+  /// decided whether or not the request has left the phone yet.
+  @override
+  Future<void> objectToDirectory({DateTime? at}) async {
+    final before = await current();
+    if (before.directoryObjectionAt != null) return;
+    final decidedAt = at ?? DateTime.now();
+    await _db.kvSet(_kvKey, jsonEncode(before.copyWith(directoryObjectionAt: decidedAt, visible: false).toJson()));
+    await _outbox.enqueue(method: 'POST', path: '/me/directory-objection', tag: 'profile:directory-objection');
+  }
+
   @override
   Future<void> refresh() async {
     final me = await _api.fetchMe();

@@ -356,6 +356,48 @@ abstract class AppLocalizations {
   /// **'Without it others see your initials.'**
   String get fieldPhotoSubtitle;
 
+  /// No description provided for @directoryObjectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Take me off the attendee list'**
+  String get directoryObjectTitle;
+
+  /// No description provided for @directoryObjectSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You stay in the app and can still use everything. Other attendees, sponsors and exhibitors stop seeing you.'**
+  String get directoryObjectSubtitle;
+
+  /// No description provided for @directoryObjectConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Take you off the attendee list?'**
+  String get directoryObjectConfirmTitle;
+
+  /// No description provided for @directoryObjectConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You disappear from the list straight away. We will also tell the sponsors who already received it — that part is done by a person, so it can take a day or two.\n\nThis cannot be undone from the app. Write to info@mediasummit.io if you change your mind.'**
+  String get directoryObjectConfirmBody;
+
+  /// No description provided for @directoryObjectConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Take me off'**
+  String get directoryObjectConfirm;
+
+  /// No description provided for @directoryObjectDone.
+  ///
+  /// In en, this message translates to:
+  /// **'You asked to be left off the attendee list.'**
+  String get directoryObjectDone;
+
+  /// No description provided for @directoryObjectDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You are off it now. We are telling the sponsors who already had it.'**
+  String get directoryObjectDoneBody;
+
   /// No description provided for @fieldsHiddenNote.
   ///
   /// In en, this message translates to:

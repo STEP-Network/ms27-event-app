@@ -155,6 +155,19 @@ class SettingsScreen extends ConsumerWidget {
                       ],
                     ),
                   ),
+                  const SizedBox(height: 12),
+                  // The route the ticket text promises and the app did not
+                  // have (2026-12-17). Being on the list is not hers to
+                  // decline — the terms cover it — but art. 21 gives her the
+                  // right to object afterwards, and the event's own text
+                  // says so in writing: "Ønsker du ikke at fremgå af
+                  // deltagerlisten, kan du skrive til info@mediasummit.io."
+                  //
+                  // A button, not a switch. It is one way, it is not
+                  // instant for the half that matters most — telling the
+                  // sponsors who already hold the list — and a switch would
+                  // promise both.
+                  const _DirectoryObjection(),
                   // Blocked people sits under Privacy, next to the switches,
                   // because that is where somebody looks for "who can reach
                   // me" — not under Account, which is about this account.
@@ -212,6 +225,77 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+
+/// "Take me off the attendee list" — art. 21, and the sentence the event's
+/// own ticket text puts in writing.
+///
+/// Once asked, the row stops being a button and becomes the receipt. There
+/// is no undo here on purpose: the organisers owe the sponsors who already
+/// received the list a correction, and a tap that could be taken back would
+/// leave that correction chasing nothing.
+class _DirectoryObjection extends ConsumerWidget {
+  const _DirectoryObjection();
+
+  Future<void> _ask(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context);
+    final repo = ref.read(profileRepositoryProvider);
+    final toast = ref.read(toastControllerProvider.notifier);
+    final confirmed = await showMsSheet<bool>(
+      context,
+      builder: (ctx) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          MsSheetHeader(
+            title: l10n.directoryObjectConfirmTitle,
+            subtitle: l10n.directoryObjectConfirmBody,
+            closeLabel: l10n.close,
+          ),
+          const SizedBox(height: 18),
+          MsButton(
+            key: const ValueKey('directoryObjectConfirm'),
+            label: l10n.directoryObjectConfirm,
+            onPressed: () => Navigator.of(ctx).pop(true),
+          ),
+          const SizedBox(height: 10),
+          MsButton.ghost(label: l10n.cancel, onPressed: () => Navigator.of(ctx).pop(false)),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    await repo.objectToDirectory();
+    toast.show(l10n.directoryObjectDone);
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final c = context.ms;
+    final objected = ref.watch(profileProvider).value?.directoryObjectionAt != null;
+    return MsCard(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(objected ? l10n.directoryObjectDone : l10n.directoryObjectTitle, style: MsText.bold15.copyWith(color: c.tx)),
+          const SizedBox(height: 4),
+          Text(
+            objected ? l10n.directoryObjectDoneBody : l10n.directoryObjectSubtitle,
+            style: MsText.small.copyWith(color: c.dim),
+          ),
+          if (!objected) ...[
+            const SizedBox(height: 12),
+            MsButton.ghost(
+              key: const ValueKey('directoryObject'),
+              label: l10n.directoryObjectTitle,
+              onPressed: () => unawaited(_ask(context, ref)),
+            ),
+          ],
+        ],
       ),
     );
   }

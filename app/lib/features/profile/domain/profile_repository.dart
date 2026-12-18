@@ -11,15 +11,17 @@ abstract class ProfileRepository {
   Future<void> save(Profile profile);
   Future<void> update(Profile Function(Profile) change);
 
-  /// Records the consent screen's answers (2026-12-14) and queues the one
-  /// `PATCH /me` that carries them, stamped with this device's clock and the
-  /// wording that was on screen. [leadSharing] is null when the question was
-  /// not put — the purchase had already answered it — and a null must not be
-  /// read as a refusal.
-  /// Records that she was shown the data notice. No answers: since
+  /// Records that she was shown the data notice, stamped with this device's
+  /// clock and the wording that was on screen. No answers: since
   /// 2026-12-16 the ticket terms settle the attendee list, and an address is
   /// released when a stand asks or a meeting is accepted.
   Future<void> answerConsent({DateTime? at});
+
+  /// Records that she asked to be left off the attendee list (art. 21) and
+  /// queues `POST /me/directory-objection`. One way: the organisers still
+  /// owe the sponsors who already hold the list a correction, and a request
+  /// that could be taken back would leave that correction chasing nothing.
+  Future<void> objectToDirectory({DateTime? at});
 
   /// Pulls `GET /me`; local edits still in the outbox win over the server copy.
   Future<void> refresh();

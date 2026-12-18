@@ -29,6 +29,11 @@ abstract class Profile with _$Profile {
     /// carrying the wording that was on screen.
     DateTime? consentAnsweredAt,
     String? consentVersion,
+    /// When she asked to be left off the attendee list (art. 21), null when
+    /// she has not (2026-12-17). A record like the two above, not a setting:
+    /// one way, and the organisers still owe the sponsors who already hold
+    /// the list a correction, which no switch can do.
+    DateTime? directoryObjectionAt,
   }) = _Profile;
 
   factory Profile.fromJson(Map<String, Object?> json) => _$ProfileFromJson(json);
@@ -61,6 +66,7 @@ abstract class Profile with _$Profile {
       // meant a re-login asked again, which the stamp exists to prevent.
       consentAnsweredAt: DateTime.tryParse((account['consentAnsweredAt'] as String?) ?? ''),
       consentVersion: account['consentVersion'] as String?,
+      directoryObjectionAt: DateTime.tryParse((account['directoryObjectionAt'] as String?) ?? ''),
       kitLanguage: (account['locale'] as String?) ?? 'en',
     );
   }

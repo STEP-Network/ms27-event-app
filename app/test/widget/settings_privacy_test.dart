@@ -33,6 +33,7 @@ void main() {
     when(() => repo.update(any())).thenAnswer((_) async {});
     when(() => repo.answerConsent(at: any(named: 'at')))
         .thenAnswer((_) async {});
+    when(() => repo.objectToDirectory(at: any(named: 'at'))).thenAnswer((_) async {});
     SharedPreferences.setMockInitialValues({});
     prefs = await SharedPreferences.getInstance();
   });
@@ -85,6 +86,44 @@ void main() {
    * per scan, and an accepted meeting is what releases an address.
    */
 
+
+  /**
+   * "Take me off the attendee list" — art. 21, and the sentence the event's
+   * ticket text puts in writing: *"Ønsker du ikke at fremgå af
+   * deltagerlisten, kan du skrive til info@mediasummit.io."* The app had no
+   * such route at all until 2026-12-17.
+   */
+  group('the attendee-list objection', () {
+    testWidgets('asks before it acts, and a cancel changes nothing', (tester) async {
+      await pumpScreen(tester, const SettingsScreen(), overrides: ov(me));
+      await tester.scrollUntilVisible(find.byKey(const ValueKey('directoryObject')), 240);
+      await tester.tap(find.byKey(const ValueKey('directoryObject')));
+      await tester.pumpAndSettle();
+
+      // The sheet says both halves: she goes at once, the sponsors who
+      // already hold the list are told by a person, and there is no undo.
+      expect(find.text('Take you off the attendee list?'), findsOne);
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      verifyNever(() => repo.objectToDirectory(at: any(named: 'at')));
+    });
+
+    testWidgets('confirming records the objection', (tester) async {
+      await pumpScreen(tester, const SettingsScreen(), overrides: ov(me));
+      await tester.scrollUntilVisible(find.byKey(const ValueKey('directoryObject')), 240);
+      await tester.tap(find.byKey(const ValueKey('directoryObject')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('directoryObjectConfirm')));
+      await tester.pumpAndSettle();
+      verify(() => repo.objectToDirectory()).called(1);
+    });
+
+    testWidgets('once asked it is a receipt, not a button she can press again', (tester) async {
+      await pumpScreen(tester, const SettingsScreen(), overrides: ov(me.copyWith(directoryObjectionAt: DateTime(2026, 12, 18))));
+      await tester.scrollUntilVisible(find.text('You asked to be left off the attendee list.'), 240);
+      expect(find.byKey(const ValueKey('directoryObject')), findsNothing);
+    });
+  });
 
   group('the patch payload', () {
     late AppDatabase db;

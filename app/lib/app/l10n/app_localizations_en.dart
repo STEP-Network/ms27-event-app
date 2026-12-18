@@ -156,6 +156,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fieldPhotoSubtitle => 'Without it others see your initials.';
 
   @override
+  String get directoryObjectTitle => 'Take me off the attendee list';
+
+  @override
+  String get directoryObjectSubtitle =>
+      'You stay in the app and can still use everything. Other attendees, sponsors and exhibitors stop seeing you.';
+
+  @override
+  String get directoryObjectConfirmTitle => 'Take you off the attendee list?';
+
+  @override
+  String get directoryObjectConfirmBody =>
+      'You disappear from the list straight away. We will also tell the sponsors who already received it — that part is done by a person, so it can take a day or two.\n\nThis cannot be undone from the app. Write to info@mediasummit.io if you change your mind.';
+
+  @override
+  String get directoryObjectConfirm => 'Take me off';
+
+  @override
+  String get directoryObjectDone =>
+      'You asked to be left off the attendee list.';
+
+  @override
+  String get directoryObjectDoneBody =>
+      'You are off it now. We are telling the sponsors who already had it.';
+
+  @override
   String get fieldsHiddenNote =>
       'You are hidden from the attendee list, so these make no difference until you switch it back on.';
 

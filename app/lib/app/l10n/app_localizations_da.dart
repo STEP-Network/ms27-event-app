@@ -156,6 +156,31 @@ class AppLocalizationsDa extends AppLocalizations {
   String get fieldPhotoSubtitle => 'Uden det ser andre dine initialer.';
 
   @override
+  String get directoryObjectTitle => 'Tag mig af deltagerlisten';
+
+  @override
+  String get directoryObjectSubtitle =>
+      'Du bliver i appen og kan stadig bruge det hele. Andre deltagere, sponsorer og udstillere holder op med at kunne se dig.';
+
+  @override
+  String get directoryObjectConfirmTitle =>
+      'Skal vi tage dig af deltagerlisten?';
+
+  @override
+  String get directoryObjectConfirmBody =>
+      'Du forsvinder fra listen med det samme. Vi giver også besked til de sponsorer, der allerede har fået den — det gøres af et menneske, så det kan tage en dag eller to.\n\nDet kan ikke fortrydes i appen. Skriv til info@mediasummit.io, hvis du ombestemmer dig.';
+
+  @override
+  String get directoryObjectConfirm => 'Tag mig af';
+
+  @override
+  String get directoryObjectDone => 'Du har bedt om at stå af deltagerlisten.';
+
+  @override
+  String get directoryObjectDoneBody =>
+      'Du er af den nu. Vi giver besked til de sponsorer, der allerede havde den.';
+
+  @override
   String get fieldsHiddenNote =>
       'Du er skjult i deltagerlisten, så disse gør ingen forskel, før du slår den til igen.';
 

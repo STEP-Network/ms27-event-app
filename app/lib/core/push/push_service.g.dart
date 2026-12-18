@@ -96,4 +96,4 @@ final class MockPushBridgeProvider extends $FunctionalProvider<void, void, void>
   }
 }
 
-String _$mockPushBridgeHash() => r'7683aa0cb2ea0322bdd4d9ecc2bb12b732b40c56';
+String _$mockPushBridgeHash() => r'a37c799bbaf3732eeb89e09f14e4f4d6d87d9b41';

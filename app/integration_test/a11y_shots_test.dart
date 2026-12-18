@@ -82,6 +82,10 @@ void main() {
     await tester.drag(find.byType(Scrollable).first, const Offset(0, -2000));
     await _settle(tester, 5);
     await _shot(binding, 'a11y-consent-bottom');
+    // The five-line notice (2026-12-18) outgrew a fixed drag at 200 %: keep
+    // scrolling until the button is really there, not where it used to be.
+    await tester.scrollUntilVisible(find.byKey(const ValueKey('consentAcknowledge')), 300, scrollable: find.byType(Scrollable).first);
+    await _settle(tester, 5);
     await tester.tap(find.byKey(const ValueKey('consentAcknowledge')));
     await _waitFor(tester, find.byType(SetupScreen));
     await _settle(tester, 5);

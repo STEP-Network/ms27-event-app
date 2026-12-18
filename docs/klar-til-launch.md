@@ -110,7 +110,7 @@ kræver et D-U-N-S-nummer først. Det er den eneste post med uafvendelig
 ventetid, og **intet på iOS kan testes før den er på plads.** Google Play
 Console (25 USD, dage til 2 uger) kan vente en smule.
 
-### 4.3 Privatlivspolitikken dækker ikke appen ❌
+### 4.3 Privatlivspolitikken dækker ikke appen ❌ — udkastet ligger klar
 
 Siden findes og er live, og appen linker allerede til den. Men teksten handler
 kun om nyhedsbrevet og hjemmesiden: den nævner ikke appen, ConferenceManager,
@@ -118,8 +118,18 @@ notifikationer, deltagerlisten, deling med stande, profilbilleder, chatten,
 opbevaringstid eller hvem der er dataansvarlig for appens behandling.
 
 To problemer i ét: oplysningspligten i artikel 13, og at begge butikker får
-netop det link og tjekker, at det dækker det, I har erklæret. **Jeg kan skrive
-udkastet** — det skal derefter godkendes af den, der ejer billetbetingelserne.
+netop det link og tjekker, at det dækker det, I har erklæret.
+
+**Udkastet er skrevet 18. december:** `docs/privatlivspolitik-app-udkast.md`,
+dansk og engelsk, holdt op mod koden afsnit for afsnit — opbevaringstiderne er
+læst i `retention.ts`, ikke anslået. Syv steder er mærket **[BEKRÆFT]**: det er
+dem, kun I kan svare på — databehandleraftalerne, overførselsgrundlaget til
+USA, de tre års samtykkedokumentation, og hvad der gælder en deltager, der også
+er udgivet taler.
+
+Teksten skal godkendes af den, der ejer billetbetingelserne, og sættes ind på
+`www.mediasummit.io/privatlivs-og-cookiepolitik`, **før appen sendes til
+Apple**. Det er ikke appen, der blokerer her; det er siden.
 
 ---
 

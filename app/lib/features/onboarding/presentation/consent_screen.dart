@@ -12,7 +12,7 @@ import '../../content/presentation/privacy_policy.dart';
 import '../../profile/data/cached_profile_repository.dart';
 
 /// Step 2 of 3: what the app does with her data — a notice, not a consent
-/// screen (rewritten 2026-12-16).
+/// screen (rewritten 2026-12-16, widened 2026-12-17).
 ///
 /// It asked two questions until today, and it should not have. The legal
 /// position turned out to be that every ticket buyer must accept the terms
@@ -26,6 +26,15 @@ import '../../profile/data/cached_profile_repository.dart';
 /// legal basis is, and which the old screen only did in passing. So: plain
 /// sentences about what is shared and what is not, the privacy policy a tap
 /// away, and one button.
+///
+/// Five sentences since 2026-12-17, not two. Reading the event's own ticket
+/// text against the app found three things the notice never mentioned: that
+/// she may ask to be taken off the attendee list (art. 21, and the text
+/// promises it in writing), that her photo, trade and interests are on her
+/// card because she put them there rather than because the ticket did, and
+/// that messages from partners are marketing and therefore a separate yes.
+/// The cameras on the day are the fifth: the text devotes a section to them
+/// and the app had never said a word.
 ///
 /// The step stays in the gate rather than being deleted. A notice nobody can
 /// skip past is the only kind that has been read, `AppGate.consentAnswered`
@@ -78,13 +87,19 @@ class _ConsentScreenState extends ConsumerState<ConsentScreen> {
                   style: MsText.body.copyWith(color: const Color(0xD9FFFFFF)),
                 ),
                 const SizedBox(height: 20),
-                // Two plain statements rather than two switches: the first is
-                // what the ticket terms already settled, the second is the
-                // promise that nothing else leaves without her say-so.
+                // Plain statements rather than switches. Grown from two to
+                // five on 2026-12-17, after the event's own ticket text was
+                // read against what the app actually does: the list and its
+                // basis, what she herself adds to her card, the address that
+                // only moves on her yes, partner messages as a separate
+                // choice, and the cameras on the day.
                 _NoticeCard(
                   lines: [
                     ref.watch(appTextProvider('consent.directory', l10n.consentDirectoryBody)),
+                    ref.watch(appTextProvider('consent.profile', l10n.consentProfileBody)),
                     ref.watch(appTextProvider('consent.leads', l10n.consentLeadsBody)),
+                    ref.watch(appTextProvider('consent.messages', l10n.consentMessagesBody)),
+                    ref.watch(appTextProvider('consent.recording', l10n.consentRecordingBody)),
                   ],
                 ),
                 const SizedBox(height: 16),

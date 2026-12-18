@@ -41,8 +41,14 @@ void main() {
     expect(text('consent.intro', 'da'), da.consentIntro);
     expect(text('consent.directory', 'en'), en.consentDirectoryBody);
     expect(text('consent.directory', 'da'), da.consentDirectoryBody);
+    expect(text('consent.profile', 'en'), en.consentProfileBody);
+    expect(text('consent.profile', 'da'), da.consentProfileBody);
     expect(text('consent.leads', 'en'), en.consentLeadsBody);
     expect(text('consent.leads', 'da'), da.consentLeadsBody);
+    expect(text('consent.messages', 'en'), en.consentMessagesBody);
+    expect(text('consent.messages', 'da'), da.consentMessagesBody);
+    expect(text('consent.recording', 'en'), en.consentRecordingBody);
+    expect(text('consent.recording', 'da'), da.consentRecordingBody);
     expect(text('consent.footnote', 'en'), en.consentFootnote);
     expect(text('consent.footnote', 'da'), da.consentFootnote);
   });

@@ -126,8 +126,16 @@ class AppGate {
   const AppGate({required this.bound, required this.consentAnswered, required this.onboarded});
   final bool bound;
 
-  /// The consent screen has been through — whatever the answers were. A "no"
-  /// counts as answered; only "nobody has asked" sends the attendee back.
+  /// The notice has been through, in the wording this build shows.
+  ///
+  /// It used to mean only "a timestamp exists", which quietly made the text
+  /// unchangeable: a rewritten notice reached new accounts and nobody else,
+  /// so every bump to `kConsentVersion` was a bump nobody would ever read
+  /// (2026-12-17). Comparing the version is what lets the wording be fixed.
+  ///
+  /// A stored version that is null — an account from a build before the
+  /// stamp existed — counts as not answered. We cannot say which text that
+  /// person saw, and the honest move is to show her the current one.
   final bool consentAnswered;
   final bool onboarded;
   bool get inApp => bound && consentAnswered && onboarded;
@@ -140,7 +148,7 @@ AppGate? appGate(Ref ref) {
   if (session.isLoading || profile.isLoading) return null;
   return AppGate(
     bound: session.value != null,
-    consentAnswered: profile.value?.consentAnsweredAt != null,
+    consentAnswered: profile.value?.consentAnsweredAt != null && profile.value?.consentVersion == kConsentVersion,
     onboarded: profile.value?.onboarded ?? false,
   );
 }

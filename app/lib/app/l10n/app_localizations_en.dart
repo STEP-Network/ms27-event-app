@@ -2059,19 +2059,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get consentIntro =>
-      'Your ticket terms cover what the other attendees can see. Your contact details are a separate matter, and they stay yours.';
+      'Your ticket terms cover what the other attendees can see. Everything beyond that is yours to decide.';
 
   @override
   String get consentDirectoryBody =>
-      'Every attendee is in the attendee list with their name, title and company, so you can find each other and ask for a meeting.';
+      'Everyone is in the attendee list with their name, title and company — that is what the ticket terms cover. If you would rather not be on it, you can ask us to take you off, under More → Settings.';
+
+  @override
+  String get consentProfileBody =>
+      'Your photo, what you work with and your interests are on your card only because you put them there. Each has its own switch under More → Settings.';
 
   @override
   String get consentLeadsBody =>
-      'Your email address is not. A stand that scans your badge asks you first, right here on your phone, and nothing leaves until you say yes to that stand. Accepting a meeting shares it with that one person.';
+      'Your email address is never on the list. A stand that scans your badge asks you first, right here on your phone, and nothing leaves until you say yes to that stand. Accepting a meeting shares it with that one person.';
+
+  @override
+  String get consentMessagesBody =>
+      'We send you what you need to get through the day. Messages from our partners are a separate yes — you choose, and you can change your mind at any time.';
+
+  @override
+  String get consentRecordingBody =>
+      'Photos and video are taken at the event. Wide shots may be used afterwards; if you are filmed or interviewed up close, you are asked first.';
 
   @override
   String get consentFootnote =>
-      'You can see who holds your details, and when you agreed, under More → Settings.';
+      'STEP A/S (CVR 25506227) is the data controller. Under More → Settings you can see who holds your details, ask for a copy of your data, and change any of this.';
 
   @override
   String get leadSharingTitle => 'Share my details with stands';

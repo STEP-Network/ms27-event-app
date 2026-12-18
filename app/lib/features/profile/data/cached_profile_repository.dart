@@ -23,9 +23,21 @@ const sessionKvKey = 'auth_session';
 /// `CONSENT_VERSIONS` in the portal, which refuses anything it does not know
 /// rather than storing free text.
 ///
+/// The router gate compares this value with the one stored on the profile
+/// (`AppGate.consentAnswered`), so a bump really does show the notice again —
+/// to everybody, not only to accounts created after it. Until 2026-12-17 the
+/// gate asked only whether a timestamp existed, which made the text
+/// unchangeable in practice.
+///
+/// `2026-12-c` is the notice of 2026-12-17: five statements, written against
+/// the event's own ticket text. It adds the right to ask to be left off the
+/// attendee list, says that her photo, trade and interests are on her card
+/// because she put them there, names partner messages as a separate yes, and
+/// mentions the cameras on the day.
+///
 /// `2026-12-b` is the notice of 2026-12-16 — four statements where there
 /// were two questions, and an email address that no longer leaves on a scan.
-const kConsentVersion = '2026-12-b';
+const kConsentVersion = '2026-12-c';
 
 /// Profile and preferences in the `kv` table, synced through the outbox: profile
 /// fields → `PATCH /me` (tag `profile:save`), reminders → `PUT /me/prefs`

@@ -128,13 +128,19 @@ class PartnerCatalog {
     return PartnerCatalog(tiers: tiers);
   }
 
-  /// OpenAPI `Partner.group` values in display order.
-  static const flatGroups = ['presenting', 'main', 'premium', 'small'];
+  /// OpenAPI `Partner.group` values in display order — the public site's
+  /// hierarchy since 2026-12-20: Presented by → In collaboration with →
+  /// Main sponsors → Other sponsors. `premium`/`small` are retired on the
+  /// wire (tier 2+3 now arrive as `other`) but stay parseable, so this build
+  /// still renders everything against an older server.
+  static const flatGroups = ['presenting', 'collaboration', 'main', 'premium', 'small', 'other'];
 
   static const _defaultGroupLabels = <String, LText>{
     'presenting': {'en': 'Presented by', 'da': 'Præsenteret af'},
+    'collaboration': {'en': 'In collaboration with', 'da': 'I samarbejde med'},
     'main': {'en': 'Main sponsors', 'da': 'Hovedsponsorer'},
     'premium': {'en': 'Premium partners', 'da': 'Premium-partnere'},
     'small': {'en': 'In collaboration with', 'da': 'I samarbejde med'},
+    'other': {'en': 'Other sponsors', 'da': 'Øvrige sponsorer'},
   };
 }

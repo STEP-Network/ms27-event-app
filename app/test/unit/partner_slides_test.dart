@@ -136,15 +136,20 @@ void main() {
       expect(cat.byId('adform')?.hasLogo, isFalse);
     });
 
-    test('flat OpenAPI rows are grouped in presenting → main → premium → small order', () {
+    test('flat OpenAPI rows are grouped in the site order — presenting → collaboration → main → other', () {
       final cat = PartnerCatalog.fromApi({
         'partners': [
-          {'id': '1', 'name': 'Kreakom', 'group': 'small', 'tier': null, 'blurb': null, 'websiteUrl': null, 'standNo': null, 'mapAreaId': null, 'logoDarkUrl': null, 'logoLightUrl': null, 'sortOrder': 1},
+          {'id': '0', 'name': 'Dagrofa', 'group': 'other', 'tier': 3, 'blurb': null, 'websiteUrl': null, 'standNo': null, 'mapAreaId': null, 'logoDarkUrl': null, 'logoLightUrl': null, 'sortOrder': 9},
+          {'id': '1', 'name': 'Kreakom', 'group': 'collaboration', 'tier': null, 'blurb': null, 'websiteUrl': null, 'standNo': null, 'mapAreaId': null, 'logoDarkUrl': null, 'logoLightUrl': null, 'sortOrder': 1},
           {'id': '2', 'name': 'STEP', 'group': 'presenting', 'tier': 1, 'blurb': {'en': 'Host', 'da': 'Vært'}, 'websiteUrl': 'https://stepnetwork.dk', 'standNo': 'A1', 'mapAreaId': 'area-1', 'logoDarkUrl': 'https://x/d.png', 'logoLightUrl': 'https://x/l.png', 'sortOrder': 1},
         ],
       });
-      expect(cat.tiers.map((t) => t.id), ['presenting', 'small']);
+      expect(cat.tiers.map((t) => t.id), ['presenting', 'collaboration', 'other']);
       expect(cat.tiers.first.label.pick('da'), 'Præsenteret af');
+      expect(cat.tiers[1].label.pick('en'), 'In collaboration with');
+      expect(cat.tiers.last.label.pick('da'), 'Øvrige sponsorer');
+      // Retired wire values still render against an older server.
+      expect(PartnerCatalog.fromApi({'partners': [{'id': '9', 'name': 'X', 'group': 'premium', 'sortOrder': 1}]}).tiers.single.id, 'premium');
       final step = cat.tiers.first.partners.single;
       expect(step.url, 'https://stepnetwork.dk');
       expect(step.mapLocationId, 'area-1');

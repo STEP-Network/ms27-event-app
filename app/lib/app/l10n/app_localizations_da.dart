@@ -211,9 +211,6 @@ class AppLocalizationsDa extends AppLocalizations {
   String get programTitle => 'Program';
 
   @override
-  String get venueMap => 'Kort over stedet';
-
-  @override
   String get inbox => 'Indbakke';
 
   @override
@@ -448,9 +445,6 @@ class AppLocalizationsDa extends AppLocalizations {
   String get about => 'Om';
 
   @override
-  String get showOnMap => 'Vis på kortet';
-
-  @override
   String placeMasterclass(String room) {
     return '$room, 1. sal';
   }
@@ -552,9 +546,6 @@ class AppLocalizationsDa extends AppLocalizations {
       'Vis denne ved indgangen. Vi skruer op for lysstyrken.';
 
   @override
-  String get ticketFindYourWay => 'Find vej: kort over stedet';
-
-  @override
   String get practicalInfo => 'Praktisk info';
 
   @override
@@ -588,9 +579,6 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get practicalInfoSub => 'Transport, wifi, garderobe';
-
-  @override
-  String get venueMapSub => 'Scener og lokaler';
 
   @override
   String get peopleIMet => 'Folk jeg har mødt';
@@ -1113,18 +1101,6 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get photoUnavailable => 'Billedet kunne ikke åbnes';
-
-  @override
-  String get venueTitle => 'Stedet';
-
-  @override
-  String get mapNoFloors =>
-      'Kortet kommer sammen med den endelige plantegning.';
-
-  @override
-  String mapFloorLabel(String floor) {
-    return 'Plantegning: $floor';
-  }
 
   @override
   String infoDoorsAndStart(String doors, String start) {

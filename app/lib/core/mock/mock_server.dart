@@ -83,7 +83,6 @@ class MockServer {
     'share_templates': 1,
     'practical_info': 1,
     'app_texts': 2,
-    'venue_map': 1,
     'feature_flags': 2,
     'event_config': 1,
   };
@@ -203,7 +202,7 @@ class MockServer {
     ensureTimeZonesLoaded();
     Future<T> read<T>(String name) async => jsonDecode(await _bundle.loadString('assets/mock/$name.json')) as T;
 
-    for (final key in const ['feature_flags', 'event_config', 'venue_map', 'practical_info', 'app_texts']) {
+    for (final key in const ['feature_flags', 'event_config', 'practical_info', 'app_texts']) {
       docs[key] = await read<Map<String, Object?>>(key);
     }
     // Fixture times are `HH:MM` on event_config.eventDate (Europe/Copenhagen).

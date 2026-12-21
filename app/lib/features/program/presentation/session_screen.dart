@@ -230,18 +230,6 @@ class SessionScreen extends ConsumerWidget {
                       subtitle: s.speakerCompany,
                     ),
                   ],
-                  _PersonRow(
-                    leading: MsAvatar(
-                      color: c.surf2,
-                      child: MsIcon('map', color: c.tx),
-                    ),
-                    title: l10n.showOnMap,
-                    subtitle: s.placeLabel(l10n, lists),
-                    trailing: MsIcon('next', color: c.dim),
-                    onTap: () => context.push(
-                      Routes.map(branch: _branch(context), loc: s.loc),
-                    ),
-                  ),
                 ],
               ),
             ),
@@ -251,13 +239,6 @@ class SessionScreen extends ConsumerWidget {
     );
   }
 
-  static String _branch(BuildContext context) {
-    final first = GoRouterState.of(context).uri.path
-        .split('/')
-        .where((s) => s.isNotEmpty)
-        .firstOrNull;
-    return '/${first ?? 'program'}';
-  }
 }
 
 class _CapacityCard extends ConsumerWidget {
@@ -384,15 +365,11 @@ class _PersonRow extends StatelessWidget {
     required this.leading,
     required this.title,
     required this.subtitle,
-    this.trailing,
-    this.onTap,
   });
 
   final Widget leading;
   final String title;
   final String subtitle;
-  final Widget? trailing;
-  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -416,14 +393,9 @@ class _PersonRow extends StatelessWidget {
               ],
             ),
           ),
-          ?trailing,
         ],
       ),
     );
-    if (onTap == null) return row;
-    return Semantics(
-      button: true,
-      child: InkWell(onTap: onTap, child: row),
-    );
+    return row;
   }
 }

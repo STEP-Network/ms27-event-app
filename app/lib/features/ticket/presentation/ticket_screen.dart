@@ -121,8 +121,6 @@ class _TicketScreenState extends ConsumerState<TicketScreen> {
                   textAlign: TextAlign.center,
                   style: MsText.style(size: 14, weight: 400, color: const Color(0xEBFFFFFF)),
                 ),
-                const SizedBox(height: 14),
-                MsButton(label: l10n.ticketFindYourWay, icon: const MsIcon('map'), onHero: true, onPressed: () => context.push(Routes.map(branch: Routes.ticket))),
                 const SizedBox(height: 10),
                 Row(
                   children: [

@@ -174,45 +174,6 @@ final class PartnerCatalogProvider
 
 String _$partnerCatalogHash() => r'0d130bef248bb1114fb95d3a61882c6c712105cf';
 
-/// `content/venue_map` parsed; empty until synced or seeded.
-
-@ProviderFor(venueMap)
-final venueMapProvider = VenueMapProvider._();
-
-/// `content/venue_map` parsed; empty until synced or seeded.
-
-final class VenueMapProvider
-    extends
-        $FunctionalProvider<AsyncValue<VenueMap>, VenueMap, Stream<VenueMap>>
-    with $FutureModifier<VenueMap>, $StreamProvider<VenueMap> {
-  /// `content/venue_map` parsed; empty until synced or seeded.
-  VenueMapProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'venueMapProvider',
-        isAutoDispose: false,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$venueMapHash();
-
-  @$internal
-  @override
-  $StreamProviderElement<VenueMap> $createElement($ProviderPointer pointer) =>
-      $StreamProviderElement(pointer);
-
-  @override
-  Stream<VenueMap> create(Ref ref) {
-    return venueMap(ref);
-  }
-}
-
-String _$venueMapHash() => r'324a5c10a8f61d4a7cd620596c8ff85f5081fc59';
-
 /// `content/practical_info` parsed; empty until synced or seeded.
 
 @ProviderFor(practicalInfo)

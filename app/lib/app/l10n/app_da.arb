@@ -73,7 +73,6 @@
   "toastVisible": "Du er synlig for deltagere",
   "toastHidden": "Du står ikke på deltagerlisten",
   "programTitle": "Program",
-  "venueMap": "Kort over stedet",
   "inbox": "Indbakke",
   "programSearchPlaceholder": "Søg sessioner, talere, lokaler",
   "programSearchLabel": "Søg i programmet",
@@ -135,7 +134,6 @@
   "joinWaitlist": "Tilmeld venteliste",
   "peopleWaiting": "{count, plural, =1{1 person venter.} other{{count} personer venter.}}",
   "about": "Om",
-  "showOnMap": "Vis på kortet",
   "placeMasterclass": "{room}, 1. sal",
   "placeMainStage": "Main Stage, Hal A",
   "placeTrackStage": "{track}-scenen",
@@ -159,7 +157,6 @@
   "ticketDate": "Dato",
   "ticketDoors": "Dørene åbner",
   "ticketShowAtEntrance": "Vis denne ved indgangen. Vi skruer op for lysstyrken.",
-  "ticketFindYourWay": "Find vej: kort over stedet",
   "practicalInfo": "Praktisk info",
   "appleWallet": "Apple Wallet",
   "walletStub": "Wallet-pas kommer med den rigtige app",
@@ -171,7 +168,6 @@
   "unreadCount": "{count} ulæste",
   "allCaughtUp": "Alt er læst",
   "practicalInfoSub": "Transport, wifi, garderobe",
-  "venueMapSub": "Scener og lokaler",
   "peopleIMet": "Folk jeg har mødt",
   "savedCount": "{count} gemte",
   "partnersSub": "Sponsorer og udstillere",
@@ -404,16 +400,6 @@
   "photoUploadFailed": "Billedet kunne ikke uploades. Prøv igen.",
   "photoPermissionDenied": "Giv adgang til kamera eller fotos i Indstillinger for at tilføje et billede.",
   "photoUnavailable": "Billedet kunne ikke åbnes",
-  "venueTitle": "Stedet",
-  "mapNoFloors": "Kortet kommer sammen med den endelige plantegning.",
-  "mapFloorLabel": "Plantegning: {floor}",
-  "@mapFloorLabel": {
-    "placeholders": {
-      "floor": {
-        "type": "String"
-      }
-    }
-  },
   "infoDoorsAndStart": "Dørene åbner {doors}. Programmet starter {start}.",
   "@infoDoorsAndStart": {
     "placeholders": {

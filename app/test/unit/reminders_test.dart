@@ -22,7 +22,7 @@ DayItem item(String id, String start, {String title = '', String loc = 'main'}) 
     endsAt: EventDate.at(mins(start) + 30),
     title: title.isEmpty ? id : title,
     subtitle: 'Main Stage',
-    loc: loc,
+    sessionId: id,
   );
 }
 
@@ -81,17 +81,11 @@ void main() {
       expect(ReminderCopy.body(bare), '09:40–10:10');
     });
 
-    test('the payload carries the map location, not the title, and resolves', () {
-      final p = plan([item('mc6', '13:00', title: 'Hands-on with retail media', loc: 'viper')], '09:00').single;
-      expect(p.payload, 'ms27://more/map?loc=viper');
-      expect(PayloadRouter.resolveLink(p.payload), '/more/map?loc=viper');
-      // The title used to be the payload; `MapLocation.matches` cannot resolve it.
+    test('the payload opens the session itself and resolves (the venue map left the app 2026-12-21)', () {
+      final p = plan([item('mc6', '13:00', title: 'Hands-on with retail media')], '09:00').single;
+      expect(p.payload, 'ms27://day/session/mc6');
+      expect(PayloadRouter.resolveLink(p.payload), '/day/session/mc6');
       expect(p.payload, isNot(contains('Hands-on')));
-    });
-
-    test('an item without a location still opens the map at its default floor', () {
-      final p = plan([item('m1', '09:40', loc: '')], '09:00').single;
-      expect(PayloadRouter.resolveLink(p.payload), '/more/map');
     });
   });
 
@@ -113,7 +107,6 @@ void main() {
       final session = makeSession('mc6', '13:00', '14:00', kind: SessionKind.masterclass, room: 'Viper', title: 'Retail media');
       final day = build(sessions: [session]).single;
       expect(day.subtitle, 'Viper, 1st floor');
-      expect(day.loc, session.loc);
       expect(ReminderCopy.body(day), 'Viper, 1st floor');
     });
 
@@ -135,7 +128,6 @@ void main() {
       const mette = Person(id: 'p2', name: 'Mette Holm', role: 'Head of Media', group: 'adv', colorHex: '#A069B4', company: 'Nordic Media');
       final day = build(meetings: const [meeting], people: const {'p2': mette}).single;
       expect(day.subtitle, 'Meeting, lounge A');
-      expect(day.loc, 'Meeting lounge A, expo floor');
       expect(ReminderCopy.title(l10n, 10, day), startsWith('Starting in 10 min: Mette Holm'));
     });
   });

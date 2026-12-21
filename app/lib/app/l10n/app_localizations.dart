@@ -452,12 +452,6 @@ abstract class AppLocalizations {
   /// **'Program'**
   String get programTitle;
 
-  /// No description provided for @venueMap.
-  ///
-  /// In en, this message translates to:
-  /// **'Venue map'**
-  String get venueMap;
-
   /// No description provided for @inbox.
   ///
   /// In en, this message translates to:
@@ -830,12 +824,6 @@ abstract class AppLocalizations {
   /// **'About'**
   String get about;
 
-  /// No description provided for @showOnMap.
-  ///
-  /// In en, this message translates to:
-  /// **'Show on map'**
-  String get showOnMap;
-
   /// No description provided for @placeMasterclass.
   ///
   /// In en, this message translates to:
@@ -974,12 +962,6 @@ abstract class AppLocalizations {
   /// **'Show this at the entrance. We turn up your brightness.'**
   String get ticketShowAtEntrance;
 
-  /// No description provided for @ticketFindYourWay.
-  ///
-  /// In en, this message translates to:
-  /// **'Find your way: venue map'**
-  String get ticketFindYourWay;
-
   /// No description provided for @practicalInfo.
   ///
   /// In en, this message translates to:
@@ -1045,12 +1027,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Getting there, wifi, wardrobe'**
   String get practicalInfoSub;
-
-  /// No description provided for @venueMapSub.
-  ///
-  /// In en, this message translates to:
-  /// **'Stages and rooms'**
-  String get venueMapSub;
 
   /// No description provided for @peopleIMet.
   ///
@@ -1969,24 +1945,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t open that picture'**
   String get photoUnavailable;
-
-  /// No description provided for @venueTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Venue'**
-  String get venueTitle;
-
-  /// No description provided for @mapNoFloors.
-  ///
-  /// In en, this message translates to:
-  /// **'The venue map arrives with the final floor plan.'**
-  String get mapNoFloors;
-
-  /// No description provided for @mapFloorLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Floor plan: {floor}'**
-  String mapFloorLabel(String floor);
 
   /// No description provided for @infoDoorsAndStart.
   ///

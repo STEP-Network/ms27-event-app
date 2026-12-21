@@ -30,7 +30,6 @@ import '../features/program/presentation/program_screen.dart';
 import '../features/program/presentation/session_screen.dart';
 import '../features/safety/presentation/blocked_screen.dart';
 import '../features/ticket/presentation/ticket_screen.dart';
-import '../features/venue/presentation/venue_map_screen.dart';
 import 'env.dart';
 import 'shell.dart';
 
@@ -67,7 +66,6 @@ abstract final class Routes {
   static String session(String id, {String branch = program}) => '$branch/session/$id';
   static String person(String id, {String branch = meet}) => '$branch/person/$id';
   static String chat(String personId, {String branch = meet}) => '$branch/chat/$personId';
-  static String map({String branch = program, String? loc}) => '$branch/map${loc == null ? '' : '?loc=$loc'}';
 }
 
 @Riverpod(keepAlive: true)
@@ -122,7 +120,7 @@ GoRouter router(Ref ref) {
               GoRoute(
                 path: Routes.program,
                 builder: (_, _) => const ProgramScreen(),
-                routes: [..._sessionRoutes(), _mapRoute(), _inboxRoute()],
+                routes: [..._sessionRoutes(), _inboxRoute()],
               ),
             ],
           ),
@@ -135,7 +133,7 @@ GoRouter router(Ref ref) {
                 // its Message button pushes into the branch it was opened from
                 // (`meeting_actions._branch`). Without it, Message from My day
                 // hit no route and `onException` threw the user to /program.
-                routes: [..._sessionRoutes(), _personRoute(), _chatRoute(), _mapRoute()],
+                routes: [..._sessionRoutes(), _personRoute(), _chatRoute()],
               ),
             ],
           ),
@@ -144,7 +142,7 @@ GoRouter router(Ref ref) {
               GoRoute(
                 path: Routes.ticket,
                 builder: (_, _) => const TicketScreen(),
-                routes: [_mapRoute(), _infoRoute()],
+                routes: [_infoRoute()],
               ),
             ],
           ),
@@ -164,7 +162,6 @@ GoRouter router(Ref ref) {
                 builder: (_, _) => const MoreScreen(),
                 routes: [
                   _inboxRoute(),
-                  _mapRoute(),
                   GoRoute(path: 'partners', builder: (_, s) => PartnersScreen(openId: s.uri.queryParameters['id'])),
                   _infoRoute(),
                   GoRoute(path: 'profile', builder: (_, _) => const ProfileScreen()),
@@ -212,7 +209,6 @@ GoRoute _chatRoute() => GoRoute(path: 'chat/:id', builder: (_, s) => ChatScreen(
 
 GoRoute _metRoute() => GoRoute(path: 'met', builder: (_, _) => const PeopleIMetScreen());
 
-GoRoute _mapRoute() => GoRoute(path: 'map', builder: (_, s) => VenueMapScreen(loc: s.uri.queryParameters['loc']));
 
 GoRoute _infoRoute() => GoRoute(path: 'info', builder: (_, _) => const PracticalInfoScreen());
 

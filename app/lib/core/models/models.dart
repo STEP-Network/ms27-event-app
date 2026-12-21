@@ -16,4 +16,3 @@ export 'profile.dart';
 export 'program_meta.dart';
 export 'safety.dart';
 export 'session.dart';
-export 'venue_map.dart';

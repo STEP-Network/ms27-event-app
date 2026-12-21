@@ -56,7 +56,6 @@ import 'package:ms27_app/features/ratings/presentation/rating_block.dart';
 import 'package:ms27_app/features/safety/presentation/blocked_screen.dart';
 import 'package:ms27_app/features/safety/presentation/report_sheet.dart';
 import 'package:ms27_app/features/ticket/presentation/ticket_screen.dart';
-import 'package:ms27_app/features/venue/presentation/venue_map_screen.dart';
 
 /// Pumps frames until [finder] matches (pumpAndSettle never returns while the live
 /// badge pulses, and router redirects need a few frames).
@@ -178,11 +177,6 @@ void main() {
       await _settle(tester, 3);
     }
     await _shot(binding, 'app-kit-bottom');
-
-    router.go(Routes.map(branch: Routes.more, loc: 'main'));
-    await _waitFor(tester, find.byType(VenueMapScreen));
-    await _settle(tester);
-    await _shot(binding, 'app-map');
 
     router.go(Routes.info);
     await _waitFor(tester, find.byType(PracticalInfoScreen));

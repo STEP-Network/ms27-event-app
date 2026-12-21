@@ -42,11 +42,9 @@ void main() {
       final url = rows.firstWhere((r) => r.title.pick('en') == 'Metro and train').action!;
       expect(url.externalUrl, 'https://www.mediasummit.io/practical');
       expect(url.appRoute, isNull);
-      final map = rows.firstWhere((r) => r.title.pick('en') == 'Wardrobe').action!;
-      expect(map.type, 'map');
-      expect(map.mapLoc, 'entry', reason: 'the server writes the ms27://more/map?loc= form its validator requires');
-      expect(map.externalUrl, isNull);
-      expect(map.appRoute, isNull, reason: 'the screen builds the map route for its own tab branch');
+      // The venue map left the app (2026-12-21): a 'map' action from the
+      // server parses as no action at all, so the row renders as plain text.
+      expect(rows.firstWhere((r) => r.title.pick('en') == 'Wardrobe').action, isNull);
       final tel = rows.firstWhere((r) => r.title.pick('en') == 'Need help?').action!;
       expect(tel.externalUrl, 'tel:+4570203040');
       final mail = rows.firstWhere((r) => r.title.pick('en') == 'Food and allergies').action!;
@@ -108,40 +106,11 @@ void main() {
       expect(action('mail', 'mailto:javascript:alert(1)'), isNull);
       expect(action('map', 'https://example.com'), isNull);
       expect(action('map', '../../etc'), isNull);
+      expect(action('map', 'ms27://more/map?loc=entry'), isNull, reason: 'map actions retired 2026-12-21');
       expect(action('tel', '+45 70 20 30 40')!.externalUrl, 'tel:+4570203040');
-      expect(action('map', 'Main Stage')!.value, 'Main Stage');
-      expect(action('url', 'ms27://more/map?loc=main')!.appRoute, '/more/map?loc=main');
+      expect(action('url', 'ms27://more/map?loc=main')!.appRoute, '/more', reason: 'old links land on More');
     });
 
-    test('a map row takes the venue-map link the admin writes, or a bare location', () {
-      expect(action('map', 'ms27://more/map?loc=entry')!.mapLoc, 'entry');
-      expect(action('map', 'ms27://more/map?loc=Main%20Stage')!.mapLoc, 'Main Stage');
-      expect(action('map', 'ms27://more/map')!.mapLoc, isNull, reason: 'no loc: the map as a whole');
-      expect(action('map', 'ms27:///more/map?loc=expo')!.mapLoc, 'expo', reason: 'empty host parses as a path');
-      expect(action('map', 'entry')!.mapLoc, 'entry', reason: 'the bundled fixture writes a bare location id');
-      expect(action('map', 'Main Stage')!.mapLoc, 'Main Stage');
-      // A loc the router will not pass through is dropped, not forwarded: the
-      // row still opens the map, just without a highlight.
-      expect(action('map', 'ms27://more/map?loc=%3Cscript%3E')!.mapLoc, isNull);
-    });
 
-    test('a map row rejects every link that is not the venue map', () {
-      for (final value in const [
-        'ms27://more/settings',
-        'ms27://meet/person/abc',
-        'ms27://evil.example/more/map',
-        'ms27://more/map/extra',
-        'ms27://c/MSULRIK',
-        'https://mediasummit.io/map',
-        'http://mediasummit.io/map',
-        'javascript:alert(1)',
-        'data:text/html,<script>',
-        'file:///etc/passwd',
-        '../../etc',
-        'more/map',
-      ]) {
-        expect(action('map', value), isNull, reason: value);
-      }
-    });
   });
 }

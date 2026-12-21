@@ -1,11 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../app/l10n/app_localizations.dart';
-import '../../../app/router.dart';
 import '../../../app/theme/ms_colors.dart';
 import '../../../app/theme/ms_text.dart';
 import '../../../core/models/models.dart';
@@ -40,16 +38,10 @@ Future<void> showPartnerSheet(BuildContext context, Partner partner, {required S
             label: l10n.partnerVisitWebsite,
             onPressed: () => unawaited(launchUrl(Uri.parse(partner.url!), mode: LaunchMode.externalApplication)),
           ),
-        if (partner.mapLocationId != null) ...[
+        // The stand number still matters on the floor, map or not.
+        if (partner.standNumber != null) ...[
           const SizedBox(height: 10),
-          MsButton.ghost(
-            label: partner.standNumber == null ? l10n.showOnMap : '${l10n.partnerStand(partner.standNumber!)} · ${l10n.showOnMap}',
-            icon: const MsIcon('map'),
-            onPressed: () {
-              Navigator.of(ctx).pop();
-              context.push(Routes.map(branch: Routes.more, loc: partner.mapLocationId));
-            },
-          ),
+          Text(l10n.partnerStand(partner.standNumber!), textAlign: TextAlign.center, style: MsText.small.copyWith(color: MsBrand.sheetMuted)),
         ],
       ],
     ),

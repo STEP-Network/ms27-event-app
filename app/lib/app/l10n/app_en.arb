@@ -80,7 +80,6 @@
   "toastVisible": "You're visible to attendees",
   "toastHidden": "You're not in the attendee list",
   "programTitle": "Program",
-  "venueMap": "Venue map",
   "inbox": "Inbox",
   "programSearchPlaceholder": "Search sessions, speakers, rooms",
   "programSearchLabel": "Search the program",
@@ -268,7 +267,6 @@
     }
   },
   "about": "About",
-  "showOnMap": "Show on map",
   "placeMasterclass": "{room}, 1st floor",
   "@placeMasterclass": {
     "placeholders": {
@@ -344,7 +342,6 @@
   "ticketDate": "Date",
   "ticketDoors": "Doors",
   "ticketShowAtEntrance": "Show this at the entrance. We turn up your brightness.",
-  "ticketFindYourWay": "Find your way: venue map",
   "practicalInfo": "Practical info",
   "appleWallet": "Apple Wallet",
   "walletStub": "Wallet pass comes with the real app",
@@ -363,7 +360,6 @@
   },
   "allCaughtUp": "All caught up",
   "practicalInfoSub": "Getting there, wifi, wardrobe",
-  "venueMapSub": "Stages and rooms",
   "peopleIMet": "People I met",
   "savedCount": "{count} saved",
   "@savedCount": {
@@ -610,16 +606,6 @@
   "photoUploadFailed": "Couldn't upload your photo. Try again.",
   "photoPermissionDenied": "Allow camera or photo access in Settings to add a photo.",
   "photoUnavailable": "Couldn't open that picture",
-  "venueTitle": "Venue",
-  "mapNoFloors": "The venue map arrives with the final floor plan.",
-  "mapFloorLabel": "Floor plan: {floor}",
-  "@mapFloorLabel": {
-    "placeholders": {
-      "floor": {
-        "type": "String"
-      }
-    }
-  },
   "infoDoorsAndStart": "Doors open {doors}. Programme starts {start}.",
   "@infoDoorsAndStart": {
     "placeholders": {

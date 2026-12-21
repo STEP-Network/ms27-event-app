@@ -23,7 +23,7 @@ Fanerne er på engelsk; vejledningen her er ikke.
 | Bede om et 1:1-møde (tid + en lille besked — ingen mødesteder, fjernet 21. dec) | — |
 | Skrive med en, hun har et aftalt møde med | **Content** → Feature flags (slå chatten fra) |
 | Udveksle kontakt ved at scanne hinanden | *automatisk* |
-| Finde rundt på stedet | **Venue map** |
+| ~~Finde rundt på stedet~~ (plantegningen fjernet 21. dec — lokalenavne står på sessionerne) | — |
 | Se sponsorerne og deres stande | **Partners** |
 | Se sponsorbjælken, der skifter øverst | **Partners** → *Strip slots* |
 | Stille spørgsmål og stemme under en session | **Live** |
@@ -92,9 +92,6 @@ betyder noget — "venter" er den eneste, nogen kan gøre noget ved.
 **Partners** — sponsorerne, som appen viser dem. Hvilken overskrift en sponsor står under, kommer
 fra den pakke, de har købt. I sætter beskrivelse, standnummer, logoer, og om de må sende beskeder
 og scanne leads. Knappen *Strip slots* fører til bjælken.
-
-**Venue map** — plantegningen. Læg et billede af hver etage op, og tegn en kasse om hvert lokale,
-hver stand og hver lounge.
 
 **Moderation** — anmeldelser fra appen. Den anmeldte får det aldrig at vide.
 

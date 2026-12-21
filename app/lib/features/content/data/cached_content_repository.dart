@@ -133,9 +133,6 @@ Stream<List<PartnerSlide>> partnerSlides(Ref ref) => ref.watch(contentRepository
 @Riverpod(keepAlive: true)
 Stream<PartnerCatalog> partnerCatalog(Ref ref) => ref.watch(contentRepositoryProvider).watchPartners();
 
-/// `content/venue_map` parsed; empty until synced or seeded.
-@Riverpod(keepAlive: true)
-Stream<VenueMap> venueMap(Ref ref) => ref.watch(contentRepositoryProvider).watchDoc(ContentKeys.venueMap).map(VenueMap.fromJson);
 
 /// `content/practical_info` parsed; empty until synced or seeded.
 @Riverpod(keepAlive: true)

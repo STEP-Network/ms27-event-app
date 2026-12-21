@@ -83,7 +83,6 @@ class MoreScreen extends ConsumerWidget {
                 // be as tall as its own text.
                 ..._tileRows([
                   _Tile(icon: 'info', bg: const Color(0x26009FE3), fg: c.accent, title: l10n.practicalInfo, sub: l10n.practicalInfoSub, onTap: () => context.push(p('info'))),
-                  _Tile(icon: 'map', bg: const Color(0x261E5AC8), fg: c.accent, title: l10n.venueMap, sub: l10n.venueMapSub, onTap: () => context.push(p('map'))),
                   _Tile(icon: 'meet', bg: const Color(0x4DA7E0D0), fg: c.ok, title: l10n.peopleIMet, sub: l10n.savedCount(met), onTap: () => context.push(p('met'))),
                   _Tile(icon: 'heart', bg: const Color(0x59F8C9DF), fg: c.warn, title: l10n.partners, sub: l10n.partnersSub, onTap: () => context.push(p('partners'))),
                 ]),

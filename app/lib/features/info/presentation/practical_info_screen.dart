@@ -80,8 +80,6 @@ class PracticalInfoScreen extends ConsumerWidget {
                         ],
                       ),
                     ),
-                    const SizedBox(height: 12),
-                    MsButton(label: l10n.venueMap, icon: const MsIcon('map'), onPressed: () => context.push(Routes.map(branch: branchOf(context)))),
                     for (final section in info.sections) ...[
                       Padding(
                         padding: const EdgeInsets.fromLTRB(0, 26, 0, 6),
@@ -117,10 +115,6 @@ class InfoRowTile extends StatelessWidget {
   /// after `isSafeExternalUrl`, on top of the model's own validation.
   Future<void> _open(BuildContext context) async {
     final a = row.action!;
-    if (a.type == 'map') {
-      unawaited(context.push(Routes.map(branch: PracticalInfoScreen.branchOf(context), loc: a.mapLoc)));
-      return;
-    }
     final route = a.appRoute;
     if (route != null) {
       unawaited(context.push(route));

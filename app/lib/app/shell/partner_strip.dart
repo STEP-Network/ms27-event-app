@@ -179,8 +179,10 @@ void openSlideTarget(BuildContext context, SlideTarget target) {
       context.go(v == null ? Routes.partners : '${Routes.partners}?id=${Uri.encodeQueryComponent(v)}');
     case 'session':
       if (v != null) context.go(Routes.session(v));
+    // 'map' slots from an older document land on the partner list — the
+    // venue map left the app on 2026-12-21.
     case 'map':
-      context.go(Routes.map(branch: Routes.more, loc: v));
+      context.go(Routes.partners);
     case 'url':
       if (v != null && isSafeExternalUrl(v)) unawaited(launchUrl(Uri.parse(v), mode: LaunchMode.externalApplication));
     default:

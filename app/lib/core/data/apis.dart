@@ -192,7 +192,7 @@ abstract class ContentApi {
   Future<DocFetch<EventLists>> fetchLists({String? etag, EventLists base = const EventLists()});
   Future<DocFetch<KitTemplates>> fetchShareTemplates({String? etag, KitTemplates? base});
 
-  /// `GET /content/:key` (practical_info, app_texts, venue_map, feature_flags,
+  /// `GET /content/:key` (practical_info, app_texts, feature_flags,
   /// event_config) → the document's `data`.
   Future<DocFetch<Map<String, Object?>>> fetchDoc(String key, {String? etag});
 

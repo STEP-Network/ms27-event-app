@@ -24,7 +24,7 @@ void main() {
     'note': {'en': 'Items marked "to be confirmed" are filled in by the organisers from the admin panel.'},
   });
 
-  testWidgets('hero, map button, section rows and note come from the content document', (tester) async {
+  testWidgets('hero, section rows and note come from the content document', (tester) async {
     await pumpScreen(
       tester,
       const PracticalInfoScreen(),
@@ -32,7 +32,6 @@ void main() {
     );
     expect(find.text('Thursday 28 January 2027'), findsOneWidget);
     expect(find.text('The Hangar, Comfort Hotel Copenhagen Airport'), findsOneWidget);
-    expect(find.text('Venue map'), findsOneWidget);
     expect(find.text('Getting there'), findsOneWidget);
     expect(find.text('Metro and train'), findsOneWidget);
     expect(find.text('Parking details to be confirmed.'), findsOneWidget);

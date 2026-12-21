@@ -77,7 +77,6 @@ class _ProgramScreenState extends ConsumerState<ProgramScreen> {
                 PageHeader(
                   title: l10n.programTitle,
                   actions: [
-                    MsButton.small(label: l10n.venueMap, icon: const MsIcon('map', size: 18), onPressed: () => context.push(Routes.map())),
                     MsIconButton(icon: const MsIcon('inbox'), label: l10n.inbox, badge: unread, onPressed: () => context.push('${Routes.program}/inbox')),
                   ],
                 ),

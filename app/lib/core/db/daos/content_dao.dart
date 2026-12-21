@@ -15,7 +15,6 @@ abstract final class ContentKeys {
   static const kit = 'kit';
   static const practicalInfo = 'practical_info';
   static const appTexts = 'app_texts';
-  static const venueMap = 'venue_map';
   static const featureFlags = 'feature_flags';
   static const eventConfig = 'event_config';
 
@@ -26,7 +25,7 @@ abstract final class ContentKeys {
   static const shareKitSettings = 'share_kit_settings';
 
   /// Documents served by `GET /content/:key`, stored under the same key.
-  static const serverDocs = [practicalInfo, appTexts, venueMap, featureFlags, eventConfig, shareKitSettings];
+  static const serverDocs = [practicalInfo, appTexts, featureFlags, eventConfig, shareKitSettings];
 }
 
 /// Collections tracked in `sync_state`, keyed like the manifest `versions`.

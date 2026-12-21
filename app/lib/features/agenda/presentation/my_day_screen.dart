@@ -83,13 +83,6 @@ class MyDayScreen extends ConsumerWidget {
                   ],
                 ),
               ),
-              const SizedBox(width: 10),
-              MsIconButton(
-                icon: const MsIcon('map'),
-                label: l10n.venueMap,
-                onHero: true,
-                onPressed: () => context.push(Routes.map(branch: Routes.day)),
-              ),
             ],
           ),
           if (items.isNotEmpty)

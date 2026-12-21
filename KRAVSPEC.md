@@ -155,7 +155,9 @@ Browse who's there; the backbone of meetings.
 
 ### 4.8 Venue map (Design 12)
 
-*The layout in the prototype is a placeholder. The map must be drawn from the final floor plan from CEC / The Hangar (stages, masterclass rooms, expo stands with numbers, meeting lounges, entry, wardrobe, toilets).*
+> **Superseded (2026-12-21, §12): the venue map was REMOVED** from the app and the admin
+> panel. The organisers run without a digital floor plan; room names stay on sessions as
+> plain labels.
 
 
 - Static map(s) of stages and masterclass rooms, zoomable.
@@ -196,7 +198,7 @@ After ticket binding, a second onboarding step asks for interests and privacy ch
 
 ### 4.13 Session reminders
 
-- Push 10 minutes before every item in My day (sessions, masterclasses, meetings), with the location and a deep link to the venue map.
+- Push 10 minutes before every item in My day (sessions, masterclasses, meetings), with the location in the body and a deep link to the item itself (the venue-map link was removed with §4.8, 2026-12-21).
 - Can be switched off in settings.
 - **Done when:** a reminder arrives 10 minutes before each item exactly once, and none arrive when switched off.
 
@@ -233,7 +235,7 @@ A slim, rotating partner strip sits at the top of the app, just below the status
 
 - Shown on Program, My day, Meet, More, Inbox, Practical info, People I met and Settings. Hidden on the onboarding screens, the Ticket screen (keeps the QR clean at the door) and on session and person detail screens with a hero header.
 - Each slide shows a small group label and the logos in a row, in the logo variant that fits the theme (dark logos in light mode, white logos in dark mode). It rotates every 5 seconds.
-- Tapping a slot opens its target: the partner page, a session or masterclass, the venue map at their stand, or an external URL.
+- Tapping a slot opens its target: the partner page, a session or masterclass, or an external URL (the venue-map target fell with §4.8; an old `map` slot lands on the partner list).
 - The strip keeps rotating across navigation (it doesn't restart on every screen), pauses when the app is in the background, and doesn't auto-rotate when the phone has reduced motion turned on.
 - **Commercials (decided):** the partner strip is not sold separately. Every sponsor who has bought a package gets a slot as part of it, alongside the presenting partners and alliance partners. 
 - Slots, order, weights, labels, messages, links and active time windows are managed in the admin panel. Impressions and taps per slot are tracked and included in the sponsor report.
@@ -287,7 +289,7 @@ Attendees set up a profile and get ready-made "I'm attending" posts for LinkedIn
 
 ### 4.25 Navigation
 
-- Five tabs: Program, My day, Ticket (centre), Meet, More. More holds the profile, the LinkedIn share kit, the inbox, practical info, venue map, People I met, partners, event rating, and settings and privacy. The inbox is also reachable from the Program header, and the More tab carries the unread badge.
+- Five tabs: Program, My day, Ticket (centre), Meet, More. More holds the profile, the LinkedIn share kit, the inbox, practical info, People I met, partners, event rating, and settings and privacy. The inbox is also reachable from the Program header, and the More tab carries the unread badge.
 
 ## 5. Organiser admin panel — functional requirements
 
@@ -304,7 +306,6 @@ Attendees set up a profile and get ready-made "I'm attending" posts for LinkedIn
 | Partners page | Partners per tier, logos (white and dark variants), descriptions, links, stand numbers |
 | Sponsored push | Approval queue, daily cap, quiet hours |
 | Organiser push | Broadcasts, critical messages, scheduling, segments |
-| Venue map | Floor plan image(s) per floor, room and stand positions, meeting lounges and table counts |
 | Practical info | Every item (getting there, parking, wardrobe, wifi, food, help desk, contact) |
 | Live session tools | Polls per session, Q&A moderation (hide, pin, answered) |
 | Slides & recordings | Files and links per session, and when they are released |
@@ -574,6 +575,13 @@ If timeline pressure hits, cut in this order: AI-written post texts, 1:1 chat, s
 
 ## 12. Open decisions for handover
 
+- **2026-12-21 — venue map removed** (app + admin). No digital floor plan will be made;
+  reminders deep-link to their own item, practical-info `map` actions render as plain rows,
+  and the strip's old `map` slots land on the partner list. The `map_areas`/`venue_floors`
+  tables and the `venue_map` content key stay server-side for older builds.
+- **2026-12-21 — meetings are a time + a note.** No meeting lounges: the location picker
+  left the request sheet, `locationId` became optional end-to-end, and the admin lounges
+  page was removed. The table-hold machinery stays dormant.
 - **2026-12-21 — programme "For you" removed.** The organisers will not tag sessions with
   interests, so the interest-based programme filter and row marker came out of the app, and
   the Interests block came off the session editor. Attendee interests and the Meet

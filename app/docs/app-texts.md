@@ -58,7 +58,6 @@ because it is what the attendee is told about her own data.
 | `program.noMatchHint` | Under "No results" when a search finds nothing | Try a speaker name, a room like Charlie, or a stage. |
 | `ticket.showAtEntrance` | Line under the summit pass | Show this at the entrance. We turn up your brightness. |
 | `info.empty` | Practical info before it is published | Practical info arrives closer to the day. |
-| `map.noFloors` | Venue map before a floor plan is published | The venue map arrives with the final floor plan. |
 | `legal.notice` | Setup screen, above the button, and Settings | Your name and company come from your ticket. Nothing is shared with sponsors unless you have said yes — at ticket purchase or here in the app. |
 | `legal.policyLink` | The tappable link under that notice | Privacy policy |
 | `consent.intro` | The data notice (step 2 of 3), under the heading | Your ticket terms cover what the other attendees can see. Your contact details are a separate matter, and they stay yours. |
@@ -89,5 +88,5 @@ and is what the mock backend serves.
 
 Anything with a number or a name in it (`We sent a code to {email}`, `Met at
 09:28`, plural forms) stays in the app's translation files: the placeholders have
-to line up with code. Programme, partners, practical info and the venue map are
+to line up with code. Programme, partners and practical info are
 their own content documents, not `app_texts`.

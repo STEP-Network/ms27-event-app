@@ -36,7 +36,6 @@ import 'package:ms27_app/features/program/presentation/program_screen.dart';
 import 'package:ms27_app/features/program/presentation/session_screen.dart';
 import 'package:ms27_app/features/safety/presentation/blocked_screen.dart';
 import 'package:ms27_app/features/ticket/presentation/ticket_screen.dart';
-import 'package:ms27_app/features/venue/presentation/venue_map_screen.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart' show Override;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -136,21 +135,6 @@ void main() {
     ],
     'note': {'en': 'Items marked "to be confirmed" are filled in by the organisers.'},
   });
-  final venueMap = VenueMap.fromJson({
-    'floors': [
-      {
-        'id': 'expo',
-        'name': {'en': 'Expo floor'},
-        'aspect': 1.4,
-        'areas': [
-          {'id': 'main', 'name': {'en': 'Main Stage'}, 'kind': 'stage', 'x': 0.05, 'y': 0.05, 'w': 0.4, 'h': 0.3},
-          {'id': 'lounge-a', 'name': {'en': 'Meeting lounge A'}, 'kind': 'lounge', 'x': 0.55, 'y': 0.1, 'w': 0.3, 'h': 0.2},
-          {'id': 'stand-14', 'name': {'en': 'Adform'}, 'sub': {'en': 'Stand 14'}, 'kind': 'stand', 'x': 0.1, 'y': 0.55, 'w': 0.2, 'h': 0.2},
-        ],
-      },
-    ],
-    'note': {'en': 'Temporary plan — stands may still move.'},
-  });
   final partners = PartnerCatalog.fromApi({
     'partners': [
       {'id': 'c1', 'name': 'Adform', 'group': 'main', 'sortOrder': 1, 'blurb': {'en': 'Global ad platform with a Nordic home.'}, 'websiteUrl': 'https://example.com', 'standNo': '14'},
@@ -189,7 +173,6 @@ void main() {
     packageInfoProvider.overrideWith((_) async => PackageInfo(appName: 'ms27', packageName: 'dk.stepnetwork.ms27_app', version: '1.0.0', buildNumber: '1')),
     appTextsDocProvider.overrideWith((_) => Stream.value(null)),
     practicalInfoProvider.overrideWith((_) => Stream.value(practicalInfo)),
-    venueMapProvider.overrideWith((_) => Stream.value(venueMap)),
     partnerCatalogProvider.overrideWith((_) => Stream.value(partners)),
     leadRequestsProvider.overrideWith((_) => Stream.value([leadRequest])),
     peopleMetCountProvider.overrideWith((_) => Stream.value(2)),
@@ -212,7 +195,6 @@ void main() {
     'Settings': () => const SettingsScreen(),
     'Profile': () => const ProfileScreen(),
     'Partners': () => const PartnersScreen(),
-    'Venue map': () => const VenueMapScreen(),
     'Practical info': () => const PracticalInfoScreen(),
     'Requests': () => const LeadRequestsScreen(),
     'People I met': () => const PeopleIMetScreen(),

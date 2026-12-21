@@ -211,9 +211,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get programTitle => 'Program';
 
   @override
-  String get venueMap => 'Venue map';
-
-  @override
   String get inbox => 'Inbox';
 
   @override
@@ -447,9 +444,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get about => 'About';
 
   @override
-  String get showOnMap => 'Show on map';
-
-  @override
   String placeMasterclass(String room) {
     return '$room, 1st floor';
   }
@@ -551,9 +545,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Show this at the entrance. We turn up your brightness.';
 
   @override
-  String get ticketFindYourWay => 'Find your way: venue map';
-
-  @override
   String get practicalInfo => 'Practical info';
 
   @override
@@ -587,9 +578,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get practicalInfoSub => 'Getting there, wifi, wardrobe';
-
-  @override
-  String get venueMapSub => 'Stages and rooms';
 
   @override
   String get peopleIMet => 'People I met';
@@ -1111,17 +1099,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get photoUnavailable => 'Couldn\'t open that picture';
-
-  @override
-  String get venueTitle => 'Venue';
-
-  @override
-  String get mapNoFloors => 'The venue map arrives with the final floor plan.';
-
-  @override
-  String mapFloorLabel(String floor) {
-    return 'Floor plan: $floor';
-  }
 
   @override
   String infoDoorsAndStart(String doors, String start) {

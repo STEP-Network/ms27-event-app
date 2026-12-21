@@ -14,7 +14,7 @@ void main() {
   });
 
   test('untracked manifest keys are ignored; missing remote keys are skipped', () {
-    expect(planSync(remote, const {}, tracked: const ['program', 'venue_map']), ['program']);
+    expect(planSync(remote, const {}, tracked: const ['program', 'practical_info']), ['program']);
     expect(planSync(remote, const {'program': 4}, tracked: const ['program']), isEmpty);
   });
 

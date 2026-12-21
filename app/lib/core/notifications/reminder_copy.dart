@@ -13,8 +13,12 @@ abstract final class ReminderCopy {
   /// when the entry has no subtitle at all.
   static String body(DayItem item) => item.subtitle.isNotEmpty ? item.subtitle : item.timeRange;
 
-  /// `ms27://more/map?loc=<loc>` built from the entry's map location — the
-  /// session title could never be resolved by `MapLocation.matches`. Without a
-  /// location the reminder opens the map at its default floor.
-  static String payload(DayItem item) => PayloadRouter.mapLink(item.loc);
+  /// Opens the entry itself: the session, the person behind a meeting, or —
+  /// when the entry is neither — My day. The venue map, the old target, left
+  /// the app on 2026-12-21.
+  static String payload(DayItem item) => item.sessionId != null
+      ? '${PayloadRouter.scheme}://day/session/${item.sessionId}'
+      : item.personId != null
+          ? '${PayloadRouter.scheme}://day/person/${item.personId}'
+          : '${PayloadRouter.scheme}://day';
 }

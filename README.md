@@ -16,7 +16,7 @@ Owner: Ulrik Kristensen, STEP Network.
 
 The spec (v1.1) defines behaviour, data and acceptance criteria. The prototype shows how the attendee app should behave; the design overview covers the web surfaces. "Design NN" references in the spec point to frames in the design overview.
 
-Content in the design (attendee names, session titles, times, counts) is placeholder. Stage names, masterclass rooms (Charlie, Merlin, Viper, Iceman, Maverick) and speakers follow the event facts. The venue map is illustrative until the final floor plan arrives.
+Content in the design (attendee names, session titles, times, counts) is placeholder. Stage names, masterclass rooms (Charlie, Merlin, Viper, Iceman, Maverick) and speakers follow the event facts.
 
 ## Brand basics used in the design
 

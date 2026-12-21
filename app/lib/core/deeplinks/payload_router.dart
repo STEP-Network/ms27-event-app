@@ -6,7 +6,6 @@
 /// - `ms27://meet/person/<id>` → `/meet/person/<id>`
 /// - `ms27://meet/chat/<id>` → `/meet/chat/<id>` (person or meeting id)
 /// - `ms27://meet/met` → `/meet/met`
-/// - `ms27://more/map?loc=<loc>` → `/more/map?loc=<loc>`
 /// - `ms27://more/inbox` / `more/settings` / `more/met`
 /// - `ms27://more/requests?lead=<id>` → `/more/requests?lead=<id>`
 /// - `ms27://<tab>` → `/<tab>` for the five tab roots
@@ -16,7 +15,6 @@ abstract final class PayloadRouter {
   static const scheme = 'ms27';
 
   static final _id = RegExp(r'^[A-Za-z0-9_-]{1,64}$');
-  static final _loc = RegExp(r'^[A-Za-z0-9 _.-]{1,64}$');
   static const _tabs = {'program', 'day', 'ticket', 'meet', 'more'};
 
   /// The in-app location for [link], or null when it is not one we know.
@@ -46,10 +44,10 @@ abstract final class PayloadRouter {
         return '/more/requests?lead=${Uri.encodeQueryComponent(lead)}';
       case 2 when tab == 'meet' && segments[1] == 'met':
         return '/meet/met';
+      // The venue map left the app (2026-12-21); an old payload still lands
+      // somewhere sensible instead of being dropped.
       case 2 when tab == 'more' && segments[1] == 'map':
-        final loc = uri.queryParameters['loc'];
-        if (loc == null || loc.isEmpty) return '/more/map';
-        return _loc.hasMatch(loc) ? '/more/map?loc=${Uri.encodeQueryComponent(loc)}' : '/more/map';
+        return '/more';
       case 3 when (tab == 'program' || tab == 'day') && segments[1] == 'session' && _id.hasMatch(segments[2]):
         return '/$tab/session/${segments[2]}';
       case 3 when (tab == 'meet' || tab == 'day') && segments[1] == 'person' && _id.hasMatch(segments[2]):
@@ -76,9 +74,6 @@ abstract final class PayloadRouter {
   }
 
   static String contactLink(String code) => '$scheme://c/$code';
-
-  /// `ms27://more/map?loc=<loc>` for a session location (reminder payloads).
-  static String mapLink(String loc) => '$scheme://more/map?loc=${Uri.encodeQueryComponent(loc)}';
 
   static String sessionLink(String id) => '$scheme://program/session/$id';
 

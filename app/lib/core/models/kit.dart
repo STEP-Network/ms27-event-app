@@ -78,7 +78,7 @@ abstract class KitTemplates with _$KitTemplates {
 
   /// Gradient stops for variant [i]: the template's own colours, else the seed's.
   List<String> gradientFor(int i, KitVariant v) =>
-      v.gradient.length >= 2 ? v.gradient : (gradients.isEmpty ? const ['#1E5AC8', '#5B4DB8', '#A069B4'] : gradients[i % gradients.length]);
+      v.gradient.length >= 2 ? v.gradient : (gradients.isEmpty ? const ['#1E5AC8', '#A069B4'] : gradients[i % gradients.length]);
 
   String accentFor(int i, KitVariant v) => v.accent ?? (accents.isEmpty ? '#F8C9DF' : accents[i % accents.length]);
 

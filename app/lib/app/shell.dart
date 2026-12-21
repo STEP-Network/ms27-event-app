@@ -77,10 +77,17 @@ class AppShell extends ConsumerWidget {
               child: const LeadRequestBar(),
             ),
           Expanded(
-            child: MediaQuery.removePadding(
-              context: context,
-              removeTop: showStrip || showBar,
-              child: navigationShell,
+            // Builder, not the shell's own context: removePadding rebuilds the
+            // MediaQuery FROM the given context, and the shell's sits above the
+            // Scaffold — using it threw away the bar-height bottom padding
+            // extendBody injects, so every tab's last rows hid under the bar
+            // (found by the owner on the new long session pages, 2026-12-22).
+            child: Builder(
+              builder: (body) => MediaQuery.removePadding(
+                context: body,
+                removeTop: showStrip || showBar,
+                child: navigationShell,
+              ),
             ),
           ),
         ],

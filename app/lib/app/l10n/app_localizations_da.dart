@@ -533,6 +533,9 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
+  String get meetingLabel => 'Møde';
+
+  @override
   String get ticketSummitPass => 'Summit-pas';
 
   @override
@@ -1250,6 +1253,11 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String requestSentBody(String time, String place, String firstName) {
     return '$time, $place. Venter på svar fra $firstName.';
+  }
+
+  @override
+  String requestSentBodyNoPlace(Object time, Object firstName) {
+    return '$time. Venter på svar fra $firstName.';
   }
 
   @override

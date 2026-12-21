@@ -18,8 +18,8 @@ abstract class MeetingRepository {
   Stream<MeetingFailure> get failures;
   Stream<List<MeetingLocation>> watchLocations();
 
-  Future<void> request({required String personId, required int startMin, required MeetingLocation location, String note = ''});
-  Future<void> propose({required String meetingId, required int startMin, required MeetingLocation location, String note = ''});
+  Future<void> request({required String personId, required int startMin, MeetingLocation? location, String note = ''});
+  Future<void> propose({required String meetingId, required int startMin, MeetingLocation? location, String note = ''});
   Future<void> accept(String meetingId);
   Future<void> decline(String meetingId);
   Future<void> cancel(String meetingId);

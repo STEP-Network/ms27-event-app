@@ -119,7 +119,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                   children: [
                     MsTag(label: l10n.meetingTag, kind: MsTagKind.meeting),
                     const SizedBox(height: 4),
-                    Text(meeting == null ? l10n.noMeeting : '${meeting.timeLabel}, ${meeting.location}', style: MsText.bold15.copyWith(color: c.tx)),
+                    Text(meeting == null ? l10n.noMeeting : meeting.timeAndPlace, style: MsText.bold15.copyWith(color: c.tx)),
                   ],
                 ),
               ),

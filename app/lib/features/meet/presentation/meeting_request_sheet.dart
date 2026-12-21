@@ -37,11 +37,9 @@ class MeetingRequestSheet extends ConsumerStatefulWidget {
 class _MeetingRequestSheetState extends ConsumerState<MeetingRequestSheet> {
   final _note = TextEditingController();
   MeetingAvailability? _server;
-  LocationAvailability? _tables;
   int? _selected;
   bool _custom = false;
   late int _customTime;
-  String? _locationId;
   CustomTimeCheck _check = const CustomTimeCheck();
   bool _needTime = false;
   bool _initialised = false;
@@ -74,14 +72,12 @@ class _MeetingRequestSheetState extends ConsumerState<MeetingRequestSheet> {
     server: _server,
   );
 
-  /// First free slot preselected, first location (prototype defaults). Runs
-  /// once the day items and locations have arrived.
+  /// First free slot preselected. The event runs without meeting lounges
+  /// (2026-12-21), so there is nothing else to initialise — the note says
+  /// where.
   void _initialise() {
     if (_initialised || !mounted) return;
-    final locations = ref.read(locationsOrSeedProvider);
-    if (locations.isEmpty) return;
     _initialised = true;
-    _locationId ??= locations.first.id;
     final first = _slots(ref.read(dayItemsProvider)).where((s) => s.free).firstOrNull;
     if (first != null) _select(first.startMin);
   }
@@ -90,16 +86,6 @@ class _MeetingRequestSheetState extends ConsumerState<MeetingRequestSheet> {
     setState(() {
       _selected = start;
       _needTime = false;
-    });
-    _loadTables(start);
-  }
-
-  Future<void> _loadTables(int start) async {
-    final t = await ref.read(meetingRepositoryProvider).freeTables(start);
-    if (!mounted || _selected != start) return;
-    setState(() {
-      _tables = t;
-      _locationId = pickLocation(ref.read(locationsOrSeedProvider), t?.freeTables, _locationId);
     });
   }
 
@@ -120,15 +106,12 @@ class _MeetingRequestSheetState extends ConsumerState<MeetingRequestSheet> {
       _selected = check.canSend ? minutes : null;
       _needTime = false;
     });
-    if (check.canSend) _loadTables(minutes);
   }
 
   Future<void> _send() async {
     final l10n = AppLocalizations.of(context);
     final start = _selected;
-    final locations = ref.read(locationsOrSeedProvider);
-    final location = locations.where((l) => l.id == _locationId).firstOrNull;
-    if (start == null || location == null) {
+    if (start == null) {
       setState(() => _needTime = true);
       return;
     }
@@ -136,9 +119,9 @@ class _MeetingRequestSheetState extends ConsumerState<MeetingRequestSheet> {
     final toast = ref.read(toastControllerProvider.notifier);
     Navigator.of(context).pop();
     if (widget.existing != null) {
-      await repo.propose(meetingId: widget.existing!.id, startMin: start, location: location, note: _note.text.trim());
+      await repo.propose(meetingId: widget.existing!.id, startMin: start, note: _note.text.trim());
     } else {
-      await repo.request(personId: widget.person.id, startMin: start, location: location, note: _note.text.trim());
+      await repo.request(personId: widget.person.id, startMin: start, note: _note.text.trim());
     }
     toast.show(l10n.toastRequestSent(widget.person.firstName));
   }
@@ -154,11 +137,10 @@ class _MeetingRequestSheetState extends ConsumerState<MeetingRequestSheet> {
     final l10n = AppLocalizations.of(context);
     final p = widget.person;
     final w = ref.watch(meetingWindowProvider);
-    final locations = ref.watch(locationsOrSeedProvider);
     final dayItems = ref.watch(dayItemsProvider);
     final sessions = ref.watch(sessionsProvider).value ?? const <Session>[];
     ref.watch(suggestedSlotsProvider);
-    if (!_initialised && locations.isNotEmpty) WidgetsBinding.instance.addPostFrameCallback((_) => _initialise());
+    if (!_initialised) WidgetsBinding.instance.addPostFrameCallback((_) => _initialise());
     final slots = _slots(dayItems);
     final warning = _needTime
         ? l10n.chooseATimeFirst
@@ -238,9 +220,6 @@ class _MeetingRequestSheetState extends ConsumerState<MeetingRequestSheet> {
         const SizedBox(height: 8),
         Text(l10n.slotsHint(p.firstName), style: MsText.small.copyWith(color: MsBrand.sheetMuted)),
         if (warning != null) SheetWarning(warning),
-        SheetLabel(l10n.where),
-        LocationPicker(locations: locations, freeTables: _selected == null ? null : _tables?.freeTables, selectedId: _locationId, onSelect: (id) => setState(() => _locationId = id)),
-        Text(l10n.tablesHeldNote, style: MsText.small.copyWith(color: MsBrand.sheetMuted)),
         SheetLabel(l10n.noteLabel, hint: l10n.optional),
         TextField(
           controller: _note,

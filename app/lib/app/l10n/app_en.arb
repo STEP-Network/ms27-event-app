@@ -331,6 +331,7 @@
   },
   "overlaps": "Overlaps",
   "meetingWith": "Meeting, {where}",
+  "meetingLabel": "Meeting",
   "@meetingWith": {
     "placeholders": {
       "where": {
@@ -710,6 +711,13 @@
   "decline": "Decline",
   "requestSent": "Request sent",
   "requestSentBody": "{time}, {place}. Waiting for {firstName} to reply.",
+  "requestSentBodyNoPlace": "{time}. Waiting for {firstName} to reply.",
+  "@requestSentBodyNoPlace": {
+    "placeholders": {
+      "time": {},
+      "firstName": {}
+    }
+  },
   "@requestSentBody": {
     "placeholders": {
       "time": {

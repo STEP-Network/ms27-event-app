@@ -61,7 +61,7 @@ extension DayItemLabels on DayItem {
 
   /// Subtitle in the My day timeline (prototype `dayItems().sub`).
   String subtitleLabel(AppLocalizations l10n, EventLists lists, Session? session, Meeting? meeting) {
-    if (kind == DayItemKind.meeting) return l10n.meetingWith(meeting?.shortLocation ?? '');
+    if (kind == DayItemKind.meeting) { final where = meeting?.shortLocation ?? ''; return where.isEmpty ? l10n.meetingLabel : l10n.meetingWith(where); }
     if (session == null) return subtitle;
     return switch (session.kind) {
       SessionKind.info => session.who,

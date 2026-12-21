@@ -938,6 +938,12 @@ abstract class AppLocalizations {
   /// **'Meeting, {where}'**
   String meetingWith(String where);
 
+  /// No description provided for @meetingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting'**
+  String get meetingLabel;
+
   /// No description provided for @ticketSummitPass.
   ///
   /// In en, this message translates to:
@@ -2173,6 +2179,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{time}, {place}. Waiting for {firstName} to reply.'**
   String requestSentBody(String time, String place, String firstName);
+
+  /// No description provided for @requestSentBodyNoPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'{time}. Waiting for {firstName} to reply.'**
+  String requestSentBodyNoPlace(Object time, Object firstName);
 
   /// No description provided for @inPeopleIMetSince.
   ///

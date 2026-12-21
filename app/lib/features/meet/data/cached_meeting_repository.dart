@@ -42,31 +42,31 @@ class CachedMeetingRepository implements MeetingRepository {
   );
 
   @override
-  Future<void> request({required String personId, required int startMin, required MeetingLocation location, String note = ''}) async {
+  Future<void> request({required String personId, required int startMin, MeetingLocation? location, String note = ''}) async {
     final id = 'local-${const Uuid().v4()}';
     await _db.socialDao.upsertMeeting(
-      Meeting(id: id, personId: personId, direction: MeetingDirection.outgoing, status: MeetingStatus.pending, startMin: startMin, location: location.name, locationId: location.id, note: note, pending: true),
+      Meeting(id: id, personId: personId, direction: MeetingDirection.outgoing, status: MeetingStatus.pending, startMin: startMin, location: location?.name ?? '', locationId: location?.id, note: note, pending: true),
     );
     await _outbox.enqueue(
       method: 'POST',
       path: '/meetings',
-      body: {'recipientId': personId, 'startsAt': Meeting.startsAtIsoFor(startMin), 'locationId': location.id, if (note.isNotEmpty) 'note': note},
+      body: {'recipientId': personId, 'startsAt': Meeting.startsAtIsoFor(startMin), if (location != null) 'locationId': location.id, if (note.isNotEmpty) 'note': note},
       tag: _tag('request', id, personId),
       priority: 1,
     );
   }
 
   @override
-  Future<void> propose({required String meetingId, required int startMin, required MeetingLocation location, String note = ''}) async {
+  Future<void> propose({required String meetingId, required int startMin, MeetingLocation? location, String note = ''}) async {
     final m = await _db.socialDao.getMeeting(meetingId);
     if (m == null) return;
     await _db.socialDao.upsertMeeting(
-      m.copyWith(direction: MeetingDirection.outgoing, status: MeetingStatus.pending, startMin: startMin, location: location.name, locationId: location.id, note: note.isEmpty ? m.note : note, pending: true),
+      m.copyWith(direction: MeetingDirection.outgoing, status: MeetingStatus.pending, startMin: startMin, location: location?.name ?? '', locationId: location?.id, note: note.isEmpty ? m.note : note, pending: true),
     );
     await _outbox.enqueue(
       method: 'POST',
       path: '/meetings/$meetingId/propose',
-      body: {'startsAt': Meeting.startsAtIsoFor(startMin), 'locationId': location.id},
+      body: {'startsAt': Meeting.startsAtIsoFor(startMin), if (location != null) 'locationId': location.id, if (note.isNotEmpty) 'note': note},
       tag: _tag('propose', meetingId, m.personId),
       priority: 1,
     );
@@ -95,13 +95,10 @@ class CachedMeetingRepository implements MeetingRepository {
 
   @override
   Future<void> restore(Meeting meeting) async {
-    if (meeting.status == MeetingStatus.pending && meeting.direction == MeetingDirection.outgoing) {
-      // A pending request can be sent again as-is.
-      await request(personId: meeting.personId, startMin: meeting.startMin, location: MeetingLocation(id: meeting.locationId ?? '', name: meeting.location, tables: 0), note: meeting.note);
-      return;
-    }
-    // The server copy is cancelled for good; ask again so the table is held anew.
-    await request(personId: meeting.personId, startMin: meeting.startMin, location: MeetingLocation(id: meeting.locationId ?? '', name: meeting.location, tables: 0), note: meeting.note);
+    final location = meeting.locationId == null ? null : MeetingLocation(id: meeting.locationId!, name: meeting.location, tables: 0);
+    // The server copy is cancelled for good (or never left this phone);
+    // ask again, re-holding a table only when the meeting had a lounge.
+    await request(personId: meeting.personId, startMin: meeting.startMin, location: location, note: meeting.note);
   }
 
   @override

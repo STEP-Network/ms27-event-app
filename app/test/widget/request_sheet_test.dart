@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:ms27_app/core/data/apis.dart';
 import 'package:ms27_app/core/models/models.dart';
 import 'package:ms27_app/core/widgets/ms_chip.dart';
 import 'package:ms27_app/features/meet/domain/meeting_repository.dart';
@@ -18,14 +18,7 @@ void main() {
   setUp(() {
     repo = _MeetingRepo();
     when(() => repo.availability(any())).thenAnswer((_) async => null);
-    when(() => repo.freeTables(any())).thenAnswer(
-      (i) async => LocationAvailability(
-        startMin: i.positionalArguments.first as int,
-        freeTables: {'loc-1': 4, 'loc-2': (i.positionalArguments.first as int) == 750 ? 0 : 2, 'loc-3': 1},
-        tableCount: const {'loc-1': 12, 'loc-2': 8, 'loc-3': 6},
-      ),
-    );
-    when(() => repo.request(personId: any(named: 'personId'), startMin: any(named: 'startMin'), location: any(named: 'location'), note: any(named: 'note'))).thenAnswer((_) async {});
+    when(() => repo.request(personId: any(named: 'personId'), startMin: any(named: 'startMin'), note: any(named: 'note'))).thenAnswer((_) async {});
   });
 
   // My day: m3 09:40–10:10, booked masterclass 12:15–13:15 so 12:30 clashes with me.
@@ -54,33 +47,24 @@ void main() {
     expect(first.selected, isTrue);
     expect(find.bySemanticsLabel('14:00, they are busy'), findsOneWidget);
     expect(find.bySemanticsLabel('12:30, you are busy'), findsOneWidget);
-    expect(find.text('4 tables free'), findsOneWidget);
+    // No lounges at the event (2026-12-21): the sheet offers no location —
+    // the note carries the "where".
+    expect(find.text('Where'), findsNothing);
+    expect(find.textContaining('tables free'), findsNothing);
     expect(find.textContaining("Struck-out times clash with your day or Mette's"), findsOneWidget);
   });
 
-  testWidgets('a full location is disabled and the selection moves on; Send posts the chosen slot', (tester) async {
+  testWidgets('Send posts the chosen slot and the note — no location anywhere', (tester) async {
     await openSheet(tester);
-    // Select lounge B, then pick 12:30 is disabled; pick 11:15 and make B full by choosing 12:30 via custom.
-    await tester.tap(find.text('Meeting lounge B, expo floor'));
-    await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(MsChip, '11:15'));
     await tester.pumpAndSettle();
-    expect(find.text('2 tables free'), findsOneWidget);
-    await tester.tap(find.text('Other time'));
-    await tester.pumpAndSettle();
-    expect(find.text('Type a time between 08:00 and 18:30'), findsOneWidget);
-    // The picker starts at 13:00 (free for both); drive the time to 12:30 → my masterclass warns, lounge B full.
-    final picker = find.byKey(const ValueKey('customTimePicker'));
-    expect(picker, findsOneWidget);
-    await tester.drag(find.byType(CupertinoDatePicker), const Offset(0, 32));
-    await tester.pumpAndSettle();
-    // Whatever exact minute the drag landed on, the sheet still has a sendable time.
+    await tester.enterText(find.widgetWithText(TextField, 'What would you like to talk about?'), 'See you by the coffee bar?');
     await tester.ensureVisible(find.text('Send request'));
     await tester.tap(find.text('Send request'));
     await tester.pumpAndSettle();
-    final call = verify(() => repo.request(personId: 'p1', startMin: captureAny(named: 'startMin'), location: captureAny(named: 'location'), note: any(named: 'note'))).captured;
-    expect(call.first, isA<int>());
-    expect((call.last as MeetingLocation).id, isNotEmpty);
+    final call = verify(() => repo.request(personId: 'p1', startMin: captureAny(named: 'startMin'), note: captureAny(named: 'note'))).captured;
+    expect(call.first, 11 * 60 + 15);
+    expect(call.last, 'See you by the coffee bar?');
     expect(find.text('Request sent to Mette'), findsOneWidget);
   });
 
@@ -98,7 +82,7 @@ void main() {
       await tester.ensureVisible(find.text('Send request'));
       await tester.tap(find.text('Send request'));
       await tester.pumpAndSettle();
-      verifyNever(() => repo.request(personId: any(named: 'personId'), startMin: any(named: 'startMin'), location: any(named: 'location'), note: any(named: 'note')));
+      verifyNever(() => repo.request(personId: any(named: 'personId'), startMin: any(named: 'startMin'), note: any(named: 'note')));
       expect(find.text('Choose a time first.'), findsOneWidget);
     }
   });

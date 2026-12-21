@@ -104,6 +104,12 @@ abstract class Meeting with _$Meeting {
   }
 
   String get timeLabel => hhmm(startMin);
+
+  bool get hasLocation => location.isNotEmpty;
+
+  /// "14:00, Meeting lounge A" — or just "14:00" at an event without lounges
+  /// (2026-12-21), where the note says where.
+  String get timeAndPlace => hasLocation ? '$timeLabel, $location' : timeLabel;
   int get endMin => startMin + durationMin;
 
   /// Absolute instants (the meeting window is defined on the event day).

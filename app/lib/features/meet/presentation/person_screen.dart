@@ -156,7 +156,12 @@ class _MeetingBlock extends StatelessWidget {
           children: [
             MsTag(label: l10n.meetingConfirmed, kind: MsTagKind.meeting),
             const SizedBox(height: 6),
-            Text('${m.timeLabel}, ${m.location}', style: MsText.bold15.copyWith(color: c.tx)),
+            Text(m.timeAndPlace, style: MsText.bold15.copyWith(color: c.tx)),
+            if (m.note.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text('"${m.note}"', style: MsText.style(size: 14, weight: 400, color: c.mut).copyWith(fontStyle: FontStyle.italic)),
+              ),
             const SizedBox(height: 12),
             Wrap(
               spacing: 8,
@@ -178,7 +183,7 @@ class _MeetingBlock extends StatelessWidget {
           children: [
             Text(l10n.wantsToMeetNamed(person.firstName), style: MsText.bold15.copyWith(color: c.tx)),
             const SizedBox(height: 4),
-            Text('${m.timeLabel}, ${m.location}', style: MsText.body.copyWith(color: c.mut)),
+            Text(m.timeAndPlace, style: MsText.body.copyWith(color: c.mut)),
             if (m.note.isNotEmpty)
               Padding(
                 padding: const EdgeInsets.only(top: 10),
@@ -218,7 +223,7 @@ class _MeetingBlock extends StatelessWidget {
         children: [
           Text(l10n.requestSent, style: MsText.bold15.copyWith(color: c.tx)),
           const SizedBox(height: 4),
-          Text(l10n.requestSentBody(m.timeLabel, m.location, person.firstName), style: MsText.body.copyWith(color: c.mut)),
+          Text(m.hasLocation ? l10n.requestSentBody(m.timeLabel, m.location, person.firstName) : l10n.requestSentBodyNoPlace(m.timeLabel, person.firstName), style: MsText.body.copyWith(color: c.mut)),
         ],
       ),
     );

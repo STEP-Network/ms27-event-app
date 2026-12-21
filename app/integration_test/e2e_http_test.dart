@@ -498,7 +498,7 @@ void main() {
     await _settle(tester, 5);
     await _shot(binding, 'e2e-meet');
 
-    // ---- 9. Request a meeting (slot + the ZZ-TEST-E2E location) ----
+    // ---- 9. Request a meeting (slot + a note; no lounges, 2026-12-21) ----
     // Clear an open meeting between the pair left by an aborted earlier run.
     final mine0 = await me.json('GET', '/meetings');
     for (final m in (mine0['meetings']! as List).cast<Map<Object?, Object?>>()) {
@@ -517,8 +517,10 @@ void main() {
     await tester.tap(find.widgetWithText(MsButton, l10n.requestAMeeting));
     await _waitFor(tester, find.byType(MeetingRequestSheet));
     await _waitFor(tester, find.byType(MsChip));
-    await _waitFor(tester, find.textContaining(_fixturePrefix)); // the ZZ-TEST-E2E location from GET /meeting-locations
     await _settle(tester, 10);
+    // The note is the "where" now — prove it survives the round trip.
+    await tester.enterText(find.descendant(of: find.byType(MeetingRequestSheet), matching: find.byType(TextField)).last, 'E2E: see you by the coffee bar');
+    await _settle(tester, 3);
     await _shot(binding, 'e2e-request');
     final send = find.descendant(of: find.byType(MeetingRequestSheet), matching: find.byType(MsButton)).last;
     await tester.ensureVisible(send);
@@ -529,8 +531,9 @@ void main() {
     final requested = (container.read(meetingsProvider).value ?? const <Meeting>[]).where((m) => m.personId == second.accountId).single;
     expect(requested.id, isNot(startsWith('local-')), reason: 'the server id replaced the optimistic one');
     expect(requested.status, MeetingStatus.pending);
-    expect(requested.tableNo, isNotNull);
-    expect(requested.location, contains(_fixturePrefix));
+    expect(requested.tableNo, isNull, reason: 'no location was sent, so no table was held');
+    expect(requested.location, isEmpty);
+    expect(requested.note, 'E2E: see you by the coffee bar');
     await _settle(tester, 5);
     await _shot(binding, 'e2e-request-sent');
 

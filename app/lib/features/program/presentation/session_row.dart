@@ -16,7 +16,6 @@ import '../../agenda/data/cached_agenda_repository.dart';
 import '../../agenda/presentation/agenda_actions.dart';
 import '../../agenda/presentation/day_providers.dart';
 import '../../content/data/cached_content_repository.dart';
-import '../../profile/data/cached_profile_repository.dart';
 import '../../ratings/data/rating_repository.dart';
 import '../../ratings/presentation/rating_block.dart';
 import '../data/cached_program_repository.dart';
@@ -25,10 +24,9 @@ import 'session_labels.dart';
 /// `.sess.boxed`: one programme row with the kind bar, tags, title, status line and
 /// the add toggle or the Book/Booked/Full pill.
 class SessionRow extends ConsumerWidget {
-  const SessionRow({super.key, required this.session, this.showForYou = true});
+  const SessionRow({super.key, required this.session});
 
   final Session session;
-  final bool showForYou;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -42,10 +40,6 @@ class SessionRow extends ConsumerWidget {
     final agenda = ref.watch(agendaBySessionProvider)[s.id];
     final mine = agenda?.isMine ?? false;
     final waiting = agenda?.kind == AgendaKind.waitlisted;
-    final forYou =
-        showForYou &&
-        ref.watch(myInterestsProvider).isNotEmpty &&
-        s.interests.any(ref.watch(myInterestsProvider).contains);
     final overlaps =
         !mine &&
         !past &&
@@ -165,15 +159,6 @@ class SessionRow extends ConsumerWidget {
                                     label: s.kindLabel(l10n, lists),
                                     kind: s.tagKind,
                                   ),
-                                  if (forYou)
-                                    Text(
-                                      l10n.forYou,
-                                      style: MsText.style(
-                                        size: 11,
-                                        weight: 800,
-                                        color: c.accent,
-                                      ),
-                                    ),
                                 ],
                               ),
                               const SizedBox(height: 3),

@@ -115,7 +115,7 @@ final class FilteredSessionsProvider
   }
 }
 
-String _$filteredSessionsHash() => r'2452403c6081caa54b926e85d3aa18c39bc1697c';
+String _$filteredSessionsHash() => r'67bedb916ddf4715f2fb338a291e6718864f5bcd';
 
 /// Sessions grouped by start instant, in programme order.
 

@@ -58,23 +58,6 @@ void main() {
     expect(find.text('Main sponsor session'), findsNothing);
   });
 
-  testWidgets('"For you" only appears with interests and flags matching rows', (tester) async {
-    await pumpScreen(tester, const ProgramScreen(), overrides: screenOverrides(sessions: sessions));
-    expect(find.text('For you'), findsNothing);
-
-    await pumpScreen(
-      tester,
-      const ProgramScreen(),
-      overrides: screenOverrides(sessions: sessions, profile: const Profile(name: 'Ulrik', onboarded: true, interests: ['data'])),
-    );
-    // Segment label + two flagged rows (m3, b2).
-    expect(find.text('For you'), findsNWidgets(3));
-    await tester.tap(find.text('For you').first);
-    await tester.pumpAndSettle();
-    expect(find.text('Attention is the new currency'), findsOneWidget);
-    expect(find.text('Main sponsor session'), findsNothing);
-    expect(find.textContaining('Matched to Data & measurement'), findsOneWidget);
-  });
 
   testWidgets('search filters by title, speaker and room; empty state offers clear', (tester) async {
     await pumpScreen(tester, const ProgramScreen(), overrides: screenOverrides(sessions: sessions));

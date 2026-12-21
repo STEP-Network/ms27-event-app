@@ -1,14 +1,12 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../../core/logic/for_you.dart';
 import '../../../core/models/models.dart';
 import '../../content/data/cached_content_repository.dart';
-import '../../profile/data/cached_profile_repository.dart';
 import '../data/cached_program_repository.dart';
 
 part 'program_providers.g.dart';
 
-enum ProgramSegment { all, forYou, main, breakouts, masterclass }
+enum ProgramSegment { all, main, breakouts, masterclass }
 
 class ProgramFilter {
   const ProgramFilter({this.segment = ProgramSegment.all, this.track, this.query = ''});
@@ -48,21 +46,19 @@ class ProgramFilterController extends _$ProgramFilterController {
 List<Session> filteredSessions(Ref ref) {
   final all = ref.watch(sessionsProvider).value ?? const <Session>[];
   final f = ref.watch(programFilterControllerProvider);
-  final interests = ref.watch(myInterestsProvider);
   final lists = ref.watch(eventListsProvider).value ?? const EventLists();
   final q = f.query.trim().toLowerCase();
   return [
     for (final s in all)
-      if (_matchesSegment(s, f.segment, interests) &&
+      if (_matchesSegment(s, f.segment) &&
           (f.track == null || s.kind != SessionKind.breakout || s.track == f.track) &&
           (q.isEmpty || '${s.title} ${s.who} ${s.room ?? ''} ${lists.trackName(s.track)}'.toLowerCase().contains(q)))
         s,
   ];
 }
 
-bool _matchesSegment(Session s, ProgramSegment seg, Set<String> interests) => switch (seg) {
+bool _matchesSegment(Session s, ProgramSegment seg) => switch (seg) {
   ProgramSegment.all => true,
-  ProgramSegment.forYou => isForYou(s.interests, interests),
   ProgramSegment.main => s.kind == SessionKind.main,
   ProgramSegment.breakouts => s.kind == SessionKind.breakout,
   ProgramSegment.masterclass => s.kind == SessionKind.masterclass,

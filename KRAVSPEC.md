@@ -180,11 +180,16 @@ After ticket binding, a second onboarding step asks for interests and privacy ch
 - **I work at** (single choice): Advertiser, Agency, Media, Tech / adtech, Other. This drives the directory filters in Meet. If the ticket purchase in ConferenceManager already asks for company type, pre-fill it from there.
 - Interest list (multi-select): Programmatic, Retail media, Data & measurement, AI, Creative & brand, TV & streaming, Publishing, Effectiveness, Audio & podcasts, Out of home. Sessions and attendees carry interest tags maintained in the admin panel.
 - ~~Toggle: "Show me in the attendee list" (directory visibility).~~ **Superseded 2026-12-16 — see §12 "Where lead-sharing consent is asked".** There is no visibility toggle and no standing lead-sharing toggle. Everybody is in the attendee list under the ticket terms; a contact detail is released per stand, at the moment that stand asks (§4.22), or by accepting a meeting.
-- **Done when:** company type drives the Meet filters, chosen interests drive the "For you" filter and suggestions, and per-field visibility (title, company, photo) is respected everywhere (directory, suggestions, exports).
+- **Done when:** company type drives the Meet filters, chosen interests drive the suggestions (the programme "For you" filter was removed 2026-12-21, see §4.12), and per-field visibility (title, company, photo) is respected everywhere (directory, suggestions, exports).
 
 ### 4.12 Recommendations ("For you")
 
-- Program gets a "For you" filter and a "For you" marker on matching sessions.
+> **Superseded in part (2026-12-21, §12):** the programme's "For you" filter and row marker
+> were REMOVED. The organisers decided no session (keynote, breakout or masterclass) will
+> carry interest tags, so the filter was permanently empty. Attendee interests themselves
+> stay, and keep driving the Meet suggestions below.
+
+- ~~Program gets a "For you" filter and a "For you" marker on matching sessions.~~ Removed 2026-12-21.
 - Meet shows "Suggested for you": up to three attendees whom you haven't contacted, ranked by (1) shared interests, (2) sessions both have in My day, and (3) complementary roles (e.g. advertisers and agencies are suggested media owners and the other way round). Speakers and hidden attendees are never suggested.
 - **Directory groups** (Everyone, Advertisers, Agencies, Media, Speakers) come from the attendee's company type (onboarding or ticket data). Speakers are flagged by the organisers in the admin panel.
 - **Done when:** recommendations change when interests change, and neither party of a block, nor anyone an organiser removed from the list, is ever suggested.
@@ -568,6 +573,12 @@ The phasing planned in October 2026. Phases 1–4 are complete; as of 16 Decembe
 If timeline pressure hits, cut in this order: AI-written post texts, 1:1 chat, slides/recordings (can arrive in a post-event update), then live Q&A and polls. **All of these are live feature flags** in `content/feature_flags` (`kitAi`, `chat`, `slides`, `recordings`, `qa`, `polls`, plus `strip` as an emergency brake), read by the app and switchable from the portal in about a minute — no code change, no resubmission. That was only made true on 2026-12-15, when `chat` and `strip` turned out to have no reader at all. Ratings with speaker feedback, reminders, lead scanning, the partner rotation and the ticket/QR, program and masterclass core should not be cut. Note that ratings, NPS and recordings mostly matter after the event, so they can ship in an update released during or just after the event day, as long as the backend is ready.
 
 ## 12. Open decisions for handover
+
+- **2026-12-21 — programme "For you" removed.** The organisers will not tag sessions with
+  interests, so the interest-based programme filter and row marker came out of the app, and
+  the Interests block came off the session editor. Attendee interests and the Meet
+  suggestions are unchanged. `app.session_interests` and the API field remain (empty) for
+  compatibility.
 
 Things to settle with the developer and CEC before or early in the build:
 

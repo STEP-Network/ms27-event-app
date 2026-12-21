@@ -18,7 +18,6 @@ import '../../agenda/presentation/day_providers.dart';
 import '../../content/data/cached_content_repository.dart';
 import '../../content/presentation/app_text.dart';
 import '../../inbox/data/cached_inbox_repository.dart';
-import '../../profile/data/cached_profile_repository.dart';
 import 'program_cards.dart';
 import 'program_providers.dart';
 import 'session_labels.dart';
@@ -49,7 +48,6 @@ class _ProgramScreenState extends ConsumerState<ProgramScreen> {
     final filter = ref.watch(programFilterControllerProvider);
     final ctl = ref.read(programFilterControllerProvider.notifier);
     final lists = ref.watch(eventListsProvider).value ?? const EventLists();
-    final interests = ref.watch(myInterestsProvider);
     final groups = ref.watch(sessionsByStartProvider);
     final unread = ref.watch(inboxUnreadProvider).value ?? 0;
     final nowLabel = ref.watch(nowLabelProvider);
@@ -63,7 +61,6 @@ class _ProgramScreenState extends ConsumerState<ProgramScreen> {
 
     final segments = [
       MsSegment(ProgramSegment.all, l10n.filterAll),
-      if (interests.isNotEmpty) MsSegment(ProgramSegment.forYou, l10n.filterForYou),
       MsSegment(ProgramSegment.main, l10n.filterMain),
       MsSegment(ProgramSegment.breakouts, l10n.filterBreakouts),
       MsSegment(ProgramSegment.masterclass, l10n.filterMasterclass),
@@ -112,12 +109,6 @@ class _ProgramScreenState extends ConsumerState<ProgramScreen> {
                   ),
                 if (filter.segment == ProgramSegment.masterclass)
                   _Note(ref.watch(appTextProvider('program.masterclassNote', l10n.programMasterclassNote))),
-                if (filter.segment == ProgramSegment.forYou)
-                  _Note(
-                    l10n.programForYouNote(interests.map(lists.interestName).join(', ')),
-                    action: l10n.change,
-                    onAction: () => context.go('${Routes.more}/settings'),
-                  ),
                 if (groups.isEmpty) _Empty(query: filter.query, onClear: () {
                   _search.clear();
                   ctl.clearQuery();
@@ -137,7 +128,7 @@ class _ProgramScreenState extends ConsumerState<ProgramScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   sliver: SliverList.builder(
                     itemCount: sessions.length,
-                    itemBuilder: (_, i) => SessionRow(session: sessions[i], showForYou: filter.segment != ProgramSegment.forYou),
+                    itemBuilder: (_, i) => SessionRow(session: sessions[i]),
                   ),
                 ),
               ],
@@ -282,34 +273,16 @@ class _LiveRows extends ConsumerWidget {
 }
 
 class _Note extends StatelessWidget {
-  const _Note(this.text, {this.action, this.onAction});
+  const _Note(this.text);
 
   final String text;
-  final String? action;
-  final VoidCallback? onAction;
 
   @override
   Widget build(BuildContext context) {
     final c = context.ms;
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
-      child: Text.rich(
-        TextSpan(
-          text: text,
-          children: [
-            if (action != null) ...[
-              const TextSpan(text: ' '),
-              WidgetSpan(
-                child: GestureDetector(
-                  onTap: onAction,
-                  child: Text(action!, style: MsText.style(size: 14.5, weight: 700, color: c.accent)),
-                ),
-              ),
-            ],
-          ],
-        ),
-        style: MsText.body.copyWith(color: c.mut),
-      ),
+      child: Text(text, style: MsText.body.copyWith(color: c.mut)),
     );
   }
 }

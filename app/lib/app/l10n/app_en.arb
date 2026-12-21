@@ -25,7 +25,6 @@
   "back": "Back",
   "close": "Close",
   "undo": "Undo",
-  "change": "Change",
   "cancel": "Cancel",
   "remove": "Remove",
   "ok": "OK",
@@ -87,19 +86,10 @@
   "programSearchLabel": "Search the program",
   "clearSearch": "Clear search",
   "filterAll": "All",
-  "filterForYou": "For you",
   "filterMain": "Main",
   "filterBreakouts": "Breakouts",
   "filterMasterclass": "Masterclass",
   "programMasterclassNote": "On the 1st floor, with limited seats. Book to secure your place.",
-  "programForYouNote": "Matched to {interests}.",
-  "@programForYouNote": {
-    "placeholders": {
-      "interests": {
-        "type": "String"
-      }
-    }
-  },
   "programNoMatch": "No sessions match \"{query}\"",
   "@programNoMatch": {
     "placeholders": {
@@ -130,7 +120,6 @@
       }
     }
   },
-  "forYou": "For you",
   "mainStage": "Main Stage",
   "masterclass": "Masterclass",
   "masterclassRoom": "Masterclass, {room}",

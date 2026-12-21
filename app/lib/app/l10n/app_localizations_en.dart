@@ -53,9 +53,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get undo => 'Undo';
 
   @override
-  String get change => 'Change';
-
-  @override
   String get cancel => 'Cancel';
 
   @override
@@ -232,9 +229,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get filterAll => 'All';
 
   @override
-  String get filterForYou => 'For you';
-
-  @override
   String get filterMain => 'Main';
 
   @override
@@ -246,11 +240,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get programMasterclassNote =>
       'On the 1st floor, with limited seats. Book to secure your place.';
-
-  @override
-  String programForYouNote(String interests) {
-    return 'Matched to $interests.';
-  }
 
   @override
   String programNoMatch(String query) {
@@ -276,9 +265,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String liveUntil(String place, String time) {
     return '$place, until $time. Q&A open';
   }
-
-  @override
-  String get forYou => 'For you';
 
   @override
   String get mainStage => 'Main Stage';

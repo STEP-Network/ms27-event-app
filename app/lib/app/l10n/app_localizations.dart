@@ -164,12 +164,6 @@ abstract class AppLocalizations {
   /// **'Undo'**
   String get undo;
 
-  /// No description provided for @change.
-  ///
-  /// In en, this message translates to:
-  /// **'Change'**
-  String get change;
-
   /// No description provided for @cancel.
   ///
   /// In en, this message translates to:
@@ -494,12 +488,6 @@ abstract class AppLocalizations {
   /// **'All'**
   String get filterAll;
 
-  /// No description provided for @filterForYou.
-  ///
-  /// In en, this message translates to:
-  /// **'For you'**
-  String get filterForYou;
-
   /// No description provided for @filterMain.
   ///
   /// In en, this message translates to:
@@ -523,12 +511,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'On the 1st floor, with limited seats. Book to secure your place.'**
   String get programMasterclassNote;
-
-  /// No description provided for @programForYouNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Matched to {interests}.'**
-  String programForYouNote(String interests);
 
   /// No description provided for @programNoMatch.
   ///
@@ -565,12 +547,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{place}, until {time}. Q&A open'**
   String liveUntil(String place, String time);
-
-  /// No description provided for @forYou.
-  ///
-  /// In en, this message translates to:
-  /// **'For you'**
-  String get forYou;
 
   /// No description provided for @mainStage.
   ///

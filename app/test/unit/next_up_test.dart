@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ms27_app/core/clock/event_date.dart';
-import 'package:ms27_app/core/logic/for_you.dart';
 import 'package:ms27_app/core/logic/next_up.dart';
 import 'package:ms27_app/core/logic/time.dart';
 import 'package:ms27_app/core/models/models.dart';
@@ -68,14 +67,4 @@ void main() {
     });
   });
 
-  group('isForYou', () {
-    test('no interests → nothing is for you (falls back to the whole programme)', () {
-      expect(isForYou(['data'], {}), isFalse);
-    });
-
-    test('any shared interest matches', () {
-      expect(isForYou(['data', 'eff'], {'eff'}), isTrue);
-      expect(isForYou(['prog'], {'eff', 'data'}), isFalse);
-    });
-  });
 }

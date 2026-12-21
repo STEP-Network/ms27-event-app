@@ -259,7 +259,6 @@ class SyncEngine {
       _ref.read(directoryRepositoryProvider).refresh,
       _ref.read(contactRepositoryProvider).refresh,
       _ref.read(directoryRepositoryProvider).refreshRecommendations,
-      _ref.read(meetingRepositoryProvider).refreshLocations,
       _ref.read(ratingRepositoryProvider).refresh,
       _ref.read(npsRepositoryProvider).refresh,
       _ref.read(notificationPrefsRepositoryProvider).refresh,

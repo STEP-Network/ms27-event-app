@@ -16,7 +16,6 @@ class MeetingFailure {
 abstract class MeetingRepository {
   Stream<List<Meeting>> watchMeetings();
   Stream<MeetingFailure> get failures;
-  Stream<List<MeetingLocation>> watchLocations();
 
   Future<void> request({required String personId, required int startMin, MeetingLocation? location, String note = ''});
   Future<void> propose({required String meetingId, required int startMin, MeetingLocation? location, String note = ''});
@@ -31,9 +30,6 @@ abstract class MeetingRepository {
   /// `GET /meetings/availability?with=`; null when offline.
   Future<MeetingAvailability?> availability(String personId);
 
-  /// `GET /meeting-locations/availability`; null when offline.
-  Future<LocationAvailability?> freeTables(int startMin);
 
   Future<void> refresh();
-  Future<void> refreshLocations();
 }

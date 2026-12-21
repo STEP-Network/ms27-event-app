@@ -509,7 +509,6 @@ void main() {
       }
     }
     await container.read(meetingRepositoryProvider).refresh();
-    await container.read(meetingRepositoryProvider).refreshLocations();
     unawaited(router.push(Routes.person(second.accountId)));
     await _waitFor(tester, find.byType(PersonScreen));
     await _waitFor(tester, find.widgetWithText(MsButton, l10n.requestAMeeting));

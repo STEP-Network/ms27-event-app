@@ -4,7 +4,6 @@ import 'package:ms27_app/core/data/apis.dart';
 import 'package:ms27_app/core/logic/availability.dart';
 import 'package:ms27_app/core/logic/day_items.dart';
 import 'package:ms27_app/core/logic/time.dart';
-import 'package:ms27_app/core/models/models.dart';
 
 import '../support/pump_app.dart';
 
@@ -56,14 +55,4 @@ void main() {
     });
   });
 
-  group('free tables', () {
-    const locs = [MeetingLocation(id: 'a', name: 'Lounge A', tables: 12), MeetingLocation(id: 'b', name: 'Lounge B', tables: 8), MeetingLocation(id: 'c', name: 'Coffee bar', tables: 6)];
-
-    test('keeps the current location while it has a table, else the first free one, null when all full', () {
-      expect(pickLocation(locs, {'a': 3, 'b': 0, 'c': 2}, 'a'), 'a');
-      expect(pickLocation(locs, {'a': 0, 'b': 0, 'c': 2}, 'a'), 'c');
-      expect(pickLocation(locs, {'a': 0, 'b': 0, 'c': 0}, 'a'), isNull);
-      expect(pickLocation(locs, null, 'zzz'), 'a');
-    });
-  });
 }

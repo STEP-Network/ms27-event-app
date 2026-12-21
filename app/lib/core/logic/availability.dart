@@ -81,11 +81,3 @@ CustomTimeCheck checkCustomTime({
   return const CustomTimeCheck();
 }
 
-/// Keeps [currentId] when it still has a free table, otherwise the first
-/// location that does (prototype `refreshLoc`); null when everything is full.
-String? pickLocation(List<MeetingLocation> locations, Map<String, int>? freeTables, String? currentId) {
-  bool free(MeetingLocation l) => freeTables == null || (freeTables[l.id] ?? l.tables) > 0;
-  final current = locations.where((l) => l.id == currentId).firstOrNull;
-  if (current != null && free(current)) return current.id;
-  return locations.where(free).firstOrNull?.id;
-}

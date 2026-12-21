@@ -20,7 +20,7 @@ Fanerne er på engelsk; vejledningen her er ikke.
 | Booke en plads på en masterclass, eller komme på venteliste | **Masterclasses** |
 | Se de andre deltagere og søge efter dem | *automatisk — alle er på listen* |
 | Få forslag til hvem hun bør møde | **Content** → *Lists* (interesser) |
-| Bede om et 1:1-møde i en lounge | **Meeting lounges** |
+| Bede om et 1:1-møde (tid + en lille besked — ingen mødesteder, fjernet 21. dec) | — |
 | Skrive med en, hun har et aftalt møde med | **Content** → Feature flags (slå chatten fra) |
 | Udveksle kontakt ved at scanne hinanden | *automatisk* |
 | Finde rundt på stedet | **Venue map** |
@@ -92,9 +92,6 @@ betyder noget — "venter" er den eneste, nogen kan gøre noget ved.
 **Partners** — sponsorerne, som appen viser dem. Hvilken overskrift en sponsor står under, kommer
 fra den pakke, de har købt. I sætter beskrivelse, standnummer, logoer, og om de må sende beskeder
 og scanne leads. Knappen *Strip slots* fører til bjælken.
-
-**Meeting lounges** — de lounger, deltagerne kan booke et møde i. **Uden mindst én lounge kan
-ingen bede om et møde overhovedet.**
 
 **Venue map** — plantegningen. Læg et billede af hver etage op, og tegn en kasse om hvert lokale,
 hver stand og hver lounge.
@@ -225,8 +222,6 @@ ikke i appen, for appen viser det navn, der står i portalen. Den slags omdøbni
 *Opdateret 17. december 2026, efter en gennemgang af både app og portal. Alt opdigtet er fjernet —
 det her er ægte huller.*
 
-- **Mødelokaler under Meeting lounges.** Listen er tom, og indtil der står ét lokale, **kan ingen
-  bede om et møde**.
 - **Telefonnummeret til helpdesken.** Der stod et opdigtet nummer som et trykbart link; det er
   fjernet, og rækken siger nu bare, hvor man finder teamet. Kommer der et rigtigt nummer, skrives
   det ind under **Content → Practical info**.

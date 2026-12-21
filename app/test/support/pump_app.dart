@@ -166,7 +166,6 @@ List<Override> screenOverrides({
     inboxItemsProvider.overrideWith((_) => Stream.value(inbox)),
     inboxUnreadProvider.overrideWith((_) => Stream.value(inbox.where((i) => !i.read).length)),
     serverRecommendationsProvider.overrideWith((_) => Stream.value(recommendations)),
-    meetingLocationsProvider.overrideWith((_) => Stream.value(const <MeetingLocation>[])),
     eventConfigDocProvider.overrideWith((_) => Stream.value(testEventConfig)),
     featureFlagsDocProvider.overrideWith((_) => Stream.value(flags)),
     // The kit card reads shared_preferences; screens under test never show it.

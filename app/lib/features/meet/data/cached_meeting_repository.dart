@@ -9,7 +9,6 @@ import '../../../core/data/apis.dart';
 import '../../../core/db/app_database.dart';
 import '../../../core/models/models.dart';
 import '../../../core/outbox/outbox_worker.dart';
-import '../../content/data/cached_content_repository.dart';
 import '../domain/meeting_repository.dart';
 
 part 'cached_meeting_repository.g.dart';
@@ -37,10 +36,6 @@ class CachedMeetingRepository implements MeetingRepository {
   Stream<MeetingFailure> get failures => _failures.stream;
 
   @override
-  Stream<List<MeetingLocation>> watchLocations() => _db.contentDao.watchDoc(locationsDocKey).map(
-    (d) => [for (final j in (d?['locations'] as List?) ?? const []) MeetingLocation.fromJson((j! as Map).cast<String, Object?>())],
-  );
-
   @override
   Future<void> request({required String personId, required int startMin, MeetingLocation? location, String note = ''}) async {
     final id = 'local-${const Uuid().v4()}';
@@ -112,27 +107,10 @@ class CachedMeetingRepository implements MeetingRepository {
   }
 
   @override
-  Future<LocationAvailability?> freeTables(int startMin) async {
-    try {
-      return await _api.fetchLocationAvailability(startMin: startMin);
-    } catch (e) {
-      debugPrint('table availability unavailable: $e');
-      return null;
-    }
-  }
-
-  @override
   Future<void> refresh() async {
     final server = await _api.fetchMeetings();
     await _db.socialDao.upsertPeople([for (final m in server) if (m.otherParty != null) m.otherParty!]);
     await _db.socialDao.replaceMeetings([for (final m in server) if (m.status.isOpen) m]);
-  }
-
-  @override
-  Future<void> refreshLocations() async {
-    final locations = await _api.fetchLocations();
-    if (locations.isEmpty) return;
-    await _db.contentDao.putDoc(locationsDocKey, {'locations': [for (final l in locations) l.toJson()]});
   }
 
   Future<void> _onComplete(OutboxRow row, OutboxResult result) async {
@@ -192,14 +170,3 @@ Map<String, Meeting> meetingByPerson(Ref ref) => {
     if (m.status.isOpen) m.personId: m,
 };
 
-/// Meeting locations: the server's list, else the seed's.
-@Riverpod(keepAlive: true)
-Stream<List<MeetingLocation>> meetingLocations(Ref ref) => ref.watch(meetingRepositoryProvider).watchLocations();
-
-/// The server's locations until cached, else the seed's from the lists document.
-@riverpod
-List<MeetingLocation> locationsOrSeed(Ref ref) {
-  final server = ref.watch(meetingLocationsProvider).value ?? const <MeetingLocation>[];
-  if (server.isNotEmpty) return server;
-  return (ref.watch(eventListsProvider).value ?? const EventLists()).locations;
-}

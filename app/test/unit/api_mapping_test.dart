@@ -135,10 +135,10 @@ void main() {
       expect(p.remindersOn, isFalse);
       expect(p.kitLanguage, 'da');
       expect((p.showTitle, p.showCompany, p.showPhoto), (true, true, true));
-      expect((p.showWorkType, p.showInterests), (true, true), reason: 'absent keys count as shown, as they did before the switches existed');
-      final hidden = Profile.fromAccount({...account, 'fieldVisibility': {'title': false, 'photo': false, 'interests': false}});
+      expect(p.showWorkType, isTrue, reason: 'absent keys count as shown, as they did before the switches existed');
+      final hidden = Profile.fromAccount({...account, 'fieldVisibility': {'title': false, 'photo': false}});
       expect((hidden.showTitle, hidden.showCompany, hidden.showPhoto), (false, true, false), reason: 'an absent key counts as shown');
-      expect((hidden.showWorkType, hidden.showInterests), (true, false));
+      expect(hidden.showWorkType, isTrue);
       expect(Profile.fromAccount({...account, 'fieldVisibility': 'nope'}).showTitle, isTrue);
       // No `directoryVisible` (2026-12-16): the server ignores it, because
       // being in the attendee list is covered by the ticket terms and taking
@@ -149,15 +149,12 @@ void main() {
         'title': 'Head of Product',
         'company': 'STEP Network',
         'workType': 'pub',
-        'interests': ['data'],
-        'fieldVisibility': {'title': true, 'company': true, 'photo': true, 'workType': true, 'interests': true},
+        'fieldVisibility': {'title': true, 'company': true, 'photo': true, 'workType': true},
       });
       expect(p.samePatchAs(p.copyWith(visible: true)), isTrue, reason: 'it no longer reaches the server, so it cannot trigger a patch');
       expect(p.samePatchAs(p.copyWith(remindersOn: true)), isTrue);
-      expect(p.samePatchAs(p.copyWith(interests: ['prog'])), isFalse);
       expect(p.samePatchAs(p.copyWith(showPhoto: false)), isFalse, reason: 'per-field visibility reaches the server');
       expect(p.samePatchAs(p.copyWith(showWorkType: false)), isFalse);
-      expect(p.samePatchAs(p.copyWith(showInterests: false)), isFalse);
     });
 
     test('the notice record comes back from /me, so a reinstall is not asked again', () {
@@ -235,7 +232,6 @@ void main() {
       base: testLists,
       locale: 'da',
     );
-    expect(lists.interests.map((i) => i.id), ['data', 'prog']);
     expect(lists.workTypes.single.label, 'Annoncør');
     expect(lists.ratingTags, ['Inspirerende']);
     expect(lists.tracks, testLists.tracks);

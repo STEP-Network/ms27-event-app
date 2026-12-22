@@ -12,9 +12,6 @@ _Person _$PersonFromJson(Map<String, dynamic> json) => _Person(
   role: json['role'] as String,
   group: json['group'] as String,
   colorHex: json['colorHex'] as String,
-  interests:
-      (json['interests'] as List<dynamic>?)?.map((e) => e as String).toList() ??
-      const <String>[],
   busyMinutes:
       (json['busyMinutes'] as List<dynamic>?)
           ?.map((e) => (e as num).toInt())
@@ -39,7 +36,6 @@ Map<String, dynamic> _$PersonToJson(_Person instance) => <String, dynamic>{
   'role': instance.role,
   'group': instance.group,
   'colorHex': instance.colorHex,
-  'interests': instance.interests,
   'busyMinutes': instance.busyMinutes,
   'sharedSessionIds': instance.sharedSessionIds,
   'directoryVisible': instance.directoryVisible,

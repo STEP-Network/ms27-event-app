@@ -13,7 +13,6 @@ import '../../../core/models/models.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../contacts/data/cached_contact_repository.dart';
 import '../../content/data/cached_content_repository.dart';
-import '../../profile/data/cached_profile_repository.dart';
 import '../../program/data/cached_program_repository.dart';
 import '../../program/presentation/session_row.dart';
 import '../../safety/presentation/report_sheet.dart';
@@ -21,7 +20,7 @@ import '../data/cached_directory_repository.dart';
 import '../data/cached_meeting_repository.dart';
 import 'meeting_actions.dart';
 
-/// vPerson: avatar, name, role, interest chips (shared ones highlighted), the
+/// vPerson: avatar, name, role, the
 /// meeting block in its four states and the People I met line.
 class PersonScreen extends ConsumerWidget {
   const PersonScreen({super.key, required this.id});
@@ -48,8 +47,6 @@ class PersonScreen extends ConsumerWidget {
       );
     }
     final p = person;
-    final lists = ref.watch(eventListsProvider).value ?? const EventLists();
-    final mine = ref.watch(myInterestsProvider);
     final meeting = ref.watch(meetingByPersonProvider)[p.id];
     final contact = ref.watch(contactsByIdProvider)[p.id];
     final actions = MeetingActions(ref, l10n);
@@ -83,16 +80,6 @@ class PersonScreen extends ConsumerWidget {
                   Text(p.name, textAlign: TextAlign.center, style: MsText.display.copyWith(fontSize: 24, color: c.tx)),
                   const SizedBox(height: 4),
                   Text(p.role, textAlign: TextAlign.center, style: MsText.body.copyWith(color: c.mut)),
-                  if (p.interests.isNotEmpty)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 12),
-                      child: MsChipWrap(
-                        alignment: WrapAlignment.center,
-                        children: [
-                          for (final i in p.interests) MsChip(label: lists.interestName(i), textColor: mine.contains(i) ? c.accent : null),
-                        ],
-                      ),
-                    ),
                 ],
               ),
             ),

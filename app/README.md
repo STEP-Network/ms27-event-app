@@ -130,7 +130,7 @@ over a local file server (`E2E_HANDOFF_PORT`, default 3301, `--dart-define=E2E_C
 which case that sign-in goes through the repository rather than the email step.
 
 The flow (screenshots `e2e-*.png` and `drive.log` in the out dir): onboard by email + code → setup
-(work type, interests, visible on) → programme from the API (its own three fixture sessions, plus whatever the real programme holds) → add a session → book a
+(work type) → programme from the API (its own three fixture sessions, plus whatever the real programme holds) → add a session → book a
 masterclass (`/availability` moves) → My day → Ticket (server QR payload) → Meet lists the second
 account (signed in by the test with `POST /auth/verify`, opted in via `PATCH /me`) → meeting request
 (slot + the fixture location) → accepted from the second session → chat both ways → contact scan with

@@ -3509,7 +3509,7 @@ abstract class AppLocalizations {
   /// No description provided for @consentProfileBody.
   ///
   /// In en, this message translates to:
-  /// **'Your photo, what you work with and your interests are on your card only because you put them there. Each has its own switch under More → Settings.'**
+  /// **'Your photo and what you work with are on your card only because you put them there. Each has its own switch under More → Settings.'**
   String get consentProfileBody;
 
   /// No description provided for @consentLeadsBody.

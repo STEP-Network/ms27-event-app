@@ -186,16 +186,16 @@ String _$serverRecommendationsHash() =>
     r'95071f9d45d29c82d3438f8e199486c835e9abc1';
 
 /// "Suggested for you": the server's list stays authoritative whenever it has
-/// one; offline the same scorer runs locally (shared interests, shared My-day
-/// sessions, complementary work type — max 3, never speakers, hidden profiles,
+/// one; offline the same scorer runs locally (shared My-day sessions,
+/// complementary work type — max 3, never speakers, hidden profiles,
 /// contacts already met or anyone with an open meeting).
 
 @ProviderFor(recommendations)
 final recommendationsProvider = RecommendationsProvider._();
 
 /// "Suggested for you": the server's list stays authoritative whenever it has
-/// one; offline the same scorer runs locally (shared interests, shared My-day
-/// sessions, complementary work type — max 3, never speakers, hidden profiles,
+/// one; offline the same scorer runs locally (shared My-day sessions,
+/// complementary work type — max 3, never speakers, hidden profiles,
 /// contacts already met or anyone with an open meeting).
 
 final class RecommendationsProvider
@@ -207,8 +207,8 @@ final class RecommendationsProvider
         >
     with $Provider<List<Recommendation>> {
   /// "Suggested for you": the server's list stays authoritative whenever it has
-  /// one; offline the same scorer runs locally (shared interests, shared My-day
-  /// sessions, complementary work type — max 3, never speakers, hidden profiles,
+  /// one; offline the same scorer runs locally (shared My-day sessions,
+  /// complementary work type — max 3, never speakers, hidden profiles,
   /// contacts already met or anyone with an open meeting).
   RecommendationsProvider._()
     : super(
@@ -244,4 +244,4 @@ final class RecommendationsProvider
   }
 }
 
-String _$recommendationsHash() => r'96daa3db6af31a5fa4518ca1508c261b7773115b';
+String _$recommendationsHash() => r'429ce3e41abb4cea79c00697668003835f683eb1';

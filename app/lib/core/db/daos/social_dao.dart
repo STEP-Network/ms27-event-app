@@ -63,7 +63,6 @@ class SocialDao extends DatabaseAccessor<AppDatabase> with _$SocialDaoMixin {
     role: r.role,
     group: r.groupId,
     colorHex: r.colorHex,
-    interests: (jsonDecode(r.interestsJson) as List).cast<String>(),
     busyMinutes: (jsonDecode(r.busyJson) as List).cast<int>(),
     photoUrl: r.photoUrl,
     title: r.title,
@@ -77,7 +76,7 @@ class SocialDao extends DatabaseAccessor<AppDatabase> with _$SocialDaoMixin {
     role: p.role,
     groupId: p.group,
     colorHex: p.colorHex,
-    interestsJson: Value(jsonEncode(p.interests)),
+    interestsJson: const Value('[]'),
     busyJson: Value(jsonEncode(p.busyMinutes)),
     photoUrl: Value(p.photoUrl),
     title: Value(p.title),
@@ -91,7 +90,7 @@ class SocialDao extends DatabaseAccessor<AppDatabase> with _$SocialDaoMixin {
       (select(recommendations)..orderBy([(t) => OrderingTerm.asc(t.rank)])).watch().map(
         (rows) => [
           for (final r in rows)
-            Recommendation(personId: r.personId, sharedInterests: (jsonDecode(r.reasonJson) as List).cast<String>(), score: r.score),
+            Recommendation(personId: r.personId, score: r.score),
         ],
       );
 
@@ -100,7 +99,7 @@ class SocialDao extends DatabaseAccessor<AppDatabase> with _$SocialDaoMixin {
     await batch((b) {
       b.insertAll(recommendations, [
         for (final (i, r) in items.indexed)
-          RecommendationsCompanion.insert(personId: r.personId, reasonJson: Value(jsonEncode(r.sharedInterests)), score: Value(r.score), rank: i),
+          RecommendationsCompanion.insert(personId: r.personId, reasonJson: const Value('[]'), score: Value(r.score), rank: i),
       ]);
     });
   });

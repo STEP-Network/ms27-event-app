@@ -29,8 +29,8 @@ import '../support/pump_app.dart';
 void main() {
   final sessions = [
     makeSession('m1', '09:00', '09:30', title: 'Welcome to Media Summit', who: 'Hosts'),
-    makeSession('m3', '09:40', '10:10', title: 'Attention is the new currency', who: 'Karen Nelson-Field', interests: ['data']),
-    makeSession('b2', '10:30', '11:00', kind: SessionKind.breakout, title: 'Retail media', track: 'pm', interests: ['retail']),
+    makeSession('m3', '09:40', '10:10', title: 'Attention is the new currency', who: 'Karen Nelson-Field'),
+    makeSession('b2', '10:30', '11:00', kind: SessionKind.breakout, title: 'Retail media', track: 'pm'),
     makeSession('mc2', '11:15', '12:15', kind: SessionKind.masterclass, title: 'Attention metrics in practice', room: 'Charlie', capacity: 49, base: 37),
   ];
   const agenda = [AgendaItem(sessionId: 'm1', kind: AgendaKind.added), AgendaItem(sessionId: 'm3', kind: AgendaKind.added)];
@@ -42,7 +42,7 @@ void main() {
       agenda: items,
       availability: {'mc2': const MasterclassAvailability(sessionId: 'mc2', capacity: 49, bookedByOthers: 37)},
       people: testPeople,
-      profile: const Profile(name: 'Ulrik Kristensen', company: 'STEP Network', onboarded: true, interests: ['data']),
+      profile: const Profile(name: 'Ulrik Kristensen', company: 'STEP Network', onboarded: true),
       // So the Blocked people screen has a row — and therefore an Unblock
       // button — for the audit to look at.
       blocked: [BlockedPerson(accountId: 'p1', name: 'Mette Holm', company: 'DR', blockedAt: DateTime(2027))],

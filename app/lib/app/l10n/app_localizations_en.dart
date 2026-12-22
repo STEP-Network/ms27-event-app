@@ -2052,7 +2052,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get consentProfileBody =>
-      'Your photo, what you work with and your interests are on your card only because you put them there. Each has its own switch under More → Settings.';
+      'Your photo and what you work with are on your card only because you put them there. Each has its own switch under More → Settings.';
 
   @override
   String get consentLeadsBody =>

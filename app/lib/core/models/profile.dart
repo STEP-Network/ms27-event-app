@@ -4,7 +4,7 @@ part 'profile.freezed.dart';
 part 'profile.g.dart';
 
 /// The attendee's own profile and preferences (prototype `st.profile` + `work`,
-/// `interests`, `visible`, `remind`, `onboarded`).
+/// `visible`, `remind`, `onboarded`).
 @freezed
 abstract class Profile with _$Profile {
   const Profile._();
@@ -15,19 +15,17 @@ abstract class Profile with _$Profile {
     @Default('') String company,
     String? photoUrl,
     @Default('') String workType,
-    @Default(<String>[]) List<String> interests,
     @Default(true) bool visible,
     @Default(true) bool showTitle,
     @Default(true) bool showCompany,
     @Default(true) bool showPhoto,
-    /// Her trade and her interests on the directory card (2026-12-17). The
-    /// ticket text covers name, company and title and says "ikke andre
-    /// oplysninger fra tilmeldingen" — these two are not from the
-    /// registration, she typed them into the app, so they are hers to take
-    /// back. Default shown: they are shown today, and the switch is there so
-    /// she can choose, not so we choose for her.
+    /// Her trade on the directory card (2026-12-17). The ticket text covers
+    /// name, company and title and says "ikke andre oplysninger fra
+    /// tilmeldingen" — the trade is not from the registration, she typed it
+    /// into the app, so it is hers to take back. Default shown: it is shown
+    /// today, and the switch is there so she can choose, not so we choose
+    /// for her. (Interests left the app on 2026-12-22.)
     @Default(true) bool showWorkType,
-    @Default(true) bool showInterests,
     @Default(true) bool remindersOn,
     @Default(false) bool onboarded,
     @Default('en') String kitLanguage,
@@ -61,13 +59,11 @@ abstract class Profile with _$Profile {
       company: (account['company'] as String?) ?? '',
       photoUrl: account['photoUrl'] as String?,
       workType: (account['workType'] as String?) ?? '',
-      interests: ((account['interests'] as List?) ?? const []).cast<String>(),
       visible: account['directoryVisible'] == true,
       showTitle: fields['title'] != false,
       showCompany: fields['company'] != false,
       showPhoto: fields['photo'] != false,
       showWorkType: fields['workType'] != false,
-      showInterests: fields['interests'] != false,
       remindersOn: prefs == null || prefs['reminders'] != false,
       onboarded: onboarded,
       // `consentAnsweredAt` is the server's name for the directory stamp: the
@@ -92,12 +88,11 @@ abstract class Profile with _$Profile {
     'title': title.isEmpty ? null : title,
     'company': company.isEmpty ? null : company,
     'workType': workType.isEmpty ? null : workType,
-    'interests': interests,
     // `directoryVisible` is deliberately absent (2026-12-16). Being in the
     // attendee list is covered by the ticket terms and taking somebody out
     // is an organiser action, so the server ignores the field — sending it
     // anyway only kept a dead value travelling on every profile save.
-    'fieldVisibility': {'title': showTitle, 'company': showCompany, 'photo': showPhoto, 'workType': showWorkType, 'interests': showInterests},
+    'fieldVisibility': {'title': showTitle, 'company': showCompany, 'photo': showPhoto, 'workType': showWorkType},
   };
 
   /// Fields that reach the server through `PATCH /me`; a change in any of them
@@ -110,9 +105,7 @@ abstract class Profile with _$Profile {
       showTitle == other.showTitle &&
       showCompany == other.showCompany &&
       showPhoto == other.showPhoto &&
-      showWorkType == other.showWorkType &&
-      showInterests == other.showInterests &&
-      interests.join(',') == other.interests.join(',');
+      showWorkType == other.showWorkType;
 }
 
 /// A bound ticket session. The bearer token itself lives in secure storage, never in

@@ -19,7 +19,7 @@ Fanerne er på engelsk; vejledningen her er ikke.
 | Lægge sessioner i sit eget program og få en påmindelse 10 min før | **Programme** (påmindelsens længde: **Content** → Event config) |
 | Booke en plads på en masterclass, eller komme på venteliste | **Masterclasses** |
 | Se de andre deltagere og søge efter dem | *automatisk — alle er på listen* |
-| Få forslag til hvem hun bør møde | **Content** → *Lists* (interesser) |
+| Få forslag til hvem hun bør møde (fælles sessioner + modsat branche; interesser fjernet 22. dec) | — |
 | Bede om et 1:1-møde (tid + en lille besked — ingen mødesteder, fjernet 21. dec) | — |
 | Skrive med en, hun har et aftalt møde med | **Content** → Feature flags (slå chatten fra) |
 | Udveksle kontakt ved at scanne hinanden | *automatisk* |
@@ -230,7 +230,7 @@ det her er ægte huller.*
   *sponsor*", fordi der ikke findes rigtige titler endnu — hverken på Monday-tavlen eller på
   hjemmesiden. De skrives ind under **Programme**.
 - **Én taler mangler en bio.**
-- **Dansk oversættelse** af 25 listepunkter (interesser, brancher, bedømmelsesord, hurtige svar) og
+- **Dansk oversættelse** af 15 listepunkter (brancher, bedømmelsesord, hurtige svar — interesselisten udgik 22. dec) og
   af det ene scenenavn. Appens egne tekster og det rigtige program **er** oversat.
 - **Sponsorlogoer** i både en lys og en mørk udgave, plus standnumre.
 - **De solgte masterclasses og breakouts skal udgives**, når de er klar. En kladde er usynlig.

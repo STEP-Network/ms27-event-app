@@ -42,11 +42,6 @@ _EventLists _$EventListsFromJson(Map<String, dynamic> json) => _EventLists(
           ?.map((e) => LabelledId.fromJson(e as Map<String, dynamic>))
           .toList() ??
       const <LabelledId>[],
-  interests:
-      (json['interests'] as List<dynamic>?)
-          ?.map((e) => LabelledId.fromJson(e as Map<String, dynamic>))
-          .toList() ??
-      const <LabelledId>[],
   groups:
       (json['groups'] as List<dynamic>?)
           ?.map((e) => LabelledId.fromJson(e as Map<String, dynamic>))
@@ -87,7 +82,6 @@ _EventLists _$EventListsFromJson(Map<String, dynamic> json) => _EventLists(
 Map<String, dynamic> _$EventListsToJson(_EventLists instance) =>
     <String, dynamic>{
       'tracks': instance.tracks,
-      'interests': instance.interests,
       'groups': instance.groups,
       'workTypes': instance.workTypes,
       'ratingTags': instance.ratingTags,

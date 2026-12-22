@@ -83,7 +83,6 @@ Session makeSession(
 
 const testLists = EventLists(
   tracks: [LabelledId(id: 'pm', label: 'Insights, Growth & Innovation'), LabelledId(id: 'dt', label: 'Data, Tech & Measurement')],
-  interests: [LabelledId(id: 'data', label: 'Data & measurement'), LabelledId(id: 'prog', label: 'Programmatic'), LabelledId(id: 'retail', label: 'Retail media')],
   workTypes: [LabelledId(id: 'adv', label: 'Advertiser')],
   groups: [LabelledId(id: 'all', label: 'Everyone'), LabelledId(id: 'adv', label: 'Advertisers'), LabelledId(id: 'agency', label: 'Agencies'), LabelledId(id: 'speaker', label: 'Speakers')],
   quickReplies: ['On my way', 'Running 5 min late', "I'm at the table"],
@@ -97,11 +96,11 @@ const testLists = EventLists(
 
 /// The prototype's people the social tests use.
 const testPeople = [
-  Person(id: 'p1', name: 'Mette Holm', role: 'Head of Media, Carat', group: 'agency', colorHex: '#1E5AC8', interests: ['prog', 'data'], busyMinutes: [840], title: 'Head of Media', company: 'Carat'),
-  Person(id: 'p2', name: 'Jonas Sørensen', role: 'CMO, Nordic Retail Group', group: 'adv', colorHex: '#A069B4', interests: ['retail', 'eff'], busyMinutes: [645, 900]),
-  Person(id: 'p3', name: 'Daniel Knapp', role: 'Chief Economist, IAB Europe', group: 'speaker', colorHex: '#3E7F72', interests: ['pub'], busyMinutes: [675]),
-  Person(id: 'p4', name: 'Line Andersen', role: 'Programmatic Lead, Mindshare', group: 'agency', colorHex: '#6C4796', interests: ['prog', 'ai'], busyMinutes: [675, 975]),
-  Person(id: 'p9', name: 'Camilla Friis', role: 'Head of Digital, Matas', group: 'adv', colorHex: '#3E7F72', interests: ['retail', 'data'], busyMinutes: [975]),
+  Person(id: 'p1', name: 'Mette Holm', role: 'Head of Media, Carat', group: 'agency', colorHex: '#1E5AC8', busyMinutes: [840], title: 'Head of Media', company: 'Carat'),
+  Person(id: 'p2', name: 'Jonas Sørensen', role: 'CMO, Nordic Retail Group', group: 'adv', colorHex: '#A069B4', busyMinutes: [645, 900]),
+  Person(id: 'p3', name: 'Daniel Knapp', role: 'Chief Economist, IAB Europe', group: 'speaker', colorHex: '#3E7F72', busyMinutes: [675]),
+  Person(id: 'p4', name: 'Line Andersen', role: 'Programmatic Lead, Mindshare', group: 'agency', colorHex: '#6C4796', busyMinutes: [675, 975]),
+  Person(id: 'p9', name: 'Camilla Friis', role: 'Head of Digital, Matas', group: 'adv', colorHex: '#3E7F72', busyMinutes: [975]),
 ];
 
 const testEventConfig = <String, Object?>{

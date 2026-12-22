@@ -28,7 +28,7 @@ void main() {
     expect(find.textContaining("You're hidden"), findsNothing);
   });
 
-  testWidgets('an organiser-hidden profile is told so; interests bring suggestions without speakers or open meetings', (tester) async {
+  testWidgets('an organiser-hidden profile is told so; a complementary trade brings suggestions without speakers or open meetings', (tester) async {
     await pumpScreen(
       tester,
       const MeetScreen(),
@@ -36,7 +36,7 @@ void main() {
         sessions: const [],
         people: testPeople,
         meetings: meetings,
-        profile: const Profile(name: 'Ulrik', onboarded: true, visible: false, interests: ['data', 'retail']),
+        profile: const Profile(name: 'Ulrik', onboarded: true, visible: false, workType: 'adv'),
       ),
     );
     // Out of the list means an organiser took her out — it is not a switch
@@ -44,9 +44,11 @@ void main() {
     expect(find.textContaining('taken you out of the attendee list'), findsOneWidget);
     expect(find.text('Change'), findsNothing);
     expect(find.text('Suggested for you'), findsOneWidget);
-    // p1 (data) is suggested; p9 has an open meeting and p3 is a speaker.
-    expect(find.text('Data & measurement'), findsOneWidget);
-    expect(find.text('Retail media'), findsNothing);
+    // An advertiser is matched with the agency side: p4 (p1 is already a
+    // saved contact, p3 is a speaker, and p9's adv side is not
+    // complementary). Interests stopped being a reason on 2026-12-22.
+    expect(find.text('Works in agency'), findsOneWidget);
+    expect(find.textContaining('Data & measurement'), findsNothing);
   });
 
   testWidgets('group chips and search narrow the list; empty state names the query', (tester) async {

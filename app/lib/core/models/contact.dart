@@ -46,7 +46,6 @@ abstract class Recommendation with _$Recommendation {
 
   const factory Recommendation({
     required String personId,
-    @Default(<String>[]) List<String> sharedInterests,
     @Default(0) int sharedSessions,
     String? complementaryWorkType,
     @Default(0) int score,
@@ -55,14 +54,15 @@ abstract class Recommendation with _$Recommendation {
 
   factory Recommendation.fromJson(Map<String, Object?> json) => _$RecommendationFromJson(json);
 
-  /// `{person, score, reasons: [{kind: interests, slugs} | {kind: sessions, count} | {kind: role, theirs}]}`.
+  /// `{person, score, reasons: [{kind: sessions, count} | {kind: role, theirs}]}`
+  /// — an `interests` reason from an older server is ignored (feature removed
+  /// 2026-12-22).
   factory Recommendation.fromApiJson(Map<String, Object?> j) {
     final person = Person.fromApiJson((j['person']! as Map).cast<String, Object?>());
     final reasons = [for (final r in (j['reasons'] as List?) ?? const []) if (r is Map) r.cast<String, Object?>()];
     Map<String, Object?>? reason(String kind) => reasons.where((r) => r['kind'] == kind).firstOrNull;
     return Recommendation(
       personId: person.id,
-      sharedInterests: ((reason('interests')?['slugs'] as List?) ?? const []).cast<String>(),
       sharedSessions: (reason('sessions')?['count'] as num?)?.toInt() ?? 0,
       complementaryWorkType: reason('role')?['theirs'] as String?,
       score: (j['score'] as num?)?.toInt() ?? 0,

@@ -50,14 +50,12 @@ extension _MockRoutes on MockServer {
           title: body.containsKey('title') ? (body['title'] as String?) ?? '' : profile.title,
           company: body.containsKey('company') ? (body['company'] as String?) ?? '' : profile.company,
           workType: body.containsKey('workType') ? (body['workType'] as String?) ?? '' : profile.workType,
-          interests: body['interests'] is List ? (body['interests']! as List).cast<String>() : profile.interests,
           visible: body['directoryVisible'] is bool ? body['directoryVisible']! as bool : profile.visible,
           // `fieldVisibility` is merged, never replaced (as the API does).
           showTitle: _fieldFlag(body, 'title') ?? profile.showTitle,
           showCompany: _fieldFlag(body, 'company') ?? profile.showCompany,
           showPhoto: _fieldFlag(body, 'photo') ?? profile.showPhoto,
           showWorkType: _fieldFlag(body, 'workType') ?? profile.showWorkType,
-          showInterests: _fieldFlag(body, 'interests') ?? profile.showInterests,
         );
         return MockResponse(200, _account());
       case 'POST me/onboarding/complete':
@@ -183,14 +181,14 @@ extension _MockRoutes on MockServer {
       'company': profile.company.isEmpty ? null : profile.company,
       'photoUrl': profile.photoUrl,
       'workType': profile.workType.isEmpty ? null : profile.workType,
-      'interests': profile.interests,
+      // Interests retired 2026-12-22; the key stays for older builds.
+      'interests': const <Object?>[],
       'directoryVisible': profile.visible,
       'fieldVisibility': {
         'title': profile.showTitle,
         'company': profile.showCompany,
         'photo': profile.showPhoto,
         'workType': profile.showWorkType,
-        'interests': profile.showInterests,
       },
       'locale': 'en',
       'contactCode': MockServer.mockContactCode,

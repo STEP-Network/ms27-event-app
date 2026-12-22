@@ -38,7 +38,7 @@ class SetupScreen extends ConsumerWidget {
     final profile = ref.watch(profileProvider).value ?? const Profile();
     final lists = ref.watch(eventListsProvider).value ?? const EventLists();
     final repo = ref.read(profileRepositoryProvider);
-    final chosen = profile.interests.isNotEmpty || profile.workType.isNotEmpty;
+    final chosen = profile.workType.isNotEmpty;
 
     Widget h2(String text) => Padding(
       padding: const EdgeInsets.fromLTRB(0, 26, 0, 10),
@@ -72,22 +72,6 @@ class SetupScreen extends ConsumerWidget {
                         onHero: true,
                         selected: profile.workType == w.id,
                         onTap: () => repo.update((p) => p.copyWith(workType: p.workType == w.id ? '' : w.id)),
-                      ),
-                  ],
-                ),
-                h2(l10n.setupInterestedIn),
-                MsChipWrap(
-                  children: [
-                    for (final i in lists.interests)
-                      MsChip(
-                        label: i.label,
-                        onHero: true,
-                        selected: profile.interests.contains(i.id),
-                        onTap: () => repo.update(
-                          (p) => p.copyWith(
-                            interests: p.interests.contains(i.id) ? [for (final x in p.interests) if (x != i.id) x] : [...p.interests, i.id],
-                          ),
-                        ),
                       ),
                   ],
                 ),

@@ -2057,7 +2057,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get consentProfileBody =>
-      'Dit billede, hvad du arbejder med, og dine interesser står kun på dit kort, fordi du selv har skrevet dem. Hver af dem har sin egen kontakt under Mere → Indstillinger.';
+      'Dit billede og hvad du arbejder med står kun på dit kort, fordi du selv har skrevet det. Begge har deres egen kontakt under Mere → Indstillinger.';
 
   @override
   String get consentLeadsBody =>

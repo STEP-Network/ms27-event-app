@@ -355,18 +355,13 @@ void main() {
     await _settle(tester, 5);
     await _shot(binding, 'e2e-setup');
 
-    // ---- 2. Setup: work type and two interests ----
+    // ---- 2. Setup: work type (interests left the app 2026-12-22) ----
     final setupChips = find.descendant(of: find.byType(SetupScreen), matching: find.byType(MsChip));
     await _waitFor(tester, setupChips);
     await tester.tap(setupChips.at(0));
     await _settle(tester, 3);
     final lists = container.read(eventListsProvider).value!;
-    final workTypes = lists.workTypes.length;
-    expect(workTypes, greaterThan(0), reason: 'GET /lists companyTypes');
-    await tester.tap(setupChips.at(workTypes));
-    await _settle(tester, 3);
-    await tester.tap(setupChips.at(workTypes + 1));
-    await _settle(tester, 3);
+    expect(lists.workTypes.length, greaterThan(0), reason: 'GET /lists companyTypes');
     final l10n = AppLocalizations.of(rootNavigatorKey.currentContext!);
     // ONE switch on this screen since 2026-12-17, and it is the one real
     // question here: partner messages are marketing, so they are an opt-IN.
@@ -393,7 +388,7 @@ void main() {
     expect(meBody['onboardingCompleted'], isTrue);
     expect(meAccount['directoryVisible'], isTrue);
     expect(meAccount['workType'], lists.workTypes.first.id);
-    expect((meAccount['interests']! as List).cast<String>(), [lists.interests[0].id, lists.interests[1].id]);
+    expect(meAccount['interests'], isEmpty, reason: 'retired 2026-12-22; the key stays on the wire, always empty');
     // Her yes to partner messages, read back from the server. The moment and
     // the wording are stamped server-side (consent-text.int.test.ts proves
     // that); what the drive proves is the live chain from a thumb on the
@@ -750,7 +745,6 @@ void main() {
     expect((await me2.json('GET', '/me'))['onboardingCompleted'], isTrue);
     final profile = container.read(profileProvider).value!;
     expect(profile.onboarded, isTrue);
-    expect(profile.interests.length, 2, reason: 'interests chosen in setup come back from /me');
     await _waitUntil(tester, () async => (container.read(agendaItemsProvider).value ?? const []).length >= 3, reason: 'agenda from the server (added + booked + ended)');
     final agenda = container.read(agendaItemsProvider).value!;
     expect(agenda.where((a) => a.kind == AgendaKind.booked).map((a) => a.sessionId), [masterclass.id]);

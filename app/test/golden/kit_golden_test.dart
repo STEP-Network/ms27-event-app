@@ -39,7 +39,7 @@ KitTemplates _templates() {
 }
 
 void main() {
-  const profile = Profile(name: 'Ulrik Kristensen', title: 'VP Product & Publishers', company: 'STEP Network', interests: ['data', 'prog'], photoUrl: 'fake');
+  const profile = Profile(name: 'Ulrik Kristensen', title: 'VP Product & Publishers', company: 'STEP Network', photoUrl: 'fake');
   final sessions = [
     makeSession('m3', '09:40', '10:10', title: 'The big debate: who owns the Nordic audience?'),
     makeSession('mc6', '15:15', '16:15', kind: SessionKind.masterclass, title: 'Building a first-party data strategy', room: 'Charlie', capacity: 49, base: 30),

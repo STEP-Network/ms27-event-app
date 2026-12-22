@@ -29,17 +29,15 @@ void main() {
     when(() => contacts.save(any())).thenAnswer((_) async {});
   });
 
-  testWidgets('no meeting: Request a meeting + Save to People I met; interests shared with me are highlighted', (tester) async {
+  testWidgets('no meeting: Request a meeting + Save to People I met', (tester) async {
     await pumpScreen(
       tester,
       const PersonScreen(id: 'p1'),
-      overrides: screenOverrides(sessions: const [], people: testPeople, meetingRepo: meetings, contactRepo: contacts, profile: const Profile(name: 'U', onboarded: true, interests: ['data'])),
+      overrides: screenOverrides(sessions: const [], people: testPeople, meetingRepo: meetings, contactRepo: contacts, profile: const Profile(name: 'U', onboarded: true)),
     );
     expect(find.text('Mette Holm'), findsOneWidget);
     expect(find.text('Head of Media, Carat'), findsOneWidget);
     expect(find.text('Request a meeting'), findsOneWidget);
-    expect(find.text('Programmatic'), findsOneWidget);
-    expect(find.text('Data & measurement'), findsOneWidget);
     await tester.tap(find.text('Save to People I met'));
     await tester.pumpAndSettle();
     verify(() => contacts.save(any(that: isA<Person>().having((p) => p.id, 'id', 'p1')))).called(1);

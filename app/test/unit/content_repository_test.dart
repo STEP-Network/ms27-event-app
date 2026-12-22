@@ -22,7 +22,7 @@ void main() {
     final repo = CachedContentRepository(db, api);
     await repo.refresh();
 
-    expect((await db.contentDao.getDoc(ContentKeys.lists))?['interests'], isNotEmpty);
+    expect((await db.contentDao.getDoc(ContentKeys.lists))?['workTypes'], isNotEmpty);
     expect((await db.contentDao.getDoc(ContentKeys.kit))?['en'], isNotNull);
     expect((await db.contentDao.getDoc(ContentKeys.featureFlags))?['kit'], isTrue);
     expect((await db.contentDao.getDoc(ContentKeys.practicalInfo))?['sections'], hasLength(2));

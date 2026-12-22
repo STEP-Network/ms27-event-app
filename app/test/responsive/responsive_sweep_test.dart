@@ -78,14 +78,14 @@ void main() {
   // ---- the richest fixture that renders every card variant at once ----
   final sessions = [
     makeSession('m1', '09:00', '09:30', title: 'Welcome to Media Summit', who: 'Hosts'),
-    makeSession('m3', '09:40', '10:10', title: 'Attention is the new currency — measurement after the cookie', who: 'Karen Nelson-Field, Amplified Intelligence', interests: ['data']),
-    makeSession('b2', '10:30', '11:00', kind: SessionKind.breakout, title: 'Retail media networks in the Nordics', track: 'pm', interests: ['retail']),
+    makeSession('m3', '09:40', '10:10', title: 'Attention is the new currency — measurement after the cookie', who: 'Karen Nelson-Field, Amplified Intelligence'),
+    makeSession('b2', '10:30', '11:00', kind: SessionKind.breakout, title: 'Retail media networks in the Nordics', track: 'pm'),
     makeSession('mc2', '11:15', '12:15', kind: SessionKind.masterclass, title: 'Attention metrics in practice', room: 'Charlie', capacity: 49, base: 37),
   ];
   const agenda = [AgendaItem(sessionId: 'm1', kind: AgendaKind.added), AgendaItem(sessionId: 'm3', kind: AgendaKind.added), AgendaItem(sessionId: 'mc2', kind: AgendaKind.booked)];
   const availability = {'mc2': MasterclassAvailability(sessionId: 'mc2', capacity: 49, bookedByOthers: 37)};
   const session = AuthSession(accountId: 'acc', email: 'maria.skovgaard@stepnetwork.dk', qrPayload: 'MS27|04817|MOCKMOCKMOCKMOCK', ticketType: 'Summit pass');
-  const profile = Profile(name: 'Ulrik Kristensen', company: 'STEP Network', title: 'Commercial Director, Publishing', onboarded: true, interests: ['data', 'prog', 'retail']);
+  const profile = Profile(name: 'Ulrik Kristensen', company: 'STEP Network', title: 'Commercial Director, Publishing', onboarded: true);
   const meeting = Meeting(id: 'mt-p1', personId: 'p1', direction: MeetingDirection.outgoing, status: MeetingStatus.accepted, startMin: 840, location: 'Meeting lounge A, expo floor');
   final chats = {
     'mt-p1': [

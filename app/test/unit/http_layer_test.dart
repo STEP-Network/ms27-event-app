@@ -200,7 +200,6 @@ void main() {
     final api = HttpContentApi(dio);
     expect((await api.fetchManifest()).versions['lists'], 2);
     final lists = await api.fetchLists(base: testLists);
-    expect(lists.value!.interests.single.id, 'x');
     expect(lists.value!.tracks, testLists.tracks);
     expect(lists.etag, '"lists:2"');
     final ff = await api.fetchDoc('feature_flags');

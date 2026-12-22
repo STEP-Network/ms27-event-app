@@ -98,8 +98,8 @@ Map<String, Person> peopleById(Ref ref) => {
 Stream<List<Recommendation>> serverRecommendations(Ref ref) => ref.watch(directoryRepositoryProvider).watchRecommendations();
 
 /// "Suggested for you": the server's list stays authoritative whenever it has
-/// one; offline the same scorer runs locally (shared interests, shared My-day
-/// sessions, complementary work type — max 3, never speakers, hidden profiles,
+/// one; offline the same scorer runs locally (shared My-day sessions,
+/// complementary work type — max 3, never speakers, hidden profiles,
 /// contacts already met or anyone with an open meeting).
 @riverpod
 List<Recommendation> recommendations(Ref ref) {
@@ -113,7 +113,6 @@ List<Recommendation> recommendations(Ref ref) {
   final me = ref.watch(profileProvider).value ?? const Profile();
   return rankPeople(
     people: people.values.toList(),
-    myInterests: me.interests.toSet(),
     mySessionIds: ref.watch(mineSessionIdsProvider),
     myWorkType: me.workType,
     myId: ref.watch(authSessionProvider).value?.accountId ?? '',

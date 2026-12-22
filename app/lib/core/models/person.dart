@@ -31,7 +31,6 @@ abstract class Person with _$Person {
     required String role,
     required String group,
     required String colorHex,
-    @Default(<String>[]) List<String> interests,
     @Default(<int>[]) List<int> busyMinutes,
 
     /// Programme sessions THIS PERSON AND I both have in our day.
@@ -65,7 +64,6 @@ abstract class Person with _$Person {
       role: role,
       group: j['g']! as String,
       colorHex: j['c']! as String,
-      interests: ((j['int'] as List?) ?? const []).cast<String>(),
       busyMinutes: [for (final b in (j['busy'] as List?) ?? const []) mins(b as String)],
       title: parts.length > 1 ? parts.sublist(0, parts.length - 1).join(', ') : null,
       company: parts.isNotEmpty ? parts.last : null,
@@ -73,7 +71,7 @@ abstract class Person with _$Person {
   }
 
   /// API `DirectoryPerson` / `ContactPerson`: `{id, displayName, firstName,
-  /// lastName, title, company, photoUrl, workType, interests, isSpeaker,
+  /// lastName, title, company, photoUrl, workType, isSpeaker,
   /// speakerId, email?}`. Speakers land in the `speaker` group; everyone else in
   /// their work-type group.
   factory Person.fromApiJson(Map<String, Object?> j) {
@@ -89,7 +87,6 @@ abstract class Person with _$Person {
       group: j['isSpeaker'] == true ? 'speaker' : (j['workType'] as String?) ?? '',
       speakerId: j['speakerId'] as String?,
       colorHex: avatarColorFor(id),
-      interests: ((j['interests'] as List?) ?? const []).cast<String>(),
       // `sessionIds` is the older key, still what the bundled mock fixtures
       // carry (a whole invented agenda). Scoring intersects with my own day
       // either way, so one path reads both shapes and the richer one cannot
@@ -115,7 +112,6 @@ abstract class Person with _$Person {
       'company': company,
       'photoUrl': photoUrl,
       'workType': isSpeaker ? null : group,
-      'interests': interests,
       'isSpeaker': isSpeaker,
       'speakerId': speakerId ?? (isSpeaker ? 'spk-$id' : null),
       if (sharedSessionIds.isNotEmpty) 'sharedSessionIds': sharedSessionIds,

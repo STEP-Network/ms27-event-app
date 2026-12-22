@@ -38,7 +38,7 @@ gælder uændret.
 | Login | e-mail, engangskode (hashet), IP, enheds-id | kun os | aftale; sikkerhed (art. 6(1)(b) og (f)) |
 | Billet og indgang | navn, mail, firma, titel og billetnr. fra Conference Manager; tid og sted for dørscanning | dørpersonalet ser navn, firma, billettype og evt. dit profilbillede | aftale (b) |
 | Deltagerliste | navn, titel, firma | alle deltagere, sponsorer og udstillere | legitim interesse (f) — **du kan frabede dig, se nedenfor** |
-| Dit eget kort | profilbillede, branche, interesser — kun hvis du selv skriver dem; hvert felt har sin egen kontakt | andre deltagere | din egen handling |
+| Dit eget kort | profilbillede, branche — kun hvis du selv skriver dem; hvert felt har sin egen kontakt | andre deltagere | din egen handling |
 | Dit program | tilføjede sessioner, masterclass-pladser og ventelister | kun dig; andre ser alene jeres **fælles** sessioner | aftale (b) |
 | Møder | tid, sted, din korte besked; dine optagne tidsrum vises som optaget/ledig | den anden part; **takker I ja, udveksles jeres e-mailadresser** | legitim interesse (f); udvekslingen sker ved din accept |
 | Chat | beskeder, når et møde er accepteret | jer to; arrangørerne kun ved en anmeldelse | legitim interesse (f) |
@@ -102,7 +102,7 @@ unchanged.
 | Sign-in | email, one-time code (hashed), IP, device id | us only | contract; security (art. 6(1)(b), (f)) |
 | Ticket and admission | name, email, company, title and ticket no. from Conference Manager; time and place of the door scan | door staff see name, company, ticket type and your profile photo if any | contract (b) |
 | Attendee list | name, title, company | all attendees, sponsors and exhibitors | legitimate interest (f) — **you can opt out, see below** |
-| Your own card | photo, trade, interests — only if you add them yourself; each has its own switch | other attendees | your own act |
+| Your own card | photo, trade — only if you add them yourself; each has its own switch | other attendees | your own act |
 | Your programme | added sessions, masterclass seats and waiting lists | you only; others see only the sessions you **share** | contract (b) |
 | Meetings | time, place, your short message; your busy slots shown as busy/free | the other party; **on acceptance your email addresses are exchanged** | legitimate interest (f); the exchange happens by your acceptance |
 | Chat | messages once a meeting is accepted | the two of you; organisers only if a message is reported | legitimate interest (f) |

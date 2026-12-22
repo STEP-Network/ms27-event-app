@@ -183,24 +183,30 @@ Browse who's there; the backbone of meetings.
 
 ### 4.11 Onboarding preferences & privacy
 
-After ticket binding, a second onboarding step asks for interests and privacy choices. Everything can be changed later under More, Settings and privacy.
+After ticket binding, a second onboarding step asks for preferences and privacy choices. Everything can be changed later under More, Settings and privacy.
+
+> **Superseded in part (2026-12-22, §12): interests were REMOVED entirely** — the
+> onboarding picker, the Settings block, the person-card chips and the Meet matching.
+> The wire fields stay, always empty, for already-shipped builds.
 
 - **I work at** (single choice): Advertiser, Agency, Media, Tech / adtech, Other. This drives the directory filters in Meet. If the ticket purchase in ConferenceManager already asks for company type, pre-fill it from there.
-- Interest list (multi-select): Programmatic, Retail media, Data & measurement, AI, Creative & brand, TV & streaming, Publishing, Effectiveness, Audio & podcasts, Out of home. Sessions and attendees carry interest tags maintained in the admin panel.
+- ~~Interest list (multi-select): Programmatic, Retail media, Data & measurement, AI, Creative & brand, TV & streaming, Publishing, Effectiveness, Audio & podcasts, Out of home. Sessions and attendees carry interest tags maintained in the admin panel.~~ Removed 2026-12-22.
 - ~~Toggle: "Show me in the attendee list" (directory visibility).~~ **Superseded 2026-12-16 — see §12 "Where lead-sharing consent is asked".** There is no visibility toggle and no standing lead-sharing toggle. Everybody is in the attendee list under the ticket terms; a contact detail is released per stand, at the moment that stand asks (§4.22), or by accepting a meeting.
-- **Done when:** company type drives the Meet filters, chosen interests drive the suggestions (the programme "For you" filter was removed 2026-12-21, see §4.12), and per-field visibility (title, company, photo) is respected everywhere (directory, suggestions, exports).
+- **Done when:** company type drives the Meet filters and the suggestions (interests were removed 2026-12-22, see §4.12), and per-field visibility (title, company, photo, work type) is respected everywhere (directory, suggestions, exports).
 
 ### 4.12 Recommendations ("For you")
 
 > **Superseded in part (2026-12-21, §12):** the programme's "For you" filter and row marker
 > were REMOVED. The organisers decided no session (keynote, breakout or masterclass) will
-> carry interest tags, so the filter was permanently empty. Attendee interests themselves
-> stay, and keep driving the Meet suggestions below.
+> carry interest tags, so the filter was permanently empty. ~~Attendee interests themselves
+> stay, and keep driving the Meet suggestions below.~~ **Overtaken 2026-12-22: attendee
+> interests were removed too.** Suggestions rank on shared My-day sessions, then
+> complementary roles.
 
 - ~~Program gets a "For you" filter and a "For you" marker on matching sessions.~~ Removed 2026-12-21.
-- Meet shows "Suggested for you": up to three attendees whom you haven't contacted, ranked by (1) shared interests, (2) sessions both have in My day, and (3) complementary roles (e.g. advertisers and agencies are suggested media owners and the other way round). Speakers and hidden attendees are never suggested.
+- Meet shows "Suggested for you": up to three attendees whom you haven't contacted, ranked by (1) sessions both have in My day and (2) complementary roles (e.g. advertisers and agencies are suggested media owners and the other way round; interests were a factor until 2026-12-22). Speakers and hidden attendees are never suggested.
 - **Directory groups** (Everyone, Advertisers, Agencies, Media, Speakers) come from the attendee's company type (onboarding or ticket data). Speakers are flagged by the organisers in the admin panel.
-- **Done when:** recommendations change when interests change, and neither party of a block, nor anyone an organiser removed from the list, is ever suggested.
+- **Done when:** recommendations change when My day or the company type changes, and neither party of a block, nor anyone an organiser removed from the list, is ever suggested.
 
 ### 4.13 Session reminders
 
@@ -283,9 +289,9 @@ A slim, rotating partner strip sits at the top of the app, just below the status
 Attendees set up a profile and get ready-made "I'm attending" posts for LinkedIn, generated in the app. Every share is free marketing for the summit.
 
 - **Profile:** photo upload (camera or library; cropped square and downscaled on the device before upload), name, title and company. Name and company are pre-filled from the ConferenceManager ticket. The photo is also used in the directory, meetings and chat.
-- **Share kit:** five image variants at 1200 × 627 px (LinkedIn's recommended size), each with a different message: "I'm attending", "See you at The Hangar", "Let's meet", "I'm there for [the attendee's interests]" and "Find me at [their first booked masterclass or session]". Each image carries the Media Summit brand (logo, gradient, Summit Vector), the attendee's photo, name, title and company, plus the date and venue.
+- **Share kit:** five image variants at 1200 × 627 px (LinkedIn's recommended size), each with a different message: "I'm attending", "See you at The Hangar", "Let's meet", "I'm there for [the server's default phrase — interests removed 2026-12-22]" and "Find me at [their first booked masterclass or session]". Each image carries the Media Summit brand (logo, gradient, Summit Vector), the attendee's photo, name, title and company, plus the date and venue.
 - Each image has a matching post text that the attendee can edit in place. Danish and English versions of both images and texts.
-- **Write with AI (optional):** a button generates a personal version of the post text from the profile, interests and sessions. It follows fixed rules (50–90 words, first person, no invented facts or prices, ends with #MediaSummit27).
+- **Write with AI (optional):** a button generates a personal version of the post text from the profile and sessions. It follows fixed rules (50–90 words, first person, no invented facts or prices, ends with #MediaSummit27).
 - **Actions:** save the image to the phone (share sheet / photo library), copy the text, and optionally open LinkedIn's share flow with the image attached where the platform allows.
 - Surfaced as a dismissible card at the top of the program, under More, and from the profile screen. A good moment for a push is right after ticket binding and again when early bird is about to close.
 - Templates (headlines, texts, hashtag, ticket link, colours) are managed in the admin panel, so they can change during the campaign without an app release. Shares (image saves and copies) are counted per variant.
@@ -309,7 +315,7 @@ Attendees set up a profile and get ready-made "I'm attending" posts for LinkedIn
 
 | Area | What the organisers can change |
 | --- | --- |
-| Programme | Sessions (title, description, time, stage, room, speakers, interest tags), stages and tracks, draft/published, reordering, last-minute changes (which also trigger an update push to attendees who saved the session) |
+| Programme | Sessions (title, description, time, stage, room, speakers), stages and tracks, draft/published, reordering, last-minute changes (which also trigger an update push to attendees who saved the session) |
 | Speakers | Name, title, company, photo, bio, links; "speaker" flag for the directory |
 | Masterclasses | Capacity, waitlist on/off, attendee lists, manual add/remove |
 | Partner strip | Slides (Presented by, Main sponsors, In collaboration with), which partners and logos sit on each slide, order, link targets, active time windows |
@@ -321,7 +327,7 @@ Attendees set up a profile and get ready-made "I'm attending" posts for LinkedIn
 | Slides & recordings | Files and links per session, and when they are released |
 | Ratings & feedback | Moderation of free text, speaker reports, NPS results |
 | LinkedIn share kit | Headlines, subtitles, post texts (DA/EN), hashtag, ticket link, active period |
-| Onboarding lists | Interest list, "I work at" company types |
+| Onboarding lists | "I work at" company types (the interest list left with the feature, 2026-12-22) |
 | Exhibitors | Exhibitor staff accounts per stand |
 | App texts | Welcome message, empty states and other fixed copy, in Danish and English |
 
@@ -362,7 +368,7 @@ The web control surface and the source of truth the app reads from. (Design A1, 
 
 ### 5.6 Engagement content
 
-- Edit practical info, interest tags on sessions and attendees, slides and recording links, polls per session, the partner rotation (slots, weights, messages, links, time windows), and the LinkedIn share-kit templates (headlines, texts, hashtag, ticket link).
+- Edit practical info, slides and recording links, polls per session, the partner rotation (slots, weights, messages, links, time windows), and the LinkedIn share-kit templates (headlines, texts, hashtag, ticket link).
 - **Done when:** each item can be changed without an app release.
 
 ### 5.7 Ratings, feedback and NPS
@@ -591,6 +597,13 @@ If timeline pressure hits, cut in this order: AI-written post texts, 1:1 chat, s
 - **2026-12-21 — meetings are a time + a note.** No meeting lounges: the location picker
   left the request sheet, `locationId` became optional end-to-end, and the admin lounges
   page was removed. The table-hold machinery stays dormant.
+- **2026-12-22 — attendee interests removed entirely** (app + dashboard). The colleague's
+  trimming continued: the onboarding picker, the Settings block, the person-card chips and
+  the interest term of the Meet suggestions are gone — suggestions now rank on shared
+  My-day sessions, then complementary roles. The wire keeps `interests` keys (always
+  empty), `PATCH /me` accepts and ignores an old build's interests, `app.account_interests`
+  stays (GDPR export still returns historical rows), and `GET /lists` keeps serving the
+  catalogue so old builds keep their labels.
 - **2026-12-22 — live Q&A removed** (app + dashboard; polls stay). Attendees no longer
   ask or upvote questions in the app, and the Live pages in the dashboard moderate only
   polls. The question routes stay registered and answer 403 — TestFlight build 2 renders

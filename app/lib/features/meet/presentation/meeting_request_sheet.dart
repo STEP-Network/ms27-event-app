@@ -77,8 +77,13 @@ class _MeetingRequestSheetState extends ConsumerState<MeetingRequestSheet> {
   /// where.
   void _initialise() {
     if (_initialised || !mounted) return;
+    // The availability answer can land before the slot catalogue has loaded;
+    // claiming "initialised" over an empty catalogue would lock out build's
+    // post-frame retry and leave nothing preselected.
+    final slots = _slots(ref.read(dayItemsProvider));
+    if (slots.isEmpty) return;
     _initialised = true;
-    final first = _slots(ref.read(dayItemsProvider)).where((s) => s.free).firstOrNull;
+    final first = slots.where((s) => s.free).firstOrNull;
     if (first != null) _select(first.startMin);
   }
 

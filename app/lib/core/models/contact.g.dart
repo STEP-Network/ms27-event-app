@@ -25,11 +25,6 @@ Map<String, dynamic> _$ContactToJson(_Contact instance) => <String, dynamic>{
 _Recommendation _$RecommendationFromJson(Map<String, dynamic> json) =>
     _Recommendation(
       personId: json['personId'] as String,
-      sharedInterests:
-          (json['sharedInterests'] as List<dynamic>?)
-              ?.map((e) => e as String)
-              .toList() ??
-          const <String>[],
       sharedSessions: (json['sharedSessions'] as num?)?.toInt() ?? 0,
       complementaryWorkType: json['complementaryWorkType'] as String?,
       score: (json['score'] as num?)?.toInt() ?? 0,
@@ -41,7 +36,6 @@ _Recommendation _$RecommendationFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$RecommendationToJson(_Recommendation instance) =>
     <String, dynamic>{
       'personId': instance.personId,
-      'sharedInterests': instance.sharedInterests,
       'sharedSessions': instance.sharedSessions,
       'complementaryWorkType': instance.complementaryWorkType,
       'score': instance.score,

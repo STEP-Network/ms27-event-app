@@ -41,16 +41,20 @@ void main() {
       expect((await server.handle('GET', '/directory/nobody', null)).status, 404);
     });
 
-    test('recommendations: shared interests, never speakers or open meetings, max 3', () async {
-      await server.handle('PATCH', '/me', {'interests': ['data', 'eff', 'retail']});
+    test('recommendations: sessions and roles, never speakers or open meetings, never an interests reason (2026-12-22)', () async {
+      await server.handle('PATCH', '/me', {'workType': 'adv'});
       final res = await server.handle('GET', '/recommendations/people', null);
       final people = (res.body['people']! as List).cast<Map<String, Object?>>();
-      expect(people.length, 3);
+      expect(people.length, lessThanOrEqualTo(3));
+      expect(people, isNotEmpty, reason: 'an advertiser has complementary people in the fixtures');
       final ids = people.map((p) => (p['person']! as Map)['id']).toList();
-      expect(ids, isNot(contains('p6'))); // speaker with data+eff
+      expect(ids, isNot(contains('p6'))); // speaker
       expect(ids, isNot(contains('p2'))); // open meeting
-      expect(ids.first, 'p9'); // retail + data = 6
-      expect((people.first['reasons']! as List).first, {'kind': 'interests', 'slugs': ['data', 'retail']}, reason: 'alphabetical, as the API sends them');
+      for (final p in people) {
+        final kinds = [for (final r in p['reasons']! as List) (r as Map)['kind']];
+        expect(kinds, isNot(contains('interests')), reason: 'interests left the scoring 2026-12-22');
+        expect(kinds, isNotEmpty);
+      }
     });
   });
 

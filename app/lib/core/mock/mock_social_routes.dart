@@ -30,7 +30,6 @@ extension _MockSocialRoutes on MockServer {
         final exclude = {...contacts.keys, for (final m in meetings) if (m.isOpen) m.otherOf(MockServer.mockAccountId)};
         final ranked = rankPeople(
           people: people,
-          myInterests: profile.interests.toSet(),
           mySessionIds: agenda.keys.toSet(),
           myWorkType: profile.workType,
           myId: MockServer.mockAccountId,
@@ -43,7 +42,6 @@ extension _MockSocialRoutes on MockServer {
                 'person': r.person!.toApiJson(),
                 'score': r.score,
                 'reasons': [
-                  if (r.sharedInterests.isNotEmpty) {'kind': 'interests', 'slugs': r.sharedInterests},
                   if (r.sharedSessions > 0) {'kind': 'sessions', 'count': r.sharedSessions},
                   if (r.complementaryWorkType != null) {'kind': 'role', 'theirs': r.complementaryWorkType},
                 ],

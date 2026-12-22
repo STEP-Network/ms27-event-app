@@ -49,7 +49,7 @@ class _MeetScreenState extends ConsumerState<MeetScreen> {
     final allPeople = ref.watch(peopleProvider).value ?? const <Person>[];
     final meetings = ref.watch(meetingByPersonProvider);
     final contacts = ref.watch(contactsByIdProvider);
-    final suggestions = filter.isDefault && profile.interests.isNotEmpty ? ref.watch(recommendationsProvider) : const <Recommendation>[];
+    final suggestions = filter.isDefault ? ref.watch(recommendationsProvider) : const <Recommendation>[];
     final actions = MeetingActions(ref, l10n);
     ref.listen(meetingFailuresProvider, (_, next) {
       final f = next.value;
@@ -187,7 +187,6 @@ class _SuggestionCard extends StatelessWidget {
 
   /// Why this person is suggested, in the server's own priority order.
   String _reason(AppLocalizations l10n) {
-    if (rec.sharedInterests.isNotEmpty) return rec.sharedInterests.map(lists.interestName).join(', ');
     if (rec.sharedSessions > 0) return l10n.suggestionSharedSessions(rec.sharedSessions);
     final role = rec.complementaryWorkType;
     return role == null ? '' : l10n.suggestionWorksIn(lists.workTypeName(role));

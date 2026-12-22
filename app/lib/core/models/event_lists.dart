@@ -6,7 +6,7 @@ import '../logic/time.dart';
 part 'event_lists.freezed.dart';
 part 'event_lists.g.dart';
 
-/// A labelled id from the content lists (tracks, interests, groups, work types).
+/// A labelled id from the content lists (tracks, groups, work types).
 @freezed
 abstract class LabelledId with _$LabelledId {
   const factory LabelledId({required String id, required String label}) = _LabelledId;
@@ -36,7 +36,6 @@ String localized(Object? value, String locale) {
 }
 
 typedef Track = LabelledId;
-typedef Interest = LabelledId;
 typedef Group = LabelledId;
 typedef WorkType = LabelledId;
 
@@ -105,7 +104,6 @@ abstract class EventLists with _$EventLists {
 
   const factory EventLists({
     @Default(<LabelledId>[]) List<LabelledId> tracks,
-    @Default(<LabelledId>[]) List<LabelledId> interests,
     @Default(<LabelledId>[]) List<LabelledId> groups,
     @Default(<LabelledId>[]) List<LabelledId> workTypes,
     @Default(<String>[]) List<String> ratingTags,
@@ -123,7 +121,6 @@ abstract class EventLists with _$EventLists {
   factory EventLists.fromApi(Map<String, Object?> json, {EventLists base = const EventLists(), String locale = 'en'}) {
     final published = LabelledId.listFromApi(json['directoryGroups'] ?? json['directory_groups'] ?? json['groups'], locale: locale);
     return base.copyWith(
-      interests: LabelledId.listFromApi(json['interests'], locale: locale),
       workTypes: LabelledId.listFromApi(json['companyTypes'], locale: locale),
       groups: published.isEmpty ? base.groups : published,
       ratingTags: [for (final t in LabelledId.listFromApi(json['ratingTags'], locale: locale)) t.label],
@@ -146,6 +143,5 @@ abstract class EventLists with _$EventLists {
   ];
 
   String trackName(String? id) => tracks.where((t) => t.id == id).map((t) => t.label).firstOrNull ?? '';
-  String interestName(String id) => interests.where((t) => t.id == id).map((t) => t.label).firstOrNull ?? id;
   String workTypeName(String? id) => workTypes.where((t) => t.id == id).map((t) => t.label).firstOrNull ?? (id ?? '');
 }

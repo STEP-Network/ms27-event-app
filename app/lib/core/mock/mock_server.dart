@@ -208,7 +208,6 @@ class MockServer {
     people = [for (final j in await read<List<Object?>>('p')) Person.fromPrototypeJson(j! as Map<String, Object?>)];
     lists = EventLists(
       tracks: LabelledId.listFromPrototypeMap(await read('tracks')),
-      interests: LabelledId.listFromPrototypeMap(await read('interests')),
       groups: LabelledId.listFromPrototypeMap(await read('groups')),
       workTypes: LabelledId.listFromPrototypeMap(await read('work')),
       ratingTags: (await read<List<Object?>>('rtags')).cast<String>(),

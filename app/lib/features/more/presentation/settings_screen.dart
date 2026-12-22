@@ -96,21 +96,6 @@ class SettingsScreen extends ConsumerWidget {
                         ),
                     ],
                   ),
-                  h2(l10n.interests),
-                  MsChipWrap(
-                    children: [
-                      for (final i in lists.interests)
-                        MsChip(
-                          label: i.label,
-                          selected: profile.interests.contains(i.id),
-                          onTap: () => repo.update(
-                            (p) => p.copyWith(
-                              interests: p.interests.contains(i.id) ? [for (final x in p.interests) if (x != i.id) x] : [...p.interests, i.id],
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
                   h2(l10n.notifications),
                   const NotificationsSection(),
                   h2(l10n.privacy),
@@ -152,27 +137,20 @@ class SettingsScreen extends ConsumerWidget {
                           value: profile.showPhoto,
                           onChanged: (v) => repo.update((p) => p.copyWith(showPhoto: v)),
                         ),
-                        // Two more since 2026-12-17. Title, company and
-                        // photo had switches; her trade and her interests
-                        // did not, and they were published to every
-                        // attendee all the same. The ticket text covers
-                        // name, company and title and says "ikke andre
-                        // oplysninger fra tilmeldingen" — these two are not
-                        // from the registration at all, she typed them into
-                        // the app, so they are hers to take back.
+                        // One more since 2026-12-17. Title, company and
+                        // photo had switches; her trade did not, and it was
+                        // published to every attendee all the same. The
+                        // ticket text covers name, company and title and
+                        // says "ikke andre oplysninger fra tilmeldingen" —
+                        // the trade is not from the registration at all,
+                        // she typed it into the app, so it is hers to take
+                        // back. (Interests left the app on 2026-12-22.)
                         MsToggleRow(
                           key: const ValueKey('fieldWorkType'),
                           title: l10n.fieldWorkTypeTitle,
                           subtitle: l10n.fieldWorkTypeSubtitle,
                           value: profile.showWorkType,
                           onChanged: (v) => repo.update((p) => p.copyWith(showWorkType: v)),
-                        ),
-                        MsToggleRow(
-                          key: const ValueKey('fieldInterests'),
-                          title: l10n.fieldInterestsTitle,
-                          subtitle: l10n.fieldInterestsSubtitle,
-                          value: profile.showInterests,
-                          onChanged: (v) => repo.update((p) => p.copyWith(showInterests: v)),
                         ),
                       ],
                     ),

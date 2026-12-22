@@ -203,6 +203,3 @@ ProfileRepository profileRepository(Ref ref) => ref.watch(cachedProfileRepositor
 
 @Riverpod(keepAlive: true)
 Stream<Profile> profile(Ref ref) => ref.watch(profileRepositoryProvider).watch();
-
-@riverpod
-Set<String> myInterests(Ref ref) => (ref.watch(profileProvider).value ?? const Profile()).interests.toSet();

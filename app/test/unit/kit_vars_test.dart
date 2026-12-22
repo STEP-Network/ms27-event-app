@@ -27,13 +27,10 @@ void main() {
     expect(fillTemplate('Hi {name} from {company} {nope}', {'name': 'A', 'company': 'B'}), 'Hi A from B {nope}');
   });
 
-  test('interests: first two joined with + (upper) and "and" (lower); fallback copy when none', () {
-    final v = vars(profile: const Profile(interests: ['data', 'prog', 'ai']));
-    expect(v['int'], 'DATA & MEASUREMENT + PROGRAMMATIC');
-    expect(v['intLower'], 'Data & measurement and Programmatic');
-    final none = vars();
-    expect(none['int'], 'THE BIG DEBATE');
-    expect(none['intLower'], 'the big debate');
+  test("the interests variant paints the server's default phrase (interests left 2026-12-22)", () {
+    final v = vars();
+    expect(v['int'], 'THE BIG DEBATE');
+    expect(v['intLower'], 'the big debate');
   });
 
   test('session: first booked masterclass wins', () {

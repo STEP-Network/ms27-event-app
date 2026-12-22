@@ -400,8 +400,8 @@ class MockMeeting {
     required this.recipientId,
     required this.status,
     required this.startMin,
-    required this.locationId,
-    required this.tableNo,
+    this.locationId,
+    this.tableNo,
     this.note = '',
     DateTime? createdAt,
   }) : createdAt = createdAt ?? DateTime.now();
@@ -411,8 +411,8 @@ class MockMeeting {
   String recipientId;
   MeetingStatus status;
   int startMin;
-  String locationId;
-  int tableNo;
+  String? locationId;
+  int? tableNo;
   String note;
   final DateTime createdAt;
   final List<Map<String, Object?>> history = [];

@@ -176,8 +176,10 @@ extension _MockSocialRoutes on MockServer {
     final p = _person((body['recipientId'] as String?) ?? '');
     if (p == null) return MockServer._error(404, 'not_found', 'Recipient not found');
     final startsAt = DateTime.tryParse((body['startsAt'] as String?) ?? '');
+    // No lounges at the event (2026-12-21): locationId is optional, exactly
+    // as on the real server — the note carries the where.
     final loc = _location(body['locationId'] as String?);
-    if (startsAt == null || loc == null) return MockServer._error(400, ApiErrorCodes.validationFailed, 'startsAt and locationId are required');
+    if (startsAt == null) return MockServer._error(400, ApiErrorCodes.validationFailed, 'startsAt is required');
     final start = EventDate.minutesOfDay(startsAt);
     final hours = _meetingHours();
     if (start < hours.$1 || start > hours.$2 || (start - hours.$1) % hours.$3 != 0) {
@@ -185,16 +187,16 @@ extension _MockSocialRoutes on MockServer {
     }
     final open = _openMeetingWith(p.id);
     if (open != null) return MockServer._error(409, ApiErrorCodes.pairHasOpenMeeting, 'You already have a meeting with ${p.firstName}', {'meetingId': open.id});
-    final free = tablesFree(loc, start);
-    if (free <= 0) return MockServer._error(409, ApiErrorCodes.tableUnavailable, 'No table left at ${loc.shortLabel} then');
+    final free = loc == null ? 1 : tablesFree(loc, start);
+    if (free <= 0) return MockServer._error(409, ApiErrorCodes.tableUnavailable, 'No table left at ${loc!.shortLabel} then');
     final m = MockMeeting(
       id: 'mt-${p.id}-${DateTime.now().millisecondsSinceEpoch}',
       requesterId: MockServer.mockAccountId,
       recipientId: p.id,
       status: MeetingStatus.pending,
       startMin: start,
-      locationId: loc.id,
-      tableNo: loc.tables - free + 1,
+      locationId: loc?.id,
+      tableNo: loc == null ? null : loc.tables - free + 1,
       note: ((body['note'] as String?) ?? '').trim(),
     );
     meetings.add(m);
@@ -219,9 +221,9 @@ extension _MockSocialRoutes on MockServer {
         if (!m.isOpen) return MockServer._error(409, ApiErrorCodes.conflict, 'Meeting is ${m.status.apiName}');
         final startsAt = DateTime.tryParse((body['startsAt'] as String?) ?? '');
         final loc = _location(body['locationId'] as String?);
-        if (startsAt == null || loc == null) return MockServer._error(400, ApiErrorCodes.validationFailed, 'startsAt and locationId are required');
+        if (startsAt == null) return MockServer._error(400, ApiErrorCodes.validationFailed, 'startsAt is required');
         final start = EventDate.minutesOfDay(startsAt);
-        if (tablesFree(loc, start) <= 0) return MockServer._error(409, ApiErrorCodes.tableUnavailable, 'No table left at ${loc.shortLabel} then');
+        if (loc != null && tablesFree(loc, start) <= 0) return MockServer._error(409, ApiErrorCodes.tableUnavailable, 'No table left at ${loc.shortLabel} then');
         m.history.add({'startsAt': Meeting.startsAtIsoFor(m.startMin), 'locationId': m.locationId, 'proposedBy': m.requesterId});
         final wasTheirs = m.requesterId != me;
         final other = m.otherOf(me);
@@ -230,7 +232,7 @@ extension _MockSocialRoutes on MockServer {
           ..recipientId = other
           ..status = MeetingStatus.pending
           ..startMin = start
-          ..locationId = loc.id;
+          ..locationId = loc?.id;
         scheduleAccept(m.id, Duration(milliseconds: wasTheirs ? 2500 : 5000));
     }
     return MockResponse(200, _meetingJson(m));

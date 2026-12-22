@@ -149,6 +149,9 @@ class SessionScreen extends ConsumerWidget {
                 ),
               ),
             ),
+            // My day keeps 16 px between the hero and the first card; this
+            // screen forgot its share (owner's find, 2026-12-22).
+            const SizedBox(height: 16),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Column(

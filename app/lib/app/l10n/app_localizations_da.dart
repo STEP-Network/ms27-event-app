@@ -1652,71 +1652,8 @@ class AppLocalizationsDa extends AppLocalizations {
   String get pollClosed => 'Afstemningen er lukket.';
 
   @override
-  String get qaTitle => 'Q&A';
-
-  @override
-  String qaQuestionCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count spørgsmål',
-      one: '1 spørgsmål',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get qaYourQuestion => 'Dit spørgsmål';
-
-  @override
-  String get qaSendQuestion => 'Send spørgsmål';
-
-  @override
-  String get qaAskAQuestion => 'Stil et spørgsmål';
-
-  @override
   String get npsNotAnonymous =>
       'Dit svar er ikke anonymt — arrangørerne kan se, at det er fra dig.';
-
-  @override
-  String get qaNotAnonymous =>
-      'Salen ser spørgsmålet, ikke dit navn. Arrangørerne kan se, hvem der spurgte.';
-
-  @override
-  String qaAskNamed(String name) {
-    return 'Stil $name et spørgsmål';
-  }
-
-  @override
-  String get qaUpvote => 'Stem op';
-
-  @override
-  String get qaYou => 'Dig';
-
-  @override
-  String get qaAnonymous => 'Anonym';
-
-  @override
-  String get qaAnswered => 'Besvaret';
-
-  @override
-  String get qaPinned => 'Fastgjort';
-
-  @override
-  String get qaModeratorNote =>
-      'Moderatoren vælger de spørgsmål med flest stemmer.';
-
-  @override
-  String get toastQuestionSent => 'Spørgsmål sendt';
-
-  @override
-  String get toastQaRateLimited => 'Ét spørgsmål hvert 20. sekund, tak';
-
-  @override
-  String get toastQaTooLong => 'Hold det under 200 tegn';
-
-  @override
-  String get toastQaClosed => 'Q&A er lukket for denne session';
 
   @override
   String get toastPollAlreadyVoted => 'Du har allerede stemt';

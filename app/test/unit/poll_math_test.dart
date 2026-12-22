@@ -12,15 +12,6 @@ void main() {
     expect(pollPercentages([2, 1]), [67, 33]);
   });
 
-  test('question validation: 1–200 characters after trim', () {
-    expect(questionValidationError(''), 'empty');
-    expect(questionValidationError('   '), 'empty');
-    expect(questionValidationError('Why?'), isNull);
-    expect(questionValidationError('x' * 200), isNull);
-    expect(questionValidationError('x' * 201), 'too_long');
-    expect(questionValidationError(' ${'x' * 200} '), isNull);
-  });
-
   test('NPS validation: a 0–10 score, comment ≤ 1000', () {
     expect(npsValidationError(null), 'score');
     expect(npsValidationError(-1), 'score');

@@ -1046,38 +1046,7 @@
     }
   },
   "pollClosed": "The poll is closed.",
-  "qaTitle": "Q&A",
-  "qaQuestionCount": "{count, plural, =1{1 question} other{{count} questions}}",
-  "@qaQuestionCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "qaYourQuestion": "Your question",
-  "qaSendQuestion": "Send question",
-  "qaAskAQuestion": "Ask a question",
   "npsNotAnonymous": "Your answer is not anonymous — the organisers can see it is from you.",
-  "qaNotAnonymous": "The room sees the question, not your name. The organisers can see who asked.",
-  "qaAskNamed": "Ask {name} a question",
-  "@qaAskNamed": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "qaUpvote": "Upvote",
-  "qaYou": "You",
-  "qaAnonymous": "Anonymous",
-  "qaAnswered": "Answered",
-  "qaPinned": "Pinned",
-  "qaModeratorNote": "The moderator picks the top-voted questions.",
-  "toastQuestionSent": "Question sent",
-  "toastQaRateLimited": "One question every 20 seconds, please",
-  "toastQaTooLong": "Keep it under 200 characters",
-  "toastQaClosed": "Q&A is closed for this session",
   "toastPollAlreadyVoted": "You already voted",
   "toastPollClosed": "The poll has closed",
   "materialsSlides": "Slides",

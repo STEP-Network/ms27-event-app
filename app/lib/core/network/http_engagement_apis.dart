@@ -35,19 +35,6 @@ class HttpQaApi implements QaApi {
   });
 
   @override
-  Future<LiveQuestion> postQuestion(String sessionId, String body) => guard(() async {
-    final res = bodyOf(await dio.post<Object?>('/sessions/${Uri.encodeComponent(sessionId)}/questions', data: {'body': body}, options: _idem()));
-    return LiveQuestion.fromJson((res['question']! as Map).cast<String, Object?>());
-  });
-
-  @override
-  Future<({int voteCount, bool voted})> vote(String questionId, {required bool up}) => guard(() async {
-    final path = '/questions/${Uri.encodeComponent(questionId)}/vote';
-    final res = bodyOf(up ? await dio.post<Object?>(path, options: _idem()) : await dio.delete<Object?>(path, options: _idem()));
-    return (voteCount: (res['voteCount'] as num?)?.toInt() ?? 0, voted: res['voted'] == true);
-  });
-
-  @override
   Future<LivePoll> votePoll(String pollId, String optionId) => guard(() async {
     final res = bodyOf(await dio.post<Object?>('/polls/${Uri.encodeComponent(pollId)}/vote', data: {'optionId': optionId}, options: _idem()));
     return LivePoll.fromJson((res['poll']! as Map).cast<String, Object?>(), locale: locale.code);
@@ -129,10 +116,10 @@ class HttpSafetyApi implements SafetyApi {
   final Dio dio;
 
   @override
-  Future<void> report({required String subjectId, required ReportReason reason, String? note, String? messageId, String? questionId}) => guard(() async {
+  Future<void> report({required String subjectId, required ReportReason reason, String? note, String? messageId}) => guard(() async {
     await dio.post<Object?>(
       '/reports',
-      data: {'subjectId': subjectId, 'reason': reason.apiName, 'note': ?note, 'messageId': ?messageId, 'questionId': ?questionId},
+      data: {'subjectId': subjectId, 'reason': reason.apiName, 'note': ?note, 'messageId': ?messageId},
     );
   });
 

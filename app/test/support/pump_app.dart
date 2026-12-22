@@ -111,7 +111,7 @@ const testEventConfig = <String, Object?>{
 };
 
 /// Flags for screen tests: engagement on, the kit card (needs prefs) off.
-const testFeatureFlags = <String, Object?>{'kit': false, 'ratings': true, 'qa': true, 'polls': true, 'nps': true, 'leads': true, 'strip': true};
+const testFeatureFlags = <String, Object?>{'kit': false, 'ratings': true, 'polls': true, 'nps': true, 'leads': true, 'strip': true};
 
 /// Riverpod overrides that make a screen fully testable without Drift or the mock
 /// server. [agendaRepo] receives the writes (mock it with mocktail).

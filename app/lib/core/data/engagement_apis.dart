@@ -3,8 +3,8 @@ import 'dart:typed_data';
 import '../models/models.dart';
 
 /// Phase-4 seams (`docs/attendee-api.openapi.json` 1.0.0-phase4): ratings,
-/// live Q&A + polls, NPS, leads, check-in, "shared with". Writes that need an
-/// answer right away (votes, questions, scans) call the API directly; the rest
+/// live polls, NPS, leads, check-in, "shared with". Writes that need an
+/// answer right away (votes, scans) call the API directly; the rest
 /// travel through the outbox.
 
 abstract class RatingApi {
@@ -23,14 +23,6 @@ class LiveFetch {
 abstract class QaApi {
   /// With [etag] sends `If-None-Match`; 304 → [LiveFetch.notModified].
   Future<LiveFetch> fetchLive(String sessionId, {String? etag});
-
-  /// `POST /sessions/:id/questions {body}` → 201 `{question, version}`; 400
-  /// `question_too_long`, 403 `forbidden` (Q&A closed), 429 `rate_limited`.
-  Future<LiveQuestion> postQuestion(String sessionId, String body);
-
-  /// `POST` / `DELETE /questions/:id/vote` → `{voteCount, voted, version}`;
-  /// 403 for my own question.
-  Future<({int voteCount, bool voted})> vote(String questionId, {required bool up});
 
   /// `POST /polls/:id/vote {optionId}` → the poll view; 409 `already_voted` /
   /// `conflict` (closed), 400 unknown option.
@@ -76,13 +68,12 @@ abstract class SharedWithApi {
 /// No read of anything a subject could be shown: filing a report answers with
 /// an id, blocking answers ok, and the only list is my own blocks.
 abstract class SafetyApi {
-  /// `POST /reports {subjectId, reason, note?, messageId?, questionId?}` → 201.
+  /// `POST /reports {subjectId, reason, note?, messageId?}` → 201.
   Future<void> report({
     required String subjectId,
     required ReportReason reason,
     String? note,
     String? messageId,
-    String? questionId,
   });
 
   /// `GET /me/blocks` — people I have blocked, never people who blocked me.

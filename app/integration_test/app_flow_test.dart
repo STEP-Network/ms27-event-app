@@ -32,7 +32,6 @@ import 'package:ms27_app/features/leads/data/lead_repository.dart';
 import 'package:ms27_app/features/leads/presentation/lead_result_card.dart';
 import 'package:ms27_app/features/leads/presentation/leads_screen.dart';
 import 'package:ms27_app/features/live/presentation/poll_card.dart';
-import 'package:ms27_app/features/live/presentation/question_list.dart';
 import 'package:ms27_app/features/meet/presentation/chat_screen.dart';
 import 'package:ms27_app/features/meet/presentation/meet_screen.dart';
 import 'package:ms27_app/features/meet/presentation/meeting_request_sheet.dart';
@@ -256,7 +255,7 @@ void main() {
     // ---- Phase 4 ----
     final clock = container.read(eventClockProvider) as OverridableEventClock;
 
-    // Live poll + Q&A: m3 (09:40–10:10) is live at 09:50 (the 09:28 chip is
+    // Live poll: m3 (09:40–10:10) is live at 09:50 (the 09:28 chip is
     // "next up", not live, so the test moves the clock inside the slot).
     clock.setEventDayTime(mins('09:50'));
     router.go(Routes.program);
@@ -264,17 +263,12 @@ void main() {
     unawaited(router.push(Routes.session('m3')));
     await _waitFor(tester, find.byType(SessionScreen));
     await _waitFor(tester, find.byType(PollCard));
-    await _waitFor(tester, find.byType(QuestionRow));
     await _settle(tester);
     await _shot(binding, 'app-session-live');
     // Vote for the second option → bars with percentages, disabled.
     final optionText = find.descendant(of: find.byType(PollCard), matching: find.byType(Text)).at(2);
     await tester.tap(optionText);
     await _waitFor(tester, find.textContaining('%'));
-    // Ask a question (Enter submits) → it joins the list as "You".
-    await tester.enterText(find.descendant(of: find.byType(QuestionInput), matching: find.byType(TextField)), 'Any numbers for the Nordic market?');
-    await tester.pump();
-    await tester.testTextInput.receiveAction(TextInputAction.send);
     await _settle(tester, 10);
     await _shot(binding, 'app-session-voted');
 

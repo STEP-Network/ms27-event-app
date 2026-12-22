@@ -45,18 +45,6 @@ class MockQaApi implements QaApi {
   }
 
   @override
-  Future<LiveQuestion> postQuestion(String sessionId, String body) async {
-    final res = await _call(_server, 'POST', '/sessions/$sessionId/questions', {'body': body});
-    return LiveQuestion.fromJson((res['question']! as Map).cast<String, Object?>());
-  }
-
-  @override
-  Future<({int voteCount, bool voted})> vote(String questionId, {required bool up}) async {
-    final res = await _call(_server, up ? 'POST' : 'DELETE', '/questions/$questionId/vote');
-    return (voteCount: (res['voteCount'] as num?)?.toInt() ?? 0, voted: res['voted'] == true);
-  }
-
-  @override
   Future<LivePoll> votePoll(String pollId, String optionId) async {
     final res = await _call(_server, 'POST', '/polls/$pollId/vote', {'optionId': optionId});
     return LivePoll.fromJson((res['poll']! as Map).cast<String, Object?>());
@@ -127,8 +115,8 @@ class MockSafetyApi implements SafetyApi {
   final MockServer _server;
 
   @override
-  Future<void> report({required String subjectId, required ReportReason reason, String? note, String? messageId, String? questionId}) async {
-    await _call(_server, 'POST', '/reports', {'subjectId': subjectId, 'reason': reason.apiName, 'note': ?note, 'messageId': ?messageId, 'questionId': ?questionId});
+  Future<void> report({required String subjectId, required ReportReason reason, String? note, String? messageId}) async {
+    await _call(_server, 'POST', '/reports', {'subjectId': subjectId, 'reason': reason.apiName, 'note': ?note, 'messageId': ?messageId});
   }
 
   @override

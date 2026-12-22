@@ -21,25 +21,23 @@ import '../data/safety_repository.dart';
 /// needs an "are you sure" beyond the block's own confirmation: there is no
 /// outward-facing consequence to take back.
 ///
-/// [messageId] / [questionId] name the thing complained about when the sheet
+/// [messageId] names the thing complained about when the sheet
 /// is opened from one, so the organisers see the message rather than having to
 /// ask what it said.
 Future<void> showReportSheet(
   BuildContext context, {
   required Person person,
   String? messageId,
-  String? questionId,
 }) => showMsSheet<void>(
   context,
-  builder: (_) => ReportSheet(person: person, messageId: messageId, questionId: questionId),
+  builder: (_) => ReportSheet(person: person, messageId: messageId),
 );
 
 class ReportSheet extends ConsumerStatefulWidget {
-  const ReportSheet({super.key, required this.person, this.messageId, this.questionId});
+  const ReportSheet({super.key, required this.person, this.messageId});
 
   final Person person;
   final String? messageId;
-  final String? questionId;
 
   @override
   ConsumerState<ReportSheet> createState() => _ReportSheetState();
@@ -82,7 +80,6 @@ class _ReportSheetState extends ConsumerState<ReportSheet> {
         reason: reason,
         note: _note.text.trim().isEmpty ? null : _note.text.trim(),
         messageId: widget.messageId,
-        questionId: widget.questionId,
       );
       navigator.pop();
       toast.show(l10n.safetySent);

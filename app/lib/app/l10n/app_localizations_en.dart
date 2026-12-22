@@ -1646,70 +1646,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pollClosed => 'The poll is closed.';
 
   @override
-  String get qaTitle => 'Q&A';
-
-  @override
-  String qaQuestionCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count questions',
-      one: '1 question',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get qaYourQuestion => 'Your question';
-
-  @override
-  String get qaSendQuestion => 'Send question';
-
-  @override
-  String get qaAskAQuestion => 'Ask a question';
-
-  @override
   String get npsNotAnonymous =>
       'Your answer is not anonymous — the organisers can see it is from you.';
-
-  @override
-  String get qaNotAnonymous =>
-      'The room sees the question, not your name. The organisers can see who asked.';
-
-  @override
-  String qaAskNamed(String name) {
-    return 'Ask $name a question';
-  }
-
-  @override
-  String get qaUpvote => 'Upvote';
-
-  @override
-  String get qaYou => 'You';
-
-  @override
-  String get qaAnonymous => 'Anonymous';
-
-  @override
-  String get qaAnswered => 'Answered';
-
-  @override
-  String get qaPinned => 'Pinned';
-
-  @override
-  String get qaModeratorNote => 'The moderator picks the top-voted questions.';
-
-  @override
-  String get toastQuestionSent => 'Question sent';
-
-  @override
-  String get toastQaRateLimited => 'One question every 20 seconds, please';
-
-  @override
-  String get toastQaTooLong => 'Keep it under 200 characters';
-
-  @override
-  String get toastQaClosed => 'Q&A is closed for this session';
 
   @override
   String get toastPollAlreadyVoted => 'You already voted';

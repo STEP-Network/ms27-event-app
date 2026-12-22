@@ -60,70 +60,6 @@ class Rating {
   );
 }
 
-/// `LiveQuestion`. [author] is not in the contract (the API never names
-/// authors); the mock fills it so the prototype's bylines survive.
-class LiveQuestion {
-  const LiveQuestion({
-    required this.id,
-    required this.body,
-    this.status = 'visible',
-    this.pinned = false,
-    this.voteCount = 0,
-    this.mine = false,
-    this.voted = false,
-    this.author,
-    this.createdAt,
-  });
-
-  factory LiveQuestion.fromJson(Map<String, Object?> j) => LiveQuestion(
-    id: j['id']! as String,
-    body: (j['body'] as String?) ?? '',
-    status: (j['status'] as String?) ?? 'visible',
-    pinned: j['pinned'] == true,
-    voteCount: (j['voteCount'] as num?)?.toInt() ?? 0,
-    mine: j['mine'] == true,
-    voted: j['voted'] == true,
-    author: j['author'] as String?,
-    createdAt: DateTime.tryParse((j['createdAt'] as String?) ?? ''),
-  );
-
-  final String id;
-  final String body;
-  final String status;
-  final bool pinned;
-  final int voteCount;
-  final bool mine;
-  final bool voted;
-  final String? author;
-  final DateTime? createdAt;
-
-  bool get answered => status == 'answered';
-
-  LiveQuestion copyWith({int? voteCount, bool? voted}) => LiveQuestion(
-    id: id,
-    body: body,
-    status: status,
-    pinned: pinned,
-    voteCount: voteCount ?? this.voteCount,
-    mine: mine,
-    voted: voted ?? this.voted,
-    author: author,
-    createdAt: createdAt,
-  );
-
-  Map<String, Object?> toJson() => {
-    'id': id,
-    'body': body,
-    'status': status,
-    'pinned': pinned,
-    'voteCount': voteCount,
-    'mine': mine,
-    'voted': voted,
-    'author': ?author,
-    'createdAt': (createdAt ?? DateTime.now()).toUtc().toIso8601String(),
-  };
-}
-
 class PollOption {
   const PollOption({required this.id, required this.label});
   final String id;
@@ -177,8 +113,6 @@ class SessionLive {
     required this.sessionId,
     this.version = 0,
     this.isLive = false,
-    this.qaEnabled = false,
-    this.questions = const [],
     this.polls = const [],
     this.etag,
   });
@@ -187,8 +121,6 @@ class SessionLive {
     sessionId: (j['sessionId'] as String?) ?? '',
     version: (j['version'] as num?)?.toInt() ?? 0,
     isLive: j['isLive'] == true,
-    qaEnabled: j['qaEnabled'] == true,
-    questions: [for (final q in (j['questions'] as List?) ?? const []) LiveQuestion.fromJson((q as Map).cast<String, Object?>())],
     polls: [for (final p in (j['polls'] as List?) ?? const []) LivePoll.fromJson((p as Map).cast<String, Object?>(), locale: locale)],
     etag: etag,
   );
@@ -196,17 +128,13 @@ class SessionLive {
   final String sessionId;
   final int version;
   final bool isLive;
-  final bool qaEnabled;
-  final List<LiveQuestion> questions;
   final List<LivePoll> polls;
   final String? etag;
 
-  SessionLive copyWith({List<LiveQuestion>? questions, List<LivePoll>? polls, int? version}) => SessionLive(
+  SessionLive copyWith({List<LivePoll>? polls, int? version}) => SessionLive(
     sessionId: sessionId,
     version: version ?? this.version,
     isLive: isLive,
-    qaEnabled: qaEnabled,
-    questions: questions ?? this.questions,
     polls: polls ?? this.polls,
     etag: etag,
   );

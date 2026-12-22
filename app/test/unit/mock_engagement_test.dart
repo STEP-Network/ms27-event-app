@@ -42,32 +42,21 @@ void main() {
   });
 
   group('live', () {
-    test('questions + poll, votes, no self-vote, rate limit, length', () async {
+    test('polls: vote, hidden tallies, closed; Q&A routes are closed (2026-12-22)', () async {
       server.clockNow = () => EventDate.at(mins('09:50'));
       final live = await server.handle('GET', '/sessions/m3/live', null);
       expect(live.body['isLive'], isTrue);
-      final qs = live.body['questions']! as List;
-      expect(qs.length, 3);
-      expect((qs.first as Map)['voteCount'], 14, reason: 'sorted by votes');
+      expect(live.body['questions'], isEmpty, reason: 'Q&A retired; the field stays for older builds');
+      expect(live.body['qaEnabled'], isFalse);
       final poll = (live.body['polls']! as List).single as Map;
       expect(poll['status'], 'open');
       expect(poll['results'], isNull, reason: 'tallies hidden until I vote');
 
-      final tooLong = await server.handle('POST', '/sessions/m3/questions', {'body': 'x' * 201});
-      expect(code(tooLong), 'question_too_long');
       final posted = await server.handle('POST', '/sessions/m3/questions', {'body': 'Any Nordic numbers?'});
-      expect(posted.status, 201);
-      final qid = (posted.body['question']! as Map)['id'] as String;
-      final limited = await server.handle('POST', '/sessions/m3/questions', {'body': 'Again?'});
-      expect(limited.status, 429);
-      expect(code(limited), 'rate_limited');
-      final self = await server.handle('POST', '/questions/$qid/vote', null);
-      expect(self.status, 403);
-      final up = await server.handle('POST', '/questions/m3q3/vote', null);
-      expect(up.body, containsPair('voteCount', 6));
-      expect(up.body['voted'], isTrue);
-      final down = await server.handle('DELETE', '/questions/m3q3/vote', null);
-      expect(down.body['voteCount'], 5);
+      expect(posted.status, 403);
+      expect(code(posted), 'forbidden');
+      final up = await server.handle('POST', '/questions/x/vote', null);
+      expect(up.status, 403);
 
       final badOption = await server.handle('POST', '/polls/${poll['id']}/vote', {'optionId': 'nope'});
       expect(badOption.status, 400);
@@ -82,8 +71,6 @@ void main() {
       server.clockNow = () => EventDate.at(mins('13:50'));
       final closedPoll = await server.handle('POST', '/polls/${poll['id']}/vote', {'optionId': 'o1'});
       expect(code(closedPoll), 'conflict');
-      final closedQa = await server.handle('POST', '/sessions/m1/questions', {'body': 'Late?'});
-      expect(closedQa.status, 403);
     });
 
     test('mock ETag answers 304 until something changes', () async {
@@ -92,7 +79,7 @@ void main() {
       final first = await api.fetchLive('m3');
       expect(first.modified, isTrue);
       expect((await api.fetchLive('m3', etag: first.live!.etag)).modified, isFalse);
-      await api.vote('m3q3', up: true);
+      await server.handle('POST', '/polls/poll-m3/vote', {'optionId': 'o1'});
       expect((await api.fetchLive('m3', etag: first.live!.etag)).modified, isTrue);
     });
   });

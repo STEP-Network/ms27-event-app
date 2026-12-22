@@ -1,6 +1,6 @@
 {
   "chat": true,
-  "qa": true,
+  "qa": false,
   "polls": true,
   "ratings": true,
   "nps": true,

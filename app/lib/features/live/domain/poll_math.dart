@@ -16,15 +16,6 @@ List<int> pollPercentages(List<int> counts) {
   return floors;
 }
 
-/// Question text rule (`POST /sessions/:id/questions`): 1–200 characters.
-const questionMaxLength = 200;
-
-String? questionValidationError(String text) {
-  final t = text.trim();
-  if (t.isEmpty) return 'empty';
-  if (t.length > questionMaxLength) return 'too_long';
-  return null;
-}
 
 /// NPS rule (`PUT /me/nps`): a score 0–10 must be picked; comment ≤ 1000.
 String? npsValidationError(int? score, {String comment = ''}) {

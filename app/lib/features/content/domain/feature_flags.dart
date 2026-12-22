@@ -7,7 +7,7 @@ const featureFlagDefaults = <String, bool>{
   'nps': true,
   'kit': true,
   'chat': true,
-  'qa': true,
+
   'polls': true,
   'leads': true,
   'kitAi': false,

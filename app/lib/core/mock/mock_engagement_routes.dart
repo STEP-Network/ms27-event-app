@@ -32,45 +32,16 @@ extension MockEngagementRoutes on MockServer {
         ratings[s.id] = row;
         return MockResponse(200, row);
 
-      // ---- live Q&A + polls ----
+      // ---- live polls ----
       case 'GET sessions/:id/live':
         final s = _session(seg[1]);
         if (s == null) return MockServer._error(404, ApiErrorCodes.notFound);
         return MockResponse(200, _liveBody(s));
       case 'POST sessions/:id/questions':
-        final s = _session(seg[1]);
-        if (s == null) return MockServer._error(404, ApiErrorCodes.notFound);
-        final text = ((body['body'] as String?) ?? '').trim();
-        if (text.isEmpty) return MockServer._error(400, ApiErrorCodes.validationFailed, 'Type a question first');
-        if (text.length > 200) return MockServer._error(400, ApiErrorCodes.questionTooLong, 'Keep it under 200 characters');
-        if (!_isLive(s) && !s.qaEnabled) return MockServer._error(403, ApiErrorCodes.forbidden, 'Q&A is closed');
-        final last = questionRate[s.id];
-        final nowMs = DateTime.now().millisecondsSinceEpoch;
-        if (last != null && nowMs - last < 20000) return MockServer._error(429, ApiErrorCodes.rateLimited, 'One question every 20 seconds');
-        questionRate[s.id] = nowMs;
-        final q = {
-          'id': '${s.id}-q$nowMs',
-          'body': text,
-          'status': 'visible',
-          'pinned': false,
-          'voteCount': 0,
-          'mine': true,
-          'voted': false,
-          'createdAt': DateTime.now().toUtc().toIso8601String(),
-        };
-        _questionsOf(s).add(q);
-        return MockResponse(201, {'question': q, 'version': _bump(s.id)});
       case 'POST questions/:id/vote':
       case 'DELETE questions/:id/vote':
-        final found = _question(seg[1]);
-        if (found == null) return MockServer._error(404, ApiErrorCodes.notFound);
-        final (sid, q) = found;
-        if (q['mine'] == true) return MockServer._error(403, ApiErrorCodes.forbidden, 'You cannot vote for your own question');
-        final up = key.startsWith('POST');
-        final changed = up ? questionVotes.add(q['id']! as String) : questionVotes.remove(q['id']! as String);
-        if (changed) q['voteCount'] = (q['voteCount']! as int) + (up ? 1 : -1);
-        q['voted'] = up;
-        return MockResponse(200, {'voteCount': q['voteCount'], 'voted': up, 'version': _bump(sid)});
+        // Q&A retired 2026-12-22 — the real server answers the same way.
+        return MockServer._error(403, ApiErrorCodes.forbidden, 'Q&A is closed');
       case 'POST polls/:id/vote':
         final s = sessions.where((x) => x.poll != null && _pollId(x) == seg[1]).firstOrNull;
         if (s == null) return MockServer._error(404, ApiErrorCodes.notFound);
@@ -258,35 +229,6 @@ extension MockEngagementRoutes on MockServer {
 
   int _bump(String sessionId) => liveVersion[sessionId] = (liveVersion[sessionId] ?? 0) + 1;
 
-  /// Prototype `getQA`: three seeded questions per session, by votes.
-  List<Map<String, Object?>> _questionsOf(Session s) => questions.putIfAbsent(s.id, () {
-    final first = s.speakerName.split(' ').first;
-    Map<String, Object?> q(String id, String body, int votes, String? author) => {
-      'id': '${s.id}$id',
-      'body': body,
-      'status': 'visible',
-      'pinned': false,
-      'voteCount': votes,
-      'mine': false,
-      'voted': false,
-      'author': ?author,
-      'createdAt': DateTime.now().subtract(Duration(minutes: votes)).toUtc().toIso8601String(),
-    };
-    return [
-      q('q1', 'What should a Danish media owner do differently on Monday after this?', 14, null),
-      q('q2', '${s.speakerAnnounced ? first : 'Panel'}, which metric would you stop using tomorrow?', 9, 'Mette H.'),
-      q('q3', 'Any examples from the Nordic market?', 5, null),
-    ];
-  });
-
-  (String, Map<String, Object?>)? _question(String id) {
-    for (final e in questions.entries) {
-      final q = e.value.where((x) => x['id'] == id).firstOrNull;
-      if (q != null) return (e.key, q);
-    }
-    return null;
-  }
-
   static String _pollId(Session s) => 'poll-${s.id}';
   static List<String> _optionIds(Session s) => [for (var i = 0; i < s.poll!.options.length; i++) 'o${i + 1}'];
 
@@ -311,21 +253,15 @@ extension MockEngagementRoutes on MockServer {
     };
   }
 
-  Map<String, Object?> _liveBody(Session s) {
-    final qs = [..._questionsOf(s)]..sort((a, b) {
-      final pin = (b['pinned'] == true ? 1 : 0) - (a['pinned'] == true ? 1 : 0);
-      if (pin != 0) return pin;
-      return (b['voteCount']! as int).compareTo(a['voteCount']! as int);
-    });
-    return {
-      'sessionId': s.id,
-      'version': liveVersion[s.id] ?? 0,
-      'isLive': _isLive(s),
-      'qaEnabled': s.qaEnabled,
-      'questions': [for (final q in qs) {...q, 'voted': questionVotes.contains(q['id'])}],
-      'polls': [if (s.poll != null) _pollBody(s)],
-    };
-  }
+  Map<String, Object?> _liveBody(Session s) => {
+    'sessionId': s.id,
+    'version': liveVersion[s.id] ?? 0,
+    'isLive': _isLive(s),
+    // Q&A retired 2026-12-22; older builds still read these two fields.
+    'qaEnabled': false,
+    'questions': const <Object?>[],
+    'polls': [if (s.poll != null) _pollBody(s)],
+  };
 
   /// A pending request from the demo stand, for the scripted run-through.
   ///

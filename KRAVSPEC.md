@@ -210,9 +210,13 @@ After ticket binding, a second onboarding step asks for interests and privacy ch
 
 ### 4.14 Live Q&A and polls
 
-- While a session is live, its screen shows a Q&A: attendees submit questions (max 200 characters) and upvote others'. A moderator view (admin panel or a simple moderator screen) shows questions by votes and can hide or mark them answered.
+> **Superseded in part (2026-12-22, §12): the Q&A half was REMOVED.** The question
+> routes answer 403 (shipped builds render that as "Q&A is closed"), `/live` serves
+> `questions: []`, and the moderation levers left the dashboard. Polls are unchanged.
+
+- ~~While a session is live, its screen shows a Q&A: attendees submit questions (max 200 characters) and upvote others'. A moderator view (admin panel or a simple moderator screen) shows questions by votes and can hide or mark them answered.~~ Removed 2026-12-22.
 - Organisers can attach a poll to a session. Attendees vote once and then see live results; results can be shown on the LED wall.
-- **Done when:** questions and votes update in near real time for all attendees in the session, one vote per attendee per poll, and hidden questions disappear for everyone.
+- **Done when:** one vote per attendee per poll, and poll results update in near real time for all attendees in the session.
 
 ### 4.15 Session ratings and speaker feedback
 
@@ -313,7 +317,7 @@ Attendees set up a profile and get ready-made "I'm attending" posts for LinkedIn
 | Sponsored push | Approval queue, daily cap, quiet hours |
 | Organiser push | Broadcasts, critical messages, scheduling, segments |
 | Practical info | Every item (getting there, parking, wardrobe, wifi, food, help desk, contact) |
-| Live session tools | Polls per session, Q&A moderation (hide, pin, answered) |
+| Live session tools | Polls per session (Q&A removed 2026-12-22) |
 | Slides & recordings | Files and links per session, and when they are released |
 | Ratings & feedback | Moderation of free text, speaker reports, NPS results |
 | LinkedIn share kit | Headlines, subtitles, post texts (DA/EN), hashtag, ticket link, active period |
@@ -359,7 +363,6 @@ The web control surface and the source of truth the app reads from. (Design A1, 
 ### 5.6 Engagement content
 
 - Edit practical info, interest tags on sessions and attendees, slides and recording links, polls per session, the partner rotation (slots, weights, messages, links, time windows), and the LinkedIn share-kit templates (headlines, texts, hashtag, ticket link).
-- Live Q&A moderation: hide, pin or mark questions answered.
 - **Done when:** each item can be changed without an app release.
 
 ### 5.7 Ratings, feedback and NPS
@@ -543,7 +546,7 @@ erDiagram
 - **Meeting** — a request between two attendees with a status (requested / accepted / declined / cancelled) and a proposed time.
 - **Sponsor** — a contracted sponsor with a portal account (and optionally exhibitor staff accounts).
 - **Rating** — attendee, session, stars, tags, feedback text, anonymous flag, moderation status.
-- **Question / PollVote** — live Q&A questions with votes, and one poll vote per attendee per session.
+- **PollVote** — one poll vote per attendee per session. *(The Question entity was retired with Q&A, 2026-12-22; its tables stay dormant.)*
 - **Contact** — a saved "People I met" link between two attendees.
 - **Lead** — exhibitor stand, attendee, shared fields (based on consent), staff note and rating.
 - **ShareTemplate** — variant, language, headline, subtitle, post text, colours; with save and copy counts.
@@ -577,7 +580,7 @@ The phasing planned in October 2026. Phases 1–4 are complete; as of 16 Decembe
 5. **Hardening & content (Dec–early Jan):** real program data loaded, push at scale tested, offline tested, accessibility and localisation pass, TestFlight / internal testing.
 6. **Submit & buffer (mid-Jan):** app store submission with time for a rejection-and-resubmit cycle before the event.
 
-If timeline pressure hits, cut in this order: AI-written post texts, 1:1 chat, slides/recordings (can arrive in a post-event update), then live Q&A and polls. **All of these are live feature flags** in `content/feature_flags` (`kitAi`, `chat`, `slides`, `recordings`, `qa`, `polls`, plus `strip` as an emergency brake), read by the app and switchable from the portal in about a minute — no code change, no resubmission. That was only made true on 2026-12-15, when `chat` and `strip` turned out to have no reader at all. Ratings with speaker feedback, reminders, lead scanning, the partner rotation and the ticket/QR, program and masterclass core should not be cut. Note that ratings, NPS and recordings mostly matter after the event, so they can ship in an update released during or just after the event day, as long as the backend is ready.
+If timeline pressure hits, cut in this order: AI-written post texts, 1:1 chat, slides/recordings (can arrive in a post-event update), then polls (live Q&A was removed outright on 2026-12-22). **All of these are live feature flags** in `content/feature_flags` (`kitAi`, `chat`, `slides`, `recordings`, `qa`, `polls`, plus `strip` as an emergency brake), read by the app and switchable from the portal in about a minute — no code change, no resubmission. That was only made true on 2026-12-15, when `chat` and `strip` turned out to have no reader at all. Ratings with speaker feedback, reminders, lead scanning, the partner rotation and the ticket/QR, program and masterclass core should not be cut. Note that ratings, NPS and recordings mostly matter after the event, so they can ship in an update released during or just after the event day, as long as the backend is ready.
 
 ## 12. Open decisions for handover
 
@@ -588,6 +591,12 @@ If timeline pressure hits, cut in this order: AI-written post texts, 1:1 chat, s
 - **2026-12-21 — meetings are a time + a note.** No meeting lounges: the location picker
   left the request sheet, `locationId` became optional end-to-end, and the admin lounges
   page was removed. The table-hold machinery stays dormant.
+- **2026-12-22 — live Q&A removed** (app + dashboard; polls stay). Attendees no longer
+  ask or upvote questions in the app, and the Live pages in the dashboard moderate only
+  polls. The question routes stay registered and answer 403 — TestFlight build 2 renders
+  that as "Q&A is closed" — `/live` serves `questions: []`, and the `app.questions` /
+  `question_votes` tables stay (FK target of abuse reports). Flipping `qa` to false in
+  the published feature flags hides the section on already-shipped builds.
 - **2026-12-22 — speakers are heard, not booked.** Speakers are not meetable: the server
   rejects meeting requests and availability lookups for a published speaker
   (`speaker_not_meetable`, 403), so chat with them is closed too. Tapping a speaker on Meet

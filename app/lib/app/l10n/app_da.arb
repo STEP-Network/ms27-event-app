@@ -662,38 +662,7 @@
     }
   },
   "pollClosed": "Afstemningen er lukket.",
-  "qaTitle": "Q&A",
-  "qaQuestionCount": "{count, plural, =1{1 spørgsmål} other{{count} spørgsmål}}",
-  "@qaQuestionCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "qaYourQuestion": "Dit spørgsmål",
-  "qaSendQuestion": "Send spørgsmål",
-  "qaAskAQuestion": "Stil et spørgsmål",
   "npsNotAnonymous": "Dit svar er ikke anonymt — arrangørerne kan se, at det er fra dig.",
-  "qaNotAnonymous": "Salen ser spørgsmålet, ikke dit navn. Arrangørerne kan se, hvem der spurgte.",
-  "qaAskNamed": "Stil {name} et spørgsmål",
-  "@qaAskNamed": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "qaUpvote": "Stem op",
-  "qaYou": "Dig",
-  "qaAnonymous": "Anonym",
-  "qaAnswered": "Besvaret",
-  "qaPinned": "Fastgjort",
-  "qaModeratorNote": "Moderatoren vælger de spørgsmål med flest stemmer.",
-  "toastQuestionSent": "Spørgsmål sendt",
-  "toastQaRateLimited": "Ét spørgsmål hvert 20. sekund, tak",
-  "toastQaTooLong": "Hold det under 200 tegn",
-  "toastQaClosed": "Q&A er lukket for denne session",
   "toastPollAlreadyVoted": "Du har allerede stemt",
   "toastPollClosed": "Afstemningen er lukket",
   "materialsSlides": "Slides",

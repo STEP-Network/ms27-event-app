@@ -10,10 +10,11 @@ import '../../content/data/cached_content_repository.dart';
 
 part 'qa_repository.g.dart';
 
-/// Live Q&A + polls for one session: an in-memory state refreshed by
+/// Live polls for one session: an in-memory state refreshed by
 /// `GET /sessions/:id/live` (ETag → 304) every [pollEvery] while [watchLive]
-/// has a listener and the session is live or Q&A-enabled. Writes answer right
-/// away (votes, questions) and patch the state locally.
+/// has a listener and the session is live. Votes answer right away and patch
+/// the state locally. (The Q&A half left on 2026-12-22; the name stays so the
+/// diff stays small.)
 class QaRepository {
   QaRepository(this._api, {this.pollEvery = const Duration(seconds: 5)});
 
@@ -65,9 +66,9 @@ class QaRepository {
     try {
       final fetch = await _api.fetchLive(sessionId, etag: _state[sessionId]?.etag);
       if (fetch.modified) _emit(fetch.live!);
-      // A session that is neither live nor Q&A-enabled only needs the one read.
+      // A session that is not live only needs the one read.
       final s = _state[sessionId];
-      if (s != null && !s.isLive && !s.qaEnabled) _stop(sessionId);
+      if (s != null && !s.isLive) _stop(sessionId);
     } catch (e) {
       debugPrint('live refresh failed for $sessionId: $e');
     }
@@ -79,39 +80,12 @@ class QaRepository {
     if (ctl != null && !ctl.isClosed) ctl.add(live);
   }
 
-  /// `POST /sessions/:id/questions`; the new question joins the list at once.
-  Future<LiveQuestion> ask(String sessionId, String body) async {
-    final q = await _api.postQuestion(sessionId, body.trim());
-    final s = _state[sessionId];
-    if (s != null) _emit(s.copyWith(questions: [...s.questions, q]));
-    return q;
-  }
-
-  /// Upvote toggle: optimistic count, then the server's count.
-  Future<void> toggleVote(String sessionId, LiveQuestion q) async {
-    final up = !q.voted;
-    _patchQuestion(sessionId, q.id, (x) => x.copyWith(voted: up, voteCount: x.voteCount + (up ? 1 : -1)));
-    try {
-      final r = await _api.vote(q.id, up: up);
-      _patchQuestion(sessionId, q.id, (x) => x.copyWith(voted: r.voted, voteCount: r.voteCount));
-    } catch (_) {
-      _patchQuestion(sessionId, q.id, (x) => x.copyWith(voted: q.voted, voteCount: q.voteCount));
-      rethrow;
-    }
-  }
-
   /// One-shot poll vote; the returned poll view replaces the local one.
   Future<LivePoll> votePoll(String sessionId, String pollId, String optionId) async {
     final poll = await _api.votePoll(pollId, optionId);
     final s = _state[sessionId];
     if (s != null) _emit(s.copyWith(polls: [for (final p in s.polls) p.id == pollId ? poll : p]));
     return poll;
-  }
-
-  void _patchQuestion(String sessionId, String id, LiveQuestion Function(LiveQuestion) change) {
-    final s = _state[sessionId];
-    if (s == null) return;
-    _emit(s.copyWith(questions: [for (final x in s.questions) x.id == id ? change(x) : x]));
   }
 
   void dispose() {

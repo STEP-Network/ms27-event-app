@@ -2786,113 +2786,11 @@ abstract class AppLocalizations {
   /// **'The poll is closed.'**
   String get pollClosed;
 
-  /// No description provided for @qaTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Q&A'**
-  String get qaTitle;
-
-  /// No description provided for @qaQuestionCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 question} other{{count} questions}}'**
-  String qaQuestionCount(int count);
-
-  /// No description provided for @qaYourQuestion.
-  ///
-  /// In en, this message translates to:
-  /// **'Your question'**
-  String get qaYourQuestion;
-
-  /// No description provided for @qaSendQuestion.
-  ///
-  /// In en, this message translates to:
-  /// **'Send question'**
-  String get qaSendQuestion;
-
-  /// No description provided for @qaAskAQuestion.
-  ///
-  /// In en, this message translates to:
-  /// **'Ask a question'**
-  String get qaAskAQuestion;
-
   /// No description provided for @npsNotAnonymous.
   ///
   /// In en, this message translates to:
   /// **'Your answer is not anonymous — the organisers can see it is from you.'**
   String get npsNotAnonymous;
-
-  /// No description provided for @qaNotAnonymous.
-  ///
-  /// In en, this message translates to:
-  /// **'The room sees the question, not your name. The organisers can see who asked.'**
-  String get qaNotAnonymous;
-
-  /// No description provided for @qaAskNamed.
-  ///
-  /// In en, this message translates to:
-  /// **'Ask {name} a question'**
-  String qaAskNamed(String name);
-
-  /// No description provided for @qaUpvote.
-  ///
-  /// In en, this message translates to:
-  /// **'Upvote'**
-  String get qaUpvote;
-
-  /// No description provided for @qaYou.
-  ///
-  /// In en, this message translates to:
-  /// **'You'**
-  String get qaYou;
-
-  /// No description provided for @qaAnonymous.
-  ///
-  /// In en, this message translates to:
-  /// **'Anonymous'**
-  String get qaAnonymous;
-
-  /// No description provided for @qaAnswered.
-  ///
-  /// In en, this message translates to:
-  /// **'Answered'**
-  String get qaAnswered;
-
-  /// No description provided for @qaPinned.
-  ///
-  /// In en, this message translates to:
-  /// **'Pinned'**
-  String get qaPinned;
-
-  /// No description provided for @qaModeratorNote.
-  ///
-  /// In en, this message translates to:
-  /// **'The moderator picks the top-voted questions.'**
-  String get qaModeratorNote;
-
-  /// No description provided for @toastQuestionSent.
-  ///
-  /// In en, this message translates to:
-  /// **'Question sent'**
-  String get toastQuestionSent;
-
-  /// No description provided for @toastQaRateLimited.
-  ///
-  /// In en, this message translates to:
-  /// **'One question every 20 seconds, please'**
-  String get toastQaRateLimited;
-
-  /// No description provided for @toastQaTooLong.
-  ///
-  /// In en, this message translates to:
-  /// **'Keep it under 200 characters'**
-  String get toastQaTooLong;
-
-  /// No description provided for @toastQaClosed.
-  ///
-  /// In en, this message translates to:
-  /// **'Q&A is closed for this session'**
-  String get toastQaClosed;
 
   /// No description provided for @toastPollAlreadyVoted.
   ///

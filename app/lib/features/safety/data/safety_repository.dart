@@ -56,11 +56,10 @@ class SafetyRepository {
     required ReportReason reason,
     String? note,
     String? messageId,
-    String? questionId,
   }) => _outbox.enqueue(
     method: 'POST',
     path: '/reports',
-    body: {'subjectId': subjectId, 'reason': reason.apiName, 'note': ?note, 'messageId': ?messageId, 'questionId': ?questionId},
+    body: {'subjectId': subjectId, 'reason': reason.apiName, 'note': ?note, 'messageId': ?messageId},
     tag: 'safety:report',
   );
 

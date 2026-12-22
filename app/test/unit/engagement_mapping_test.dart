@@ -66,11 +66,12 @@ void main() {
     expect(SharedCompany.fromJson(co.toJson()).sharedAt, co.sharedAt);
   });
 
-  test('SessionLive maps questions, polls and withheld tallies', () {
+  test('SessionLive maps polls and withheld tallies; the retired questions field is ignored', () {
     final live = SessionLive.fromJson(const {
       'sessionId': 'm3',
       'version': 4,
       'isLive': true,
+      // The server still sends these two for older builds; this build ignores them.
       'qaEnabled': false,
       'questions': [
         {'id': 'q1', 'body': 'Why?', 'status': 'answered', 'pinned': true, 'voteCount': 3, 'mine': false, 'voted': true, 'createdAt': '2027-01-28T08:50:00.000Z'},
@@ -94,7 +95,6 @@ void main() {
       ],
     }, etag: '"live:m3:4"', locale: 'da');
     expect(live.etag, '"live:m3:4"');
-    expect(live.questions.single.answered, isTrue);
     expect(live.polls.single.question, 'Største skift?');
     expect(live.polls.single.results, isNull);
     expect(live.polls.single.voted, isFalse);

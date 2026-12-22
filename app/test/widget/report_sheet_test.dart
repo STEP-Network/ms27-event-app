@@ -30,7 +30,6 @@ void main() {
           reason: any(named: 'reason'),
           note: any(named: 'note'),
           messageId: any(named: 'messageId'),
-          questionId: any(named: 'questionId'),
         )).thenAnswer((_) async {});
     when(() => repo.block(any())).thenAnswer((_) async {});
   });

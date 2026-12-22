@@ -26,7 +26,7 @@ Fanerne er på engelsk; vejledningen her er ikke.
 | ~~Finde rundt på stedet~~ (plantegningen fjernet 21. dec — lokalenavne står på sessionerne) | — |
 | Se sponsorerne og deres stande | **Partners** |
 | Se sponsorbjælken, der skifter øverst | **Partners** → *Strip slots* |
-| Stille spørgsmål og stemme under en session | **Live** |
+| ~~Stille spørgsmål under en session~~ (Q&A fjernet 22. dec) · stemme i afstemninger | **Live** |
 | Bedømme en session bagefter | **Feedback** |
 | Svare på det afsluttende spørgsmål om dagen | **Feedback** |
 | Få beskeder fra jer på telefonen | **Pushes** |
@@ -80,8 +80,8 @@ vores eget tal og sendes ikke tilbage til ConferenceManager.
 mange der rent faktisk får den, uden at sende noget. En sponsors besked venter her på din
 godkendelse. Der er en ordforklaring til de seks tilstande.
 
-**Live** — det, der sker på scenen: spørgsmål fra salen og afstemninger. Skjul et spørgsmål,
-fremhæv et, markér det besvaret, åbn og luk afstemninger.
+**Live** — det, der sker på scenen: afstemningerne. Åbn og luk en afstemning, og vis
+resultaterne på storskærmen. (Q&A fra salen blev fjernet 22. dec.)
 
 **Feedback** — hvad deltagerne syntes. Bedømmelser, det afsluttende spørgsmål, og den rapport hver
 taler får. Skjuler du en grov kommentar, tæller den ikke med i gennemsnittet.
@@ -176,7 +176,7 @@ scanner hende igen.
 
 ## 6. Anmeld og blokér
 
-Appen har chat mellem to deltagere, spørgsmål alle i salen kan se, og fri tekst i mødeanmodninger.
+Appen har chat mellem to deltagere og fri tekst i mødeanmodninger.
 Derfor kan man anmelde og blokere en anden deltager — fra profilen, fra chatten, og ved at holde
 fingeren på en besked.
 

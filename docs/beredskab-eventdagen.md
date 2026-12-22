@@ -87,7 +87,7 @@ version i App Store:
 |---|---|
 | `chat` | Beskeder mellem to deltagere. Knappen forsvinder, og links dertil fører ingen steder. |
 | `strip` | Partnerbjælken øverst. Brug den hvis et logo er forkert, eller en sponsor trækker sig. |
-| `qa`, `polls` | Spørgsmål og afstemninger under sessionerne. |
+| `qa`, `polls` | Afstemninger under sessionerne (`qa` er død: Q&A blev fjernet 22. dec — lad den stå på false). |
 | `ratings`, `nps` | Bedømmelser og den afsluttende tilfredshedsmåling. |
 | `slides`, `recordings` | Slides og optagelser på sessionssiderne. |
 | `leads` | Lead-scanning for udstillere. |
@@ -105,14 +105,13 @@ højere end den version, folk har installeret, bliver **alle** sendt til en
 ## 6. Nogen opfører sig dårligt
 
 **Fanen Moderation.** Køen ligger med den ældste ubehandlede øverst, og viser
-hvem der er anmeldt, hvorfor, anmelderens egne ord, og den besked eller det
-spørgsmål det handler om. Ved siden af står to tal: hvor mange anmeldelser der
-er om personen, og hvor mange der har blokeret hende.
+hvem der er anmeldt, hvorfor, anmelderens egne ord, og den besked det handler
+om. Ved siden af står to tal: hvor mange anmeldelser der er om personen, og
+hvor mange der har blokeret hende.
 
 - **Den anmeldte får det aldrig at vide.** Ingen besked, ingen notifikation,
   intet i appen. Det er med vilje, og det skal det blive ved med at være.
 - Markér som **behandlet** eller **afvist**.
-- Et anmeldt spørgsmål kan skjules herfra, eller på **Live**.
 - En grov bedømmelseskommentar skjules på **Feedback**. En skjult kommentar
   tæller ikke med i gennemsnittet og kommer ikke med i talerens rapport.
 
@@ -123,13 +122,13 @@ hånden. **Undo** fortryder. Appens check-in er vores eget tal og sendes ikke
 tilbage til ConferenceManager; scanner CEC også i deres eget system, viser
 portalen begge tal hver for sig.
 
-## 8. Spørgsmål og afstemninger på scenen
+## 8. Afstemninger på scenen
 
 **Fanen Live** → vælg sessionen.
 
-Skjul, fremhæv eller markér et spørgsmål som besvaret. Åbn og luk afstemninger.
-Der er et link til en storskærmsvisning af resultaterne; `Rotate token` laver et
-nyt link, hvis det gamle er havnet et forkert sted.
+Åbn og luk afstemninger. Der er et link til en storskærmsvisning af
+resultaterne; `Rotate token` laver et nyt link, hvis det gamle er havnet et
+forkert sted. (Q&A fra salen blev fjernet 22. dec.)
 
 ## 9. Udtræk til CEC og til jer selv
 

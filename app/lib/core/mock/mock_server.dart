@@ -143,11 +143,8 @@ class MockServer {
   /// Phase-4 personal state: ratings, Q&A votes, poll votes, NPS, leads,
   /// check-ins, "shared with", and the role of the bound account.
   final Map<String, Map<String, Object?>> ratings = {};
-  final Map<String, List<Map<String, Object?>>> questions = {};
-  final Set<String> questionVotes = {};
   final Map<String, String> pollVotes = {};
   final Map<String, int> liveVersion = {};
-  final Map<String, int> questionRate = {};
   Map<String, Object?>? nps;
   final List<Map<String, Object?>> leads = [];
   final Map<String, DateTime> checkedIn = {};
@@ -290,11 +287,8 @@ class MockServer {
     onboardingCompleted = false;
     role = 'attendee';
     ratings.clear();
-    questions.clear();
-    questionVotes.clear();
     pollVotes.clear();
     liveVersion.clear();
-    questionRate.clear();
     nps = null;
     leads.clear();
     checkedIn.clear();

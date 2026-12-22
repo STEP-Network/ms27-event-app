@@ -52,12 +52,13 @@ class AppDatabase extends _$AppDatabase {
   );
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
     onUpgrade: (m, from, to) async {
+      if (from < 8) await m.addColumn(sessions, sessions.speakerIdsJson);
       if (from < 2) await m.addColumn(masterclassAvailabilities, masterclassAvailabilities.waitlistEnabled);
       if (from < 3) {
         // Analytics rows are disposable: rebuild the table with the batch columns.

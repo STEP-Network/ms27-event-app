@@ -86,6 +86,18 @@ class $SessionsTable extends Sessions
     requiredDuringInsert: false,
     defaultValue: const Constant('[]'),
   );
+  static const VerificationMeta _speakerIdsJsonMeta = const VerificationMeta(
+    'speakerIdsJson',
+  );
+  @override
+  late final GeneratedColumn<String> speakerIdsJson = GeneratedColumn<String>(
+    'speaker_ids_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('[]'),
+  );
   static const VerificationMeta _descriptionMeta = const VerificationMeta(
     'description',
   );
@@ -242,6 +254,7 @@ class $SessionsTable extends Sessions
     endsAt,
     loc,
     interestsJson,
+    speakerIdsJson,
     description,
     track,
     room,
@@ -327,6 +340,15 @@ class $SessionsTable extends Sessions
         interestsJson.isAcceptableOrUnknown(
           data['interests_json']!,
           _interestsJsonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('speaker_ids_json')) {
+      context.handle(
+        _speakerIdsJsonMeta,
+        speakerIdsJson.isAcceptableOrUnknown(
+          data['speaker_ids_json']!,
+          _speakerIdsJsonMeta,
         ),
       );
     }
@@ -458,6 +480,10 @@ class $SessionsTable extends Sessions
         DriftSqlType.string,
         data['${effectivePrefix}interests_json'],
       )!,
+      speakerIdsJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}speaker_ids_json'],
+      )!,
       description: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}description'],
@@ -528,6 +554,10 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
   final DateTime endsAt;
   final String loc;
   final String interestsJson;
+
+  /// Programme speaker ids (2026-12-22): the reverse index behind the
+  /// speaker view on the person screen — "which sessions is she on?".
+  final String speakerIdsJson;
   final String description;
   final String? track;
   final String? room;
@@ -554,6 +584,7 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
     required this.endsAt,
     required this.loc,
     required this.interestsJson,
+    required this.speakerIdsJson,
     required this.description,
     this.track,
     this.room,
@@ -579,6 +610,7 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
     map['ends_at'] = Variable<DateTime>(endsAt);
     map['loc'] = Variable<String>(loc);
     map['interests_json'] = Variable<String>(interestsJson);
+    map['speaker_ids_json'] = Variable<String>(speakerIdsJson);
     map['description'] = Variable<String>(description);
     if (!nullToAbsent || track != null) {
       map['track'] = Variable<String>(track);
@@ -623,6 +655,7 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
       endsAt: Value(endsAt),
       loc: Value(loc),
       interestsJson: Value(interestsJson),
+      speakerIdsJson: Value(speakerIdsJson),
       description: Value(description),
       track: track == null && nullToAbsent
           ? const Value.absent()
@@ -669,6 +702,7 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
       endsAt: serializer.fromJson<DateTime>(json['endsAt']),
       loc: serializer.fromJson<String>(json['loc']),
       interestsJson: serializer.fromJson<String>(json['interestsJson']),
+      speakerIdsJson: serializer.fromJson<String>(json['speakerIdsJson']),
       description: serializer.fromJson<String>(json['description']),
       track: serializer.fromJson<String?>(json['track']),
       room: serializer.fromJson<String?>(json['room']),
@@ -698,6 +732,7 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
       'endsAt': serializer.toJson<DateTime>(endsAt),
       'loc': serializer.toJson<String>(loc),
       'interestsJson': serializer.toJson<String>(interestsJson),
+      'speakerIdsJson': serializer.toJson<String>(speakerIdsJson),
       'description': serializer.toJson<String>(description),
       'track': serializer.toJson<String?>(track),
       'room': serializer.toJson<String?>(room),
@@ -723,6 +758,7 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
     DateTime? endsAt,
     String? loc,
     String? interestsJson,
+    String? speakerIdsJson,
     String? description,
     Value<String?> track = const Value.absent(),
     Value<String?> room = const Value.absent(),
@@ -745,6 +781,7 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
     endsAt: endsAt ?? this.endsAt,
     loc: loc ?? this.loc,
     interestsJson: interestsJson ?? this.interestsJson,
+    speakerIdsJson: speakerIdsJson ?? this.speakerIdsJson,
     description: description ?? this.description,
     track: track.present ? track.value : this.track,
     room: room.present ? room.value : this.room,
@@ -773,6 +810,9 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
       interestsJson: data.interestsJson.present
           ? data.interestsJson.value
           : this.interestsJson,
+      speakerIdsJson: data.speakerIdsJson.present
+          ? data.speakerIdsJson.value
+          : this.speakerIdsJson,
       description: data.description.present
           ? data.description.value
           : this.description,
@@ -808,6 +848,7 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
           ..write('endsAt: $endsAt, ')
           ..write('loc: $loc, ')
           ..write('interestsJson: $interestsJson, ')
+          ..write('speakerIdsJson: $speakerIdsJson, ')
           ..write('description: $description, ')
           ..write('track: $track, ')
           ..write('room: $room, ')
@@ -835,6 +876,7 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
     endsAt,
     loc,
     interestsJson,
+    speakerIdsJson,
     description,
     track,
     room,
@@ -861,6 +903,7 @@ class SessionRow extends DataClass implements Insertable<SessionRow> {
           other.endsAt == this.endsAt &&
           other.loc == this.loc &&
           other.interestsJson == this.interestsJson &&
+          other.speakerIdsJson == this.speakerIdsJson &&
           other.description == this.description &&
           other.track == this.track &&
           other.room == this.room &&
@@ -885,6 +928,7 @@ class SessionsCompanion extends UpdateCompanion<SessionRow> {
   final Value<DateTime> endsAt;
   final Value<String> loc;
   final Value<String> interestsJson;
+  final Value<String> speakerIdsJson;
   final Value<String> description;
   final Value<String?> track;
   final Value<String?> room;
@@ -908,6 +952,7 @@ class SessionsCompanion extends UpdateCompanion<SessionRow> {
     this.endsAt = const Value.absent(),
     this.loc = const Value.absent(),
     this.interestsJson = const Value.absent(),
+    this.speakerIdsJson = const Value.absent(),
     this.description = const Value.absent(),
     this.track = const Value.absent(),
     this.room = const Value.absent(),
@@ -932,6 +977,7 @@ class SessionsCompanion extends UpdateCompanion<SessionRow> {
     required DateTime endsAt,
     required String loc,
     this.interestsJson = const Value.absent(),
+    this.speakerIdsJson = const Value.absent(),
     this.description = const Value.absent(),
     this.track = const Value.absent(),
     this.room = const Value.absent(),
@@ -962,6 +1008,7 @@ class SessionsCompanion extends UpdateCompanion<SessionRow> {
     Expression<DateTime>? endsAt,
     Expression<String>? loc,
     Expression<String>? interestsJson,
+    Expression<String>? speakerIdsJson,
     Expression<String>? description,
     Expression<String>? track,
     Expression<String>? room,
@@ -986,6 +1033,7 @@ class SessionsCompanion extends UpdateCompanion<SessionRow> {
       if (endsAt != null) 'ends_at': endsAt,
       if (loc != null) 'loc': loc,
       if (interestsJson != null) 'interests_json': interestsJson,
+      if (speakerIdsJson != null) 'speaker_ids_json': speakerIdsJson,
       if (description != null) 'description': description,
       if (track != null) 'track': track,
       if (room != null) 'room': room,
@@ -1013,6 +1061,7 @@ class SessionsCompanion extends UpdateCompanion<SessionRow> {
     Value<DateTime>? endsAt,
     Value<String>? loc,
     Value<String>? interestsJson,
+    Value<String>? speakerIdsJson,
     Value<String>? description,
     Value<String?>? track,
     Value<String?>? room,
@@ -1037,6 +1086,7 @@ class SessionsCompanion extends UpdateCompanion<SessionRow> {
       endsAt: endsAt ?? this.endsAt,
       loc: loc ?? this.loc,
       interestsJson: interestsJson ?? this.interestsJson,
+      speakerIdsJson: speakerIdsJson ?? this.speakerIdsJson,
       description: description ?? this.description,
       track: track ?? this.track,
       room: room ?? this.room,
@@ -1080,6 +1130,9 @@ class SessionsCompanion extends UpdateCompanion<SessionRow> {
     }
     if (interestsJson.present) {
       map['interests_json'] = Variable<String>(interestsJson.value);
+    }
+    if (speakerIdsJson.present) {
+      map['speaker_ids_json'] = Variable<String>(speakerIdsJson.value);
     }
     if (description.present) {
       map['description'] = Variable<String>(description.value);
@@ -1139,6 +1192,7 @@ class SessionsCompanion extends UpdateCompanion<SessionRow> {
           ..write('endsAt: $endsAt, ')
           ..write('loc: $loc, ')
           ..write('interestsJson: $interestsJson, ')
+          ..write('speakerIdsJson: $speakerIdsJson, ')
           ..write('description: $description, ')
           ..write('track: $track, ')
           ..write('room: $room, ')
@@ -3244,6 +3298,18 @@ class $AttendeesTable extends Attendees
     requiredDuringInsert: false,
     defaultValue: const Constant('[]'),
   );
+  static const VerificationMeta _speakerIdsJsonMeta = const VerificationMeta(
+    'speakerIdsJson',
+  );
+  @override
+  late final GeneratedColumn<String> speakerIdsJson = GeneratedColumn<String>(
+    'speaker_ids_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('[]'),
+  );
   static const VerificationMeta _busyJsonMeta = const VerificationMeta(
     'busyJson',
   );
@@ -3304,6 +3370,7 @@ class $AttendeesTable extends Attendees
     groupId,
     colorHex,
     interestsJson,
+    speakerIdsJson,
     busyJson,
     photoUrl,
     title,
@@ -3365,6 +3432,15 @@ class $AttendeesTable extends Attendees
         interestsJson.isAcceptableOrUnknown(
           data['interests_json']!,
           _interestsJsonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('speaker_ids_json')) {
+      context.handle(
+        _speakerIdsJsonMeta,
+        speakerIdsJson.isAcceptableOrUnknown(
+          data['speaker_ids_json']!,
+          _speakerIdsJsonMeta,
         ),
       );
     }
@@ -3431,6 +3507,10 @@ class $AttendeesTable extends Attendees
         DriftSqlType.string,
         data['${effectivePrefix}interests_json'],
       )!,
+      speakerIdsJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}speaker_ids_json'],
+      )!,
       busyJson: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}busy_json'],
@@ -3467,6 +3547,10 @@ class AttendeeRow extends DataClass implements Insertable<AttendeeRow> {
   final String groupId;
   final String colorHex;
   final String interestsJson;
+
+  /// Programme speaker ids (2026-12-22): the reverse index behind the
+  /// speaker view on the person screen — "which sessions is she on?".
+  final String speakerIdsJson;
   final String busyJson;
   final String? photoUrl;
   final String? title;
@@ -3479,6 +3563,7 @@ class AttendeeRow extends DataClass implements Insertable<AttendeeRow> {
     required this.groupId,
     required this.colorHex,
     required this.interestsJson,
+    required this.speakerIdsJson,
     required this.busyJson,
     this.photoUrl,
     this.title,
@@ -3494,6 +3579,7 @@ class AttendeeRow extends DataClass implements Insertable<AttendeeRow> {
     map['group_id'] = Variable<String>(groupId);
     map['color_hex'] = Variable<String>(colorHex);
     map['interests_json'] = Variable<String>(interestsJson);
+    map['speaker_ids_json'] = Variable<String>(speakerIdsJson);
     map['busy_json'] = Variable<String>(busyJson);
     if (!nullToAbsent || photoUrl != null) {
       map['photo_url'] = Variable<String>(photoUrl);
@@ -3518,6 +3604,7 @@ class AttendeeRow extends DataClass implements Insertable<AttendeeRow> {
       groupId: Value(groupId),
       colorHex: Value(colorHex),
       interestsJson: Value(interestsJson),
+      speakerIdsJson: Value(speakerIdsJson),
       busyJson: Value(busyJson),
       photoUrl: photoUrl == null && nullToAbsent
           ? const Value.absent()
@@ -3546,6 +3633,7 @@ class AttendeeRow extends DataClass implements Insertable<AttendeeRow> {
       groupId: serializer.fromJson<String>(json['groupId']),
       colorHex: serializer.fromJson<String>(json['colorHex']),
       interestsJson: serializer.fromJson<String>(json['interestsJson']),
+      speakerIdsJson: serializer.fromJson<String>(json['speakerIdsJson']),
       busyJson: serializer.fromJson<String>(json['busyJson']),
       photoUrl: serializer.fromJson<String?>(json['photoUrl']),
       title: serializer.fromJson<String?>(json['title']),
@@ -3563,6 +3651,7 @@ class AttendeeRow extends DataClass implements Insertable<AttendeeRow> {
       'groupId': serializer.toJson<String>(groupId),
       'colorHex': serializer.toJson<String>(colorHex),
       'interestsJson': serializer.toJson<String>(interestsJson),
+      'speakerIdsJson': serializer.toJson<String>(speakerIdsJson),
       'busyJson': serializer.toJson<String>(busyJson),
       'photoUrl': serializer.toJson<String?>(photoUrl),
       'title': serializer.toJson<String?>(title),
@@ -3578,6 +3667,7 @@ class AttendeeRow extends DataClass implements Insertable<AttendeeRow> {
     String? groupId,
     String? colorHex,
     String? interestsJson,
+    String? speakerIdsJson,
     String? busyJson,
     Value<String?> photoUrl = const Value.absent(),
     Value<String?> title = const Value.absent(),
@@ -3590,6 +3680,7 @@ class AttendeeRow extends DataClass implements Insertable<AttendeeRow> {
     groupId: groupId ?? this.groupId,
     colorHex: colorHex ?? this.colorHex,
     interestsJson: interestsJson ?? this.interestsJson,
+    speakerIdsJson: speakerIdsJson ?? this.speakerIdsJson,
     busyJson: busyJson ?? this.busyJson,
     photoUrl: photoUrl.present ? photoUrl.value : this.photoUrl,
     title: title.present ? title.value : this.title,
@@ -3606,6 +3697,9 @@ class AttendeeRow extends DataClass implements Insertable<AttendeeRow> {
       interestsJson: data.interestsJson.present
           ? data.interestsJson.value
           : this.interestsJson,
+      speakerIdsJson: data.speakerIdsJson.present
+          ? data.speakerIdsJson.value
+          : this.speakerIdsJson,
       busyJson: data.busyJson.present ? data.busyJson.value : this.busyJson,
       photoUrl: data.photoUrl.present ? data.photoUrl.value : this.photoUrl,
       title: data.title.present ? data.title.value : this.title,
@@ -3623,6 +3717,7 @@ class AttendeeRow extends DataClass implements Insertable<AttendeeRow> {
           ..write('groupId: $groupId, ')
           ..write('colorHex: $colorHex, ')
           ..write('interestsJson: $interestsJson, ')
+          ..write('speakerIdsJson: $speakerIdsJson, ')
           ..write('busyJson: $busyJson, ')
           ..write('photoUrl: $photoUrl, ')
           ..write('title: $title, ')
@@ -3640,6 +3735,7 @@ class AttendeeRow extends DataClass implements Insertable<AttendeeRow> {
     groupId,
     colorHex,
     interestsJson,
+    speakerIdsJson,
     busyJson,
     photoUrl,
     title,
@@ -3656,6 +3752,7 @@ class AttendeeRow extends DataClass implements Insertable<AttendeeRow> {
           other.groupId == this.groupId &&
           other.colorHex == this.colorHex &&
           other.interestsJson == this.interestsJson &&
+          other.speakerIdsJson == this.speakerIdsJson &&
           other.busyJson == this.busyJson &&
           other.photoUrl == this.photoUrl &&
           other.title == this.title &&
@@ -3670,6 +3767,7 @@ class AttendeesCompanion extends UpdateCompanion<AttendeeRow> {
   final Value<String> groupId;
   final Value<String> colorHex;
   final Value<String> interestsJson;
+  final Value<String> speakerIdsJson;
   final Value<String> busyJson;
   final Value<String?> photoUrl;
   final Value<String?> title;
@@ -3683,6 +3781,7 @@ class AttendeesCompanion extends UpdateCompanion<AttendeeRow> {
     this.groupId = const Value.absent(),
     this.colorHex = const Value.absent(),
     this.interestsJson = const Value.absent(),
+    this.speakerIdsJson = const Value.absent(),
     this.busyJson = const Value.absent(),
     this.photoUrl = const Value.absent(),
     this.title = const Value.absent(),
@@ -3697,6 +3796,7 @@ class AttendeesCompanion extends UpdateCompanion<AttendeeRow> {
     required String groupId,
     required String colorHex,
     this.interestsJson = const Value.absent(),
+    this.speakerIdsJson = const Value.absent(),
     this.busyJson = const Value.absent(),
     this.photoUrl = const Value.absent(),
     this.title = const Value.absent(),
@@ -3715,6 +3815,7 @@ class AttendeesCompanion extends UpdateCompanion<AttendeeRow> {
     Expression<String>? groupId,
     Expression<String>? colorHex,
     Expression<String>? interestsJson,
+    Expression<String>? speakerIdsJson,
     Expression<String>? busyJson,
     Expression<String>? photoUrl,
     Expression<String>? title,
@@ -3729,6 +3830,7 @@ class AttendeesCompanion extends UpdateCompanion<AttendeeRow> {
       if (groupId != null) 'group_id': groupId,
       if (colorHex != null) 'color_hex': colorHex,
       if (interestsJson != null) 'interests_json': interestsJson,
+      if (speakerIdsJson != null) 'speaker_ids_json': speakerIdsJson,
       if (busyJson != null) 'busy_json': busyJson,
       if (photoUrl != null) 'photo_url': photoUrl,
       if (title != null) 'title': title,
@@ -3745,6 +3847,7 @@ class AttendeesCompanion extends UpdateCompanion<AttendeeRow> {
     Value<String>? groupId,
     Value<String>? colorHex,
     Value<String>? interestsJson,
+    Value<String>? speakerIdsJson,
     Value<String>? busyJson,
     Value<String?>? photoUrl,
     Value<String?>? title,
@@ -3759,6 +3862,7 @@ class AttendeesCompanion extends UpdateCompanion<AttendeeRow> {
       groupId: groupId ?? this.groupId,
       colorHex: colorHex ?? this.colorHex,
       interestsJson: interestsJson ?? this.interestsJson,
+      speakerIdsJson: speakerIdsJson ?? this.speakerIdsJson,
       busyJson: busyJson ?? this.busyJson,
       photoUrl: photoUrl ?? this.photoUrl,
       title: title ?? this.title,
@@ -3788,6 +3892,9 @@ class AttendeesCompanion extends UpdateCompanion<AttendeeRow> {
     }
     if (interestsJson.present) {
       map['interests_json'] = Variable<String>(interestsJson.value);
+    }
+    if (speakerIdsJson.present) {
+      map['speaker_ids_json'] = Variable<String>(speakerIdsJson.value);
     }
     if (busyJson.present) {
       map['busy_json'] = Variable<String>(busyJson.value);
@@ -3819,6 +3926,7 @@ class AttendeesCompanion extends UpdateCompanion<AttendeeRow> {
           ..write('groupId: $groupId, ')
           ..write('colorHex: $colorHex, ')
           ..write('interestsJson: $interestsJson, ')
+          ..write('speakerIdsJson: $speakerIdsJson, ')
           ..write('busyJson: $busyJson, ')
           ..write('photoUrl: $photoUrl, ')
           ..write('title: $title, ')
@@ -9268,6 +9376,7 @@ typedef $$SessionsTableCreateCompanionBuilder = SessionsCompanion Function({
   required DateTime endsAt,
   required String loc,
   Value<String> interestsJson,
+  Value<String> speakerIdsJson,
   Value<String> description,
   Value<String?> track,
   Value<String?> room,
@@ -9292,6 +9401,7 @@ typedef $$SessionsTableUpdateCompanionBuilder = SessionsCompanion Function({
   Value<DateTime> endsAt,
   Value<String> loc,
   Value<String> interestsJson,
+  Value<String> speakerIdsJson,
   Value<String> description,
   Value<String?> track,
   Value<String?> room,
@@ -9354,6 +9464,11 @@ class $$SessionsTableFilterComposer
 
   ColumnFilters<String> get interestsJson => $composableBuilder(
     column: $table.interestsJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get speakerIdsJson => $composableBuilder(
+    column: $table.speakerIdsJson,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -9472,6 +9587,11 @@ class $$SessionsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get speakerIdsJson => $composableBuilder(
+    column: $table.speakerIdsJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get description => $composableBuilder(
     column: $table.description,
     builder: (column) => ColumnOrderings(column),
@@ -9573,6 +9693,11 @@ class $$SessionsTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<String> get speakerIdsJson => $composableBuilder(
+    column: $table.speakerIdsJson,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get description => $composableBuilder(
     column: $table.description,
     builder: (column) => column,
@@ -9660,6 +9785,7 @@ class $$SessionsTableTableManager
                 Value<DateTime> endsAt = const Value.absent(),
                 Value<String> loc = const Value.absent(),
                 Value<String> interestsJson = const Value.absent(),
+                Value<String> speakerIdsJson = const Value.absent(),
                 Value<String> description = const Value.absent(),
                 Value<String?> track = const Value.absent(),
                 Value<String?> room = const Value.absent(),
@@ -9683,6 +9809,7 @@ class $$SessionsTableTableManager
                 endsAt: endsAt,
                 loc: loc,
                 interestsJson: interestsJson,
+                speakerIdsJson: speakerIdsJson,
                 description: description,
                 track: track,
                 room: room,
@@ -9708,6 +9835,7 @@ class $$SessionsTableTableManager
                 required DateTime endsAt,
                 required String loc,
                 Value<String> interestsJson = const Value.absent(),
+                Value<String> speakerIdsJson = const Value.absent(),
                 Value<String> description = const Value.absent(),
                 Value<String?> track = const Value.absent(),
                 Value<String?> room = const Value.absent(),
@@ -9731,6 +9859,7 @@ class $$SessionsTableTableManager
                 endsAt: endsAt,
                 loc: loc,
                 interestsJson: interestsJson,
+                speakerIdsJson: speakerIdsJson,
                 description: description,
                 track: track,
                 room: room,
@@ -10975,6 +11104,7 @@ typedef $$AttendeesTableCreateCompanionBuilder = AttendeesCompanion Function({
   required String groupId,
   required String colorHex,
   Value<String> interestsJson,
+  Value<String> speakerIdsJson,
   Value<String> busyJson,
   Value<String?> photoUrl,
   Value<String?> title,
@@ -10989,6 +11119,7 @@ typedef $$AttendeesTableUpdateCompanionBuilder = AttendeesCompanion Function({
   Value<String> groupId,
   Value<String> colorHex,
   Value<String> interestsJson,
+  Value<String> speakerIdsJson,
   Value<String> busyJson,
   Value<String?> photoUrl,
   Value<String?> title,
@@ -11033,6 +11164,11 @@ class $$AttendeesTableFilterComposer
 
   ColumnFilters<String> get interestsJson => $composableBuilder(
     column: $table.interestsJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get speakerIdsJson => $composableBuilder(
+    column: $table.speakerIdsJson,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -11101,6 +11237,11 @@ class $$AttendeesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get speakerIdsJson => $composableBuilder(
+    column: $table.speakerIdsJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get busyJson => $composableBuilder(
     column: $table.busyJson,
     builder: (column) => ColumnOrderings(column),
@@ -11153,6 +11294,11 @@ class $$AttendeesTableAnnotationComposer
 
   GeneratedColumn<String> get interestsJson => $composableBuilder(
     column: $table.interestsJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get speakerIdsJson => $composableBuilder(
+    column: $table.speakerIdsJson,
     builder: (column) => column,
   );
 
@@ -11209,6 +11355,7 @@ class $$AttendeesTableTableManager
                 Value<String> groupId = const Value.absent(),
                 Value<String> colorHex = const Value.absent(),
                 Value<String> interestsJson = const Value.absent(),
+                Value<String> speakerIdsJson = const Value.absent(),
                 Value<String> busyJson = const Value.absent(),
                 Value<String?> photoUrl = const Value.absent(),
                 Value<String?> title = const Value.absent(),
@@ -11222,6 +11369,7 @@ class $$AttendeesTableTableManager
                 groupId: groupId,
                 colorHex: colorHex,
                 interestsJson: interestsJson,
+                speakerIdsJson: speakerIdsJson,
                 busyJson: busyJson,
                 photoUrl: photoUrl,
                 title: title,
@@ -11237,6 +11385,7 @@ class $$AttendeesTableTableManager
                 required String groupId,
                 required String colorHex,
                 Value<String> interestsJson = const Value.absent(),
+                Value<String> speakerIdsJson = const Value.absent(),
                 Value<String> busyJson = const Value.absent(),
                 Value<String?> photoUrl = const Value.absent(),
                 Value<String?> title = const Value.absent(),
@@ -11250,6 +11399,7 @@ class $$AttendeesTableTableManager
                 groupId: groupId,
                 colorHex: colorHex,
                 interestsJson: interestsJson,
+                speakerIdsJson: speakerIdsJson,
                 busyJson: busyJson,
                 photoUrl: photoUrl,
                 title: title,

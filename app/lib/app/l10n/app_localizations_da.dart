@@ -1171,6 +1171,9 @@ class AppLocalizationsDa extends AppLocalizations {
   String get speaker => 'Taler';
 
   @override
+  String get speakerOnStage => 'På scenen';
+
+  @override
   String get request => 'Anmod';
 
   @override

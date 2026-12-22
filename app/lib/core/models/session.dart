@@ -63,6 +63,9 @@ abstract class Session with _$Session implements Timed {
     required DateTime endsAt,
     required String loc,
     @Default(<String>[]) List<String> interests,
+    /// Programme speaker ids — the person screen's speaker view looks up
+    /// "her sessions" through these (2026-12-22).
+    @Default(<String>[]) List<String> speakerIds,
     @Default('') String description,
     String? track,
     String? room,
@@ -149,6 +152,7 @@ abstract class Session with _$Session implements Timed {
       endsAt: DateTime.parse(j['endsAt']! as String).toUtc(),
       loc: mapLocation?.isNotEmpty == true ? mapLocation! : (stage?.slug ?? ''),
       interests: ((j['interests'] as List?) ?? const []).cast<String>(),
+      speakerIds: ids,
       description: localized(j['description'], locale),
       track: kind == SessionKind.breakout ? stage?.slug : null,
       room: kind == SessionKind.masterclass ? (mapLocation?.isNotEmpty == true ? mapLocation : stage?.name) : null,

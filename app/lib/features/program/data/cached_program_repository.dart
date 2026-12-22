@@ -29,6 +29,9 @@ class CachedProgramRepository implements ProgramRepository {
   @override
   Stream<Map<String, MasterclassAvailability>> watchAvailability() => _db.sessionsDao.watchAvailability();
 
+  @override
+  Stream<Map<String, SpeakerInfo>> watchSpeakers() => _db.sessionsDao.watchSpeakers();
+
   /// Pulls the programme; [force] ignores the stored ETag / cursor (used after a
   /// language change, since titles are stored in one language).
   @override
@@ -116,6 +119,11 @@ ProgramRepository programRepository(Ref ref) => ref.watch(cachedProgramRepositor
 
 @Riverpod(keepAlive: true)
 Stream<List<Session>> sessions(Ref ref) => ref.watch(programRepositoryProvider).watchSessions();
+
+/// Programme speakers by id — bio and photo for the person screen's speaker
+/// view (2026-12-22). Synced with the programme, cached in Drift.
+@Riverpod(keepAlive: true)
+Stream<Map<String, SpeakerInfo>> speakerInfos(Ref ref) => ref.watch(programRepositoryProvider).watchSpeakers();
 
 /// One session from the cached list (no extra query; the list is already streamed).
 @riverpod

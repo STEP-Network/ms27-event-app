@@ -2030,6 +2030,12 @@ abstract class AppLocalizations {
   /// **'Speaker'**
   String get speaker;
 
+  /// No description provided for @speakerOnStage.
+  ///
+  /// In en, this message translates to:
+  /// **'On stage'**
+  String get speakerOnStage;
+
   /// No description provided for @request.
   ///
   /// In en, this message translates to:

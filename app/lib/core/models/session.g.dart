@@ -31,6 +31,11 @@ _Session _$SessionFromJson(Map<String, dynamic> json) => _Session(
   interests:
       (json['interests'] as List<dynamic>?)?.map((e) => e as String).toList() ??
       const <String>[],
+  speakerIds:
+      (json['speakerIds'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      const <String>[],
   description: json['description'] as String? ?? '',
   track: json['track'] as String?,
   room: json['room'] as String?,
@@ -61,6 +66,7 @@ Map<String, dynamic> _$SessionToJson(_Session instance) => <String, dynamic>{
   'endsAt': instance.endsAt.toIso8601String(),
   'loc': instance.loc,
   'interests': instance.interests,
+  'speakerIds': instance.speakerIds,
   'description': instance.description,
   'track': instance.track,
   'room': instance.room,

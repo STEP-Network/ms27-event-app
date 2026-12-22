@@ -665,6 +665,7 @@
     }
   },
   "speaker": "Speaker",
+  "speakerOnStage": "On stage",
   "request": "Request",
   "wantsToMeet": "Wants to meet",
   "requested": "Requested",

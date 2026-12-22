@@ -48,6 +48,7 @@ abstract class Person with _$Person {
     @Default(true) bool directoryVisible,
     String? photoUrl,
     String? title,
+    String? speakerId,
     String? company,
     String? email,
   }) = _Person;
@@ -86,6 +87,7 @@ abstract class Person with _$Person {
       name: display.isNotEmpty ? display : full,
       role: [title, company].whereType<String>().where((s) => s.isNotEmpty).join(', '),
       group: j['isSpeaker'] == true ? 'speaker' : (j['workType'] as String?) ?? '',
+      speakerId: j['speakerId'] as String?,
       colorHex: avatarColorFor(id),
       interests: ((j['interests'] as List?) ?? const []).cast<String>(),
       // `sessionIds` is the older key, still what the bundled mock fixtures
@@ -115,7 +117,7 @@ abstract class Person with _$Person {
       'workType': isSpeaker ? null : group,
       'interests': interests,
       'isSpeaker': isSpeaker,
-      'speakerId': isSpeaker ? 'spk-$id' : null,
+      'speakerId': speakerId ?? (isSpeaker ? 'spk-$id' : null),
       if (sharedSessionIds.isNotEmpty) 'sharedSessionIds': sharedSessionIds,
       if (!directoryVisible) 'directoryVisible': false,
       if (withEmail) 'email': email,
@@ -128,6 +130,11 @@ abstract class Person with _$Person {
   /// "Head of Media, Carat" → "Carat".
   String get companyLabel => company ?? role.split(', ').last;
   bool get isSpeaker => group == 'speaker';
+
+  /// The programme speaker row behind this person, when linked — the person
+  /// screen's speaker view (bio + sessions) hangs off it (2026-12-22). A
+  /// directory-only `spk_…` person carries it in the id itself.
+  String? get programmeSpeakerId => speakerId ?? (id.startsWith('spk_') ? id.substring(4) : null);
 
   /// Name or company contains [query] (case-insensitive).
   bool matches(String query) {

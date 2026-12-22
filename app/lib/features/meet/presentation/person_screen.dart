@@ -14,6 +14,8 @@ import '../../../core/widgets/widgets.dart';
 import '../../contacts/data/cached_contact_repository.dart';
 import '../../content/data/cached_content_repository.dart';
 import '../../profile/data/cached_profile_repository.dart';
+import '../../program/data/cached_program_repository.dart';
+import '../../program/presentation/session_row.dart';
 import '../../safety/presentation/report_sheet.dart';
 import '../data/cached_directory_repository.dart';
 import '../data/cached_meeting_repository.dart';
@@ -99,7 +101,9 @@ class PersonScreen extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _MeetingBlock(person: p, meeting: meeting, actions: actions, chatEnabled: chatEnabled),
+                  // A speaker is there to be heard, not booked (2026-12-22):
+                  // no meeting block — her talk and bio stand in its place.
+                  if (p.isSpeaker) _SpeakerBlock(person: p) else _MeetingBlock(person: p, meeting: meeting, actions: actions, chatEnabled: chatEnabled),
                   const SizedBox(height: 12),
                   if (contact != null)
                     Padding(
@@ -132,6 +136,44 @@ String metAtLabel(DateTime metAt, AppLocalizations l10n) {
 final _personFetchProvider = FutureProvider.autoDispose.family<void, String>((ref, id) async {
   await ref.read(directoryRepositoryProvider).fetchPerson(id);
 });
+
+/// The speaker view: bio from the programme's speaker record and the
+/// session(s) she is on, each with the ordinary add-to-My-day toggle. The
+/// server refuses meetings with speakers either way (`speaker_not_meetable`);
+/// this is the friendly half of that decision.
+class _SpeakerBlock extends ConsumerWidget {
+  const _SpeakerBlock({required this.person});
+  final Person person;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final c = context.ms;
+    final sid = person.programmeSpeakerId;
+    final info = sid == null ? null : (ref.watch(speakerInfosProvider).value ?? const {})[sid];
+    final sessions = [
+      for (final s in ref.watch(sessionsProvider).value ?? const <Session>[])
+        if (sid != null && s.speakerIds.contains(sid)) s,
+    ]..sort((a, b) => a.startsAt.compareTo(b.startsAt));
+    final bio = info?.bio?.trim();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (bio != null && bio.isNotEmpty) ...[
+          Text(l10n.about, style: MsText.h2.copyWith(color: c.tx)),
+          const SizedBox(height: 8),
+          Text(bio, style: MsText.body.copyWith(color: c.mut)),
+          const SizedBox(height: 16),
+        ],
+        if (sessions.isNotEmpty) ...[
+          Text(l10n.speakerOnStage, style: MsText.h2.copyWith(color: c.tx)),
+          const SizedBox(height: 6),
+          for (final s in sessions) SessionRow(session: s),
+        ],
+      ],
+    );
+  }
+}
 
 class _MeetingBlock extends StatelessWidget {
   const _MeetingBlock({required this.person, required this.meeting, required this.actions, required this.chatEnabled});

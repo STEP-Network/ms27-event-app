@@ -64,6 +64,11 @@ class SessionsDao extends DatabaseAccessor<AppDatabase> with _$SessionsDaoMixin 
     for (final r in await select(speakers).get()) SpeakerInfo(id: r.id, name: r.name, title: r.title, company: r.company, photoUrl: r.photoUrl, bio: r.bio),
   ];
 
+  /// Keyed by speaker id — the person screen's speaker view (2026-12-22).
+  Stream<Map<String, SpeakerInfo>> watchSpeakers() => select(speakers).watch().map(
+    (rows) => {for (final r in rows) r.id: SpeakerInfo(id: r.id, name: r.name, title: r.title, company: r.company, photoUrl: r.photoUrl, bio: r.bio)},
+  );
+
   Stream<Map<String, MasterclassAvailability>> watchAvailability() =>
       select(masterclassAvailabilities).watch().map(
         (rows) => {
@@ -101,6 +106,7 @@ class SessionsDao extends DatabaseAccessor<AppDatabase> with _$SessionsDaoMixin 
     endsAt: r.endsAt.toUtc(),
     loc: r.loc,
     interests: (jsonDecode(r.interestsJson) as List).cast<String>(),
+    speakerIds: (jsonDecode(r.speakerIdsJson) as List).cast<String>(),
     description: r.description,
     track: r.track,
     room: r.room,
@@ -125,6 +131,7 @@ class SessionsDao extends DatabaseAccessor<AppDatabase> with _$SessionsDaoMixin 
     endsAt: s.endsAt,
     loc: s.loc,
     interestsJson: Value(jsonEncode(s.interests)),
+    speakerIdsJson: Value(jsonEncode(s.speakerIds)),
     description: Value(s.description),
     track: Value(s.track),
     room: Value(s.room),

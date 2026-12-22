@@ -143,6 +143,55 @@ final class SessionsProvider
 
 String _$sessionsHash() => r'e515ab2651f8cd5d8431d69e110ff46adbffa2c9';
 
+/// Programme speakers by id — bio and photo for the person screen's speaker
+/// view (2026-12-22). Synced with the programme, cached in Drift.
+
+@ProviderFor(speakerInfos)
+final speakerInfosProvider = SpeakerInfosProvider._();
+
+/// Programme speakers by id — bio and photo for the person screen's speaker
+/// view (2026-12-22). Synced with the programme, cached in Drift.
+
+final class SpeakerInfosProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<Map<String, SpeakerInfo>>,
+          Map<String, SpeakerInfo>,
+          Stream<Map<String, SpeakerInfo>>
+        >
+    with
+        $FutureModifier<Map<String, SpeakerInfo>>,
+        $StreamProvider<Map<String, SpeakerInfo>> {
+  /// Programme speakers by id — bio and photo for the person screen's speaker
+  /// view (2026-12-22). Synced with the programme, cached in Drift.
+  SpeakerInfosProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'speakerInfosProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$speakerInfosHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<Map<String, SpeakerInfo>> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<Map<String, SpeakerInfo>> create(Ref ref) {
+    return speakerInfos(ref);
+  }
+}
+
+String _$speakerInfosHash() => r'6d21a7ff3a6a29ac97bd195d15ee16ee01d92fea';
+
 /// One session from the cached list (no extra query; the list is already streamed).
 
 @ProviderFor(sessionById)

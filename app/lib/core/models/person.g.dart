@@ -28,6 +28,7 @@ _Person _$PersonFromJson(Map<String, dynamic> json) => _Person(
   directoryVisible: json['directoryVisible'] as bool? ?? true,
   photoUrl: json['photoUrl'] as String?,
   title: json['title'] as String?,
+  speakerId: json['speakerId'] as String?,
   company: json['company'] as String?,
   email: json['email'] as String?,
 );
@@ -44,6 +45,7 @@ Map<String, dynamic> _$PersonToJson(_Person instance) => <String, dynamic>{
   'directoryVisible': instance.directoryVisible,
   'photoUrl': instance.photoUrl,
   'title': instance.title,
+  'speakerId': instance.speakerId,
   'company': instance.company,
   'email': instance.email,
 };

@@ -452,6 +452,7 @@
   "suggestedForYou": "Foreslået til dig",
   "savedContacts": "{count, plural, =1{1 gemt kontakt} other{{count} gemte kontakter}}",
   "speaker": "Taler",
+  "speakerOnStage": "På scenen",
   "request": "Anmod",
   "wantsToMeet": "Vil mødes",
   "requested": "Afventer svar",

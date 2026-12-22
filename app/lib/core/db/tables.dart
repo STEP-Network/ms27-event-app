@@ -12,6 +12,9 @@ class Sessions extends Table {
   DateTimeColumn get endsAt => dateTime()();
   TextColumn get loc => text()();
   TextColumn get interestsJson => text().withDefault(const Constant('[]'))();
+  /// Programme speaker ids (2026-12-22): the reverse index behind the
+  /// speaker view on the person screen — "which sessions is she on?".
+  TextColumn get speakerIdsJson => text().withDefault(const Constant('[]'))();
   TextColumn get description => text().withDefault(const Constant(''))();
   TextColumn get track => text().nullable()();
   TextColumn get room => text().nullable()();
@@ -114,6 +117,9 @@ class Attendees extends Table {
   TextColumn get groupId => text()();
   TextColumn get colorHex => text()();
   TextColumn get interestsJson => text().withDefault(const Constant('[]'))();
+  /// Programme speaker ids (2026-12-22): the reverse index behind the
+  /// speaker view on the person screen — "which sessions is she on?".
+  TextColumn get speakerIdsJson => text().withDefault(const Constant('[]'))();
   TextColumn get busyJson => text().withDefault(const Constant('[]'))();
   TextColumn get photoUrl => text().nullable()();
   TextColumn get title => text().nullable()();

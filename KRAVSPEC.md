@@ -139,6 +139,12 @@ Capacity-limited masterclasses booked in-app.
 
 All ticket holders are discoverable and can request meetings with each other.
 
+> **Amended 2026-12-22 (§12): speakers are not meetable.** A published speaker cannot be
+> requested for a meeting — the server refuses with `speaker_not_meetable` (403) on both
+> request and availability, which closes chat transitively (chat requires an accepted
+> meeting). In the app, a speaker's person screen shows their bio and session(s) with an
+> add-to-My-day toggle instead of the meeting block.
+
 - Attendee browses/searches the directory (4.7) and sends a meeting request with an optional note and proposed time.
 - Recipient gets a push + inbox entry and can accept, decline or propose a new time.
 - Accepted meetings appear in both attendees' My Program; either can cancel.
@@ -582,6 +588,11 @@ If timeline pressure hits, cut in this order: AI-written post texts, 1:1 chat, s
 - **2026-12-21 — meetings are a time + a note.** No meeting lounges: the location picker
   left the request sheet, `locationId` became optional end-to-end, and the admin lounges
   page was removed. The table-hold machinery stays dormant.
+- **2026-12-22 — speakers are heard, not booked.** Speakers are not meetable: the server
+  rejects meeting requests and availability lookups for a published speaker
+  (`speaker_not_meetable`, 403), so chat with them is closed too. Tapping a speaker on Meet
+  opens their talk info — bio plus their session(s) with the usual add-to-My-day toggle.
+  All other attendees can still request meetings and chat with each other.
 - **2026-12-21 — programme "For you" removed.** The organisers will not tag sessions with
   interests, so the interest-based programme filter and row marker came out of the app, and
   the Interests block came off the session editor. Attendee interests and the Meet

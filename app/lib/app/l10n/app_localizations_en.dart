@@ -1168,6 +1168,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get speaker => 'Speaker';
 
   @override
+  String get speakerOnStage => 'On stage';
+
+  @override
   String get request => 'Request';
 
   @override

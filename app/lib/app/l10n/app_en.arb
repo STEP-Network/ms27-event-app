@@ -469,7 +469,7 @@
   "languageDanish": "Dansk",
   "sharedWith": "Shared with",
   "sharedWithEmpty": "No stands have your details yet. Scans at partner stands appear here.",
-  "sharedWithNote": "A stand gets your details only when you say yes to that stand, in the app. Saying yes cannot be undone afterwards — exhibitors handle your details under their own privacy policy.",
+  "sharedWithNote": "A stand gets your details only when you say yes to that stand, in the app. You can take a yes back here — the stand then loses your details, though a copy they already exported is theirs to delete under their own privacy policy.",
   "account": "Account",
   "signOut": "Sign out",
   "deleteAccount": "Delete my account",
@@ -1074,7 +1074,7 @@
   "prefRatingPromptsSub": "A nudge to rate a session after it ends.",
   "prefProgramme": "Programme changes",
   "prefProgrammeSub": "When a session in your day moves, changes room or is cancelled.",
-  "legalNotice": "Your name and company come from your ticket. Nothing is shared with sponsors unless you have said yes — at ticket purchase or here in the app.",
+  "legalNotice": "Your name and company come from your ticket. Nothing is shared with sponsors unless you say yes here in the app, one stand at a time.",
   "legalPolicyLink": "Privacy policy",
   "setupNotificationsTitle": "Reminders and messages",
   "setupNotificationsBody": "We'll remind you 10 minutes before each thing in your day, and tell you about meeting requests and messages. Your phone will ask next.",
@@ -1143,7 +1143,7 @@
   "leadsScanTicket": "Scan a ticket",
   "leadsSaving": "Saving…",
   "leadScanTitle": "Scan the attendee's ticket",
-  "leadScanHint": "The QR on their Ticket tab. Details are shared only if they agreed to it when buying the ticket.",
+  "leadScanHint": "The QR on their Ticket tab. The attendee is asked on their own phone — details are shared only if they say yes.",
   "simulateMyTicket": "My ticket",
   "leadSaved": "Lead saved",
   "leadSavedNoDetails": "Asked her",
@@ -1250,10 +1250,6 @@
   "consentMessagesBody": "We send you what you need to get through the day. Messages from our partners are a separate yes — you choose, and you can change your mind at any time.",
   "consentRecordingBody": "Photos and video are taken at the event. Wide shots may be used afterwards; if you are filmed or interviewed up close, you are asked first.",
   "consentFootnote": "STEP A/S (CVR 25506227) is the data controller. Under More → Settings you can see who holds your details, ask for a copy of your data, and change any of this.",
-  "leadSharingTitle": "Share my details with stands",
-  "leadSharingSubtitle": "A stand that scans your ticket gets your name, title, company and email.",
-  "leadSharingFromTicket": "You answered this when you bought your ticket, so it cannot be changed here. Ask at the help desk if you want it changed.",
-  "leadSharingNotAsked": "You have not answered this yet.",
   "safetyReasonLabel": "What happened?",
   "safetyNoteLabel": "Tell the organisers more",
   "safetyPickReason": "Choose what happened first.",
@@ -1273,16 +1269,12 @@
   "@consentAcknowledge": {
     "description": "The single button on the data-notice screen (step 2 of 3)."
   },
-  "leadSharingPerScan": "A stand that scans your badge asks you first, right here on your phone. Nothing leaves until you say yes to that stand.",
-  "@leadSharingPerScan": {
-    "description": "Settings → Privacy, above the list of stands: explains that consent is asked per scan."
-  },
   "leadRequestsTitle": "Requests",
   "leadRequestsIntro": "Stands you visited that have scanned your badge. Nothing is shared until you answer.",
   "leadRequestsEmpty": "No stand is waiting for an answer.",
   "leadRequestsEmptyBody": "When you visit a stand and they scan your badge, their request appears here.",
   "leadRequestTitle": "Share your details?",
-  "leadRequestBody": "{company} scanned your badge at their stand. They have your ticket number and nothing else until you decide.",
+  "leadRequestBody": "{company} scanned your badge at their stand. They have your ticket number and nothing else until you decide. If you say yes, they may contact you by email about their presence at Media Summit — nothing else without a separate yes to them.",
   "@leadRequestBody": {
     "placeholders": {
       "company": {
@@ -1291,7 +1283,7 @@
     }
   },
   "leadRequestWhatTheyGet": "What they would get",
-  "leadRequestFinal": "Your answer is final for this stand. If you say yes, you cannot take it back afterwards.",
+  "leadRequestFinal": "A no is final for this stand. A yes can be taken back later under More → Settings → Shared with.",
   "leadRequestApprove": "Yes, share",
   "leadRequestDecline": "No thanks",
   "leadRequestShared": "Shared with {company}",
@@ -1349,5 +1341,19 @@
         "type": "int"
       }
     }
-  }
+  },
+  "sharedWithWithdraw": "Take it back",
+  "sharedWithWithdrawTitle": "Take your yes back?",
+  "sharedWithWithdrawBody": "{company} loses your name, title, company and email in the portal. A copy they already downloaded is theirs to delete — the organisers are told so they can follow up.",
+  "sharedWithWithdrawConfirm": "Yes, take it back",
+  "sharedWithWithdrawn": "Taken back",
+  "toastWithdrawFailed": "Could not take it back — try again",
+  "@sharedWithWithdrawBody": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "leadSharingPerScan": "A stand that scans your badge asks you first, right here on your phone. Nothing leaves until you say yes to that stand."
 }

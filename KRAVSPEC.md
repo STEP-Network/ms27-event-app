@@ -597,6 +597,15 @@ If timeline pressure hits, cut in this order: AI-written post texts, 1:1 chat, s
 - **2026-12-21 — meetings are a time + a note.** No meeting lounges: the location picker
   left the request sheet, `locationId` became optional end-to-end, and the admin lounges
   page was removed. The table-hold machinery stays dormant.
+- **2026-12-22 — the governance review closed (consent hardening).** All consent/notice
+  audit actions now share the 2-year evidence rule (they fell under the 1-year log purge);
+  the lead yes became an explicit contact consent (new sheet wording, version + IP stamped);
+  a lead share can be WITHDRAWN (Settings → Shared with; the stand loses the row in portal
+  and CSV, organisers' export marks it "withdrawn"); marketing-consent evidence snapshots
+  the wording shown; push history/inbox get a 90-days-after-event rule and stale device
+  tokens/sessions a 90-day rule; meetings refuse non-attendee requesters; Apple's privacy
+  manifest declares push opened/tapped as linked to the user. `docs/svar-til-governance-app.md`
+  answers the governance team point for point.
 - **2026-12-22 — attendee interests removed entirely** (app + dashboard). The colleague's
   trimming continued: the onboarding picker, the Settings block, the person-card chips and
   the interest term of the Meet suggestions are gone — suggestions now rank on shared

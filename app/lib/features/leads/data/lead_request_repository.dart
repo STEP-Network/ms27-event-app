@@ -32,6 +32,10 @@ const _key = 'lead_requests';
 ///     waiting list the instant she answers, before the server has heard,
 ///     because making her watch a spinner while a stranger waits is the
 ///     wrong way round.
+/// The wording of the share sheet the yes is given on. Bump when the sheet
+/// text changes meaning; the server keeps the list of known values.
+const kLeadConsentVersion = '2026-12-d';
+
 class LeadRequestRepository {
   LeadRequestRepository(this._db, this._api, this._outbox);
 
@@ -67,9 +71,17 @@ class LeadRequestRepository {
     await _outbox.enqueue(
       method: 'POST',
       path: '/me/leads/$id/decision',
-      body: {'approve': approve, 'decidedAt': decidedAt.toUtc().toIso8601String()},
+      // kLeadConsentVersion names the sheet wording the yes was given on —
+      // the record must say which text carried it (2026-12-22).
+      body: {'approve': approve, 'decidedAt': decidedAt.toUtc().toIso8601String(), 'consentVersion': kLeadConsentVersion},
       tag: 'leadRequest:$id',
     );
+  }
+
+  /// She takes a yes back (art. 7(3), 2026-12-22): the stand loses her
+  /// details in the portal and the CSV. Rides the outbox like the decision.
+  Future<void> withdraw(String leadId) async {
+    await _outbox.enqueue(method: 'DELETE', path: '/me/leads/$leadId/consent', tag: 'leadRequest:$leadId:withdraw');
   }
 }
 

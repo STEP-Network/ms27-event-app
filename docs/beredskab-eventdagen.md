@@ -124,6 +124,14 @@ hvor mange der har blokeret hende.
 - En grov bedømmelseskommentar skjules på **Feedback**. En skjult kommentar
   tæller ikke med i gennemsnittet og kommer ikke med i talerens rapport.
 
+## 6b. En deltager har trukket en lead-deling tilbage
+
+Deltageren kan selv trække et ja til en stand tilbage (Indstillinger → Delt med).
+Standen mister øjeblikkeligt oplysningerne i portalen og i sin CSV — det klarer
+systemet. Jeres opgave er kun opfølgningen: har standen allerede hentet sin CSV,
+skal den have besked om at slette kopien. Træk **Admin → App → Export →
+app-leads**; tilbagetrukne rækker står som "withdrawn" med tidspunkt.
+
 ## 7. Døren
 
 **Fanen Check-in.** Scan med kameraet, eller find personen og tjek hende ind i

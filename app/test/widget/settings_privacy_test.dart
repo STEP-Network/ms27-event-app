@@ -1,5 +1,5 @@
 import 'package:drift/native.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:ms27_app/core/data/apis.dart';
@@ -8,6 +8,8 @@ import 'package:ms27_app/core/models/models.dart';
 import 'package:ms27_app/core/outbox/outbox_worker.dart';
 import 'package:ms27_app/core/storage/prefs.dart';
 import 'package:ms27_app/core/widgets/widgets.dart';
+import 'package:ms27_app/features/more/data/notification_prefs_repository.dart';
+import 'package:ms27_app/features/more/presentation/settings_notifications.dart';
 import 'package:ms27_app/features/more/presentation/settings_screen.dart';
 import 'package:ms27_app/features/profile/data/cached_profile_repository.dart';
 import 'package:ms27_app/features/profile/domain/profile_repository.dart';
@@ -25,6 +27,7 @@ class _Outbox extends Mock implements OutboxWorker {}
 class _Api extends Mock implements ProfileApi {}
 
 void main() {
+  sharedWithWithdrawTests();
   late _Repo repo;
   late SharedPreferences prefs;
 
@@ -197,5 +200,42 @@ void main() {
         () => outbox.enqueue(method: any(named: 'method'), path: any(named: 'path'), body: any(named: 'body'), tag: 'profile:save'),
       );
     });
+  });
+}
+
+class _PrefsRepo extends Mock implements NotificationPrefsRepository {}
+
+/// She can take a lead-share back (art. 7(3), 2026-12-22): the row offers the
+/// button, the dialog asks, and only a confirmed yes reaches the repository.
+void sharedWithWithdrawTests() {
+  setUpAll(() => registerFallbackValue(SharedCompany(id: 'x', name: 'x', sharedAt: DateTime.utc(2027))));
+  final co = SharedCompany(id: 'co-1', leadId: 'lead-1', name: 'Adform', sharedAt: DateTime.utc(2027, 1, 28, 10));
+
+  testWidgets('Take it back: dialog, cancel does nothing, confirm withdraws', (tester) async {
+    final repo = _PrefsRepo();
+    when(() => repo.withdrawShare(any())).thenAnswer((_) async {});
+    await pumpScreen(
+      tester,
+      const Scaffold(body: SingleChildScrollView(child: SharedWithSection())),
+      overrides: [
+        ...screenOverrides(sessions: const [], sharedWith: [co]),
+        notificationPrefsRepositoryProvider.overrideWithValue(repo),
+      ],
+    );
+    expect(find.text('Adform'), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const ValueKey('withdrawShare-lead-1')));
+    await tester.tap(find.byKey(const ValueKey('withdrawShare-lead-1')));
+    await tester.pumpAndSettle();
+    expect(find.text('Take your yes back?'), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    verifyNever(() => repo.withdrawShare(any()));
+
+    await tester.tap(find.byKey(const ValueKey('withdrawShare-lead-1')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Yes, take it back'));
+    await tester.pumpAndSettle();
+    verify(() => repo.withdrawShare(any(that: isA<SharedCompany>().having((c) => c.leadId, 'leadId', 'lead-1')))).called(1);
+    expect(find.text('Taken back'), findsOneWidget);
   });
 }

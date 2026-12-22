@@ -68,6 +68,18 @@ class NotificationPrefsRepository {
   Stream<List<SharedCompany>> watchSharedWith() => _db.kvWatch(_sharedWithKey).map(
     (raw) => raw == null ? const [] : [for (final j in jsonDecode(raw) as List) SharedCompany.fromJson((j as Map).cast<String, Object?>())],
   );
+
+  /// She takes a yes back (art. 7(3), 2026-12-22): the row leaves her list at
+  /// once and the DELETE rides the outbox, so it also works offline. The
+  /// stand loses her details in the portal and the CSV when it lands.
+  Future<void> withdrawShare(SharedCompany company) async {
+    final raw = await _db.kvGet(_sharedWithKey);
+    if (raw != null) {
+      final kept = [for (final j in jsonDecode(raw) as List) if ((j as Map)['leadId'] != company.leadId) j];
+      await _db.kvSet(_sharedWithKey, jsonEncode(kept));
+    }
+    await _outbox.enqueue(method: 'DELETE', path: '/me/leads/${company.leadId}/consent', tag: 'leadWithdraw:${company.leadId}');
+  }
 }
 
 @Riverpod(keepAlive: true)

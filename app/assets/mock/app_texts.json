@@ -81,8 +81,8 @@
   },
   "legal": {
     "notice": {
-      "en": "Your name and company come from your ticket. Nothing is shared with sponsors unless you have said yes — at ticket purchase or here in the app.",
-      "da": "Dit navn og firma kommer fra din billet. Intet bliver delt med sponsorer, medmindre du har sagt ja — da du købte billetten eller her i appen."
+      "en": "Your name and company come from your ticket. Nothing is shared with sponsors unless you say yes here in the app, one stand at a time.",
+      "da": "Dit navn og firma kommer fra din billet. Intet deles med sponsorer, medmindre du siger ja her i appen, én stand ad gangen."
     },
     "policyLink": {
       "en": "Privacy policy",

@@ -12,6 +12,26 @@ import '../../profile/data/cached_profile_repository.dart';
 import '../data/notification_prefs_repository.dart';
 import '../domain/prefs_diff.dart';
 
+Future<void> _withdraw(BuildContext context, WidgetRef ref, SharedCompany co) async {
+  final l10n = AppLocalizations.of(context);
+  final repo = ref.read(notificationPrefsRepositoryProvider);
+  final toast = ref.read(toastControllerProvider.notifier);
+  final yes = await showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: Text(l10n.sharedWithWithdrawTitle),
+      content: Text(l10n.sharedWithWithdrawBody(co.name)),
+      actions: [
+        TextButton(onPressed: () => Navigator.of(ctx).pop(false), child: Text(l10n.cancel)),
+        TextButton(onPressed: () => Navigator.of(ctx).pop(true), child: Text(l10n.sharedWithWithdrawConfirm)),
+      ],
+    ),
+  );
+  if (yes != true) return;
+  await repo.withdrawShare(co);
+  toast.show(l10n.sharedWithWithdrawn);
+}
+
 /// vSettings "Notifications": the reminders toggle plus the category mutes
 /// from `GET/PUT /me/prefs` (meetings, chat, broadcasts, sponsored, rating
 /// prompts). Critical organiser messages bypass every mute, and the copy says so.
@@ -125,6 +145,12 @@ class SharedWithSection extends ConsumerWidget {
                             ],
                           ),
                         ),
+                        if (co.leadId.isNotEmpty)
+                          TextButton(
+                            key: ValueKey('withdrawShare-${co.leadId}'),
+                            onPressed: () => _withdraw(context, ref, co),
+                            child: Text(l10n.sharedWithWithdraw, style: MsText.small.copyWith(color: c.accent, fontWeight: FontWeight.w700)),
+                          ),
                       ],
                     ),
                   ),

@@ -143,9 +143,22 @@ extension MockEngagementRoutes on MockServer {
         mine['updatedAt'] = at;
         if (approve) {
           mine['sharedFields'] = {'name': profile.name, 'title': profile.title, 'company': profile.company, 'email': session?.email ?? 'ulrik@stepnetwork.dk'};
-          _recordSharedWith();
+          _recordSharedWith(mine['id']! as String);
         }
         return MockResponse(200, {'id': mine['id'], 'decision': mine['decision'], 'decidedAt': at});
+      case 'DELETE me/leads/:id/consent':
+        final toRevoke = leads.where((l) => l['id'] == seg[2] && l['attendeeId'] == MockServer.mockAccountId).firstOrNull;
+        if (toRevoke == null) return MockServer._error(404, ApiErrorCodes.notFound, 'Lead');
+        if (toRevoke['decision'] == 'revoked') return MockResponse(200, {'id': toRevoke['id'], 'decision': 'revoked', 'revokedAt': toRevoke['revokedAt']});
+        if (toRevoke['decision'] != 'approved') return MockServer._error(409, ApiErrorCodes.conflict, 'Only a shared answer can be taken back');
+        final revokedAt = DateTime.now().toUtc().toIso8601String();
+        toRevoke['decision'] = 'revoked';
+        toRevoke['consentGranted'] = false;
+        toRevoke['sharedFields'] = null;
+        toRevoke['revokedAt'] = revokedAt;
+        sharedWith.removeWhere((c) => c['leadId'] == toRevoke['id']);
+        return MockResponse(200, {'id': toRevoke['id'], 'decision': 'revoked', 'revokedAt': revokedAt});
+
       case 'PATCH leads/:id':
         if (role != 'exhibitor_staff') return MockServer._error(403, ApiErrorCodes.forbidden);
         final lead = leads.where((l) => l['id'] == seg[1]).firstOrNull;
@@ -347,9 +360,9 @@ extension MockEngagementRoutes on MockServer {
 
   /// First consented scan of my ticket: "Shared with" gains the stand and the
   /// inbox gets the prototype's lead note.
-  void _recordSharedWith() {
+  void _recordSharedWith(String leadId) {
     if (sharedWith.any((c) => c['id'] == _MockRoutes.mockCompany['id'])) return;
-    sharedWith.add({..._MockRoutes.mockCompany, 'sharedAt': DateTime.now().toUtc().toIso8601String()});
+    sharedWith.add({..._MockRoutes.mockCompany, 'leadId': leadId, 'sharedAt': DateTime.now().toUtc().toIso8601String()});
   }
 
   /// `GET /leads.csv` body like the API's (`domain/csvOut.ts`: semicolon,

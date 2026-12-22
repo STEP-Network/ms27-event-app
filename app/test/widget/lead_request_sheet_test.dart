@@ -58,7 +58,8 @@ void main() {
     expect(find.text('Head of Media'), findsOneWidget);
     expect(find.text('DR'), findsOneWidget);
     expect(find.text('mette@dr.dk'), findsOneWidget);
-    expect(find.textContaining('cannot take it back'), findsOneWidget);
+    expect(find.textContaining('may contact you by email'), findsOneWidget, reason: 'the yes IS the contact consent (2026-12-22)');
+    expect(find.textContaining('can be taken back'), findsOneWidget);
   });
 
   testWidgets('both answers are offered, and neither is made easier', (tester) async {

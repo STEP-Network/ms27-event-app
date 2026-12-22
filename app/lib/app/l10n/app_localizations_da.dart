@@ -809,7 +809,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get sharedWithNote =>
-      'En stand får kun dine oplysninger, når du siger ja til netop den stand i appen. Et ja kan ikke fortrydes bagefter — udstillere behandler dine oplysninger efter deres egen privatlivspolitik.';
+      'En stand får kun dine oplysninger, når du siger ja til netop den stand, her i appen. Du kan trække et ja tilbage her — standen mister så dine oplysninger, men en kopi, de allerede har hentet, skal de selv slette efter deres egen privatlivspolitik.';
 
   @override
   String get account => 'Konto';
@@ -1743,7 +1743,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get legalNotice =>
-      'Dit navn og firma kommer fra din billet. Intet bliver delt med sponsorer, medmindre du har sagt ja — da du købte billetten eller her i appen.';
+      'Dit navn og firma kommer fra din billet. Intet deles med sponsorer, medmindre du siger ja her i appen, én stand ad gangen.';
 
   @override
   String get legalPolicyLink => 'Privatlivspolitik';
@@ -1862,7 +1862,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get leadScanHint =>
-      'QR-koden under Billet-fanen. Oplysninger deles kun, hvis de sagde ja ved billetkøbet.';
+      'QR-koden på deres Billet-fane. Deltageren bliver spurgt på sin egen telefon — oplysninger deles kun, hvis de siger ja.';
 
   @override
   String get simulateMyTicket => 'Min billet';
@@ -2076,20 +2076,6 @@ class AppLocalizationsDa extends AppLocalizations {
       'STEP A/S (CVR-nr. 25506227) er dataansvarlig. Under Mere → Indstillinger kan du se, hvem der har dine oplysninger, bede om en kopi af dine data og ændre det hele.';
 
   @override
-  String get leadSharingTitle => 'Del mine oplysninger med stande';
-
-  @override
-  String get leadSharingSubtitle =>
-      'En stand, der scanner din billet, får dit navn, din titel, dit firma og din mail.';
-
-  @override
-  String get leadSharingFromTicket =>
-      'Det svarede du på, da du købte din billet, så det kan ikke ændres her. Spørg i informationen, hvis du vil have det ændret.';
-
-  @override
-  String get leadSharingNotAsked => 'Det har du ikke taget stilling til endnu.';
-
-  @override
   String get safetyReasonLabel => 'Hvad er der sket?';
 
   @override
@@ -2122,10 +2108,6 @@ class AppLocalizationsDa extends AppLocalizations {
   String get consentAcknowledge => 'Forstået';
 
   @override
-  String get leadSharingPerScan =>
-      'En stand, der scanner dit badge, spørger dig først — her på din telefon. Intet deles, før du siger ja til netop den stand.';
-
-  @override
   String get leadRequestsTitle => 'Forespørgsler';
 
   @override
@@ -2144,7 +2126,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String leadRequestBody(String company) {
-    return '$company scannede dit badge ved standen. De har dit billetnummer og intet andet, før du bestemmer dig.';
+    return '$company har scannet dit badge på deres stand. De har dit billetnummer og intet andet, før du bestemmer dig. Siger du ja, må de kontakte dig pr. mail om deres deltagelse på Media Summit — intet andet uden et særskilt ja til dem.';
   }
 
   @override
@@ -2152,7 +2134,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get leadRequestFinal =>
-      'Dit svar er endeligt for den her stand. Siger du ja, kan du ikke fortryde bagefter.';
+      'Et nej er endeligt for denne stand. Et ja kan trækkes tilbage senere under Mere → Indstillinger → Delt med.';
 
   @override
   String get leadRequestApprove => 'Ja, del dem';
@@ -2217,4 +2199,28 @@ class AppLocalizationsDa extends AppLocalizations {
   String leadsCountPending(int total, int shared, int waiting) {
     return '$total scannet · $shared delt · $waiting venter';
   }
+
+  @override
+  String get sharedWithWithdraw => 'Træk tilbage';
+
+  @override
+  String get sharedWithWithdrawTitle => 'Trække dit ja tilbage?';
+
+  @override
+  String sharedWithWithdrawBody(String company) {
+    return '$company mister dit navn, din titel, dit firma og din mail i portalen. En kopi, de allerede har hentet, skal de selv slette — arrangørerne får besked, så de kan følge op.';
+  }
+
+  @override
+  String get sharedWithWithdrawConfirm => 'Ja, træk tilbage';
+
+  @override
+  String get sharedWithWithdrawn => 'Trukket tilbage';
+
+  @override
+  String get toastWithdrawFailed => 'Kunne ikke trække tilbage — prøv igen';
+
+  @override
+  String get leadSharingPerScan =>
+      'En stand, der scanner dit badge, spørger dig først, lige her på din telefon. Intet deles, før du siger ja til netop den stand.';
 }

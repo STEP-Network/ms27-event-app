@@ -263,7 +263,7 @@
   "languageDanish": "Dansk",
   "sharedWith": "Delt med",
   "sharedWithEmpty": "Ingen stande har dine oplysninger endnu. Scanninger på partnerstande vises her.",
-  "sharedWithNote": "En stand får kun dine oplysninger, når du siger ja til netop den stand i appen. Et ja kan ikke fortrydes bagefter — udstillere behandler dine oplysninger efter deres egen privatlivspolitik.",
+  "sharedWithNote": "En stand får kun dine oplysninger, når du siger ja til netop den stand, her i appen. Du kan trække et ja tilbage her — standen mister så dine oplysninger, men en kopi, de allerede har hentet, skal de selv slette efter deres egen privatlivspolitik.",
   "account": "Konto",
   "signOut": "Log ud",
   "deleteAccount": "Slet min konto",
@@ -690,7 +690,7 @@
   "prefRatingPromptsSub": "Et puf til at bedømme en session, når den er slut.",
   "prefProgramme": "Programændringer",
   "prefProgrammeSub": "Når en session i dit program flytter tid, skifter lokale eller aflyses.",
-  "legalNotice": "Dit navn og firma kommer fra din billet. Intet bliver delt med sponsorer, medmindre du har sagt ja — da du købte billetten eller her i appen.",
+  "legalNotice": "Dit navn og firma kommer fra din billet. Intet deles med sponsorer, medmindre du siger ja her i appen, én stand ad gangen.",
   "legalPolicyLink": "Privatlivspolitik",
   "setupNotificationsTitle": "Påmindelser og beskeder",
   "setupNotificationsBody": "Vi minder dig om hver ting i dit program 10 minutter før og fortæller dig om mødeanmodninger og beskeder. Din telefon spørger om lov nu.",
@@ -759,7 +759,7 @@
   "leadsScanTicket": "Scan en billet",
   "leadsSaving": "Gemmer…",
   "leadScanTitle": "Scan deltagerens billet",
-  "leadScanHint": "QR-koden under Billet-fanen. Oplysninger deles kun, hvis de sagde ja ved billetkøbet.",
+  "leadScanHint": "QR-koden på deres Billet-fane. Deltageren bliver spurgt på sin egen telefon — oplysninger deles kun, hvis de siger ja.",
   "simulateMyTicket": "Min billet",
   "leadSaved": "Lead gemt",
   "leadSavedNoDetails": "Spurgt",
@@ -859,10 +859,6 @@
   "consentMessagesBody": "Vi sender dig det, du skal bruge for at komme gennem dagen. Beskeder fra vores partnere er et ja for sig — du vælger selv, og du kan ombestemme dig når som helst.",
   "consentRecordingBody": "Der bliver taget billeder og video på dagen. Oversigtsbilleder kan blive brugt bagefter; bliver du filmet eller interviewet tæt på, bliver du spurgt først.",
   "consentFootnote": "STEP A/S (CVR-nr. 25506227) er dataansvarlig. Under Mere → Indstillinger kan du se, hvem der har dine oplysninger, bede om en kopi af dine data og ændre det hele.",
-  "leadSharingTitle": "Del mine oplysninger med stande",
-  "leadSharingSubtitle": "En stand, der scanner din billet, får dit navn, din titel, dit firma og din mail.",
-  "leadSharingFromTicket": "Det svarede du på, da du købte din billet, så det kan ikke ændres her. Spørg i informationen, hvis du vil have det ændret.",
-  "leadSharingNotAsked": "Det har du ikke taget stilling til endnu.",
   "safetyReasonLabel": "Hvad er der sket?",
   "safetyNoteLabel": "Fortæl arrangørerne mere",
   "safetyPickReason": "Vælg først, hvad der er sket.",
@@ -872,13 +868,12 @@
   "safetyQueued": "Sendt videre. Den afsendes, så snart du er online.",
   "safetyBlockedListSub": "Hvem du ikke kan se, og hvem der ikke kan se dig.",
   "consentAcknowledge": "Forstået",
-  "leadSharingPerScan": "En stand, der scanner dit badge, spørger dig først — her på din telefon. Intet deles, før du siger ja til netop den stand.",
   "leadRequestsTitle": "Forespørgsler",
   "leadRequestsIntro": "Stande du har besøgt, som har scannet dit badge. Intet deles, før du svarer.",
   "leadRequestsEmpty": "Ingen stand venter på svar.",
   "leadRequestsEmptyBody": "Når du besøger en stand, og de scanner dit badge, dukker deres forespørgsel op her.",
   "leadRequestTitle": "Vil du dele dine oplysninger?",
-  "leadRequestBody": "{company} scannede dit badge ved standen. De har dit billetnummer og intet andet, før du bestemmer dig.",
+  "leadRequestBody": "{company} har scannet dit badge på deres stand. De har dit billetnummer og intet andet, før du bestemmer dig. Siger du ja, må de kontakte dig pr. mail om deres deltagelse på Media Summit — intet andet uden et særskilt ja til dem.",
   "@leadRequestBody": {
     "placeholders": {
       "company": {
@@ -887,7 +882,7 @@
     }
   },
   "leadRequestWhatTheyGet": "Det får de",
-  "leadRequestFinal": "Dit svar er endeligt for den her stand. Siger du ja, kan du ikke fortryde bagefter.",
+  "leadRequestFinal": "Et nej er endeligt for denne stand. Et ja kan trækkes tilbage senere under Mere → Indstillinger → Delt med.",
   "leadRequestApprove": "Ja, del dem",
   "leadRequestDecline": "Nej tak",
   "leadRequestShared": "Delt med {company}",
@@ -945,5 +940,19 @@
         "type": "int"
       }
     }
-  }
+  },
+  "sharedWithWithdraw": "Træk tilbage",
+  "sharedWithWithdrawTitle": "Trække dit ja tilbage?",
+  "sharedWithWithdrawBody": "{company} mister dit navn, din titel, dit firma og din mail i portalen. En kopi, de allerede har hentet, skal de selv slette — arrangørerne får besked, så de kan følge op.",
+  "sharedWithWithdrawConfirm": "Ja, træk tilbage",
+  "sharedWithWithdrawn": "Trukket tilbage",
+  "toastWithdrawFailed": "Kunne ikke trække tilbage — prøv igen",
+  "@sharedWithWithdrawBody": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "leadSharingPerScan": "En stand, der scanner dit badge, spørger dig først, lige her på din telefon. Intet deles, før du siger ja til netop den stand."
 }

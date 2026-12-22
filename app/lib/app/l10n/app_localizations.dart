@@ -1433,7 +1433,7 @@ abstract class AppLocalizations {
   /// No description provided for @sharedWithNote.
   ///
   /// In en, this message translates to:
-  /// **'A stand gets your details only when you say yes to that stand, in the app. Saying yes cannot be undone afterwards — exhibitors handle your details under their own privacy policy.'**
+  /// **'A stand gets your details only when you say yes to that stand, in the app. You can take a yes back here — the stand then loses your details, though a copy they already exported is theirs to delete under their own privacy policy.'**
   String get sharedWithNote;
 
   /// No description provided for @account.
@@ -2957,7 +2957,7 @@ abstract class AppLocalizations {
   /// No description provided for @legalNotice.
   ///
   /// In en, this message translates to:
-  /// **'Your name and company come from your ticket. Nothing is shared with sponsors unless you have said yes — at ticket purchase or here in the app.'**
+  /// **'Your name and company come from your ticket. Nothing is shared with sponsors unless you say yes here in the app, one stand at a time.'**
   String get legalNotice;
 
   /// No description provided for @legalPolicyLink.
@@ -3167,7 +3167,7 @@ abstract class AppLocalizations {
   /// No description provided for @leadScanHint.
   ///
   /// In en, this message translates to:
-  /// **'The QR on their Ticket tab. Details are shared only if they agreed to it when buying the ticket.'**
+  /// **'The QR on their Ticket tab. The attendee is asked on their own phone — details are shared only if they say yes.'**
   String get leadScanHint;
 
   /// No description provided for @simulateMyTicket.
@@ -3536,30 +3536,6 @@ abstract class AppLocalizations {
   /// **'STEP A/S (CVR 25506227) is the data controller. Under More → Settings you can see who holds your details, ask for a copy of your data, and change any of this.'**
   String get consentFootnote;
 
-  /// No description provided for @leadSharingTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Share my details with stands'**
-  String get leadSharingTitle;
-
-  /// No description provided for @leadSharingSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'A stand that scans your ticket gets your name, title, company and email.'**
-  String get leadSharingSubtitle;
-
-  /// No description provided for @leadSharingFromTicket.
-  ///
-  /// In en, this message translates to:
-  /// **'You answered this when you bought your ticket, so it cannot be changed here. Ask at the help desk if you want it changed.'**
-  String get leadSharingFromTicket;
-
-  /// No description provided for @leadSharingNotAsked.
-  ///
-  /// In en, this message translates to:
-  /// **'You have not answered this yet.'**
-  String get leadSharingNotAsked;
-
   /// No description provided for @safetyReasonLabel.
   ///
   /// In en, this message translates to:
@@ -3614,12 +3590,6 @@ abstract class AppLocalizations {
   /// **'Got it'**
   String get consentAcknowledge;
 
-  /// Settings → Privacy, above the list of stands: explains that consent is asked per scan.
-  ///
-  /// In en, this message translates to:
-  /// **'A stand that scans your badge asks you first, right here on your phone. Nothing leaves until you say yes to that stand.'**
-  String get leadSharingPerScan;
-
   /// No description provided for @leadRequestsTitle.
   ///
   /// In en, this message translates to:
@@ -3653,7 +3623,7 @@ abstract class AppLocalizations {
   /// No description provided for @leadRequestBody.
   ///
   /// In en, this message translates to:
-  /// **'{company} scanned your badge at their stand. They have your ticket number and nothing else until you decide.'**
+  /// **'{company} scanned your badge at their stand. They have your ticket number and nothing else until you decide. If you say yes, they may contact you by email about their presence at Media Summit — nothing else without a separate yes to them.'**
   String leadRequestBody(String company);
 
   /// No description provided for @leadRequestWhatTheyGet.
@@ -3665,7 +3635,7 @@ abstract class AppLocalizations {
   /// No description provided for @leadRequestFinal.
   ///
   /// In en, this message translates to:
-  /// **'Your answer is final for this stand. If you say yes, you cannot take it back afterwards.'**
+  /// **'A no is final for this stand. A yes can be taken back later under More → Settings → Shared with.'**
   String get leadRequestFinal;
 
   /// No description provided for @leadRequestApprove.
@@ -3769,6 +3739,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{total} scanned · {shared} shared · {waiting} waiting'**
   String leadsCountPending(int total, int shared, int waiting);
+
+  /// No description provided for @sharedWithWithdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Take it back'**
+  String get sharedWithWithdraw;
+
+  /// No description provided for @sharedWithWithdrawTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Take your yes back?'**
+  String get sharedWithWithdrawTitle;
+
+  /// No description provided for @sharedWithWithdrawBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{company} loses your name, title, company and email in the portal. A copy they already downloaded is theirs to delete — the organisers are told so they can follow up.'**
+  String sharedWithWithdrawBody(String company);
+
+  /// No description provided for @sharedWithWithdrawConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, take it back'**
+  String get sharedWithWithdrawConfirm;
+
+  /// No description provided for @sharedWithWithdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken back'**
+  String get sharedWithWithdrawn;
+
+  /// No description provided for @toastWithdrawFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not take it back — try again'**
+  String get toastWithdrawFailed;
+
+  /// No description provided for @leadSharingPerScan.
+  ///
+  /// In en, this message translates to:
+  /// **'A stand that scans your badge asks you first, right here on your phone. Nothing leaves until you say yes to that stand.'**
+  String get leadSharingPerScan;
 }
 
 class _AppLocalizationsDelegate

@@ -61,8 +61,11 @@
 		<dict>
 			<key>NSPrivacyCollectedDataType</key>
 			<string>NSPrivacyCollectedDataTypeProductInteraction</string>
+			<!-- Linked: push opened/tapped lands on the account
+			     (push_deliveries.opened_at), found honest 2026-12-22.
+			     Strip impressions/taps stay aggregated and unlinked. -->
 			<key>NSPrivacyCollectedDataTypeLinked</key>
-			<false/>
+			<true/>
 			<key>NSPrivacyCollectedDataTypeTracking</key>
 			<false/>
 			<key>NSPrivacyCollectedDataTypePurposes</key>

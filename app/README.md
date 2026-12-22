@@ -215,7 +215,7 @@ target iOS 16.
 | Name | yes | no | App functionality (profile, attendee list, and leads where the attendee approved that stand in the app) |
 | Photos or videos (profile photo, user content) | yes | no | App functionality |
 | Device ID (push token / device record) | yes | no | App functionality (push delivery, one active device per ticket) |
-| Product interaction (strip impressions/taps, screen counts, aggregated per minute) | no | no | Analytics, app functionality |
+| Product interaction (push opened/tapped on the account; strip impressions/taps aggregated per minute, unlinked) | yes | no | Analytics, app functionality |
 
 No data is used for tracking; no third-party advertising SDKs; no data brokers.
 
@@ -225,7 +225,7 @@ No data is used for tracking; no third-party advertising SDKs; no data brokers.
   transit (HTTPS only). Users can request deletion in-app (Settings → Delete my account) and by
   email. Data is not shared with third parties except exhibitors the attendee has **individually
   approved in the app**: a stand scanning a badge creates a request, nothing is sent until the
-  attendee taps yes to that stand (More → Requests), and Settings → Shared with lists every stand
+  attendee taps yes to that stand (More → Requests); Settings → Shared with lists every stand and lets the attendee take a yes back
   that holds details and when she agreed. Accepting a meeting shares the two email addresses with
   each other. Changed 2026-12-16: until then a single answer — at ticket purchase, or a standing
   switch in the app — governed every stand at once, and the declaration said so.

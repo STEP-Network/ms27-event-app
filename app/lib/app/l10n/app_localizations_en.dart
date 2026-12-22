@@ -808,7 +808,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sharedWithNote =>
-      'A stand gets your details only when you say yes to that stand, in the app. Saying yes cannot be undone afterwards — exhibitors handle your details under their own privacy policy.';
+      'A stand gets your details only when you say yes to that stand, in the app. You can take a yes back here — the stand then loses your details, though a copy they already exported is theirs to delete under their own privacy policy.';
 
   @override
   String get account => 'Account';
@@ -1736,7 +1736,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get legalNotice =>
-      'Your name and company come from your ticket. Nothing is shared with sponsors unless you have said yes — at ticket purchase or here in the app.';
+      'Your name and company come from your ticket. Nothing is shared with sponsors unless you say yes here in the app, one stand at a time.';
 
   @override
   String get legalPolicyLink => 'Privacy policy';
@@ -1856,7 +1856,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get leadScanHint =>
-      'The QR on their Ticket tab. Details are shared only if they agreed to it when buying the ticket.';
+      'The QR on their Ticket tab. The attendee is asked on their own phone — details are shared only if they say yes.';
 
   @override
   String get simulateMyTicket => 'My ticket';
@@ -2071,20 +2071,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'STEP A/S (CVR 25506227) is the data controller. Under More → Settings you can see who holds your details, ask for a copy of your data, and change any of this.';
 
   @override
-  String get leadSharingTitle => 'Share my details with stands';
-
-  @override
-  String get leadSharingSubtitle =>
-      'A stand that scans your ticket gets your name, title, company and email.';
-
-  @override
-  String get leadSharingFromTicket =>
-      'You answered this when you bought your ticket, so it cannot be changed here. Ask at the help desk if you want it changed.';
-
-  @override
-  String get leadSharingNotAsked => 'You have not answered this yet.';
-
-  @override
   String get safetyReasonLabel => 'What happened?';
 
   @override
@@ -2116,10 +2102,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get consentAcknowledge => 'Got it';
 
   @override
-  String get leadSharingPerScan =>
-      'A stand that scans your badge asks you first, right here on your phone. Nothing leaves until you say yes to that stand.';
-
-  @override
   String get leadRequestsTitle => 'Requests';
 
   @override
@@ -2138,7 +2120,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String leadRequestBody(String company) {
-    return '$company scanned your badge at their stand. They have your ticket number and nothing else until you decide.';
+    return '$company scanned your badge at their stand. They have your ticket number and nothing else until you decide. If you say yes, they may contact you by email about their presence at Media Summit — nothing else without a separate yes to them.';
   }
 
   @override
@@ -2146,7 +2128,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get leadRequestFinal =>
-      'Your answer is final for this stand. If you say yes, you cannot take it back afterwards.';
+      'A no is final for this stand. A yes can be taken back later under More → Settings → Shared with.';
 
   @override
   String get leadRequestApprove => 'Yes, share';
@@ -2212,4 +2194,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String leadsCountPending(int total, int shared, int waiting) {
     return '$total scanned · $shared shared · $waiting waiting';
   }
+
+  @override
+  String get sharedWithWithdraw => 'Take it back';
+
+  @override
+  String get sharedWithWithdrawTitle => 'Take your yes back?';
+
+  @override
+  String sharedWithWithdrawBody(String company) {
+    return '$company loses your name, title, company and email in the portal. A copy they already downloaded is theirs to delete — the organisers are told so they can follow up.';
+  }
+
+  @override
+  String get sharedWithWithdrawConfirm => 'Yes, take it back';
+
+  @override
+  String get sharedWithWithdrawn => 'Taken back';
+
+  @override
+  String get toastWithdrawFailed => 'Could not take it back — try again';
+
+  @override
+  String get leadSharingPerScan =>
+      'A stand that scans your badge asks you first, right here on your phone. Nothing leaves until you say yes to that stand.';
 }

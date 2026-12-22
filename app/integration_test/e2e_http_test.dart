@@ -653,6 +653,29 @@ void main() {
     expect(container.read(leadRequestsProvider).value, isEmpty, reason: 'and the request leaves her list');
     expect(find.byKey(const ValueKey('leadRequestBar')), findsNothing);
 
+    // ---- 13c. And she takes the yes back (art. 7(3), 2026-12-22) ----
+    final sharedLeadId = ((afterYes.firstWhere((c) => (c! as Map)['id'] == stand.companyId)! as Map))['leadId'] as String;
+    await container.read(notificationPrefsRepositoryProvider).refresh();
+    router.go(Routes.settings);
+    await _waitFor(tester, find.byType(SettingsScreen));
+    final withdrawBtn = find.byKey(ValueKey('withdrawShare-$sharedLeadId'));
+    await _waitFor(tester, withdrawBtn);
+    await tester.ensureVisible(withdrawBtn);
+    await _settle(tester, 3);
+    await _shot(binding, 'e2e-shared-with');
+    await tester.tap(withdrawBtn);
+    await _settle(tester, 3);
+    await _shot(binding, 'e2e-withdraw-dialog');
+    await tester.tap(find.text(l10n.sharedWithWithdrawConfirm));
+    await _drained(tester, db, reason: 'DELETE /me/leads/{id}/consent');
+    final afterWithdraw = (await me.json('GET', '/me/shared-with'))['companies']! as List;
+    expect(afterWithdraw.any((c) => (c! as Map)['id'] == stand.companyId), isFalse, reason: 'the withdrawal empties her list');
+    // The stand's own list loses her details the same moment.
+    final standLeads = (await second.api.json('GET', '/leads'))['leads']! as List;
+    expect(standLeads.any((l) => (l! as Map)['id'] == sharedLeadId), isFalse, reason: "and the sponsor's list loses the row");
+    router.go(Routes.program);
+    await _waitFor(tester, find.byType(ProgramScreen));
+
     // ---- 14. Rating of the ended ZZ-TEST-E2E session ----
     await container.read(agendaRepositoryProvider).add(_endedSessionId);
     await _drained(tester, db, reason: 'PUT /me/agenda (ended session)');

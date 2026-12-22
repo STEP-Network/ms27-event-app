@@ -190,21 +190,25 @@ class CheckinStats {
 
 /// One row of `GET /me/shared-with`.
 class SharedCompany {
-  const SharedCompany({required this.id, required this.name, required this.sharedAt, this.standNo});
+  const SharedCompany({required this.id, required this.name, required this.sharedAt, this.leadId = '', this.standNo});
 
   factory SharedCompany.fromJson(Map<String, Object?> j) => SharedCompany(
     id: (j['id'] as String?) ?? '',
+    leadId: (j['leadId'] as String?) ?? '',
     name: (j['name'] as String?) ?? '',
     sharedAt: DateTime.tryParse((j['sharedAt'] as String?) ?? '') ?? DateTime.now(),
     standNo: j['standNo'] as String?,
   );
 
   final String id;
+
+  /// The lead row behind the share — what a withdrawal addresses (2026-12-22).
+  final String leadId;
   final String name;
   final DateTime sharedAt;
   final String? standNo;
 
-  Map<String, Object?> toJson() => {'id': id, 'name': name, 'sharedAt': sharedAt.toUtc().toIso8601String(), 'standNo': ?standNo};
+  Map<String, Object?> toJson() => {'id': id, 'leadId': leadId, 'name': name, 'sharedAt': sharedAt.toUtc().toIso8601String(), 'standNo': ?standNo};
 }
 
 /// A stand that has scanned her badge and is waiting for an answer

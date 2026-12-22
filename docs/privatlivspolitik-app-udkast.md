@@ -42,10 +42,10 @@ gælder uændret.
 | Dit program | tilføjede sessioner, masterclass-pladser og ventelister | kun dig; andre ser alene jeres **fælles** sessioner | aftale (b) |
 | Møder | tid, sted, din korte besked; dine optagne tidsrum vises som optaget/ledig | den anden part; **takker I ja, udveksles jeres e-mailadresser** | legitim interesse (f); udvekslingen sker ved din accept |
 | Chat | beskeder, når et møde er accepteret | jer to; arrangørerne kun ved en anmeldelse | legitim interesse (f) |
-| Standscanning | en stand, der scanner dit badge, ser kun "afventer". **Først ved dit ja** får den navn, titel, firma og e-mail — og behandler dem derefter under sin egen politik. Et nej er endeligt; et ja kan ikke fortrydes i appen | den stand, du siger ja til | **dit samtykke (a)**, pr. stand |
+| Standscanning | en stand, der scanner dit badge, ser kun "afventer". **Først ved dit ja** får den navn, titel, firma og e-mail — og må kontakte dig pr. mail om sin deltagelse på eventet; alt andet kræver et særskilt ja til den. Et nej er endeligt; **et ja kan trækkes tilbage** under Mere → Indstillinger → Delt med, hvorefter standen mister dine oplysninger i portalen (en allerede hentet kopi skal den selv slette) | den stand, du siger ja til | **dit samtykke (a)**, pr. stand — vi gemmer hvornår, til hvilken tekst og fra hvilken IP |
 | Praktiske beskeder | påmindelser, programændringer, møder, chat, beskeder fra arrangørerne — kan slås fra enkeltvis; kritiske beskeder kommer altid igennem | — | aftale og legitim interesse |
 | **Partnerbeskeder** | betalte beskeder fra sponsorer, afsenderen navngivet, højst få om dagen — **kun hvis du siger ja**; vi gemmer hvornår og til hvilken tekst | — | **dit samtykke (a)** og markedsføringslovens § 10 |
-| Spørgsmål og afstemninger | salen ser spørgsmålet, **ikke dit navn**; arrangørerne kan se, hvem der spurgte; stemmer vises kun som tal | salen / arrangørerne | legitim interesse (f) |
+| Afstemninger | stemmer vises kun som tal (Q&A fra salen blev fjernet 22. dec. 2026) | salen / arrangørerne | legitim interesse (f) |
 | Bedømmelser | "Send anonymt" er slået til som standard — anonymt betyder, at **hverken taler eller arrangører** ser dit navn | taler og arrangører, kun hvis du vælger det | legitim interesse (f) |
 | Slutevaluering (NPS) | **ikke anonym** — ét svar pr. deltager, og det står på skærmen | arrangørerne | legitim interesse (f) |
 | Statistik | partnerbanner og delte opslag tælles **uden** din identitet; åbning/tryk på notifikationer logges **på din konto**. Ingen tredjeparts reklame- eller sporings-SDK'er | kun os | legitim interesse (f) |
@@ -64,14 +64,19 @@ Er du også udgivet taler, bliver du stående i programmet og talerlisten.
 ### Hvor længe
 
 Chat: 30 dage efter eventet · billetspejl og standscanninger: 90 dage efter eventet ·
-statistik: 90 dage · login-koder: 7 dage · mislykkede loginforsøg: 30 dage · driftslog:
-1 år · samtykkedokumentation: 2 år efter eventet (slettes automatisk) · slettet konto: anonymiseres efter
-30 dage.
+notifikationshistorik (sendte beskeder, åbnet/trykket) og indbakke: 90 dage efter eventet ·
+statistik: 90 dage · push-tokens og enheds-sessioner, der ikke er set i 90 dage: slettes ·
+login-koder: 7 dage · mislykkede loginforsøg: 30 dage · driftslog: 1 år ·
+samtykkedokumentation (alle samtykker, tilbagetrækninger og notits-kvitteringer): 2 år efter
+eventet (slettes automatisk) · slettet konto: anonymiseres efter 30 dage.
 
 ### Leverandører og overførsel uden for EU/EØS
 
-Vi bruger leverandører til drift, database, filopbevaring, mailudsendelse og push; billetdata
-kommer fra Conference Manager. Appens database og serverfunktioner kører i USA (us-east-1);
+Vi bruger leverandører til drift (Vercel), database (Neon), filopbevaring (Vercel Blob),
+mailudsendelse (Resend) og push-levering (Apple APNs og Google Firebase/FCM — de modtager
+push-token og beskedens tekst som databehandlere); badge-scanning sker på enheden (Google
+ML Kit, uden dataafgivelse); billetdata kommer fra Conference Manager. Appens database og
+serverfunktioner kører i USA (us-east-1);
 overførslen hviler på EU-Kommissionens standardkontraktbestemmelser med nødvendige
 supplerende foranstaltninger.
 
@@ -80,7 +85,7 @@ supplerende foranstaltninger.
 Indsigt, berigtigelse, sletning, begrænsning, dataportabilitet og indsigelse — og ethvert
 samtykke kan trækkes tilbage uden at påvirke det, der er sket inden. I appen under
 **Mere → Indstillinger**: hent alle dine data, slet din konto, stå af deltagerlisten, slå
-partnerbeskeder fra, og se hvilke stande der har dine oplysninger. Alt andet:
+partnerbeskeder fra, se hvilke stande der har dine oplysninger — og trække et ja til en stand tilbage. Alt andet:
 info@mediasummit.io. Du kan klage til Datatilsynet.
 
 ---
@@ -106,10 +111,10 @@ unchanged.
 | Your programme | added sessions, masterclass seats and waiting lists | you only; others see only the sessions you **share** | contract (b) |
 | Meetings | time, place, your short message; your busy slots shown as busy/free | the other party; **on acceptance your email addresses are exchanged** | legitimate interest (f); the exchange happens by your acceptance |
 | Chat | messages once a meeting is accepted | the two of you; organisers only if a message is reported | legitimate interest (f) |
-| Badge scanning | a stand that scans you sees only "waiting". **Only on your yes** does it get name, title, company and email — handled thereafter under its own policy. A no is final; a yes cannot be undone in the app | the stand you say yes to | **your consent (a)**, per stand |
+| Badge scanning | a stand that scans you sees only "waiting". **Only on your yes** does it get name, title, company and email — and may contact you by email about its presence at the event; anything else needs a separate yes to them. A no is final; **a yes can be taken back** under More → Settings → Shared with, after which the stand loses your details in the portal (a copy it already exported is its own to delete) | the stand you say yes to | **your consent (a)**, per stand — we keep when, which wording and from which IP |
 | Practical messages | reminders, programme changes, meetings, chat, organiser messages — each can be switched off; critical messages always arrive | — | contract and legitimate interest |
 | **Partner messages** | paid messages from sponsors, sender named, a few a day at most — **only if you say yes**; we record when and to which wording | — | **your consent (a)** and s. 10 of the Danish Marketing Practices Act |
-| Questions and polls | the room sees the question, **not your name**; organisers can see who asked; votes shown as numbers only | the room / the organisers | legitimate interest (f) |
+| Polls | votes shown as numbers only (floor Q&A was removed 22 Dec 2026) | the room / the organisers | legitimate interest (f) |
 | Ratings | "Send anonymously" is on by default — anonymous means **neither speaker nor organisers** see your name | speaker and organisers only if you choose | legitimate interest (f) |
 | Closing survey (NPS) | **not anonymous** — one answer per attendee, and the screen says so | the organisers | legitimate interest (f) |
 | Statistics | partner strip and shared posts counted **without** your identity; notification opens/taps logged **against your account**. No third-party advertising or tracking SDKs | us only | legitimate interest (f) |
@@ -128,15 +133,19 @@ speaker, you remain in the programme and the speaker list.
 ### How long
 
 Chat: 30 days after the event · ticket mirror and badge scans: 90 days after the event ·
-statistics: 90 days · sign-in codes: 7 days · failed sign-in attempts: 30 days · operational
-log: 1 year · consent records: 2 years after the event (deleted automatically) · a deleted account: anonymised after
-30 days.
+notification history (sent messages, opened/tapped) and inbox: 90 days after the event ·
+statistics: 90 days · push tokens and device sessions not seen for 90 days: deleted ·
+sign-in codes: 7 days · failed sign-in attempts: 30 days · operational log: 1 year ·
+consent records (every consent, withdrawal and notice receipt): 2 years after the event
+(deleted automatically) · a deleted account: anonymised after 30 days.
 
 ### Providers and transfers outside the EU/EEA
 
-We use providers for hosting, database, file storage, email and push; ticket data comes from
-Conference Manager. The app's database and server functions run in the United States
-(us-east-1); the transfer rests on the European Commission's standard contractual clauses
+We use providers for hosting (Vercel), database (Neon), file storage (Vercel Blob), email
+(Resend) and push delivery (Apple APNs and Google Firebase/FCM — they receive the push token
+and the message text as processors); badge scanning runs on the device (Google ML Kit, no
+data leaves it); ticket data comes from Conference Manager. The app's database and server
+functions run in the United States (us-east-1); the transfer rests on the European Commission's standard contractual clauses
 with the necessary supplementary measures.
 
 ### Your rights
@@ -144,5 +153,5 @@ with the necessary supplementary measures.
 Access, rectification, erasure, restriction, portability and objection — and any consent can
 be withdrawn without affecting what happened before. In the app under **More → Settings**:
 download all your data, delete your account, leave the attendee list, switch partner messages
-off, and see which stands hold your details. Anything else: info@mediasummit.io. You may
+off, and see which stands hold your details — and take a yes to a stand back. Anything else: info@mediasummit.io. You may
 complain to the Danish Data Protection Agency (Datatilsynet).

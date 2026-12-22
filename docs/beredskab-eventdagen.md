@@ -34,6 +34,15 @@ telefon, der ikke har givet lov til notifikationer — den findes ikke.
 Brug den sparsomt. Den er det eneste, der kan vække nogen, der har slået alt
 fra, og den mister sin virkning hvis den bruges til almindelige beskeder.
 
+**Sponsorernes beskeder kører af sig selv — hvis de er godkendt med tidspunkt.**
+Rutinen er: godkend alle indsendte sponsorbeskeder **dagen før** (sponsorens
+ønskede tidspunkt følger med ind i godkendelsen), så sender serveren dem selv
+på klokkeslættet. Intet sponsoreret går nogensinde ud uden jeres godkendelse,
+så en besked, en sponsor først indsender på selve dagen, bliver liggende som
+*submitted* — kig derfor forbi Pushes-fanen et par gange i løbet af dagen,
+eller meld en deadline ud til sponsorerne (dagen før). Kappen på 3 sponsorerede
+beskeder pr. deltager pr. dag og deltagerens eget ja/nej passer sig selv.
+
 ## 2. En deltager kan ikke komme ind
 
 **Fanen Attendees** → søg på navn eller mail → åbn personen.

@@ -218,7 +218,13 @@ After ticket binding, a second onboarding step asks for preferences and privacy 
 
 > **Superseded in part (2026-12-22, §12): the Q&A half was REMOVED.** The question
 > routes answer 403 (shipped builds render that as "Q&A is closed"), `/live` serves
-> `questions: []`, and the moderation levers left the dashboard. Polls are unchanged.
+> `questions: []`, and the moderation levers left the dashboard.
+>
+> **Superseded in full (2026-12-29): polls are OFF for MS27 too.** The organiser
+> decided against them in the dashboard review. Implemented as the `polls`
+> feature flag published false (the app hides the section within a minute) and
+> the Live tab removed from the admin subnav; all code, routes and tests stay,
+> so the decision is reversible without a release.
 
 - ~~While a session is live, its screen shows a Q&A: attendees submit questions (max 200 characters) and upvote others'. A moderator view (admin panel or a simple moderator screen) shows questions by votes and can hide or mark them answered.~~ Removed 2026-12-22.
 - Organisers can attach a poll to a session. Attendees vote once and then see live results; results can be shown on the LED wall.
@@ -323,7 +329,7 @@ Attendees set up a profile and get ready-made "I'm attending" posts for LinkedIn
 | Sponsored push | Approval queue, daily cap, quiet hours |
 | Organiser push | Broadcasts, critical messages, scheduling, segments |
 | Practical info | Every item (getting there, parking, wardrobe, wifi, food, help desk, contact) |
-| Live session tools | Polls per session (Q&A removed 2026-12-22) |
+| Live session tools | None for MS27: Q&A removed 2026-12-22, polls switched off 2026-12-29 (feature flag `polls` published false; code kept, reversible without a release) |
 | Slides & recordings | Files and links per session, and when they are released |
 | Ratings & feedback | Moderation of free text, speaker reports, NPS results |
 | LinkedIn share kit | Headlines, subtitles, post texts (DA/EN), hashtag, ticket link, active period |

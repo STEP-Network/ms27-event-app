@@ -10,6 +10,8 @@
 //   icon-adaptive-fg.png  Android adaptive foreground (transparent, wordmark in the safe zone)
 //   splash-logo.png       white wordmark at 2× for flutter_native_splash
 //   splash-android12.png  960 px Android 12 splash icon (wordmark inside the 640 px circle)
+//   play-feature-1024x500.png  Google Play feature graphic (gradient + wordmark)
+//   play-icon-512.png     Google Play store icon (the 1024 icon at 512)
 import 'dart:io';
 import 'dart:math';
 
@@ -40,6 +42,15 @@ void main() {
   final a12 = img.Image(width: 960, height: 960, numChannels: 4);
   _stamp(a12, logo, width: 640 * .78);
   _write('assets/brand/splash-android12.png', a12);
+
+  // Google Play: the 1024×500 feature graphic (banner over the listing) and
+  // the 512×512 store icon. Same gradient and wordmark as everything else.
+  final feature = _gradient(1024, 500, angleDeg: 105);
+  _stamp(feature, logo, width: 1024 * .55);
+  _write('assets/brand/play-feature-1024x500.png', feature);
+  final icon512 = _gradient(512, 512, angleDeg: 150);
+  _stamp(icon512, logo, width: 512 * .6);
+  _write('assets/brand/play-icon-512.png', icon512);
 }
 
 /// CSS-style `linear-gradient(angleDeg, blue 0%, mid 55%, purple 100%)`.
